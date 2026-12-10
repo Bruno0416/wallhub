@@ -129,4 +129,30 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(ProviderDrawer), findsOneWidget);
   });
+
+  testWidgets('back with the drawer open closes it and stays in the app', (
+    tester,
+  ) async {
+    final router = await _pump(tester);
+    bool shellCanPop() => tester
+        .widget<PopScope<Object?>>(
+          find
+              .descendant(
+                of: find.byType(AppShell),
+                matching: find.byWidgetPredicate((w) => w is PopScope),
+              )
+              .first,
+        )
+        .canPop;
+    tester.state<ScaffoldState>(find.byType(Scaffold)).openDrawer();
+    await tester.pumpAndSettle();
+    // With predictive back the system leaves the app whenever the shell reports canPop.
+    expect(shellCanPop(), isFalse);
+
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    expect(find.byType(ProviderDrawer), findsNothing);
+    expect(router.state.uri.path, Routes.explore);
+    expect(shellCanPop(), isTrue);
+  });
 }
