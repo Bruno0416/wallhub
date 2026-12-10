@@ -1,0 +1,115 @@
+import tempfile
+import unittest
+from pathlib import Path
+
+import helpers  # noqa: F401
+import resolve_mode as rm
+
+
+def tree(mode: str, **have) -> Path:
+    """Build a repo skeleton. have: flags for app mode components (default all present when mode=app)."""
+    td = tempfile.mkdtemp()
+    root = Path(td)
+    (root / "project.toml").write_text(f'[project]\nname = "wallhub"\nmode = "{mode}"\n')
+    if mode == "app":
+        d = {"pubspec": True, "cargo": True, "lock": True, "dart_tests": True, "rust_tests": True}
+        d.update(have)
+        (root / "app/test").mkdir(parents=True)
+        (root / "rust/crates/core/src").mkdir(parents=True)
+        if d["pubspec"]:
+            (root / "app/pubspec.yaml").write_text("name: wallhub\nversion: 0.1.0+1\n")
+        if d["cargo"]:
+            (root / "rust/Cargo.toml").write_text("[workspace]\n")
+        if d["lock"]:
+            (root / "rust/Cargo.lock").write_text("# lock\n")
+        if d["dart_tests"]:
+            (root / "app/test/a_test.dart").write_text("void main(){}\n")
+        if d["rust_tests"]:
+            (root / "rust/crates/core/src/lib.rs").write_text("#[cfg(test)] mod t { #[test] fn x(){} }\n")
+    return root
+
+
+class TestResolveMode(unittest.TestCase):
+    def test_bootstrap_clean(self):
+        r = rm.resolve(tree("bootstrap"))
+        self.assertTrue(r.valid, r.problems)
+        self.assertEqual(r.outputs(), {"mode": "bootstrap", "valid": "true", "flutter": "not_applicable",
+                                       "rust": "not_applicable", "android": "not_applicable", "release_capable": "false"})
+
+    def test_bootstrap_with_app_dir_fails(self):
+        root = tree("bootstrap")
+        (root / "app").mkdir()
+        r = rm.resolve(root)
+        self.assertFalse(r.valid)
+        self.assertIn("switch mode explicitly", r.problems[0])
+
+    def test_bootstrap_with_rust_dir_fails(self):
+        root = tree("bootstrap")
+        (root / "rust").mkdir()
+        self.assertFalse(rm.resolve(root).valid)
+
+    def test_app_complete(self):
+        r = rm.resolve(tree("app"))
+        self.assertTrue(r.valid, r.problems)
+        o = r.outputs()
+        self.assertEqual((o["mode"], o["flutter"], o["rust"], o["android"], o["release_capable"]),
+                         ("app", "applicable", "applicable", "applicable", "true"))
+
+    def test_app_missing_each_component(self):
+        for missing in ("pubspec", "cargo", "lock", "dart_tests", "rust_tests"):
+            r = rm.resolve(tree("app", **{missing: False}))
+            self.assertFalse(r.valid, missing)
+            self.assertEqual(r.outputs()["flutter"], "not_applicable")  # never silently "applicable" when invalid
+
+    def test_accidental_pubspec_deletion_in_app_mode_fails(self):
+        root = tree("app")
+        (root / "app/pubspec.yaml").unlink()
+        r = rm.resolve(root)
+        self.assertFalse(r.valid)
+        self.assertEqual(r.outputs()["valid"], "false")
+        self.assertEqual(r.outputs()["mode"], "app")  # mode is NOT inferred from the missing file
+
+    def test_bad_pubspec_version(self):
+        root = tree("app")
+        (root / "app/pubspec.yaml").write_text("name: wallhub\nversion: 0.1.0\n")
+        self.assertFalse(rm.resolve(root).valid)
+
+    def test_mode_regression_app_to_bootstrap(self):
+        r = rm.resolve(tree("bootstrap"), base_mode="app")
+        self.assertFalse(r.valid)
+        self.assertTrue(any("regression" in p for p in r.problems))
+
+    def test_mode_progression_ok(self):
+        self.assertTrue(rm.resolve(tree("app"), base_mode="bootstrap").valid)
+        self.assertTrue(rm.resolve(tree("app"), base_mode="app").valid)
+        self.assertTrue(rm.resolve(tree("bootstrap"), base_mode="bootstrap").valid)
+
+    def test_invalid_mode_and_missing_file_and_bad_toml(self):
+        root = Path(tempfile.mkdtemp())
+        self.assertFalse(rm.resolve(root).valid)
+        (root / "project.toml").write_text('[project]\nmode = "banana"\n')
+        self.assertFalse(rm.resolve(root).valid)
+        (root / "project.toml").write_text("not = [toml")
+        self.assertFalse(rm.resolve(root).valid)
+
+    def test_cli_exit_codes_and_github_output(self):
+        import os
+        root = tree("bootstrap")
+        out = root / "gh_out"
+        os.environ["GITHUB_OUTPUT"] = str(out)
+        try:
+            self.assertEqual(rm.main(["--root", str(root)]), 0)
+            self.assertIn("mode=bootstrap", out.read_text())
+            (root / "rust").mkdir()
+            self.assertEqual(rm.main(["--root", str(root)]), 1)
+        finally:
+            del os.environ["GITHUB_OUTPUT"]
+
+    def test_real_repo_project_toml_is_valid(self):
+        root = Path(__file__).resolve().parents[2]
+        r = rm.resolve(root)
+        self.assertTrue(r.valid, r.problems)
+
+
+if __name__ == "__main__":
+    unittest.main()

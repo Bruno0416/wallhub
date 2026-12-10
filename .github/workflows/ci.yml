@@ -1,0 +1,190 @@
+name: CI
+
+# Required check: "Candidate gate" (job below). Logic lives in scripts/; see docs/release/ci-cd.md.
+#
+# pull_request -> candidate : checks only (no secrets, unsigned verification build)
+# push to candidate         : checks + signed package + emulator smoke + promotion (App token)
+
+on:
+  push:
+    branches: [candidate]
+  pull_request:
+    branches: [candidate]
+
+permissions: {}
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  mode:
+    name: Project mode
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    outputs:
+      mode: ${{ steps.resolve.outputs.mode }}
+      valid: ${{ steps.resolve.outputs.valid }}
+      flutter: ${{ steps.resolve.outputs.flutter }}
+      rust: ${{ steps.resolve.outputs.rust }}
+      android: ${{ steps.resolve.outputs.android }}
+      release_capable: ${{ steps.resolve.outputs.release_capable }}
+    steps:
+      - name: Checkout (full history for mode-regression comparison)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Resolve project mode
+        id: resolve
+        env:
+          BASE_REF: ${{ github.base_ref || 'main' }}
+        run: |
+          set -euo pipefail
+          # Mode comes only from project.toml. Regression (app -> bootstrap) is compared to main and to the PR base.
+          python3 scripts/ci/resolve_mode.py --base-ref "origin/main"
+          if [ "$BASE_REF" != "main" ]; then python3 scripts/ci/resolve_mode.py --base-ref "origin/${BASE_REF}" > /dev/null; fi
+
+  infra-checks:
+    name: Infrastructure checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up Python
+        uses: ./.github/actions/setup-toolchain
+        with:
+          install-pyyaml: "true"
+      - name: Run infrastructure checks (actionlint, shellcheck, validators, tests)
+        run: bash scripts/ci/run_infra_checks.sh
+
+  flutter-checks:
+    name: Flutter checks
+    needs: [mode]
+    if: needs.mode.outputs.flutter == 'applicable'
+    uses: ./.github/workflows/android-checks.yml
+    permissions:
+      contents: read
+    with:
+      scope: flutter
+      ref: ${{ github.sha }}
+
+  rust-checks:
+    name: Rust checks
+    needs: [mode]
+    if: needs.mode.outputs.rust == 'applicable'
+    uses: ./.github/workflows/android-checks.yml
+    permissions:
+      contents: read
+    with:
+      scope: rust
+      ref: ${{ github.sha }}
+
+  android-lint:
+    name: Android lint
+    needs: [mode]
+    if: needs.mode.outputs.android == 'applicable'
+    uses: ./.github/workflows/android-checks.yml
+    permissions:
+      contents: read
+    with:
+      scope: android-lint
+      ref: ${{ github.sha }}
+
+  android-package:
+    name: Android package
+    needs: [mode, flutter-checks, rust-checks, android-lint]
+    if: needs.mode.outputs.android == 'applicable'
+    uses: ./.github/workflows/android-package.yml
+    permissions:
+      contents: read
+    secrets: inherit
+    with:
+      ref: ${{ github.sha }}
+      signing: ${{ github.event_name == 'push' }}
+      artifact-name: wallhub-candidate-${{ github.sha }}
+
+  android-smoke:
+    name: Android smoke
+    needs: [mode, android-package]
+    if: github.event_name == 'push' && needs.mode.outputs.android == 'applicable'
+    uses: ./.github/workflows/android-smoke.yml
+    permissions:
+      contents: read
+    with:
+      ref: ${{ github.sha }}
+      artifact-name: wallhub-candidate-${{ github.sha }}
+
+  gate:
+    name: Candidate gate
+    if: always()
+    needs: [mode, infra-checks, flutter-checks, rust-checks, android-lint, android-package, android-smoke]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Evaluate dependencies (only success, or declared not-applicable skips, pass)
+        env:
+          NEEDS_JSON: ${{ toJSON(needs) }}
+          EVENT: ${{ github.event_name }}
+        run: python3 scripts/ci/evaluate_gate.py --event "$EVENT"
+
+  promote:
+    name: Promote candidate to main
+    needs: [gate]
+    # always(): the implicit success() would also require the skipped not-applicable jobs upstream of the gate.
+    if: always() && github.event_name == 'push' && github.ref == 'refs/heads/candidate' && needs.gate.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: automation
+    permissions:
+      contents: read
+    concurrency:
+      group: promote
+      cancel-in-progress: false
+    env:
+      APP_CLIENT_ID: ${{ vars.WALLHUB_APP_CLIENT_ID || secrets.WALLHUB_APP_CLIENT_ID }}
+      APP_PRIVATE_KEY: ${{ secrets.WALLHUB_APP_PRIVATE_KEY }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Preflight (automation GitHub App configured?)
+        run: |
+          set -euo pipefail
+          if [ -z "$APP_CLIENT_ID" ] || [ -z "$APP_PRIVATE_KEY" ]; then
+            msg="BLOCKED: automation app not configured (WALLHUB_APP_CLIENT_ID / WALLHUB_APP_PRIVATE_KEY missing in environment 'automation'). Candidate gate is green; promotion did not run. See docs/release/github-setup.md."
+            echo "::error title=Promotion BLOCKED::${msg}"
+            echo "### Promotion BLOCKED" >> "$GITHUB_STEP_SUMMARY"
+            echo "$msg" >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+      - name: Create automation token
+        id: app-token
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ env.APP_CLIENT_ID }}
+          private-key: ${{ env.APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+          permission-checks: read
+          permission-workflows: write
+      - name: Create or reuse the single promotion PR and enable auto-merge
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          CANDIDATE_SHA: ${{ github.sha }}
+        run: python3 scripts/release/promotion.py ensure --sha "$CANDIDATE_SHA"
