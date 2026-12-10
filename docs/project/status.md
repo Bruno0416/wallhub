@@ -4,11 +4,29 @@ Real state of the repository. Updated at the end of every phase. Statuses: **PAS
 by real execution), **FAIL**, **BLOCKED** (needs a specific external element), **NOT APPLICABLE**
 (not relevant at this stage), **IN PROGRESS**, **NOT STARTED**.
 
-- **Stage:** foundation (session 01). Project mode: `bootstrap` ([`project.toml`](../../project.toml)).
-- **Application code:** none. No Flutter app, no Rust crates, no SQLite schema, no APK.
-- **Releases:** none. No tags. `v0.1.0` is planned ([roadmap](../roadmap/v0.1.0.md)).
+- **Stage:** v0.1.0 MVP implemented (session 02), awaiting owner review. Project mode: `app`
+  ([`project.toml`](../../project.toml)).
+- **Application code:** Rust `engine` + `engine_bridge` crates, Flutter app in `app/`
+  ([ADR-0022](../architecture/decisions/0022-bridge-api-shape-v010.md),
+  [ADR-0023](../architecture/decisions/0023-product-agnostic-naming-and-clean-architecture.md)).
+- **Releases:** none. No tags. A review APK (`0.1.0-review`, debug-key signed, package suffix
+  `.review`) exists only as a local, uncommitted deliverable for the owner.
 - **Brand identity:** final ([brand](../design/brand.md)); design foundations in [`design/`](../../design/README.md).
-- **Last updated:** branch `design/final-identity`, on top of `candidate` `acc5797`.
+- **Last updated:** branch `feat/app-foundation` (PR #12 into `candidate`).
+
+## Session 02 (v0.1.0 MVP)
+
+| Area | Status | Evidence |
+|---|---|---|
+| Rust engine (storage, Wallhaven, pagination, downloads, cache, colours, fit) | PASS | `run_checks.sh rust`: fmt, clippy `-D warnings`, 124 tests, FRB codegen check |
+| Flutter app (Explore, Search, Colours, Details, Library, Settings, Provider settings, About; en/es) | PASS | `run_checks.sh flutter`: format, analyze `--fatal-infos`, 238 tests |
+| Architecture (product-agnostic naming, layers, no feature cycles) | PASS | `scripts/validation/check_architecture.py` in the infra gate |
+| Infra checks | PASS | `run_infra_checks.sh`: 12 checks, 302 Python tests |
+| Android lint | PASS | `run_checks.sh android-lint` (release configuration) |
+| Review APK | PASS | `verify_apk.py`: `io.github.bruno0416.wallhub.review`, `0.1.0-review`, ABIs arm64-v8a + x86_64, minSdk 29, debug certificate (not distributable) |
+| Emulator E2E (API 37, x86_64, live Wallhaven, bounded) | PASS with notes | E01–E13 in the owner report; E08 (cancel) and E13 (cache security) verified by automated tests and audit, not by hand on the device |
+| Pre-release audit | PASS | No P0/P1; P2 fixed; accepted items in [roadmap v0.1.0](../roadmap/v0.1.0.md#known-limitations-pre-release-audit) |
+| Release `v0.1.0`, tag, promotion to `main` | NOT STARTED | Waits for owner review; production signing key (OQ-003) and automation app (OQ-002) still open |
 
 ## Session 01 phases
 
@@ -38,7 +56,8 @@ by real execution), **FAIL**, **BLOCKED** (needs a specific external element), *
 | #8 logo round 01 | `candidate` | squash | `20861af` |
 | #9 logo round 02 | `candidate` | squash | `4408fb5` |
 | #10 logo round 03 | `candidate` | squash | `acc5797` |
-| final identity and design system | `candidate` | PR from `design/final-identity` | see PR |
+| #11 final identity and design system | `candidate` | squash | `5dad557` |
+| #12 v0.1.0 MVP | `candidate` | open, awaiting owner review | — |
 
 Promotion `candidate` → `main` stays **BLOCKED** by design until the automation GitHub App exists
 (OQ-002): the promote job reports "automation app not configured" and `main` remains at `46e822d`.
