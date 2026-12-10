@@ -233,7 +233,7 @@ Index: [Explore](#explore) - [Pagination](#pagination) - [Provider](#provider) -
 ### US-SETTINGS-004 About, licences and attributions
 - **FR:** FR-SETTINGS-009. **Target:** v0.1.0.
 - **Main flow:** Settings > About: version/build from `app/pubspec.yaml`, open-source licences list, provider credits (Wallhaven rules ask to attribute authors; per-provider text as specified in provider docs).
-- **Acceptance:** AC-SETTINGS-004.1 version equals `versionName`/`versionCode` of the APK; AC-SETTINGS-004.2 licence list includes Morph Expressive and Huegen-derived code attribution; AC-SETTINGS-004.3 each shipped provider has its credits entry.
+- **Acceptance:** AC-SETTINGS-004.1 version equals `versionName`/`versionCode` of the APK; AC-SETTINGS-004.2 licence list includes Morph Expressive and every bundled third-party licence; AC-SETTINGS-004.3 each shipped provider has its credits entry.
 - **Dependencies:** M8, M9. **Tests:** W; release smoke compares version.
 
 ## Localization

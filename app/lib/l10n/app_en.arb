@@ -1,0 +1,860 @@
+{
+  "@@locale": "en",
+  "collectionsEmptyTitle": "No collections yet",
+  "collectionsEmptyBody": "Group wallpapers from any provider into collections of your own.",
+  "collectionsNew": "New collection",
+  "collectionsNameLabel": "Name",
+  "collectionsCreateTitle": "New collection",
+  "collectionsRenameTitle": "Rename collection",
+  "collectionsNameInvalid": "Enter a name for the collection.",
+  "collectionsNameTaken": "You already have a collection with that name.",
+  "collectionsDeleteTitle": "Delete this collection?",
+  "collectionsDeleteBody": "\"{name}\" will be deleted. The wallpapers in it are not deleted.",
+  "@collectionsDeleteBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "collectionsDeleted": "Collection deleted",
+  "collectionsItemCount": "{count, plural, =0{Empty} one{1 wallpaper} other{{count} wallpapers}}",
+  "@collectionsItemCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "collectionsOptionsTooltip": "Options for {name}",
+  "@collectionsOptionsTooltip": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "collectionsLoadErrorTitle": "Couldn't load your collections",
+  "collectionEmptyTitle": "This collection is empty",
+  "collectionEmptyBody": "Add wallpapers from their detail screen.",
+  "collectionRemoveItemTooltip": "Remove from collection",
+  "collectionItemRemoved": "Removed from collection",
+  "collectionNotFoundTitle": "This collection no longer exists",
+  "collectionLoadErrorTitle": "Couldn't load this collection",
+  "colorsInfoTooltip": "About colour search",
+  "colorsInfoTitle": "How colour search works",
+  "colorsInfoBody": "{provider} filters by a fixed palette of colours, not by any colour. If you enter a custom colour, the app picks the closest palette colour and tells you how close it is.",
+  "@colorsInfoBody": {
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
+  "colorsProviderLine": "{provider} colour filter · fixed palette of {count} colours",
+  "@colorsProviderLine": {
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "colorsPaletteTitle": "{provider} palette",
+  "@colorsPaletteTitle": {
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
+  "colorsCustomTitle": "Custom colour",
+  "colorsHexLabel": "HEX colour",
+  "colorsHexHint": "#EC679C",
+  "colorsHexSupporting": "3 or 6 hex digits, with or without #",
+  "colorsHexInvalid": "Not a valid colour. Use 3 or 6 hex digits, such as #EC679C.",
+  "colorsMatchSummary": "Requested {requested} → {provider} filter {matched}",
+  "@colorsMatchSummary": {
+    "placeholders": {
+      "requested": {
+        "type": "String"
+      },
+      "provider": {
+        "type": "String"
+      },
+      "matched": {
+        "type": "String"
+      }
+    }
+  },
+  "colorsQualityExact": "Exact match",
+  "colorsQualityClose": "Close match",
+  "colorsQualityApproximate": "Approximate match",
+  "colorsQualityDistant": "Distant match",
+  "colorsCopyHex": "Copy HEX",
+  "colorsCopied": "Copied {hex}",
+  "@colorsCopied": {
+    "placeholders": {
+      "hex": {
+        "type": "String"
+      }
+    }
+  },
+  "colorsShowWallpapers": "Show wallpapers",
+  "colorsPickPrompt": "Pick a colour to see matching wallpapers.",
+  "colorsResultsTitle": "Wallpapers for {hex}",
+  "@colorsResultsTitle": {
+    "placeholders": {
+      "hex": {
+        "type": "String"
+      }
+    }
+  },
+  "colorsClear": "Clear colour",
+  "colorsLoading": "Loading wallpapers",
+  "colorsEmptyTitle": "No wallpapers for this colour",
+  "colorsEmptyBody": "{provider} has nothing for this colour right now. Try another one.",
+  "@colorsEmptyBody": {
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
+  "colorsErrorTitle": "Couldn't load wallpapers",
+  "colorsUnsupportedTitle": "{provider} can't search by colour",
+  "@colorsUnsupportedTitle": {
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
+  "colorsUnsupportedBody": "Colour search is only offered when the provider supports it.",
+  "colorPickerTitle": "Choose a colour",
+  "colorPickerNote": "Pick a colour from the {provider} palette, or enter a HEX colour and the app uses the closest one.",
+  "@colorPickerNote": {
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
+  "colorPickerUse": "Use this colour",
+  "colorPickerUseNamed": "Use {color}",
+  "@colorPickerUseNamed": {
+    "placeholders": {
+      "color": {
+        "type": "String"
+      }
+    }
+  },
+  "colorNameWithHex": "{name}, {hex}",
+  "@colorNameWithHex": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "hex": {
+        "type": "String"
+      }
+    }
+  },
+  "colorName660000": "Maroon",
+  "colorName990000": "Dark red",
+  "colorNameCC0000": "Red",
+  "colorNameCC3333": "Light red",
+  "colorNameEA4C88": "Pink",
+  "colorName993399": "Purple",
+  "colorName663399": "Violet",
+  "colorName333399": "Indigo",
+  "colorName0066CC": "Blue",
+  "colorName0099CC": "Sky blue",
+  "colorName66CCCC": "Turquoise",
+  "colorName77CC33": "Lime green",
+  "colorName669900": "Green",
+  "colorName336600": "Dark green",
+  "colorName666600": "Olive",
+  "colorName999900": "Dark yellow",
+  "colorNameCCCC33": "Yellow green",
+  "colorNameFFFF00": "Yellow",
+  "colorNameFFCC33": "Golden yellow",
+  "colorNameFF9900": "Orange",
+  "colorNameFF6600": "Dark orange",
+  "colorNameCC6633": "Terracotta",
+  "colorName996633": "Light brown",
+  "colorName663300": "Brown",
+  "colorName000000": "Black",
+  "colorName999999": "Grey",
+  "colorNameCCCCCC": "Light grey",
+  "colorNameFFFFFF": "White",
+  "colorName424153": "Slate",
+  "navExplore": "Explore",
+  "navLibrary": "Library",
+  "navColors": "Colours",
+  "actionRetry": "Retry",
+  "actionCancel": "Cancel",
+  "actionSave": "Save",
+  "actionDelete": "Delete",
+  "actionClose": "Close",
+  "actionBack": "Back",
+  "actionDone": "Done",
+  "actionClear": "Clear",
+  "actionApply": "Apply",
+  "actionReset": "Reset",
+  "actionOpen": "Open",
+  "actionCopy": "Copy",
+  "actionRename": "Rename",
+  "actionCreate": "Create",
+  "actionMore": "More options",
+  "startupErrorTitle": "{product} could not start",
+  "@startupErrorTitle": {
+    "description": "Shown when the engine cannot start.",
+    "placeholders": {
+      "product": {
+        "type": "String"
+      }
+    }
+  },
+  "startupErrorBody": "Local storage could not be opened. Try again; if it keeps failing, clear the app data from Android settings.",
+  "errorOffline": "You're offline. Check your connection and try again.",
+  "errorTimeout": "The provider took too long to answer.",
+  "errorConnection": "Couldn't reach the provider.",
+  "errorRateLimited": "Too many requests. Wait a moment and try again.",
+  "errorRateLimitedSeconds": "Too many requests. Try again in {seconds} s.",
+  "@errorRateLimitedSeconds": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "errorInvalidApiKey": "The API key was rejected by the provider.",
+  "errorAuthenticationRequired": "This content needs an API key.",
+  "errorContentRestricted": "This content is restricted.",
+  "errorNotFound": "Not found. It may have been removed.",
+  "errorUnsupported": "This provider doesn't support that option.",
+  "errorInvalidResponse": "The provider sent an unexpected answer.",
+  "errorInvalidQuery": "This combination of filters isn't valid.",
+  "errorInvalidInput": "Check the value and try again.",
+  "errorAlreadyExists": "That name is already in use.",
+  "errorDatabase": "Local data couldn't be read or saved.",
+  "errorStorage": "The file couldn't be saved.",
+  "errorInsufficientSpace": "Not enough free space on the device.",
+  "errorDownloadInterrupted": "The download was interrupted.",
+  "errorIntegrity": "The file failed verification and was discarded.",
+  "errorUnexpected": "Something went wrong.",
+  "detailShareLink": "Share link",
+  "detailOpenSource": "Open source page",
+  "detailOpenSourceFailed": "Couldn't open the page.",
+  "detailDownload": "Download",
+  "detailDownloadAgain": "Download again",
+  "detailDownloadStarted": "Download started",
+  "detailDownloadQueued": "Waiting to download",
+  "detailDownloading": "Downloading {percent}%",
+  "@detailDownloading": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "detailDownloadingUnknown": "Downloading",
+  "detailDownloadSaving": "Verifying and saving",
+  "detailDownloadCancel": "Cancel download",
+  "detailDownloadedOpen": "Downloaded. Open wallpaper",
+  "detailDownloadCompleted": "Saved to your gallery",
+  "detailDownloadFailedReason": "Download failed. {reason}",
+  "@detailDownloadFailedReason": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "detailDownloadOpenFailed": "Couldn't open the file. It may have been deleted.",
+  "detailImageLoading": "Loading preview",
+  "detailImageError": "Couldn't load the preview.",
+  "detailFavouriteAdd": "Add to favourites",
+  "detailFavouriteRemove": "Remove from favourites",
+  "detailFavouriteAdded": "Added to favourites",
+  "detailFavouriteRemoved": "Removed from favourites",
+  "detailCollectionAdd": "Add to collection",
+  "detailCollectionTitle": "Add to collection",
+  "detailCollectionNew": "New collection",
+  "detailCollectionNameLabel": "Name",
+  "detailCollectionNameEmpty": "Enter a name.",
+  "detailCollectionNameTaken": "A collection with this name already exists.",
+  "detailCollectionCount": "{count, plural, =0{Empty} =1{1 wallpaper} other{{count} wallpapers}}",
+  "@detailCollectionCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "detailCollectionAdded": "Added to {name}",
+  "@detailCollectionAdded": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "detailCollectionRemoved": "Removed from {name}",
+  "@detailCollectionRemoved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "detailCollectionLoadError": "Couldn't load your collections.",
+  "detailInfo": "Details",
+  "detailTitleSize": "{width} × {height}",
+  "@detailTitleSize": {
+    "placeholders": {
+      "width": {
+        "type": "int"
+      },
+      "height": {
+        "type": "int"
+      }
+    }
+  },
+  "detailUploadedBy": "Uploaded by {name}",
+  "@detailUploadedBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "detailProvider": "Provider",
+  "detailResolution": "Resolution",
+  "detailAspectRatio": "Aspect ratio",
+  "detailFormat": "Format",
+  "detailFileSize": "File size",
+  "detailCategory": "Category",
+  "detailRating": "Rating",
+  "detailViews": "Views",
+  "detailFavouritesCount": "Favourites",
+  "detailUploadedOn": "Uploaded",
+  "detailSource": "Source",
+  "detailTags": "Tags",
+  "detailPalette": "Colours",
+  "detailPaletteSwatch": "Colour {hex}",
+  "@detailPaletteSwatch": {
+    "placeholders": {
+      "hex": {
+        "type": "String"
+      }
+    }
+  },
+  "detailCategoryGeneral": "General",
+  "detailCategoryAnime": "Anime",
+  "detailCategoryPeople": "People",
+  "detailRatingSafe": "Safe",
+  "detailRatingSketchy": "Sketchy",
+  "detailRatingRestricted": "Restricted",
+  "detailMetadataError": "Couldn't load more details.",
+  "detailFitTitle": "Fit on this screen",
+  "detailFitPerfect": "Perfect fit",
+  "detailFitExcellent": "Excellent fit",
+  "detailFitCompatible": "Good fit",
+  "detailFitFlexible": "Loose fit",
+  "detailFitAny": "Poor fit",
+  "detailFitNoCrop": "Fills your screen without cropping.",
+  "detailFitCrop": "About {percent}% of the image is cropped to fill your screen.",
+  "@detailFitCrop": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "detailFitUpscale": "Smaller than your screen: it is scaled up and may look soft.",
+  "detailSimilar": "Similar wallpapers",
+  "detailSimilarEmpty": "No similar wallpapers found.",
+  "detailSimilarOpen": "Open similar wallpaper {resolution}",
+  "@detailSimilarOpen": {
+    "placeholders": {
+      "resolution": {
+        "type": "String"
+      }
+    }
+  },
+  "detailTagSearch": "Search tag {tag}",
+  "@detailTagSearch": {
+    "placeholders": {
+      "tag": {
+        "type": "String"
+      }
+    }
+  },
+  "downloadsEmptyTitle": "No downloads yet",
+  "downloadsEmptyBody": "Wallpapers you download appear here, whatever their provider.",
+  "downloadsEmptyAction": "Explore wallpapers",
+  "downloadsLoadErrorTitle": "Couldn't load your downloads",
+  "downloadsStateQueued": "Waiting",
+  "downloadsStateRunning": "Downloading",
+  "downloadsStateSaving": "Saving",
+  "downloadsStateCompleted": "Saved",
+  "downloadsStateFailed": "Failed",
+  "downloadsStateCancelled": "Cancelled",
+  "downloadsStateMissing": "File missing",
+  "downloadsProgress": "{done} of {total}",
+  "@downloadsProgress": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "downloadsCancel": "Cancel",
+  "downloadsCancelTooltip": "Cancel download",
+  "downloadsRemove": "Remove from history",
+  "downloadsRemoved": "Removed from history",
+  "downloadsDownloadAgain": "Download again",
+  "downloadsOpenFailed": "Couldn't open the file. It may have been moved or deleted.",
+  "downloadsMissingHint": "The file was deleted or moved outside {product}.",
+  "@downloadsMissingHint": {
+    "placeholders": {
+      "product": {
+        "type": "String"
+      }
+    }
+  },
+  "downloadsItemLabel": "{provider}, {width} by {height}, {state}",
+  "@downloadsItemLabel": {
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      },
+      "width": {
+        "type": "int"
+      },
+      "height": {
+        "type": "int"
+      },
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "downloadsProgressLabel": "Download progress",
+  "wallpaperTileLabel": "{width} by {height}, {provider}",
+  "@wallpaperTileLabel": {
+    "placeholders": {
+      "width": {
+        "type": "int"
+      },
+      "height": {
+        "type": "int"
+      },
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
+  "wallpaperFavoriteAdd": "Add to favourites",
+  "wallpaperFavoriteRemove": "Remove from favourites",
+  "wallpaperImageRetry": "Image didn't load. Tap to retry.",
+  "feedLoading": "Loading wallpapers",
+  "feedLoadingMore": "Loading more wallpapers",
+  "feedEnd": "You've reached the end",
+  "feedPartialMatch": "Only part of the loaded results match the local filter",
+  "feedContinue": "Continue",
+  "exploreMenuTooltip": "Open menu",
+  "exploreRefresh": "Refresh",
+  "exploreSearchHint": "Search {provider}",
+  "@exploreSearchHint": {
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
+  "exploreSearchFilters": "Search and filters",
+  "exploreClearSearch": "Clear search",
+  "exploreEmptyTitle": "No wallpapers found",
+  "exploreEmptyBody": "Try fewer filters or a different search.",
+  "exploreEmptyAction": "Reset filters",
+  "exploreErrorTitle": "Couldn't load wallpapers",
+  "exploreOfflineTitle": "You're offline",
+  "exploreRateLimitedTitle": "Too many requests",
+  "exploreChipsLabel": "Quick filters",
+  "exploreSortTitle": "Sort by",
+  "exploreTimeRangeTitle": "Time range",
+  "exploreOrientationTitle": "Orientation",
+  "exploreOrientationChip": "Orientation",
+  "exploreFitChip": "Fit my screen",
+  "exploreFilterColor": "Colour {hex}",
+  "@exploreFilterColor": {
+    "placeholders": {
+      "hex": {
+        "type": "String"
+      }
+    }
+  },
+  "exploreFilterMinResolution": "At least {width}×{height}",
+  "@exploreFilterMinResolution": {
+    "placeholders": {
+      "width": {
+        "type": "int"
+      },
+      "height": {
+        "type": "int"
+      }
+    }
+  },
+  "exploreFilterExactResolution": "{width}×{height}",
+  "@exploreFilterExactResolution": {
+    "placeholders": {
+      "width": {
+        "type": "int"
+      },
+      "height": {
+        "type": "int"
+      }
+    }
+  },
+  "orientationAny": "Any",
+  "orientationPortrait": "Portrait",
+  "orientationLandscape": "Landscape",
+  "orientationSquare": "Square",
+  "sortDateAdded": "Latest",
+  "sortRelevance": "Relevance",
+  "sortRandom": "Random",
+  "sortViews": "Most viewed",
+  "sortFavorites": "Most favourited",
+  "sortToplist": "Top list",
+  "timeRangeDay": "Last day",
+  "timeRangeThreeDays": "Last 3 days",
+  "timeRangeWeek": "Last week",
+  "timeRangeMonth": "Last month",
+  "timeRangeThreeMonths": "Last 3 months",
+  "timeRangeSixMonths": "Last 6 months",
+  "timeRangeYear": "Last year",
+  "categoryGeneral": "General",
+  "categoryAnime": "Anime",
+  "categoryPeople": "People",
+  "libraryTitle": "Library",
+  "libraryTabsLabel": "Library sections",
+  "libraryTabFavorites": "Favourites",
+  "libraryTabCollections": "Collections",
+  "libraryTabDownloads": "Downloads",
+  "librarySettingsTooltip": "Settings",
+  "librarySortNewest": "Newest first",
+  "librarySortOldest": "Oldest first",
+  "librarySortLabel": "Sort favourites",
+  "libraryFavoritesEmptyTitle": "No favourites yet",
+  "libraryFavoritesEmptyBody": "Tap the heart on a wallpaper to keep it here.",
+  "libraryFavoritesEmptyAction": "Explore wallpapers",
+  "libraryLoadErrorTitle": "Couldn't load your library",
+  "libraryFavoriteRemoved": "Removed from favourites",
+  "libraryUndo": "Undo",
+  "libraryRemoveFavoriteTooltip": "Remove from favourites",
+  "libraryLoadingMore": "Loading more",
+  "providerScreenNotFound": "This provider isn't available.",
+  "providerScreenLoadError": "Couldn't load this provider.",
+  "providerScreenWebsite": "Open the {provider} website",
+  "@providerScreenWebsite": {
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
+  "providerScreenKeySection": "API key",
+  "providerScreenKeyAdded": "API key added",
+  "providerScreenKeyNone": "No API key added",
+  "providerScreenKeyIntro": "A key lets {provider} serve content that needs an account. It is optional.",
+  "@providerScreenKeyIntro": {
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
+  "providerScreenKeyField": "API key",
+  "providerScreenKeyFieldNew": "New API key",
+  "providerScreenPaste": "Paste",
+  "providerScreenSave": "Save key",
+  "providerScreenValidating": "Checking the key…",
+  "providerScreenValid": "Key accepted and saved.",
+  "providerScreenRejected": "The provider rejected this key. Check it and try again.",
+  "providerScreenOffline": "Couldn't check the key because you're offline. Connect and try again.",
+  "providerScreenRemove": "Remove key",
+  "providerScreenRemoveTitle": "Remove the API key?",
+  "providerScreenRemoveBody": "Restricted content will be turned off. You can add a key again at any time.",
+  "providerScreenRemoved": "API key removed",
+  "providerScreenRatingsSection": "Content",
+  "providerScreenRatingSafe": "Safe",
+  "providerScreenRatingSketchy": "Sketchy",
+  "providerScreenRatingRestricted": "Restricted",
+  "providerScreenRestrictedNeedsKey": "Add an API key to allow restricted content.",
+  "providerScreenKeepOne": "Keep at least one type on.",
+  "providerScreenPrivacyNote": "Your key is stored encrypted on this device and sent only to the {provider} API.",
+  "searchFieldHint": "Search wallpapers",
+  "searchFieldLabel": "Search text",
+  "searchProviderTitle": "Search {provider}",
+  "@searchProviderTitle": {
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
+  "searchProviderNote": "Results and filters come from {provider} only.",
+  "@searchProviderNote": {
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
+  "searchApply": "Search",
+  "searchSectionCategories": "Categories",
+  "searchSectionContent": "Content",
+  "searchSectionSort": "Sort by",
+  "searchSectionResolution": "Resolution",
+  "searchSectionDisplay": "Display",
+  "searchSectionColor": "Colour",
+  "searchSectionAdvanced": "Advanced",
+  "searchSectionRecent": "Recent searches",
+  "searchCategoryGeneral": "General",
+  "searchCategoryAnime": "Anime",
+  "searchCategoryPeople": "People",
+  "searchRatingSafe": "Safe",
+  "searchRatingSketchy": "Sketchy",
+  "searchRatingRestricted": "Restricted",
+  "searchRatingNeedsKey": "Restricted content needs a {provider} API key.",
+  "@searchRatingNeedsKey": {
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
+  "searchRatingDisabledInSettings": "Some content types are turned off in the {provider} settings.",
+  "@searchRatingDisabledInSettings": {
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
+  "searchOpenProviderSettings": "Open provider settings",
+  "searchSortDateAdded": "Date added",
+  "searchSortRelevance": "Relevance",
+  "searchSortRandom": "Random",
+  "searchSortViews": "Views",
+  "searchSortFavorites": "Favorites",
+  "searchSortToplist": "Toplist",
+  "searchTimeRangeLabel": "Toplist period",
+  "searchRangeDay": "Last day",
+  "searchRangeThreeDays": "3 days",
+  "searchRangeWeek": "Week",
+  "searchRangeMonth": "Month",
+  "searchRangeThreeMonths": "3 months",
+  "searchRangeSixMonths": "6 months",
+  "searchRangeYear": "Year",
+  "searchOrderLabel": "Order",
+  "searchOrderDescending": "Descending",
+  "searchOrderAscending": "Ascending",
+  "searchResolutionModeAtLeast": "At least",
+  "searchResolutionModeExact": "Exactly",
+  "searchResolutionAny": "Any",
+  "searchResolutionCustom": "Custom",
+  "searchResolutionMyScreen": "My screen ({size})",
+  "@searchResolutionMyScreen": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "searchResolutionWidth": "Width",
+  "searchResolutionHeight": "Height",
+  "searchResolutionInvalid": "Use 1 to 20000",
+  "searchResolutionSet": "Set",
+  "searchResolutionAdd": "Add",
+  "searchFitTitle": "Fit my screen",
+  "searchFitPerfect": "Perfect (up to 3% cropped)",
+  "searchFitExcellent": "Excellent (up to 10% cropped)",
+  "searchFitCompatible": "Compatible (up to 25% cropped)",
+  "searchFitFlexible": "Flexible (up to 40% cropped)",
+  "searchFitAny": "Any fit",
+  "searchFitHelp": "Keeps wallpapers that need little cropping on this screen ({size}).",
+  "@searchFitHelp": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "searchFitUpscaling": "Allow upscaling",
+  "searchOrientationTitle": "Orientation",
+  "searchOrientationAny": "Any",
+  "searchOrientationPortrait": "Portrait",
+  "searchOrientationLandscape": "Landscape",
+  "searchOrientationSquare": "Square",
+  "searchRatioTitle": "Aspect ratio",
+  "searchLocalNote": "Applies to loaded results only, not the whole catalogue.",
+  "searchColorNone": "Any colour",
+  "searchColorPick": "Pick",
+  "searchColorChange": "Change",
+  "searchColorRemove": "Remove colour",
+  "searchColorChangeCurrent": "{color}, change colour",
+  "@searchColorChangeCurrent": {
+    "placeholders": {
+      "color": {
+        "type": "String"
+      }
+    }
+  },
+  "searchRequiredTags": "Tags to include",
+  "searchExcludedTags": "Tags to exclude",
+  "searchTagAdd": "Add tag",
+  "searchUploader": "Uploader",
+  "searchFileType": "File type",
+  "searchFileTypeAny": "Any",
+  "searchFileTypePng": "PNG",
+  "searchFileTypeJpeg": "JPEG",
+  "searchRecentClear": "Clear all",
+  "searchRecentDelete": "Delete recent search {text}",
+  "@searchRecentDelete": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsTitle": "Settings",
+  "settingsSectionAppearance": "Appearance",
+  "settingsThemeLabel": "Theme",
+  "settingsThemeSystem": "System default",
+  "settingsThemeLight": "Light",
+  "settingsThemeDark": "Dark",
+  "settingsDensityLabel": "Grid density",
+  "settingsDensityCompact": "Compact",
+  "settingsDensityComfortable": "Comfortable",
+  "settingsDensityLarge": "Large",
+  "settingsSectionLanguage": "Language",
+  "settingsLanguageSystem": "System default",
+  "settingsLanguageEnglish": "English",
+  "settingsLanguageSpanish": "Español",
+  "settingsSectionProviders": "Providers",
+  "settingsProviderKeyAdded": "API key added",
+  "settingsProviderNoKey": "No API key",
+  "settingsProvidersLoadError": "Couldn't load the providers.",
+  "settingsSectionSearch": "Search",
+  "settingsSearchHistory": "Save search history",
+  "settingsSearchHistoryHint": "Recent searches stay on this device.",
+  "settingsClearHistory": "Clear search history",
+  "settingsClearHistoryTitle": "Clear search history?",
+  "settingsClearHistoryBody": "All recent searches will be removed from this device.",
+  "settingsHistoryCleared": "Search history cleared",
+  "settingsSectionDownloads": "Downloads",
+  "settingsDuplicateLabel": "When a wallpaper was already downloaded",
+  "settingsDuplicateSkip": "Skip it",
+  "settingsDuplicateKeepBoth": "Keep both copies",
+  "settingsDestinationLabel": "Saved to",
+  "settingsSectionStorage": "Storage",
+  "settingsCacheLabel": "Image cache",
+  "settingsCacheValue": "{used} of {limit}",
+  "@settingsCacheValue": {
+    "placeholders": {
+      "used": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsCacheLoadError": "Couldn't read the cache size.",
+  "settingsClearCache": "Clear image cache",
+  "settingsClearCacheTitle": "Clear the image cache?",
+  "settingsClearCacheBody": "Thumbnails and previews download again when needed. Your library and downloads are not affected.",
+  "settingsCacheCleared": "Image cache cleared",
+  "settingsSectionPrivacy": "Privacy",
+  "settingsPrivacyNoAccount": "No account: {product} has no sign-in and no server of its own.",
+  "@settingsPrivacyNoAccount": {
+    "placeholders": {
+      "product": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsPrivacyNoTracking": "No tracking: no analytics and no ads.",
+  "settingsPrivacyKeyStored": "API keys are stored encrypted on this device and sent only to the provider they belong to.",
+  "settingsSectionAbout": "About",
+  "settingsAboutRow": "About {product}",
+  "@settingsAboutRow": {
+    "placeholders": {
+      "product": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsAboutRowHint": "Version, credits and licences",
+  "aboutTitle": "About",
+  "aboutVersion": "Version {version}",
+  "@aboutVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "aboutVersionUnavailable": "Version unavailable",
+  "aboutTagline": "Discover, search, organise and download wallpapers from independent providers.",
+  "aboutSectionProviders": "Providers",
+  "aboutProviderCredit": "Wallpapers and metadata from {provider}. Every wallpaper belongs to its author.",
+  "@aboutProviderCredit": {
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
+  "aboutProviderVisit": "Visit {provider}",
+  "@aboutProviderVisit": {
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
+  "aboutSectionLegal": "Licences",
+  "aboutLicences": "Open-source licences",
+  "aboutFontCredit": "Typeface: Plus Jakarta Sans by the Plus Jakarta Sans Project Authors, under the SIL Open Font License 1.1.",
+  "aboutFontSource": "Typeface source",
+  "aboutLinkFailed": "Couldn't open the link.",
+  "drawerSectionProviders": "Providers",
+  "drawerSectionLibrary": "Library",
+  "drawerSectionApp": "App",
+  "drawerFavourites": "Favourites",
+  "drawerCollections": "Collections",
+  "drawerDownloads": "Downloads",
+  "drawerSettings": "Settings",
+  "drawerAbout": "About and licences",
+  "providerStatusReady": "Ready · API key optional",
+  "providerStatusKeyAdded": "API key added",
+  "providerSettingsTooltip": "{provider} settings",
+  "@providerSettingsTooltip": {
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
+  "providerLoadFailed": "Providers couldn't be loaded."
+}

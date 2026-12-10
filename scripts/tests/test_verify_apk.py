@@ -121,7 +121,7 @@ def make_apk(td: Path, *, so: bool = True, align: bool = True, dn: str = "CN=Wal
     if so:
         with zipfile.ZipFile(base, "a") as z:
             for abi in abis:
-                zi = zipfile.ZipInfo(f"lib/{abi}/libwallhub.so")
+                zi = zipfile.ZipInfo(f"lib/{abi}/libengine_bridge.so")
                 zi.compress_type = zipfile.ZIP_STORED
                 z.writestr(zi, make_elf(elf_align))
     aligned = td / "aligned.apk"

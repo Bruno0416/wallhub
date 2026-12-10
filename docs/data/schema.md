@@ -162,6 +162,42 @@ after `EXPLAIN QUERY PLAN` review.
 | `cached_queries` | `cached_query_items` | CASCADE |
 | `providers` | `provider_preferences`, `cached_queries` | CASCADE; provider rows are never deleted (removed providers become `retired`) |
 
+## Migration 1 as implemented
+
+The executable schema is `rust/crates/engine/src/storage/migrations/0001_initial.sql`
+(`user_version` = 1). It implements a subset of this document; everything else below is
+**planned, not in migration 1** and will arrive as additive migrations.
+
+In migration 1: `providers`, `wallpapers`, `favorites`, `folders`, `folder_items`, `downloads`,
+`search_history`, `provider_preferences`, `app_preferences`.
+Planned, not in migration 1: `saved_searches`, `color_palettes`, `recent_colors`,
+`wallpaper_colors`, `wallpaper_color_profiles`, `cached_queries`, `cached_query_items`
+(and their indexes).
+
+Deviations from the logical tables above:
+
+- `wallpapers` stores the full `WallpaperSummary` so it can be rebuilt losslessly: `thumb_url`,
+  `preview_url`, `original_url`, `page_url` (all NOT NULL), `source_url`, `width`/`height`
+  (NOT NULL, `>= 0`), `file_size`, `mime`, `purity` (`safe|sketchy|nsfw`; `Restricted` = `nsfw`),
+  `category` (`general|anime|people`), `colors_json` (json array of `0xRRGGBB` integers),
+  `remote_favorites`, `remote_views`, `remote_created_at` (INTEGER epoch ms, not TEXT). The columns
+  `title`, `thumb_small/large/original_url`, `uploader`, `license`, `attribution`, `tags_json`,
+  `detail_fetched_at` are planned, not in migration 1.
+- `downloads` adds `updated_at` (NOT NULL). `destination_kind` defaults to `mediastore`.
+  `DownloadState` maps: Queued=queued, Running=running, AwaitingCommit=committing,
+  Completed=succeeded, Failed=failed, Cancelled=cancelled, Missing=succeeded with `file_missing=1`.
+  `error_code` holds the stable snake_case `ErrorKind` string (`storage::error_kind_code`).
+- `search_history` has no `query_json` yet (text queries only). `query_key` is the trimmed,
+  whitespace-collapsed, lower-cased text (not a hash). Capped at 50 rows per provider.
+- `idx_favorites_added` is `(added_at DESC, wallpaper_id DESC)` so both sort directions are index scans.
+- `app_preferences` keys in use: `theme`, `locale`, `density`, `search_history_enabled` (`1|0`),
+  `duplicate_policy` (`skip|keep_both`). `provider_preferences` key in use: `enabled_ratings`
+  (comma-separated codes, always containing `safe`). Absent or unparsable values fall back to defaults.
+- The favourites/folder lists use `LIMIT/OFFSET` (page size capped at 200) over the covering
+  indexes; the keyset form described below is a later optimisation. A 10,000-favourite first page
+  measures well under 1 ms.
+- Provider rows are created lazily by upsert when first referenced.
+
 ## Related
 
 [data-model](data-model.md) · [migrations](migrations.md) · [retention](retention.md) · [integrity](integrity.md)

@@ -1,0 +1,49 @@
+{
+  "navExplore": "Explorar",
+  "navLibrary": "Biblioteca",
+  "navColors": "Colores",
+  "actionRetry": "Reintentar",
+  "actionCancel": "Cancelar",
+  "actionSave": "Guardar",
+  "actionDelete": "Eliminar",
+  "actionClose": "Cerrar",
+  "actionBack": "Atrás",
+  "actionDone": "Listo",
+  "actionClear": "Borrar",
+  "actionApply": "Aplicar",
+  "actionReset": "Restablecer",
+  "actionOpen": "Abrir",
+  "actionCopy": "Copiar",
+  "actionRename": "Renombrar",
+  "actionCreate": "Crear",
+  "actionMore": "Más opciones",
+  "startupErrorTitle": "{product} no pudo iniciarse",
+  "@startupErrorTitle": {
+    "placeholders": {
+      "product": {
+        "type": "String"
+      }
+    }
+  },
+  "startupErrorBody": "No se pudo abrir el almacenamiento local. Inténtalo de nuevo; si sigue fallando, borra los datos de la app desde los ajustes de Android.",
+  "errorOffline": "Sin conexión. Revisa tu red e inténtalo de nuevo.",
+  "errorTimeout": "El proveedor tardó demasiado en responder.",
+  "errorConnection": "No se pudo contactar con el proveedor.",
+  "errorRateLimited": "Demasiadas solicitudes. Espera un momento e inténtalo de nuevo.",
+  "errorRateLimitedSeconds": "Demasiadas solicitudes. Inténtalo de nuevo en {seconds} s.",
+  "errorInvalidApiKey": "El proveedor rechazó la clave de API.",
+  "errorAuthenticationRequired": "Este contenido necesita una clave de API.",
+  "errorContentRestricted": "Este contenido está restringido.",
+  "errorNotFound": "No encontrado. Puede que se haya eliminado.",
+  "errorUnsupported": "Este proveedor no admite esa opción.",
+  "errorInvalidResponse": "El proveedor envió una respuesta inesperada.",
+  "errorInvalidQuery": "Esta combinación de filtros no es válida.",
+  "errorInvalidInput": "Revisa el valor e inténtalo de nuevo.",
+  "errorAlreadyExists": "Ese nombre ya está en uso.",
+  "errorDatabase": "No se pudieron leer o guardar los datos locales.",
+  "errorStorage": "No se pudo guardar el archivo.",
+  "errorInsufficientSpace": "No hay suficiente espacio libre en el dispositivo.",
+  "errorDownloadInterrupted": "La descarga se interrumpió.",
+  "errorIntegrity": "El archivo no superó la verificación y se descartó.",
+  "errorUnexpected": "Algo salió mal."
+}

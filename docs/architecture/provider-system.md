@@ -8,7 +8,7 @@ live in `docs/providers/<id>.md`. Planned for v0.1.0 (Wallhaven); later provider
 
 ## 1. Contract
 
-Each provider is a Rust module under `wallhub_core::providers::<id>/` that exposes a static
+Each provider is a Rust module under `engine::data::providers::<id>/` that exposes a static
 `ProviderDescriptor` and implements the `Provider` trait. Registration is a static list in
 `ProviderRegistry` (no plugin loading).
 

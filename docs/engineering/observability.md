@@ -15,7 +15,7 @@ logging, [`.agents/rules/security.md`](../../.agents/rules/security.md) §Redact
 - A **span per bridge call** (`bridge.feed_open`, `bridge.download_start`, ...) and per provider
   request, carrying `provider`, `generation`, `feed_id`, `job_id`, `endpoint_class`
   (`search|detail|thumb|original|autocomplete`), `status`, `elapsed_ms`, `bytes`, `error_kind`.
-- Naming: targets by module (`wallhub_core::net`, `::pagination`, ...); event messages are static
+- Naming: targets by module (`engine::infrastructure::net`, `::pagination`, ...); event messages are static
   strings, variable data are fields.
 
 ## Redaction

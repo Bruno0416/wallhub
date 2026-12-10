@@ -1,0 +1,19 @@
+{
+  "libraryTitle": "Biblioteca",
+  "libraryTabsLabel": "Secciones de la biblioteca",
+  "libraryTabFavorites": "Favoritos",
+  "libraryTabCollections": "Colecciones",
+  "libraryTabDownloads": "Descargas",
+  "librarySettingsTooltip": "Ajustes",
+  "librarySortNewest": "Más recientes primero",
+  "librarySortOldest": "Más antiguos primero",
+  "librarySortLabel": "Ordenar favoritos",
+  "libraryFavoritesEmptyTitle": "Aún no tienes favoritos",
+  "libraryFavoritesEmptyBody": "Toca el corazón de un fondo para guardarlo aquí.",
+  "libraryFavoritesEmptyAction": "Explorar fondos",
+  "libraryLoadErrorTitle": "No se pudo cargar tu biblioteca",
+  "libraryFavoriteRemoved": "Quitado de favoritos",
+  "libraryUndo": "Deshacer",
+  "libraryRemoveFavoriteTooltip": "Quitar de favoritos",
+  "libraryLoadingMore": "Cargando más"
+}

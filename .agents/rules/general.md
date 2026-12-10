@@ -36,13 +36,17 @@
 |---|---|---|
 | Dart files | `snake_case.dart` | `provider_drawer.dart` |
 | Dart types / members | `UpperCamelCase` / `lowerCamelCase` | `SearchState`, `loadNextPage()` |
-| Rust crates / modules | `snake_case` | `wallhub_core`, `pagination` |
+| Rust crates / modules | `snake_case` | `engine`, `pagination` |
 | Rust types / fns | `UpperCamelCase` / `snake_case` | `ProviderId`, `next_page()` |
 | SQL tables / columns | `snake_case`, plural tables | `folder_items.wallpaper_id` |
 | Provider ids | lowercase kebab, stable forever | `wallhaven`, `alpha-coders` |
 | Requirement ids | `FR-<AREA>-NNN`, `NFR-<AREA>-NNN` | `FR-SEARCH-004` |
 | ADRs | `NNNN-kebab-title.md` | `0003-single-active-provider.md` |
 | Branches | `<type>/<kebab-summary>` | `feat/wallhaven-search` |
+
+Names state responsibility and never contain the product name (ADR-0023): `AppTheme`, not
+`WallhubTheme`; `tokens.g.dart`, not `wallhub_tokens.g.dart`; crate `engine`, not `wallhub_core`.
+Visible identity comes from `Product.name` / `project.toml` `[product] name`.
 
 ## Errors and logging (cross-cutting)
 

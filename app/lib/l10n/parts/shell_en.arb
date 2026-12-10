@@ -1,0 +1,15 @@
+{
+  "drawerSectionProviders": "Providers",
+  "drawerSectionLibrary": "Library",
+  "drawerSectionApp": "App",
+  "drawerFavourites": "Favourites",
+  "drawerCollections": "Collections",
+  "drawerDownloads": "Downloads",
+  "drawerSettings": "Settings",
+  "drawerAbout": "About and licences",
+  "providerStatusReady": "Ready · API key optional",
+  "providerStatusKeyAdded": "API key added",
+  "providerSettingsTooltip": "{provider} settings",
+  "@providerSettingsTooltip": {"placeholders": {"provider": {"type": "String"}}},
+  "providerLoadFailed": "Providers couldn't be loaded."
+}

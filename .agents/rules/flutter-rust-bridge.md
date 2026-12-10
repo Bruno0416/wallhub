@@ -2,8 +2,8 @@
 
 Reference: [`docs/architecture/flutter-rust-bridge.md`](../../docs/architecture/flutter-rust-bridge.md).
 
-- The bridge API lives only in `rust/crates/wallhub_bridge/src/api/`. It is thin: validate input,
-  call `wallhub_core`, map results and errors. No business logic.
+- The bridge API lives only in `rust/crates/engine_bridge/src/api/`. It is thin: validate input,
+  call `engine`, map results and errors. No business logic.
 - Bridge DTOs are plain data (structs/enums of primitives, `String`, `Vec`, `Option`,
   nested DTOs). Core domain types are not exposed directly unless they are already plain data.
 - One-shot operations are `async` functions returning `Result<T, BridgeError>`.
@@ -16,7 +16,7 @@ Reference: [`docs/architecture/flutter-rust-bridge.md`](../../docs/architecture/
   ignores responses whose generation is stale.
 - Large binary data (image bytes) crosses the bridge only when necessary, as `Vec<u8>`/zero-copy
   buffers; prefer passing file paths of cached files.
-- Generated code (Dart in `app/lib/src/rust/`, Rust glue in `wallhub_bridge`) is **committed**
+- Generated code (Dart in `app/lib/core/bridge/generated/`, Rust glue in `engine_bridge`) is **committed**
   and **verified in CI**: CI re-runs the pinned `flutter_rust_bridge_codegen generate` and fails on
   any diff (`git diff --exit-code`). Codegen version equals the `flutter_rust_bridge` runtime
   version on both sides.

@@ -10,10 +10,10 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from lib.common import die, sha256_file  # noqa: E402
+from lib.common import artifact_slug, die, sha256_file  # noqa: E402
 import version as ver  # noqa: E402
 
-PRODUCT = "wallhub"
+PRODUCT = artifact_slug()
 MANIFEST_NAME = "release-manifest.json"
 SUMS_NAME = "SHA256SUMS"
 SCHEMA = 1
@@ -151,11 +151,17 @@ def main(argv: list | None = None) -> int:
     g.add_argument("--cert-sha256", required=True)
     g.add_argument("--toolchain", action="append", default=[], help="name=version (repeatable)")
     g.add_argument("--run-url", default="")
+    n = sub.add_parser("artifact-name", help="print the distribution file name for a version")
+    n.add_argument("version")
+    n.add_argument("--kind", default="apk")
     v = sub.add_parser("verify")
     v.add_argument("--dir", required=True)
     v.add_argument("--version")
     v.add_argument("--commit")
     ns = ap.parse_args(argv)
+    if ns.cmd == "artifact-name":
+        print(artifact_name(ns.version, ns.kind))
+        return 0
     try:
         if ns.cmd == "generate":
             tc = dict(t.split("=", 1) for t in ns.toolchain)

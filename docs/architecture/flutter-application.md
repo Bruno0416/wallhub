@@ -8,63 +8,76 @@ performance rules. Rules live in [`.agents/rules/flutter.md`](../../.agents/rule
 
 Flutter renders, navigates, holds presentation state and does minimal platform integration. Business logic, HTTP,
 normalization, pagination, caching, persistence, downloads and colour processing are in Rust
-([ADR-0002](decisions/0002-flutter-ui-rust-core.md)). There is no Dart `domain/` or `data/` layer.
+([ADR-0002](decisions/0002-flutter-ui-rust-core.md)). The Dart side follows feature-first Clean Architecture
+([ADR-0023](decisions/0023-product-agnostic-naming-and-clean-architecture.md)): `domain` holds repository
+contracts (entities are the generated Rust domain types), `data` adapts them to the bridge or platform channels,
+`presentation` renders and holds state.
 
 ```mermaid
 flowchart TD
-    W["presentation/ widgets"] --> A["application/ Riverpod notifiers"]
-    A --> F["shared/bridge facade (abstract)"]
-    F --> G["app/lib/src/rust/ FRB generated"]
-    G --> R["Rust core"]
-    W --> S["shared/ui (Morph-based widgets)"]
-    W --> M["morph_expressive + material_ui"]
+    W["presentation/screens + widgets"] --> S["presentation/state (Riverpod)"]
+    S --> D["domain: repository contracts"]
+    I["data: bridge / platform adapters"] --> D
+    C["app/bootstrap/dependencies.dart (composition root)"] --> I
+    I --> G["core/bridge/generated (FRB)"]
+    G --> R["Rust engine"]
+    W --> SW["shared/widgets (Morph-based)"]
 ```
 
 ## Folder structure
 
 ```
 app/lib/
-  main.dart                      init bridge, ProviderScope, runApp
-  app/                           app shell: WallHubApp, router, theme, l10n setup, bootstrap
-  features/
-    explore/        {presentation,application}   browse feed of the active provider
-    search/         {presentation,application}   query entry, suggestions/history UI, sort/filter sheet
-    provider_selection/ {presentation,application}   navigation drawer, active-provider state
-    wallpaper_details/  {presentation,application}   detail screen, fullscreen viewer, download action
-    collections/    {presentation,application}   folders (local library)
-    favorites/      {presentation,application}
-    downloads/      {presentation,application}   progress + history
-    color_discovery/ {presentation,application}  colour picker, wallpaper palette, colour-driven discovery
-    settings/       {presentation,application}   language, theme, density, API keys, storage
+  main.dart                      RustLib.init, ProviderScope(overrides: appDependencies()), App
+  app/
+    bootstrap/      composition root (dependencies.dart), startup error screen
+    config/         product.dart: Product.name (matches project.toml [product] name)
+    navigation/     router.dart (go_router routes), app_shell.dart (bottom bar + drawer host)
+    theme/          AppTheme, colour scheme, typography, tokens.g.dart (generated from DTCG tokens)
+  core/
+    bridge/         engine.dart (engineProvider), generated/ (FRB output, never edited)
+    errors/         error_text.dart (ErrorKind -> localized text)
+    display/        device_screen.dart (ScreenSpec of the device)
+    images/         ImageFileSource contract + bridge implementation (engine image cache)
+  features/<feature>/
+    domain/         repository contracts, pure rules
+    data/           bridge/platform implementations of the contracts
+    presentation/   screens/, widgets/, state/ (+ sheets/ when real)
   shared/
-    bridge/         facade over the generated API (the only importer of src/rust besides feature application/)
-    ui/             widgets built on Morph tokens: wallpaper grid/tile, colour swatch picker, viewer, states
-    format/         number, size, date formatting helpers (intl)
-  l10n/             ARB files (app_en.arb template, app_es.arb) and generated localizations
-  src/rust/         FRB generated Dart (committed, CI-verified; never edited)
+    widgets/        Morph-based components reused by several features (states, swatches, wallpaper grid/tile,
+                    library item lists, confirm dialog)
+    state/          cross-feature signals with no single owner (library revision, generic library list state)
+    formatting/     size, ratio, date and count formatting for wallpapers
+  app/localization.dart lists the localization delegates shared by the app and the test harnesses.
+  l10n/             parts/*.arb per feature (merged by scripts/dev/merge_arb.py), generated localizations
 ```
 
-Rules for the tree:
+Rules for the tree (enforced by `scripts/validation/check_architecture.py`):
 
-- `presentation/` never imports `src/rust/`; `application/` and `shared/bridge/` may.
-- Features do not import each other's `presentation/`. Cross-feature needs go through `shared/` or through a
-  provider exposed by the owning feature's `application/` (e.g. `activeProviderProvider` from
-  `provider_selection`).
-- Generic widgets in `shared/ui/` contain no provider-specific code; they receive view models built from bridge DTOs.
-- Soft limit ~400 lines per Dart file ([architecture rules](../../.agents/rules/architecture.md)).
+- `domain/` imports no Flutter/UI package and no bridge function; `data/` imports no presentation code.
+- `presentation/` and `shared/widgets/` never import bridge functions, platform channels or another
+  feature's `data/`. They may import the generated data types (`api/mirror.dart`, `api/error.dart`).
+- No dependency cycles between features. Cross-feature needs go through the owning feature's
+  `presentation/state` providers or domain contracts; `shared/` never imports a feature's data layer;
+  shared widgets may watch a feature's `presentation/state` providers (favourites, preferences, feed state).
+- Generic widgets in `shared/widgets/` contain no provider-specific code.
+- Screens compose small widgets; files keep one responsibility.
 
 ### Feature scope
 
 | Feature | Owns | Requirement areas |
 |---|---|---|
-| explore | Feed of the active provider, grid, infinite scroll, pull to refresh | FR-EXPLORE, FR-PAGINATION |
-| search | Search bar, query/filter/sort model from capabilities, chips row | FR-SEARCH |
-| provider_selection | Drawer, active provider, per-provider auth-required entry | FR-PROVIDER |
-| wallpaper_details | Metadata, related, fullscreen zoom, set-aside actions (favorite, folder, download) | FR-DETAIL, FR-DEVICE |
-| collections / favorites | Local library views, folder CRUD, item provenance | FR-LIBRARY |
-| downloads | Queue, progress, completed list, open/share | FR-DOWNLOAD |
-| color_discovery | Colour picker, palettes, colour filter (capability-gated remotely, local in library) | FR-COLOR |
-| settings | Language, theme, density, grid options, credentials entry, cache size/clear | FR-SETTINGS, FR-L10N |
+| feed | Feed sessions (handle, generation, paging state) shared by explore, colors, search and similar | FR-PAGINATION |
+| explore | Feed of the active provider, quick filters, infinite scroll, pull to refresh | FR-EXPLORE |
+| search | Draft query from capabilities, recent searches | FR-SEARCH |
+| colors | Provider palette, HEX nearest match, colour feed, colour picker | FR-COLOR |
+| providers | Catalogue, active provider, drawer, credentials and ratings settings | FR-PROVIDER |
+| wallpaper_details | Viewer, metadata, similar, favourite/collection/download actions | FR-DETAIL, FR-DEVICE |
+| library | Library hub (favourites, collections and downloads tabs), favourites | FR-LIBRARY |
+| collections | Collection CRUD, membership sheet, collection screen | FR-LIBRARY |
+| downloads | Download state, gallery publishing (MediaStore), downloads list | FR-DOWNLOAD |
+| preferences | App preferences (theme, locale, density, history, duplicates) | FR-SETTINGS |
+| settings | Settings and About screens | FR-SETTINGS, FR-L10N |
 
 Exact requirement ids are in [`docs/product/requirements.md`](../product/requirements.md).
 
@@ -114,7 +127,7 @@ sequenceDiagram
     participant Main as main()
     participant Rust as Rust core (FRB)
     participant Store as secure storage
-    participant App as ProviderScope + WallHubApp
+    participant App as ProviderScope + App
     Main->>Rust: init bridge, open core (paths from path_provider if needed)
     Main->>Store: read API keys (per provider, on demand)
     Main->>App: runApp(overrides: bridge facade, initial settings)
@@ -172,7 +185,7 @@ Rust fetches thumbnails and previews into a bounded disk cache and returns local
 9. Profile builds only (`flutter run --profile`); a performance claim needs a DevTools capture
    ([NFR-PERFORMANCE-001](../product/non-functional-requirements.md)). Budget: 8.3 ms/frame at 120 Hz for build+raster in grid scroll.
 10. Respect reduced motion: Morph follows `disableAnimations`/`reduceMotion` automatically; custom animations in
-    `shared/ui` must read `MediaQuery.disableAnimations`.
+    `shared/widgets` must read `MediaQuery.disableAnimations`.
 
 ## Testing hooks
 

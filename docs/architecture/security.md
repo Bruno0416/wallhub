@@ -86,8 +86,8 @@ Out of scope: rooted devices, hostile OS, targeted attacks against Keystore, DRM
 - `cargo deny` (licences, advisories, bans such as `openssl-sys`) and `cargo audit` run before each
   release and in a scheduled workflow once adopted; `dart pub outdated`/OSV review for Dart deps. Findings are
   triaged in the PR, not ignored ([dependency strategy](dependency-strategy.md)).
-- Vendored Huegen code is recorded in `THIRD_PARTY.md` with source commit and licence; local
-  review at vendoring time ([ADR-0014](decisions/0014-color-engine-huegen-vendoring.md)).
+- No third-party source code is vendored; the colour engine is written in WallHub
+  ([ADR-0021](decisions/0021-independent-colour-engine.md)).
 - GitHub Actions pinned by commit SHA ([`.agents/rules/ci-cd.md`](../../.agents/rules/ci-cd.md)).
 - Release APK signed only in the `release-signing` environment; verification in the release workflow.
 

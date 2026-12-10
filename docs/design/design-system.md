@@ -36,7 +36,9 @@ Imports: `package:morph_expressive/morph_expressive.dart` (exports components an
 
 ## Gaps and upstream candidates
 
-Build in `app/lib/shared/ui/` on Morph tokens, record here, upstream later through the owner's Morph repository.
+Build in `app/lib/shared/widgets/` on Morph tokens, record here, upstream later through the owner's Morph repository.
+
+Verified Morph API lookup for the UI team: [morph-usage.md](morph-usage.md).
 
 | Gap | WallHub component | Constraints |
 |---|---|---|
@@ -46,6 +48,14 @@ Build in `app/lib/shared/ui/` on Morph tokens, record here, upstream later throu
 | No standard state screens | `StateView` (empty/error/offline/auth/rate-limited) | Built on Morph typography and buttons |
 | No pagination footer | `PagedFooter` | See [visual pagination](../architecture/state-management.md#visual-pagination) |
 | No provider badge | `ProviderBadge` (name/short mark; never provider-specific logic) | Uses descriptor display name |
+| `MorphMaterialApp` has only a `home:` constructor, no `.router` | `AppTheme.builder` + `MaterialApp.router` | Upstream: a `MorphMaterialApp.router` (or a public builder) so apps need not re-wire `MorphTheme` |
+| `MorphTheme` replaces the Material `Theme` of its subtree with `toThemeData()` and drops host styling (snackbar, dialog, bottom sheet, scaffold colour) | `AppTheme.builder` re-installs the app `Theme` inside `MorphTheme` | Upstream: let `MorphThemeData` carry or merge host `ThemeData` overrides (`morph_resolved_theme.dart:50-56`) |
+| `MorphSnackbar` paints `surfaceContainerHigh`, not `inverseSurface` / `onInverseSurface` / `inversePrimary`; no theme colour override | `showAppSnackBar` (Material `SnackBar` + theme) | Upstream: colour roles on `MorphSnackbarTheme` (`morph_snackbar_theme.dart:99`) |
+| `MorphColorScheme` has no success/warning/info containers, `onImage` or `imageScrim` | `ExtraColorRoles` (`ThemeExtension`) | Upstream candidate: container roles for `info`/`success`/`warning` |
+| `MorphSkeleton` needs a fragment shader and has no static mode tied to the shared tokens | `SkeletonBox` / `SkeletonGrid` (colour pulse between two surface roles, static under reduced motion) | Revisit if Morph adds a shader-free, token-driven skeleton |
+| `MorphVariableFontConfig` always adds `opsz`/`GRAD` axes unless disabled; Flutter does not map `fontWeight` to `wght` for a single variable asset | `appTextStyle` sets `FontVariation('wght', w)` explicitly | Upstream: a per-font axis allow-list |
+| No selectable colour swatch | `ColorSwatchButton` (48 dp target, contrast-aware outline, check + ring + semantic `selected`) | Feeds the palette-driven `ColorSwatchPicker` row above |
+| `MorphNavigationBar` / drawer take `IconData` / `Widget` with no filled/regular pair type | `AppIcon` (`regular`/`filled`) and `AppIcons` | Possible upstream `MorphIconPair` |
 
 Generic widgets must not import provider code or switch on provider ids.
 
@@ -56,7 +66,7 @@ and `Theme`. The canonical values are in
 [`design/system/tokens/wallhub.tokens.json`](../../design/system/tokens/wallhub.tokens.json) (DTCG-compatible), with the
 mapping to Dart, Morph and CSS documented in [`design/system/tokens/README.md`](../../design/system/tokens/README.md).
 Anything Morph tokens do not express (grid gutter, tile radius, scrim opacity) is defined once in
-`app/lib/shared/ui/tokens.dart`, mirrored from the JSON.
+`app/lib/shared/widgets/tokens.dart`, mirrored from the JSON.
 
 | Area | Decision | Source |
 |---|---|---|

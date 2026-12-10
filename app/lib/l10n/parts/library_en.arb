@@ -1,0 +1,19 @@
+{
+  "libraryTitle": "Library",
+  "libraryTabsLabel": "Library sections",
+  "libraryTabFavorites": "Favourites",
+  "libraryTabCollections": "Collections",
+  "libraryTabDownloads": "Downloads",
+  "librarySettingsTooltip": "Settings",
+  "librarySortNewest": "Newest first",
+  "librarySortOldest": "Oldest first",
+  "librarySortLabel": "Sort favourites",
+  "libraryFavoritesEmptyTitle": "No favourites yet",
+  "libraryFavoritesEmptyBody": "Tap the heart on a wallpaper to keep it here.",
+  "libraryFavoritesEmptyAction": "Explore wallpapers",
+  "libraryLoadErrorTitle": "Couldn't load your library",
+  "libraryFavoriteRemoved": "Removed from favourites",
+  "libraryUndo": "Undo",
+  "libraryRemoveFavoriteTooltip": "Remove from favourites",
+  "libraryLoadingMore": "Loading more"
+}

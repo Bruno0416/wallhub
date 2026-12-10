@@ -186,7 +186,7 @@ Mechanics: [downloads](../architecture/downloads.md).
 
 ## FR-COLOR
 
-Engine mechanics: [color-engine](../architecture/color-engine.md) (vendored Huegen slice, ADR-0014). Exactness legend: **Exact** = deterministic, fully specified; **Heuristic** = deterministic but dependent on tunable thresholds or extraction algorithm; **Provider** = depends on the provider's own colour data.
+Engine mechanics: [color-engine](../architecture/color-engine.md) (written in WallHub, ADR-0021). Exactness legend: **Exact** = deterministic, fully specified; **Heuristic** = deterministic but dependent on tunable thresholds or extraction algorithm; **Provider** = depends on the provider's own colour data.
 
 | ID | Requirement | Exactness | Pri | Target |
 |---|---|---|---|---|

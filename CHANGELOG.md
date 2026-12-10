@@ -8,5 +8,14 @@ Conventional Commits at release preparation (`scripts/release/changelog.py`); se
 
 ## [Unreleased]
 
-No application release yet. Foundation work (governance, documentation, CI/CD, and the brand
-identity and design-system foundations in `design/`) is internal and not listed in release notes.
+### Added
+
+- Explore the Wallhaven catalogue with quick filters, infinite scroll and pull to refresh.
+- Search with the filters Wallhaven supports (categories, content, sort, order, resolution,
+  ratio, orientation) and recent searches.
+- Colour search: Wallhaven's 29-colour palette or any HEX colour matched to its nearest filter.
+- Wallpaper details with zoom, real metadata, similar wallpapers and a "fit my screen" estimate.
+- Downloads to the gallery (`Pictures/<app>`) without storage permissions, with retry and history.
+- Library: favourites, collections and downloads, each item showing its provider.
+- Settings: theme, grid density, language (English, Spanish), search history, duplicates,
+  image cache, and an optional Wallhaven API key validated before it is stored.

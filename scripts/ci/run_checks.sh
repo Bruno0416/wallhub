@@ -9,6 +9,9 @@ scope="${1:?usage: run_checks.sh flutter|rust|android-lint}"
 
 case "$scope" in
   flutter)
+    # Generated sources must match their inputs (ARB parts, DTCG tokens).
+    python3 scripts/dev/merge_arb.py --check
+    python3 scripts/dev/gen_dart_tokens.py --check
     cd app
     flutter --version
     flutter pub get --enforce-lockfile
@@ -20,6 +23,7 @@ case "$scope" in
     ;;
   rust)
     # Rust unit tests + lints, then verify committed FRB output equals a fresh codegen run.
+    python3 scripts/dev/gen_frb_mirrors.py --check
     (
       cd rust
       cargo fmt --all -- --check
@@ -36,11 +40,14 @@ case "$scope" in
       cargo install flutter_rust_bridge_codegen --locked --version "$frb"
     fi
     (cd app && flutter pub get --enforce-lockfile && flutter_rust_bridge_codegen generate)
-    git diff --exit-code -- app/lib/src/rust rust/crates/wallhub_bridge || {
+    git diff --exit-code -- app/lib/src/rust rust/crates/engine_bridge || {
       echo "::error::FRB generated code is out of date; run flutter_rust_bridge_codegen generate and commit"; exit 1; }
     ;;
   android-lint)
     (cd app && flutter pub get --enforce-lockfile)
+    # pub get writes a plugin registrant that includes dev dependencies (integration_test), which the
+    # release variant does not compile; --config-only regenerates the release configuration first.
+    (cd app && flutter build apk --release --config-only)
     (cd app/android && ./gradlew --no-daemon --warning-mode=all :app:lintRelease)
     ;;
   *)

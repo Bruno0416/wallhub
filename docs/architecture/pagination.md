@@ -114,7 +114,7 @@ from a Future's completion.
 
 Each case lists the scenario, the mechanism and the test (Rust integration test against the
 fixture server unless marked UI; names are the planned test ids in
-`wallhub_core/tests/pagination_cases.rs`). The fixture server supports scripted delay, status,
+`engine/tests/pagination_cases.rs`). The fixture server supports scripted delay, status,
 truncated body and `Retry-After`.
 
 ### Case 1: typing while a request is pending

@@ -42,7 +42,7 @@ state but applied through widget `ScrollController`s.
   (needs a note here, not a new ADR, if the decision is unchanged).
 - Follow-up (2026-12-10, amendment, decision unchanged): FRB 2.x translates a Rust `enum` with data into a
   `@freezed sealed class` in the generated Dart (source: <https://cjycode.com/flutter_rust_bridge/guides/types/translatable/detailed/enum>,
-  accessed 2026-12-10). The generated bridge code under `app/lib/src/rust/` may therefore require `freezed_annotation`
+  accessed 2026-12-10). The generated bridge code under `app/lib/core/bridge/generated/` may therefore require `freezed_annotation`
   (runtime) and `freezed` plus `build_runner` (dev) and a `build_runner` run inside the codegen step. Whether the codegen
   invokes `build_runner` itself, and the exact dev dependencies, was not confirmed from the docs: verify in the M2 spike
   and record the result in [flutter-rust-bridge.md](../flutter-rust-bridge.md). The rule here applies to hand-written code

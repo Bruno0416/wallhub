@@ -1,0 +1,15 @@
+{
+  "drawerSectionProviders": "Proveedores",
+  "drawerSectionLibrary": "Biblioteca",
+  "drawerSectionApp": "App",
+  "drawerFavourites": "Favoritos",
+  "drawerCollections": "Colecciones",
+  "drawerDownloads": "Descargas",
+  "drawerSettings": "Ajustes",
+  "drawerAbout": "Acerca de y licencias",
+  "providerStatusReady": "Listo · clave API opcional",
+  "providerStatusKeyAdded": "Clave API añadida",
+  "providerSettingsTooltip": "Ajustes de {provider}",
+  "@providerSettingsTooltip": {"placeholders": {"provider": {"type": "String"}}},
+  "providerLoadFailed": "No se pudieron cargar los proveedores."
+}

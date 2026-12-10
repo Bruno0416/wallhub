@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build the release APK and place it at <out>/wallhub-<version>.apk (app mode only).
+# Build the release APK and place it at <out>/<slug>-<version>.apk (app mode only); slug = [project] name.
 # Signing contract (implemented by app/android/app/build.gradle.kts in v0.1.0): when
 # ANDROID_KEYSTORE_PATH, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS and ANDROID_KEY_PASSWORD are set
 # the release build type signs with them; otherwise the build is signed with the debug key and is
@@ -29,5 +29,6 @@ target_platform="$(IFS=','; echo "${platforms[*]}")"
 cd "$root/app"
 flutter pub get --enforce-lockfile
 flutter build apk --release --target-platform "$target_platform"
-cp build/app/outputs/flutter-apk/app-release.apk "$out/wallhub-${version}.apk"
-echo "built $out/wallhub-${version}.apk"
+apk="$out/$(python3 "$root/scripts/release/manifest.py" artifact-name "$version")"
+cp build/app/outputs/flutter-apk/app-release.apk "$apk"
+echo "built $apk"

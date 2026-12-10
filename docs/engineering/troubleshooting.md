@@ -23,7 +23,7 @@ seen in WallHub). Update this file whenever a real failure is solved.
 
 | Symptom / risk | Fix |
 |---|---|
-| Play/Android 15+ warns about unaligned libraries; app fails on 16 KB devices | NDK r28+ aligns by default; verify with `llvm-readelf -l libwallhub_bridge.so \| grep LOAD` (Align `0x4000`) and `zipalign -c -P 16 4 app.apk` (both run by `scripts/release/verify_apk.py`); optionally test on a 16 KB emulator image; a third-party `.so` that is not aligned must be rebuilt or removed ([android-integration](../architecture/android-integration.md)) |
+| Play/Android 15+ warns about unaligned libraries; app fails on 16 KB devices | NDK r28+ aligns by default; verify with `llvm-readelf -l libengine_bridge.so \| grep LOAD` (Align `0x4000`) and `zipalign -c -P 16 4 app.apk` (both run by `scripts/release/verify_apk.py`); optionally test on a 16 KB emulator image; a third-party `.so` that is not aligned must be rebuilt or removed ([android-integration](../architecture/android-integration.md)) |
 | Alignment check passes on `.so` but APK fails `zipalign` | AGP/zipalign too old or uncompressed `.so` not aligned in the APK: use the Flutter 3.50.2 template AGP (9.3.1) and check `android.packaging` settings |
 
 ## Flutter Rust Bridge

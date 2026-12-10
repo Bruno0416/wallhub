@@ -1,4 +1,4 @@
-"""Shared helpers for WallHub CI/validation/release scripts (stdlib only)."""
+"""Shared helpers for CI/validation/release scripts (stdlib only)."""
 from __future__ import annotations
 
 import hashlib
@@ -13,6 +13,19 @@ PASS, FAIL, BLOCKED, NA = "PASS", "FAIL", "BLOCKED", "NOT APPLICABLE"
 
 def repo_root() -> Path:
     return Path(__file__).resolve().parents[2]
+
+
+def artifact_slug(root: Path | None = None) -> str:
+    """Distribution slug (`[project] name` in project.toml): artifact file names and the release
+    manifest `product` field. The visible product name is `[product] name`; neither is used as an
+    internal code identifier (ADR-0023)."""
+    import tomllib
+
+    data = tomllib.loads(((root or repo_root()) / "project.toml").read_text(encoding="utf-8"))
+    slug = data.get("project", {}).get("name", "")
+    if not re.fullmatch(r"[a-z][a-z0-9-]*", slug):
+        die(f"project.toml: [project] name must be a lowercase slug, got {slug!r}")
+    return slug
 
 
 def sha256_file(path: Path | str) -> str:

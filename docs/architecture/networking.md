@@ -8,7 +8,7 @@ Rules: [`.agents/rules/rust.md`](../../.agents/rules/rust.md) §Networking and
 ## Client
 
 One `reqwest::Client` (0.13, `rustls`, HTTP/2, gzip, connection pooling) lives in
-`wallhub_core::net::HttpClient`. Providers, the image cache and downloads receive it; nobody builds
+`engine::infrastructure::net::HttpClient`. Providers, the image cache and downloads receive it; nobody builds
 another. Flutter makes no provider requests.
 
 | Setting | Value | Why |

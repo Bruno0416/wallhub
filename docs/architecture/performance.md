@@ -34,7 +34,7 @@ a missed budget needs a fix or a documented revision, not silence. Planned for v
    ([bridge](flutter-rust-bridge.md#6-minimising-copies)).
 3. Bound everything: sessions, caches, queues, concurrency, retries.
 4. Measure before optimising; each budget has a named measurement. Benchmarks live in
-   `rust/crates/wallhub_core/benches` (plain `cargo bench` harness or small timing tests marked
+   `rust/crates/engine/benches` (plain `cargo bench` harness or small timing tests marked
    `#[ignore]`) and in `app/integration_test/perf_*.dart`; they are not run in the default gate but
    on demand and before releases.
 5. Release builds: `opt-level = 3` for core crates with `lto = "thin"`, `codegen-units = 1`,

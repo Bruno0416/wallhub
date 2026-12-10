@@ -58,6 +58,19 @@ No AI-generated images; sexual content prohibited by rules (sketchy is borderlin
 ### FAQ constraints
 "Am I allowed to run scrapper/mass download scripts? We ask that you don't." No official app exists. Consequence: WallHub has no bulk download, user-initiated downloads only, cache bounded, request rate limited.
 
+## Live contract check (2026-12-10, anonymous, 9 requests)
+
+Recorded during v0.1.0 M3 implementation (no API key, 2 s apart):
+
+- `ratios=portrait` returned only portrait items (24/24); `ratios=landscape` only landscape items;
+  `ratios=square` is ignored by the API, `ratios=1x1` works. Orientation is therefore **Native**
+  (`portrait`, `landscape`, `1x1`).
+- `sorting=random` responses carry the seed in `meta.seed` (6 characters); WallHub adopts it.
+- `GET /settings` with an invalid key returns **404** `{"error":"Nothing here"}` (not 401);
+  `GET /search` with an invalid key returns 401. Key validation treats 401 and 404 as "rejected".
+- Item `colors[]` may contain values outside the 29 filter colours; they are kept as data.
+- Not verified live: a valid key (none available), NSFW originals on the CDN, quoted multi-word tags.
+
 ## Uncertain
 - Maximum `page` depth; behaviour of `q` combinations beyond the table; whether `categories=000` or `purity=000` are rejected.
 - Whether a third-party app needs permission; no app/API terms exist on the site.

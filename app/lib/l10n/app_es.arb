@@ -1,0 +1,852 @@
+{
+  "@@locale": "es",
+  "collectionsEmptyTitle": "Aún no tienes colecciones",
+  "collectionsEmptyBody": "Agrupa fondos de cualquier proveedor en tus propias colecciones.",
+  "collectionsNew": "Nueva colección",
+  "collectionsNameLabel": "Nombre",
+  "collectionsCreateTitle": "Nueva colección",
+  "collectionsRenameTitle": "Renombrar colección",
+  "collectionsNameInvalid": "Escribe un nombre para la colección.",
+  "collectionsNameTaken": "Ya tienes una colección con ese nombre.",
+  "collectionsDeleteTitle": "¿Eliminar esta colección?",
+  "collectionsDeleteBody": "Se eliminará \"{name}\". Los fondos que contiene no se eliminan.",
+  "@collectionsDeleteBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "collectionsDeleted": "Colección eliminada",
+  "collectionsItemCount": "{count, plural, =0{Vacía} one{1 fondo} other{{count} fondos}}",
+  "@collectionsItemCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "collectionsOptionsTooltip": "Opciones de {name}",
+  "@collectionsOptionsTooltip": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "collectionsLoadErrorTitle": "No se pudieron cargar tus colecciones",
+  "collectionEmptyTitle": "Esta colección está vacía",
+  "collectionEmptyBody": "Añade fondos desde su pantalla de detalle.",
+  "collectionRemoveItemTooltip": "Quitar de la colección",
+  "collectionItemRemoved": "Quitado de la colección",
+  "collectionNotFoundTitle": "Esta colección ya no existe",
+  "collectionLoadErrorTitle": "No se pudo cargar esta colección",
+  "colorsInfoTooltip": "Sobre la búsqueda por color",
+  "colorsInfoTitle": "Cómo funciona la búsqueda por color",
+  "colorsInfoBody": "{provider} filtra con una paleta fija de colores, no con cualquier color. Si escribes un color personalizado, la aplicación elige el color de la paleta más cercano y te dice cuánto se parece.",
+  "@colorsInfoBody": {
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
+  "colorsProviderLine": "Filtro de color de {provider} · paleta fija de {count} colores",
+  "@colorsProviderLine": {
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "colorsPaletteTitle": "Paleta de {provider}",
+  "@colorsPaletteTitle": {
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
+  "colorsCustomTitle": "Color personalizado",
+  "colorsHexLabel": "Color HEX",
+  "colorsHexHint": "#EC679C",
+  "colorsHexSupporting": "3 o 6 dígitos hexadecimales, con o sin #",
+  "colorsHexInvalid": "Color no válido. Usa 3 o 6 dígitos hexadecimales, como #EC679C.",
+  "colorsMatchSummary": "Pedido {requested} → filtro de {provider} {matched}",
+  "@colorsMatchSummary": {
+    "placeholders": {
+      "requested": {
+        "type": "String"
+      },
+      "provider": {
+        "type": "String"
+      },
+      "matched": {
+        "type": "String"
+      }
+    }
+  },
+  "colorsQualityExact": "Coincidencia exacta",
+  "colorsQualityClose": "Coincidencia cercana",
+  "colorsQualityApproximate": "Coincidencia aproximada",
+  "colorsQualityDistant": "Coincidencia lejana",
+  "colorsCopyHex": "Copiar HEX",
+  "colorsCopied": "Copiado {hex}",
+  "@colorsCopied": {
+    "placeholders": {
+      "hex": {
+        "type": "String"
+      }
+    }
+  },
+  "colorsShowWallpapers": "Ver fondos",
+  "colorsPickPrompt": "Elige un color para ver los fondos que coinciden.",
+  "colorsResultsTitle": "Fondos para {hex}",
+  "@colorsResultsTitle": {
+    "placeholders": {
+      "hex": {
+        "type": "String"
+      }
+    }
+  },
+  "colorsClear": "Quitar color",
+  "colorsLoading": "Cargando fondos",
+  "colorsEmptyTitle": "No hay fondos de este color",
+  "colorsEmptyBody": "{provider} no tiene nada para este color ahora mismo. Prueba con otro.",
+  "@colorsEmptyBody": {
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
+  "colorsErrorTitle": "No se pudieron cargar los fondos",
+  "colorsUnsupportedTitle": "{provider} no busca por color",
+  "@colorsUnsupportedTitle": {
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
+  "colorsUnsupportedBody": "La búsqueda por color solo se ofrece cuando el proveedor la admite.",
+  "colorPickerTitle": "Elegir un color",
+  "colorPickerNote": "Elige un color de la paleta de {provider}, o escribe un color HEX y la aplicación usará el más cercano.",
+  "@colorPickerNote": {
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
+  "colorPickerUse": "Usar este color",
+  "colorPickerUseNamed": "Usar {color}",
+  "@colorPickerUseNamed": {
+    "placeholders": {
+      "color": {
+        "type": "String"
+      }
+    }
+  },
+  "colorNameWithHex": "{name}, {hex}",
+  "@colorNameWithHex": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "hex": {
+        "type": "String"
+      }
+    }
+  },
+  "colorName660000": "Granate",
+  "colorName990000": "Rojo oscuro",
+  "colorNameCC0000": "Rojo",
+  "colorNameCC3333": "Rojo claro",
+  "colorNameEA4C88": "Rosa",
+  "colorName993399": "Púrpura",
+  "colorName663399": "Violeta",
+  "colorName333399": "Índigo",
+  "colorName0066CC": "Azul",
+  "colorName0099CC": "Azul cielo",
+  "colorName66CCCC": "Turquesa",
+  "colorName77CC33": "Verde lima",
+  "colorName669900": "Verde",
+  "colorName336600": "Verde oscuro",
+  "colorName666600": "Oliva",
+  "colorName999900": "Amarillo oscuro",
+  "colorNameCCCC33": "Amarillo verdoso",
+  "colorNameFFFF00": "Amarillo",
+  "colorNameFFCC33": "Amarillo dorado",
+  "colorNameFF9900": "Naranja",
+  "colorNameFF6600": "Naranja oscuro",
+  "colorNameCC6633": "Terracota",
+  "colorName996633": "Marrón claro",
+  "colorName663300": "Marrón",
+  "colorName000000": "Negro",
+  "colorName999999": "Gris",
+  "colorNameCCCCCC": "Gris claro",
+  "colorNameFFFFFF": "Blanco",
+  "colorName424153": "Gris pizarra",
+  "navExplore": "Explorar",
+  "navLibrary": "Biblioteca",
+  "navColors": "Colores",
+  "actionRetry": "Reintentar",
+  "actionCancel": "Cancelar",
+  "actionSave": "Guardar",
+  "actionDelete": "Eliminar",
+  "actionClose": "Cerrar",
+  "actionBack": "Atrás",
+  "actionDone": "Listo",
+  "actionClear": "Borrar",
+  "actionApply": "Aplicar",
+  "actionReset": "Restablecer",
+  "actionOpen": "Abrir",
+  "actionCopy": "Copiar",
+  "actionRename": "Renombrar",
+  "actionCreate": "Crear",
+  "actionMore": "Más opciones",
+  "startupErrorTitle": "{product} no pudo iniciarse",
+  "@startupErrorTitle": {
+    "placeholders": {
+      "product": {
+        "type": "String"
+      }
+    }
+  },
+  "startupErrorBody": "No se pudo abrir el almacenamiento local. Inténtalo de nuevo; si sigue fallando, borra los datos de la app desde los ajustes de Android.",
+  "errorOffline": "Sin conexión. Revisa tu red e inténtalo de nuevo.",
+  "errorTimeout": "El proveedor tardó demasiado en responder.",
+  "errorConnection": "No se pudo contactar con el proveedor.",
+  "errorRateLimited": "Demasiadas solicitudes. Espera un momento e inténtalo de nuevo.",
+  "errorRateLimitedSeconds": "Demasiadas solicitudes. Inténtalo de nuevo en {seconds} s.",
+  "errorInvalidApiKey": "El proveedor rechazó la clave de API.",
+  "errorAuthenticationRequired": "Este contenido necesita una clave de API.",
+  "errorContentRestricted": "Este contenido está restringido.",
+  "errorNotFound": "No encontrado. Puede que se haya eliminado.",
+  "errorUnsupported": "Este proveedor no admite esa opción.",
+  "errorInvalidResponse": "El proveedor envió una respuesta inesperada.",
+  "errorInvalidQuery": "Esta combinación de filtros no es válida.",
+  "errorInvalidInput": "Revisa el valor e inténtalo de nuevo.",
+  "errorAlreadyExists": "Ese nombre ya está en uso.",
+  "errorDatabase": "No se pudieron leer o guardar los datos locales.",
+  "errorStorage": "No se pudo guardar el archivo.",
+  "errorInsufficientSpace": "No hay suficiente espacio libre en el dispositivo.",
+  "errorDownloadInterrupted": "La descarga se interrumpió.",
+  "errorIntegrity": "El archivo no superó la verificación y se descartó.",
+  "errorUnexpected": "Algo salió mal.",
+  "detailShareLink": "Compartir enlace",
+  "detailOpenSource": "Abrir página de origen",
+  "detailOpenSourceFailed": "No se pudo abrir la página.",
+  "detailDownload": "Descargar",
+  "detailDownloadAgain": "Descargar de nuevo",
+  "detailDownloadStarted": "Descarga iniciada",
+  "detailDownloadQueued": "Esperando para descargar",
+  "detailDownloading": "Descargando {percent}%",
+  "@detailDownloading": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "detailDownloadingUnknown": "Descargando",
+  "detailDownloadSaving": "Verificando y guardando",
+  "detailDownloadCancel": "Cancelar descarga",
+  "detailDownloadedOpen": "Descargado. Abrir fondo de pantalla",
+  "detailDownloadCompleted": "Guardado en tu galería",
+  "detailDownloadFailedReason": "La descarga falló. {reason}",
+  "@detailDownloadFailedReason": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "detailDownloadOpenFailed": "No se pudo abrir el archivo. Puede que se haya eliminado.",
+  "detailImageLoading": "Cargando vista previa",
+  "detailImageError": "No se pudo cargar la vista previa.",
+  "detailFavouriteAdd": "Añadir a favoritos",
+  "detailFavouriteRemove": "Quitar de favoritos",
+  "detailFavouriteAdded": "Añadido a favoritos",
+  "detailFavouriteRemoved": "Quitado de favoritos",
+  "detailCollectionAdd": "Añadir a una colección",
+  "detailCollectionTitle": "Añadir a una colección",
+  "detailCollectionNew": "Nueva colección",
+  "detailCollectionNameLabel": "Nombre",
+  "detailCollectionNameEmpty": "Escribe un nombre.",
+  "detailCollectionNameTaken": "Ya existe una colección con este nombre.",
+  "detailCollectionCount": "{count, plural, =0{Vacía} =1{1 fondo} other{{count} fondos}}",
+  "@detailCollectionCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "detailCollectionAdded": "Añadido a {name}",
+  "@detailCollectionAdded": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "detailCollectionRemoved": "Quitado de {name}",
+  "@detailCollectionRemoved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "detailCollectionLoadError": "No se pudieron cargar tus colecciones.",
+  "detailInfo": "Detalles",
+  "detailTitleSize": "{width} × {height}",
+  "@detailTitleSize": {
+    "placeholders": {
+      "width": {
+        "type": "int"
+      },
+      "height": {
+        "type": "int"
+      }
+    }
+  },
+  "detailUploadedBy": "Subido por {name}",
+  "@detailUploadedBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "detailProvider": "Proveedor",
+  "detailResolution": "Resolución",
+  "detailAspectRatio": "Relación de aspecto",
+  "detailFormat": "Formato",
+  "detailFileSize": "Tamaño del archivo",
+  "detailCategory": "Categoría",
+  "detailRating": "Clasificación",
+  "detailViews": "Visitas",
+  "detailFavouritesCount": "Favoritos",
+  "detailUploadedOn": "Subido",
+  "detailSource": "Origen",
+  "detailTags": "Etiquetas",
+  "detailPalette": "Colores",
+  "detailPaletteSwatch": "Color {hex}",
+  "@detailPaletteSwatch": {
+    "placeholders": {
+      "hex": {
+        "type": "String"
+      }
+    }
+  },
+  "detailCategoryGeneral": "General",
+  "detailCategoryAnime": "Anime",
+  "detailCategoryPeople": "Personas",
+  "detailRatingSafe": "Seguro",
+  "detailRatingSketchy": "Dudoso",
+  "detailRatingRestricted": "Restringido",
+  "detailMetadataError": "No se pudieron cargar más detalles.",
+  "detailFitTitle": "Ajuste en esta pantalla",
+  "detailFitPerfect": "Ajuste perfecto",
+  "detailFitExcellent": "Ajuste excelente",
+  "detailFitCompatible": "Buen ajuste",
+  "detailFitFlexible": "Ajuste holgado",
+  "detailFitAny": "Ajuste pobre",
+  "detailFitNoCrop": "Llena tu pantalla sin recortes.",
+  "detailFitCrop": "Se recorta aproximadamente el {percent}% de la imagen para llenar tu pantalla.",
+  "@detailFitCrop": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "detailFitUpscale": "Es más pequeña que tu pantalla: se amplía y puede verse borrosa.",
+  "detailSimilar": "Fondos similares",
+  "detailSimilarEmpty": "No se encontraron fondos similares.",
+  "detailSimilarOpen": "Abrir fondo similar {resolution}",
+  "@detailSimilarOpen": {
+    "placeholders": {
+      "resolution": {
+        "type": "String"
+      }
+    }
+  },
+  "detailTagSearch": "Buscar la etiqueta {tag}",
+  "@detailTagSearch": {
+    "placeholders": {
+      "tag": {
+        "type": "String"
+      }
+    }
+  },
+  "downloadsEmptyTitle": "Aún no hay descargas",
+  "downloadsEmptyBody": "Los fondos que descargues aparecen aquí, sea cual sea su proveedor.",
+  "downloadsEmptyAction": "Explorar fondos",
+  "downloadsLoadErrorTitle": "No se pudieron cargar tus descargas",
+  "downloadsStateQueued": "En espera",
+  "downloadsStateRunning": "Descargando",
+  "downloadsStateSaving": "Guardando",
+  "downloadsStateCompleted": "Guardado",
+  "downloadsStateFailed": "Falló",
+  "downloadsStateCancelled": "Cancelada",
+  "downloadsStateMissing": "Archivo no encontrado",
+  "downloadsProgress": "{done} de {total}",
+  "@downloadsProgress": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "downloadsCancel": "Cancelar",
+  "downloadsCancelTooltip": "Cancelar descarga",
+  "downloadsRemove": "Quitar del historial",
+  "downloadsRemoved": "Quitado del historial",
+  "downloadsDownloadAgain": "Descargar de nuevo",
+  "downloadsOpenFailed": "No se pudo abrir el archivo. Puede que se haya movido o eliminado.",
+  "downloadsMissingHint": "El archivo se eliminó o movió fuera de {product}.",
+  "@downloadsMissingHint": {
+    "placeholders": {
+      "product": {
+        "type": "String"
+      }
+    }
+  },
+  "downloadsItemLabel": "{provider}, {width} por {height}, {state}",
+  "@downloadsItemLabel": {
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      },
+      "width": {
+        "type": "int"
+      },
+      "height": {
+        "type": "int"
+      },
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "downloadsProgressLabel": "Progreso de la descarga",
+  "wallpaperTileLabel": "{width} por {height}, {provider}",
+  "@wallpaperTileLabel": {
+    "placeholders": {
+      "width": {
+        "type": "int"
+      },
+      "height": {
+        "type": "int"
+      },
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
+  "wallpaperFavoriteAdd": "Añadir a favoritos",
+  "wallpaperFavoriteRemove": "Quitar de favoritos",
+  "wallpaperImageRetry": "La imagen no cargó. Toca para reintentar.",
+  "feedLoading": "Cargando fondos",
+  "feedLoadingMore": "Cargando más fondos",
+  "feedEnd": "Has llegado al final",
+  "feedPartialMatch": "Solo una parte de los resultados cargados cumple el filtro local",
+  "feedContinue": "Continuar",
+  "exploreMenuTooltip": "Abrir menú",
+  "exploreRefresh": "Actualizar",
+  "exploreSearchHint": "Buscar en {provider}",
+  "@exploreSearchHint": {
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
+  "exploreSearchFilters": "Búsqueda y filtros",
+  "exploreClearSearch": "Borrar búsqueda",
+  "exploreEmptyTitle": "No se encontraron fondos",
+  "exploreEmptyBody": "Prueba con menos filtros o con otra búsqueda.",
+  "exploreEmptyAction": "Restablecer filtros",
+  "exploreErrorTitle": "No se pudieron cargar los fondos",
+  "exploreOfflineTitle": "Sin conexión",
+  "exploreRateLimitedTitle": "Demasiadas solicitudes",
+  "exploreChipsLabel": "Filtros rápidos",
+  "exploreSortTitle": "Ordenar por",
+  "exploreTimeRangeTitle": "Periodo",
+  "exploreOrientationTitle": "Orientación",
+  "exploreOrientationChip": "Orientación",
+  "exploreFitChip": "Ajustar a mi pantalla",
+  "exploreFilterColor": "Color {hex}",
+  "@exploreFilterColor": {
+    "placeholders": {
+      "hex": {
+        "type": "String"
+      }
+    }
+  },
+  "exploreFilterMinResolution": "Al menos {width}×{height}",
+  "@exploreFilterMinResolution": {
+    "placeholders": {
+      "width": {
+        "type": "int"
+      },
+      "height": {
+        "type": "int"
+      }
+    }
+  },
+  "exploreFilterExactResolution": "{width}×{height}",
+  "@exploreFilterExactResolution": {
+    "placeholders": {
+      "width": {
+        "type": "int"
+      },
+      "height": {
+        "type": "int"
+      }
+    }
+  },
+  "orientationAny": "Cualquiera",
+  "orientationPortrait": "Vertical",
+  "orientationLandscape": "Horizontal",
+  "orientationSquare": "Cuadrada",
+  "sortDateAdded": "Más recientes",
+  "sortRelevance": "Relevancia",
+  "sortRandom": "Aleatorio",
+  "sortViews": "Más vistos",
+  "sortFavorites": "Más favoritos",
+  "sortToplist": "Los mejores",
+  "timeRangeDay": "Último día",
+  "timeRangeThreeDays": "Últimos 3 días",
+  "timeRangeWeek": "Última semana",
+  "timeRangeMonth": "Último mes",
+  "timeRangeThreeMonths": "Últimos 3 meses",
+  "timeRangeSixMonths": "Últimos 6 meses",
+  "timeRangeYear": "Último año",
+  "categoryGeneral": "General",
+  "categoryAnime": "Anime",
+  "categoryPeople": "Personas",
+  "libraryTitle": "Biblioteca",
+  "libraryTabsLabel": "Secciones de la biblioteca",
+  "libraryTabFavorites": "Favoritos",
+  "libraryTabCollections": "Colecciones",
+  "libraryTabDownloads": "Descargas",
+  "librarySettingsTooltip": "Ajustes",
+  "librarySortNewest": "Más recientes primero",
+  "librarySortOldest": "Más antiguos primero",
+  "librarySortLabel": "Ordenar favoritos",
+  "libraryFavoritesEmptyTitle": "Aún no tienes favoritos",
+  "libraryFavoritesEmptyBody": "Toca el corazón de un fondo para guardarlo aquí.",
+  "libraryFavoritesEmptyAction": "Explorar fondos",
+  "libraryLoadErrorTitle": "No se pudo cargar tu biblioteca",
+  "libraryFavoriteRemoved": "Quitado de favoritos",
+  "libraryUndo": "Deshacer",
+  "libraryRemoveFavoriteTooltip": "Quitar de favoritos",
+  "libraryLoadingMore": "Cargando más",
+  "providerScreenNotFound": "Este proveedor no está disponible.",
+  "providerScreenLoadError": "No se pudo cargar este proveedor.",
+  "providerScreenWebsite": "Abrir el sitio web de {provider}",
+  "@providerScreenWebsite": {
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
+  "providerScreenKeySection": "Clave de API",
+  "providerScreenKeyAdded": "Clave de API añadida",
+  "providerScreenKeyNone": "Sin clave de API",
+  "providerScreenKeyIntro": "Una clave permite que {provider} sirva contenido que requiere cuenta. Es opcional.",
+  "@providerScreenKeyIntro": {
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
+  "providerScreenKeyField": "Clave de API",
+  "providerScreenKeyFieldNew": "Nueva clave de API",
+  "providerScreenPaste": "Pegar",
+  "providerScreenSave": "Guardar clave",
+  "providerScreenValidating": "Comprobando la clave…",
+  "providerScreenValid": "Clave aceptada y guardada.",
+  "providerScreenRejected": "El proveedor rechazó esta clave. Revísala e inténtalo de nuevo.",
+  "providerScreenOffline": "No se pudo comprobar la clave porque no tienes conexión. Conéctate e inténtalo de nuevo.",
+  "providerScreenRemove": "Quitar clave",
+  "providerScreenRemoveTitle": "¿Quitar la clave de API?",
+  "providerScreenRemoveBody": "El contenido restringido se desactivará. Puedes añadir una clave de nuevo cuando quieras.",
+  "providerScreenRemoved": "Clave de API quitada",
+  "providerScreenRatingsSection": "Contenido",
+  "providerScreenRatingSafe": "Seguro",
+  "providerScreenRatingSketchy": "Dudoso",
+  "providerScreenRatingRestricted": "Restringido",
+  "providerScreenRestrictedNeedsKey": "Añade una clave de API para permitir contenido restringido.",
+  "providerScreenKeepOne": "Mantén al menos un tipo activado.",
+  "providerScreenPrivacyNote": "Tu clave se guarda cifrada en este dispositivo y solo se envía a la API de {provider}.",
+  "searchFieldHint": "Buscar fondos de pantalla",
+  "searchFieldLabel": "Texto de búsqueda",
+  "searchProviderTitle": "Buscar en {provider}",
+  "@searchProviderTitle": {
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
+  "searchProviderNote": "Los resultados y filtros son solo de {provider}.",
+  "@searchProviderNote": {
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
+  "searchApply": "Buscar",
+  "searchSectionCategories": "Categorías",
+  "searchSectionContent": "Contenido",
+  "searchSectionSort": "Ordenar por",
+  "searchSectionResolution": "Resolución",
+  "searchSectionDisplay": "Pantalla",
+  "searchSectionColor": "Color",
+  "searchSectionAdvanced": "Avanzado",
+  "searchSectionRecent": "Búsquedas recientes",
+  "searchCategoryGeneral": "General",
+  "searchCategoryAnime": "Anime",
+  "searchCategoryPeople": "Personas",
+  "searchRatingSafe": "Seguro",
+  "searchRatingSketchy": "Dudoso",
+  "searchRatingRestricted": "Restringido",
+  "searchRatingNeedsKey": "El contenido restringido necesita una clave de API de {provider}.",
+  "@searchRatingNeedsKey": {
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
+  "searchRatingDisabledInSettings": "Algunos tipos de contenido están desactivados en los ajustes de {provider}.",
+  "@searchRatingDisabledInSettings": {
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
+  "searchOpenProviderSettings": "Abrir ajustes del proveedor",
+  "searchSortDateAdded": "Fecha de subida",
+  "searchSortRelevance": "Relevancia",
+  "searchSortRandom": "Aleatorio",
+  "searchSortViews": "Vistas",
+  "searchSortFavorites": "Favoritos",
+  "searchSortToplist": "Más populares",
+  "searchTimeRangeLabel": "Periodo de los más populares",
+  "searchRangeDay": "Último día",
+  "searchRangeThreeDays": "3 días",
+  "searchRangeWeek": "Semana",
+  "searchRangeMonth": "Mes",
+  "searchRangeThreeMonths": "3 meses",
+  "searchRangeSixMonths": "6 meses",
+  "searchRangeYear": "Año",
+  "searchOrderLabel": "Orden",
+  "searchOrderDescending": "Descendente",
+  "searchOrderAscending": "Ascendente",
+  "searchResolutionModeAtLeast": "Al menos",
+  "searchResolutionModeExact": "Exacta",
+  "searchResolutionAny": "Cualquiera",
+  "searchResolutionCustom": "Personalizada",
+  "searchResolutionMyScreen": "Mi pantalla ({size})",
+  "@searchResolutionMyScreen": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "searchResolutionWidth": "Ancho",
+  "searchResolutionHeight": "Alto",
+  "searchResolutionInvalid": "Usa de 1 a 20000",
+  "searchResolutionSet": "Aplicar",
+  "searchResolutionAdd": "Añadir",
+  "searchFitTitle": "Ajustar a mi pantalla",
+  "searchFitPerfect": "Perfecto (hasta 3 % recortado)",
+  "searchFitExcellent": "Excelente (hasta 10 % recortado)",
+  "searchFitCompatible": "Compatible (hasta 25 % recortado)",
+  "searchFitFlexible": "Flexible (hasta 40 % recortado)",
+  "searchFitAny": "Cualquier ajuste",
+  "searchFitHelp": "Conserva los fondos que casi no se recortan en esta pantalla ({size}).",
+  "@searchFitHelp": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "searchFitUpscaling": "Permitir ampliar",
+  "searchOrientationTitle": "Orientación",
+  "searchOrientationAny": "Cualquiera",
+  "searchOrientationPortrait": "Vertical",
+  "searchOrientationLandscape": "Horizontal",
+  "searchOrientationSquare": "Cuadrada",
+  "searchRatioTitle": "Relación de aspecto",
+  "searchLocalNote": "Solo se aplica a los resultados ya cargados, no a todo el catálogo.",
+  "searchColorNone": "Cualquier color",
+  "searchColorPick": "Elegir",
+  "searchColorChange": "Cambiar",
+  "searchColorRemove": "Quitar color",
+  "searchColorChangeCurrent": "{color}, cambiar color",
+  "@searchColorChangeCurrent": {
+    "placeholders": {
+      "color": {
+        "type": "String"
+      }
+    }
+  },
+  "searchRequiredTags": "Etiquetas que deben aparecer",
+  "searchExcludedTags": "Etiquetas que se excluyen",
+  "searchTagAdd": "Añadir etiqueta",
+  "searchUploader": "Autor",
+  "searchFileType": "Tipo de archivo",
+  "searchFileTypeAny": "Cualquiera",
+  "searchFileTypePng": "PNG",
+  "searchFileTypeJpeg": "JPEG",
+  "searchRecentClear": "Borrar todo",
+  "searchRecentDelete": "Eliminar la búsqueda reciente {text}",
+  "@searchRecentDelete": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsTitle": "Ajustes",
+  "settingsSectionAppearance": "Apariencia",
+  "settingsThemeLabel": "Tema",
+  "settingsThemeSystem": "Predeterminado del sistema",
+  "settingsThemeLight": "Claro",
+  "settingsThemeDark": "Oscuro",
+  "settingsDensityLabel": "Densidad de la cuadrícula",
+  "settingsDensityCompact": "Compacta",
+  "settingsDensityComfortable": "Cómoda",
+  "settingsDensityLarge": "Grande",
+  "settingsSectionLanguage": "Idioma",
+  "settingsLanguageSystem": "Predeterminado del sistema",
+  "settingsLanguageEnglish": "English",
+  "settingsLanguageSpanish": "Español",
+  "settingsSectionProviders": "Proveedores",
+  "settingsProviderKeyAdded": "Clave de API añadida",
+  "settingsProviderNoKey": "Sin clave de API",
+  "settingsProvidersLoadError": "No se pudieron cargar los proveedores.",
+  "settingsSectionSearch": "Búsqueda",
+  "settingsSearchHistory": "Guardar historial de búsqueda",
+  "settingsSearchHistoryHint": "Las búsquedas recientes se quedan en este dispositivo.",
+  "settingsClearHistory": "Borrar historial de búsqueda",
+  "settingsClearHistoryTitle": "¿Borrar el historial de búsqueda?",
+  "settingsClearHistoryBody": "Se quitarán de este dispositivo todas las búsquedas recientes.",
+  "settingsHistoryCleared": "Historial de búsqueda borrado",
+  "settingsSectionDownloads": "Descargas",
+  "settingsDuplicateLabel": "Si un fondo ya se descargó antes",
+  "settingsDuplicateSkip": "Omitirlo",
+  "settingsDuplicateKeepBoth": "Conservar ambas copias",
+  "settingsDestinationLabel": "Se guarda en",
+  "settingsSectionStorage": "Almacenamiento",
+  "settingsCacheLabel": "Caché de imágenes",
+  "settingsCacheValue": "{used} de {limit}",
+  "@settingsCacheValue": {
+    "placeholders": {
+      "used": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsCacheLoadError": "No se pudo leer el tamaño de la caché.",
+  "settingsClearCache": "Vaciar caché de imágenes",
+  "settingsClearCacheTitle": "¿Vaciar la caché de imágenes?",
+  "settingsClearCacheBody": "Las miniaturas y vistas previas se descargarán de nuevo cuando hagan falta. Tu biblioteca y tus descargas no se ven afectadas.",
+  "settingsCacheCleared": "Caché de imágenes vaciada",
+  "settingsSectionPrivacy": "Privacidad",
+  "settingsPrivacyNoAccount": "Sin cuenta: {product} no tiene inicio de sesión ni servidor propio.",
+  "@settingsPrivacyNoAccount": {
+    "placeholders": {
+      "product": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsPrivacyNoTracking": "Sin seguimiento: ni analíticas ni anuncios.",
+  "settingsPrivacyKeyStored": "Las claves de API se guardan cifradas en este dispositivo y solo se envían al proveedor al que pertenecen.",
+  "settingsSectionAbout": "Acerca de",
+  "settingsAboutRow": "Acerca de {product}",
+  "@settingsAboutRow": {
+    "placeholders": {
+      "product": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsAboutRowHint": "Versión, créditos y licencias",
+  "aboutTitle": "Acerca de",
+  "aboutVersion": "Versión {version}",
+  "@aboutVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "aboutVersionUnavailable": "Versión no disponible",
+  "aboutTagline": "Descubre, busca, organiza y descarga fondos de pantalla de proveedores independientes.",
+  "aboutSectionProviders": "Proveedores",
+  "aboutProviderCredit": "Fondos y metadatos de {provider}. Cada fondo pertenece a su autor.",
+  "@aboutProviderCredit": {
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
+  "aboutProviderVisit": "Visitar {provider}",
+  "@aboutProviderVisit": {
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
+  "aboutSectionLegal": "Licencias",
+  "aboutLicences": "Licencias de código abierto",
+  "aboutFontCredit": "Tipografía: Plus Jakarta Sans, de Plus Jakarta Sans Project Authors, con la licencia SIL Open Font License 1.1.",
+  "aboutFontSource": "Origen de la tipografía",
+  "aboutLinkFailed": "No se pudo abrir el enlace.",
+  "drawerSectionProviders": "Proveedores",
+  "drawerSectionLibrary": "Biblioteca",
+  "drawerSectionApp": "App",
+  "drawerFavourites": "Favoritos",
+  "drawerCollections": "Colecciones",
+  "drawerDownloads": "Descargas",
+  "drawerSettings": "Ajustes",
+  "drawerAbout": "Acerca de y licencias",
+  "providerStatusReady": "Listo · clave API opcional",
+  "providerStatusKeyAdded": "Clave API añadida",
+  "providerSettingsTooltip": "Ajustes de {provider}",
+  "@providerSettingsTooltip": {
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
+  "providerLoadFailed": "No se pudieron cargar los proveedores."
+}

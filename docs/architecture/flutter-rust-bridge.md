@@ -17,7 +17,7 @@ Integration backend: cargokit (FRB default); the native-assets backend is not us
 
 ## 2. API shape
 
-Location: `rust/crates/wallhub_bridge/src/api/*.rs`; Dart output `app/lib/src/rust/`.
+Location: `rust/crates/engine_bridge/src/api/*.rs`; Dart output `app/lib/core/bridge/generated/`.
 
 | Kind | Rust signature pattern | Dart result |
 |---|---|---|
@@ -26,6 +26,10 @@ Location: `rust/crates/wallhub_bridge/src/api/*.rs`; Dart output `app/lib/src/ru
 | Cancellable job | returns/accepts `JobId`; `pub fn cancel_job(JobId)` | Dart holds the id |
 | Dart callback into Rust | `DartFnFuture<R>` argument (storage commit) | Dart closure |
 | Sync | only trivial pure getters (`app_info()`); never I/O | direct value |
+
+> **As implemented in v0.1.0:** see [ADR-0022](decisions/0022-bridge-api-shape-v010.md) —
+> request/response feeds, one download event stream, commit handshake, FRB mirrors, no `freezed`.
+> The sketch below is the original design.
 
 Core operations (conceptual, final names fixed at implementation):
 
@@ -61,7 +65,7 @@ image_release(r: ImageRef, variant)                                             
 
 ## 3. Async, streams, cancellation
 
-- FRB runs async Rust on its own thread pool by default; `wallhub_core` uses **its own** tokio
+- FRB runs async Rust on its own thread pool by default; `engine` uses **its own** tokio
   runtime (created in `init_core`) and bridge functions `spawn` onto it via `core.runtime`, so core
   behaviour does not depend on FRB's executor.
 - **Streams**: `StreamSink<T>` per feed and per download queue. Each has a documented end:
@@ -90,11 +94,11 @@ stream failures, so a failed page never kills the subscription.
 ## 5. Lifecycle and initialisation
 
 1. `main()` calls `RustLib.init()` (FRB library load) once.
-2. A Riverpod `coreProvider` (`FutureProvider`, kept alive) calls `init_core` with directories
+2. A Riverpod `engineProvider` (`FutureProvider`, bound in `app/bootstrap/dependencies.dart`) calls `init_core` with directories
    (`path_provider`), reads stored credentials from `flutter_secure_storage` and calls
    `set_credential` for each configured provider, registers the storage-commit callback, then
    resolves. UI shows a splash until it completes; failure shows a recovery screen with log export.
-3. Providers depend on `coreProvider`; none call the bridge before it resolves.
+3. Providers depend on `engineProvider`; none call the bridge before it resolves.
 4. App backgrounded: running downloads continue only while the process lives (no service,
    [android-integration](android-integration.md)); feeds are paused implicitly (no polling).
 5. Dart hot restart: FRB reinitialises; `init_core` is idempotent and returns the existing core
@@ -116,9 +120,9 @@ stream failures, so a failed page never kills the subscription.
 Generated Dart and Rust glue are committed. CI (`scripts/ci/`) runs, with pinned versions:
 
 1. version equality check (section 1);
-2. `flutter_rust_bridge_codegen generate` then `git diff --exit-code` over `app/lib/src/rust/`,
-   `rust/crates/wallhub_bridge/src/frb_generated.rs`;
-3. `cargo test -p wallhub_bridge` (DTO conversion round-trips, error mapping table);
+2. `flutter_rust_bridge_codegen generate` then `git diff --exit-code` over `app/lib/core/bridge/generated/`,
+   `rust/crates/engine_bridge/src/frb_generated.rs`;
+3. `cargo test -p engine_bridge` (DTO conversion round-trips, error mapping table);
 4. Dart test using the generated API against a mocked `RustLibApi` and, in integration tests,
    against a real core with fixtures.
 
@@ -130,7 +134,7 @@ Codegen needs libclang on the runner (FRB ffigen requirement); see
 FRB 2.x translates a Rust `enum` with data into a `@freezed sealed class` in Dart (source:
 <https://cjycode.com/flutter_rust_bridge/guides/types/translatable/simple-correspondence> and
 <https://cjycode.com/flutter_rust_bridge/guides/types/translatable/detailed/enum>, accessed 2026-12-10). Consequently the
-generated code in `app/lib/src/rust/` may require `freezed_annotation` (runtime) and `freezed` + `build_runner` (dev
+generated code in `app/lib/core/bridge/generated/` may require `freezed_annotation` (runtime) and `freezed` + `build_runner` (dev
 dependencies), and codegen may run `build_runner` to emit `*.freezed.dart`. Not confirmed from the docs: whether
 `flutter_rust_bridge_codegen generate` invokes `build_runner` itself and which exact packages/versions are needed.
 **Verify in the M2 spike**, then record the result here and in [dependencies](../engineering/dependencies.md). Project rule
