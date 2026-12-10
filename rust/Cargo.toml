@@ -1,0 +1,36 @@
+[workspace]
+resolver = "3"
+members = ["crates/wallhub_core", "crates/wallhub_bridge"]
+
+[workspace.package]
+version = "0.0.0"
+edition = "2024"
+rust-version = "1.95"
+license = "LicenseRef-Proprietary"
+publish = false
+
+[workspace.dependencies]
+wallhub_core = { path = "crates/wallhub_core" }
+flutter_rust_bridge = "=2.13.0"
+tokio = { version = "1.54.1", default-features = false, features = ["rt-multi-thread", "time", "sync", "fs", "macros", "io-util"] }
+tokio-util = "0.7.20"
+futures-util = "0.3.34"
+reqwest = { version = "0.13.5", default-features = false, features = ["rustls-no-provider", "http2", "gzip", "stream", "json", "query"] }
+rustls = { version = "0.23", default-features = false, features = ["aws_lc_rs", "std", "tls12"] }
+webpki-roots = "1.0.12"
+rusqlite = { version = "0.44.0", features = ["bundled"] }
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+thiserror = "2.0.21"
+tracing = "0.1.44"
+tracing-subscriber = { version = "0.3.23", default-features = false, features = ["fmt", "std", "registry"] }
+sha2 = "0.11.3"
+url = "2.5.9"
+tempfile = "3.27.0"
+axum = "0.8.9"
+
+[profile.release]
+panic = "unwind"
+lto = "thin"
+codegen-units = 1
+strip = "debuginfo"
