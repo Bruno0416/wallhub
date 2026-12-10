@@ -26,3 +26,5 @@ by real execution), **FAIL**, **BLOCKED** (needs a specific external element), *
 
 See [open-questions.md](open-questions.md) (OQ-001 applicationId, OQ-002 automation GitHub App,
 OQ-003 signing key, OQ-010 logo).
+
+See [missing doc](does-not-exist.md).
