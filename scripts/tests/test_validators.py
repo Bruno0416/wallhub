@@ -141,6 +141,17 @@ class TestWorkflows(unittest.TestCase):
         errs = self.errors(GOOD_CI.replace("    if: always()\n", ""))
         self.assertTrue(any("always()" in e for e in errs), errs)
 
+    def test_needs_result_condition_requires_always(self):
+        # Regression: promote job was silently skipped on candidate because the implicit success()
+        # also requires not-applicable (skipped) jobs upstream of the gate to succeed.
+        job = ("  promote:\n    needs: [gate]\n    if: {cond}\n    runs-on: ubuntu-latest\n"
+               "    timeout-minutes: 5\n    steps:\n      - run: echo ok\n")
+        bad = GOOD_CI + job.format(cond="github.event_name == 'push' && needs.gate.result == 'success'")
+        errs = self.errors(bad)
+        self.assertTrue(any("needs.<job>.result" in e for e in errs), errs)
+        ok = GOOD_CI + job.format(cond="always() && needs.gate.result == 'success'")
+        self.assertEqual(self.errors(ok), [])
+
     def test_gate_must_not_be_reusable_call(self):
         bad = GOOD_CI.replace("    runs-on: ubuntu-latest\n    timeout-minutes: 5\n    steps:\n      - run: echo ok",
                               "    uses: ./.github/workflows/x.yml")
