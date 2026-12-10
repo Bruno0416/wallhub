@@ -21,7 +21,11 @@ missing files. `scripts/ci/resolve_mode.py` validates invariants:
 |---|---|
 | `bootstrap` | `app/` and `rust/` must not exist ("switch mode explicitly"). Flutter, Rust, Android, release are NOT APPLICABLE. |
 | `app` | `app/pubspec.yaml` with `version: X.Y.Z+N`, `rust/Cargo.toml`, `rust/Cargo.lock`, `app/test/**/*_test.dart`, Rust tests. All checks, package, smoke and release are REQUIRED. |
-| any | `app -> bootstrap` relative to `main` (or the PR base) is rejected. |
+| any | `app -> bootstrap` relative to `main`, the PR base or (on push) the previous branch tip is rejected. A change to `[paths]` while the base is in `app` mode is rejected ("paths changed; requires ADR/explicit override"); in `bootstrap` and on the bootstrap -> app transition it is allowed. |
+
+The comparison is fail-closed: a base ref, or a `project.toml` at that ref, that cannot be read fails the
+mode check. `--allow-missing-base` exists only for the very first introduction of `project.toml`; CI
+does not pass it.
 
 The `Candidate gate` treats a skipped job as a pass only when the resolver declared it
 `not_applicable`; in app mode a skipped job fails the gate. Release preparation and release

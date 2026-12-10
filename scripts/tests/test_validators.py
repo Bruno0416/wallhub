@@ -170,6 +170,47 @@ class TestWorkflows(unittest.TestCase):
         bad = GOOD_CI.replace("      - run: echo ok\n", "      - uses: actions/github-script@" + "a" * 40 + " # v7.0.0\n        with:\n          script: |\n            core.info('${{ github.event.pull_request.title }}')\n")
         self.assertTrue(any("untrusted" in e for e in self.errors(bad)))
 
+    def test_secrets_inherit_forbidden(self):
+        bad = GOOD_CI + ("  call:\n    uses: ./.github/workflows/x.yml\n    secrets: inherit\n")
+        self.assertTrue(any("secrets: inherit" in e for e in self.errors(bad)))
+
+    def test_secret_in_job_or_workflow_env_forbidden(self):
+        job_env = GOOD_CI.replace("    permissions:\n      contents: read\n",
+                                  "    permissions:\n      contents: read\n    env:\n      K: ${{ secrets.ANDROID_KEY_PASSWORD }}\n", 1)
+        self.assertTrue(any("secrets.ANDROID_KEY_PASSWORD" in e for e in self.errors(job_env)))
+        wf_env = GOOD_CI.replace("permissions: {}\n", "permissions: {}\nenv:\n  K: ${{ secrets.X_TOKEN }}\n", 1)
+        self.assertTrue(any("secrets.X_TOKEN" in e for e in self.errors(wf_env)))
+
+    def test_secret_in_step_env_and_client_id_allowed(self):
+        ok = GOOD_CI.replace("          TITLE: ${{ github.event.pull_request.title }}\n",
+                             "          TITLE: ${{ github.event.pull_request.title }}\n          K: ${{ secrets.ANDROID_KEY_PASSWORD }}\n")
+        self.assertEqual(self.errors(ok), [])
+        cid = GOOD_CI.replace("    permissions:\n      contents: read\n",
+                              "    permissions:\n      contents: read\n    env:\n      ID: ${{ vars.A || secrets.WALLHUB_APP_CLIENT_ID }}\n", 1)
+        self.assertEqual(self.errors(cid), [])
+
+    def test_github_sha_forbidden_in_reusable_workflow_and_composite_action(self):
+        reusable = GOOD_CI.replace("push:\n    branches: [candidate]", "workflow_call:").replace(
+            "echo \"$TITLE\"", "echo ${{ github.sha }}")
+        self.assertTrue(any("github.sha" in e for e in self.errors(reusable)))
+        root = wf_root()
+        write(root, ".github/actions/a/action.yml", """
+            name: a
+            description: d
+            runs:
+              using: composite
+              steps:
+                - shell: bash
+                  run: echo hi
+                  env:
+                    COMMIT: ${{ github.sha }}
+            """)
+        errs = run(check_workflows, root).errors
+        self.assertTrue(any("composite action reads github.sha" in e for e in errs), errs)
+
+    def test_github_sha_allowed_in_caller_workflows(self):
+        self.assertEqual(self.errors(GOOD_CI.replace('echo "$TITLE"', 'echo ${{ github.sha }}')), [])
+
     def test_real_repo_workflows(self):
         root = Path(__file__).resolve().parents[2]
         if not (root / ".github/workflows").is_dir():

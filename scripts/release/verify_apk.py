@@ -3,7 +3,10 @@
 
 Checks: signature (v2/v3, exactly one signer), signer cert SHA-256 == expected, Android debug
 certificate rejected, applicationId/versionName/versionCode, exact ABI set, native .so present
-for every ABI, 16 KB alignment (zipalign -c -P 16 4).
+for every ABI, 16 KB compatibility checked statically (no 16 KB emulator needed): zipalign -c -P 16 4
+for the APK layout AND every PT_LOAD segment of every lib/*/*.so aligned to >= 0x4000 (the same fact
+`llvm-readelf -l lib.so` prints in its LOAD "Align" column; parsed here in pure Python so the check runs
+anywhere build-tools do).
 Prints a JSON facts document on success (consumed by manifest generation)."""
 from __future__ import annotations
 
@@ -12,6 +15,7 @@ import json
 import os
 import re
 import shutil
+import struct
 import subprocess
 import sys
 import zipfile
@@ -81,6 +85,57 @@ def apk_native_libs(apk: Path) -> dict:
     return libs
 
 
+MIN_LOAD_ALIGN = 0x4000  # 16 KB
+
+
+def elf_load_alignments(data: bytes) -> list:
+    """p_align of every PT_LOAD program header of an ELF file (what `llvm-readelf -l` shows as LOAD Align)."""
+    if data[:4] != b"\x7fELF":
+        raise ValueError("not an ELF file")
+    cls, enc = data[4], data[5]
+    if cls not in (1, 2) or enc not in (1, 2):
+        raise ValueError("unsupported ELF class/encoding")
+    e = "<" if enc == 1 else ">"
+    try:
+        if cls == 2:
+            phoff, = struct.unpack_from(e + "Q", data, 0x20)
+            phentsize, phnum = struct.unpack_from(e + "HH", data, 0x36)
+            fields = ("I", 0, "Q", 48)  # p_type at 0, p_align at 48
+        else:
+            phoff, = struct.unpack_from(e + "I", data, 0x1C)
+            phentsize, phnum = struct.unpack_from(e + "HH", data, 0x2A)
+            fields = ("I", 0, "I", 28)
+        out = []
+        for i in range(phnum):
+            base = phoff + i * phentsize
+            ptype, = struct.unpack_from(e + fields[0], data, base + fields[1])
+            if ptype == 1:  # PT_LOAD
+                out.append(struct.unpack_from(e + fields[2], data, base + fields[3])[0])
+    except struct.error:
+        raise ValueError("truncated ELF program headers") from None
+    if not out:
+        raise ValueError("ELF has no PT_LOAD segment")
+    return out
+
+
+def check_elf_alignment(apk: Path) -> list:
+    """Problems for every lib/*/*.so whose PT_LOAD alignment is below 16 KB (or that is not parseable)."""
+    problems = []
+    with zipfile.ZipFile(apk) as z:
+        for n in sorted(z.namelist()):
+            if not re.match(r"^lib/[^/]+/[^/]+\.so$", n):
+                continue
+            try:
+                aligns = elf_load_alignments(z.read(n))
+            except ValueError as exc:
+                problems.append(f"{n}: cannot read ELF program headers ({exc})")
+                continue
+            low = [a for a in aligns if a < MIN_LOAD_ALIGN]
+            if low:
+                problems.append(f"{n}: PT_LOAD alignment {hex(min(low))} < 0x4000: not 16 KB page compatible")
+    return problems
+
+
 def is_debug_cert(dn: str) -> bool:
     return "CN=Android Debug" in dn
 
@@ -140,6 +195,7 @@ def verify(apk: Path, *, expected_package: str | None, expected_version: str | N
                             capture_output=True, text=True)
         if za.returncode != 0:
             problems.append("zipalign -c -P 16 4 failed: native libs are not 16 KB aligned")
+        problems.extend(check_elf_alignment(apk))
     return facts, problems
 
 

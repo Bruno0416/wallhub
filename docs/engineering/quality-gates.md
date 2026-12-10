@@ -33,8 +33,8 @@ Leaf jobs are never required checks.
 | Flutter format, gen-l10n drift, analyze, test | NOT APPLICABLE | **required** | `run_checks.sh flutter` |
 | Rust fmt, clippy `-D warnings`, test `--locked`, FRB codegen drift | NOT APPLICABLE | **required** | `run_checks.sh rust` |
 | Android lint | NOT APPLICABLE | **required** | `run_checks.sh android-lint` |
-| Package: build, `apksigner`, pin, debug-cert reject, versions, ABIs, 16 KB | NOT APPLICABLE | **required** (unsigned on PRs, signed on push) | `build-apk`, `verify_apk.py` |
-| Emulator smoke | NOT APPLICABLE | **required on push**; NOT APPLICABLE on PRs | `smoke_run.sh` |
+| Package: build, `apksigner`, pin, debug-cert reject, versions, ABIs (`arm64-v8a`, `x86_64`), 16 KB (static: `zipalign -P 16` + ELF `PT_LOAD` alignment) | NOT APPLICABLE | **required** (unsigned on PRs, signed on push) | `build-apk`, `verify_apk.py` |
+| Emulator smoke (x86_64 image, API 35) | NOT APPLICABLE | **required on push**; NOT APPLICABLE on PRs | `smoke_run.sh` |
 | Promotion policy | n/a | n/a | `promotion.py verify` (promotion PR only) |
 | Release decision/publication | "no release" (success) | when version newer + changelog | `publish_release.py` |
 

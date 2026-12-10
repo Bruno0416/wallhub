@@ -4,12 +4,13 @@
 # ANDROID_KEYSTORE_PATH, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS and ANDROID_KEY_PASSWORD are set
 # the release build type signs with them; otherwise the build is signed with the debug key and is
 # NOT distributable (verify_apk.py --allow-debug-cert is then required).
-# Usage: build_apk.sh <out-dir> [abis]   (abis: comma list, default arm64-v8a)
+# Usage: build_apk.sh <out-dir> [abis]   (abis: comma list, default arm64-v8a,x86_64 per ADR-0016;
+# 32-bit ABIs are intentionally unsupported)
 set -euo pipefail
 
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 out="$(mkdir -p "${1:?usage: build_apk.sh <out-dir> [abis]}" && cd "$1" && pwd)"
-abis="${2:-arm64-v8a}"
+abis="${2:-arm64-v8a,x86_64}"
 
 version="$(python3 "$root/scripts/release/version.py" read --pubspec "$root/app/pubspec.yaml" | sed -n 's/^version=//p')"
 [ -n "$version" ] || { echo "::error::cannot read version from app/pubspec.yaml"; exit 1; }
@@ -19,7 +20,6 @@ IFS=',' read -r -a abi_list <<< "$abis"
 for abi in "${abi_list[@]}"; do
   case "$abi" in
     arm64-v8a) platforms+=(android-arm64) ;;
-    armeabi-v7a) platforms+=(android-arm) ;;
     x86_64) platforms+=(android-x64) ;;
     *) echo "::error::unsupported ABI $abi"; exit 1 ;;
   esac

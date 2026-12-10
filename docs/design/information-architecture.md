@@ -49,7 +49,9 @@ Compact width: a bottom `MorphNavigationBar` with **Explore, Library, Colours**.
 
 - Headline: "Providers". One destination per provider **available in this version** (v0.1.0: Wallhaven). Each row:
   provider name, small status line (for example "API key set", "Key required", "Rate limited - 40 s") and a lock/key
-  hint only when a capability needs auth.
+  hint only when a capability needs auth. Providers that have settings (credentials, content preferences) show a trailing
+  **settings** icon button on the row that opens that provider's settings (pushed route, FR-PROVIDER-005); providers
+  without settings show none. Tapping the rest of the row selects the provider.
 - Selecting a row sets the active provider and closes the drawer. No "All providers" row, ever.
 - Footer section: **Settings** and **About / licences**.
 - A provider that needs a key before any use (planned for later versions) opens Explore in the auth-required state

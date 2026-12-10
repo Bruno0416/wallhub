@@ -125,6 +125,18 @@ Generated Dart and Rust glue are committed. CI (`scripts/ci/`) runs, with pinned
 Codegen needs libclang on the runner (FRB ffigen requirement); see
 [troubleshooting](../engineering/troubleshooting.md).
 
+## 7. Generated code and freezed / build_runner
+
+FRB 2.x translates a Rust `enum` with data into a `@freezed sealed class` in Dart (source:
+<https://cjycode.com/flutter_rust_bridge/guides/types/translatable/simple-correspondence> and
+<https://cjycode.com/flutter_rust_bridge/guides/types/translatable/detailed/enum>, accessed 2026-12-10). Consequently the
+generated code in `app/lib/src/rust/` may require `freezed_annotation` (runtime) and `freezed` + `build_runner` (dev
+dependencies), and codegen may run `build_runner` to emit `*.freezed.dart`. Not confirmed from the docs: whether
+`flutter_rust_bridge_codegen generate` invokes `build_runner` itself and which exact packages/versions are needed.
+**Verify in the M2 spike**, then record the result here and in [dependencies](../engineering/dependencies.md). Project rule
+([ADR-0005](decisions/0005-state-management-riverpod.md)): no hand-written `freezed`/`build_runner` code; they appear only
+as generated-bridge tooling. Generated files stay committed with the CI diff check.
+
 ## Related
 
 [rust-core](rust-core.md) · [concurrency](concurrency.md) · [`.agents/rules/flutter-rust-bridge.md`](../../.agents/rules/flutter-rust-bridge.md)

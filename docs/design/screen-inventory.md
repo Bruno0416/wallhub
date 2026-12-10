@@ -37,7 +37,8 @@ Active provider feed with search bar, chips row, grid, footer ([interactions](in
 
 ### Provider drawer
 
-Ready only, plus per-row status (key set / key required / rate limited / offline unknown). See
+Ready only, plus per-row status (key set / key required / rate limited / offline unknown) and, for providers with settings, a
+trailing settings action (FR-PROVIDER-005). See
 [information-architecture](information-architecture.md#provider-drawer). If descriptors fail to load: bootstrap error.
 
 ### Filters sheet

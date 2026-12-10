@@ -22,12 +22,13 @@ tags and assets are never moved, overwritten or deleted by automation.
 | Rerun after success | published release | no-op success | none |
 | Network failure during upload | draft with 0..n assets, maybe an incomplete asset | retry with back-off; incomplete asset removed and re-uploaded | re-run if retries ran out |
 | Failure after tag creation, before the draft | tag at SHA, no release | reuse tag, create draft | re-run |
-| Failure after APK upload, before manifest/sums | draft with the APK | upload only missing assets, verify all | re-run |
-| Failure while publishing | verified draft | re-verify, publish | re-run |
-| Draft with partial assets from an earlier run | draft | upload the rest | re-run |
+| Failure after APK upload, before manifest/sums | draft with the APK only | `status` reports `adopt=false`; the rebuilt set is built and uploaded; the draft's APK differs from the rebuilt one (builds are not bit-reproducible) -> **fail closed** (`asset-mismatch`, message says the owner decides) | owner: delete the DRAFT in the UI, re-run (see below) |
+| Failure while publishing / after all assets uploaded | **complete** draft (APK, manifest, SHA256SUMS) | `status` finds it adoptable (`adopt=true`): package and smoke are **skipped**, the draft is downloaded, manifest commit == target SHA, SHA256SUMS and manifest checksums, `apksigner`/`aapt2`/`zipalign` (pinned cert) are re-verified, and **those exact bytes** are published | re-run |
+| Draft without the APK (only the release object, or a `starter` asset) | draft | nothing to adopt; rebuilt set uploaded in full (an interrupted asset is deleted and re-uploaded) | re-run |
+| Complete draft for **another** commit, or inconsistent/foreign assets | draft | `adopt=false`; rebuild; the differing asset fails closed (`asset-mismatch`) | owner decides (see below) |
 | Two runs at once (manual + automatic) | possibly two drafts | lowest draft id wins, duplicate removed; assets already present are verified, not re-uploaded; the second run ends as no-op | none |
 | Stale run finishing after a newer release | newer release published | `lower-version` failure, nothing created | none; close the run |
-| Asset exists with a **different checksum** | draft or release | **fail closed** (`asset-mismatch`), nothing overwritten | see below |
+| Asset exists with a **different checksum** than the rebuilt one | draft or release | **fail closed** (`asset-mismatch`), nothing overwritten or deleted | see below |
 | Tag exists on **another SHA** | tag | **fail closed** (`tag-other-sha`), never moved | see below |
 | Corrupted download during verification | draft | `asset-mismatch`, not published | re-run; if persistent, see below |
 | Changelog section missing/empty/duplicate | none | `changelog` failure before any mutation | fix on a work branch, promote, re-run |
@@ -37,6 +38,37 @@ tags and assets are never moved, overwritten or deleted by automation.
 | Promotion PR merged but `Release` did not start | `main` updated | none | `gh workflow run release.yml --ref main` |
 | Promotion PR rejected for workflow-file permission | PR open | auto-merge fails | grant App `Workflows` permission, re-run `promote` |
 | Two open `candidate -> main` PRs | PRs | `promote` fails loudly | close the older one |
+| `promote` reuses a PR that is already mergeable ("clean status") or already has auto-merge | PR | non-fatal: "already enabled" is a success; a clean PR with a green gate is merged directly (merge commit, pinned to the verified head) after the promotion policy is re-verified | none |
+| `main` receives a commit that is not a promotion of a candidate head still on `candidate` | `main` | `Release` `decide` fails (`verify_main.py`: tree equality, ancestor of `origin/candidate`, only the bootstrap root `ef2b744d80b5` may be parentless) | owner investigates; never bypass |
+
+## What each recovery action does
+
+`release.yml` decides from repository state (`publish_release.py status --sha <main SHA>`), never from
+which step failed last:
+
+| `status` finds | Output | Jobs | Publishes |
+|---|---|---|---|
+| version already published | `release=false` | none after `decide` | nothing (green "no release") |
+| no draft, or a draft lacking the APK | `release=true adopt=false` | `package` -> `smoke` -> `publish` | the freshly built and smoked set |
+| draft with a complete, consistent asset set for this SHA | `release=true adopt=true` | `package` and `smoke` **skipped**; `publish` installs build-tools, downloads the draft, re-verifies it | the draft's own bytes (no rebuild) |
+| partial draft whose APK differs from the rebuilt one | `adopt=false`, then `publish` fails | rebuild, then `asset-mismatch` | nothing; owner decides |
+
+Why adopt instead of rebuilding: two builds of the same commit produce different APK bytes. A draft
+that was already complete had passed signing, verification and emulator smoke in the earlier run, so
+publishing the same bytes is both safe and the only way to finish without orphaning that evidence.
+Adoption is refused (fail closed) when the manifest `commit` is not the target SHA, `SHA256SUMS` or the
+manifest checksums do not match the bytes, a foreign asset is present, the tag points at another SHA, an
+asset is an incomplete `starter`, or the APK fails `apksigner` / `aapt2` / `zipalign` / ELF alignment
+verification against the pinned `ANDROID_SIGNING_CERT_SHA256`.
+
+## Tag burn
+
+The tag `vX.Y.Z` is created by `publish` (after package and smoke) and tags are immutable (ruleset
+`protect-release-tags`: no update, no delete). If a release can never be completed for that tag (the
+draft's bytes are bad and the commit cannot be rebuilt identically, or the tag landed on the wrong SHA),
+the **version number is burned**: bump to the next patch ([versioning.md](versioning.md)) and say in the
+new notes which tag was abandoned. A burned tag with an unpublished draft is harmless to users; the
+owner may delete the draft but not the tag.
 
 ## `asset-mismatch` / `tag-other-sha`
 

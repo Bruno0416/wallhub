@@ -6,8 +6,9 @@ Policy (verify), all must hold:
   - PR head repository == base repository (no forks)
   - base == main, head == candidate
   - head SHA == current candidate tip (no stale PR head)
-  - the "Candidate gate" check-run on that exact SHA completed with conclusion `success`
-    (skipped/neutral/cancelled/missing/in-progress all fail)
+  - the "Candidate gate" check-run on that exact SHA, created by the GitHub Actions app (slug
+    `github-actions`; a same-named check from any other app is ignored), completed with conclusion
+    `success` (skipped/neutral/cancelled/missing/in-progress all fail)
   - candidate is ahead of main (otherwise there is nothing to promote)
 """
 from __future__ import annotations
@@ -25,6 +26,7 @@ from lib.common import annotate, die, set_output, write_summary  # noqa: E402
 from lib.gh import Gh, GhError  # noqa: E402
 
 GATE_CHECK = "Candidate gate"
+GATE_APP_SLUG = "github-actions"
 MAIN, CANDIDATE = "main", "candidate"
 
 
@@ -61,9 +63,26 @@ class PromotionClient:
     def update_pr(self, number: int, title: str, body: str) -> dict:
         return self.gh.api("PATCH", f"repos/{{repo}}/pulls/{number}", {"title": title, "body": body})
 
-    def enable_auto_merge(self, node_id: str, head_sha: str) -> None:
+    def enable_auto_merge(self, node_id: str, head_sha: str) -> str:
+        """Returns `enabled`, `already-enabled` or `clean` (nothing left to wait for: the PR is mergeable
+        right now, so GitHub refuses to arm auto-merge). Any other failure raises."""
         q = ("mutation($id:ID!,$sha:GitObjectID!){enablePullRequestAutoMerge(input:{pullRequestId:$id,"
              "mergeMethod:MERGE,expectedHeadOid:$sha}){pullRequest{autoMergeRequest{enabledAt}}}}")
+        try:
+            self.gh.graphql(q, id=node_id, sha=head_sha)
+        except GhError as exc:
+            msg = str(exc).lower()
+            if "already enabled" in msg or "auto merge is already" in msg:
+                return "already-enabled"
+            if "clean status" in msg:
+                return "clean"
+            raise
+        return "enabled"
+
+    def merge_pull_request(self, node_id: str, head_sha: str) -> None:
+        """Merge commit, pinned to the verified head (GitHub rejects it if the head moved)."""
+        q = ("mutation($id:ID!,$sha:GitObjectID!){mergePullRequest(input:{pullRequestId:$id,"
+             "mergeMethod:MERGE,expectedHeadOid:$sha}){pullRequest{merged}}}")
         self.gh.graphql(q, id=node_id, sha=head_sha)
 
 
@@ -77,9 +96,10 @@ class Verdict:
 def gate_state(check_runs: list, name: str = GATE_CHECK) -> tuple[bool, str]:
     """Latest run of the named check must be completed/success; any failure among same-name runs
     on the same SHA that is newer than the last success also fails."""
-    runs = [r for r in check_runs if r.get("name") == name]
+    runs = [r for r in check_runs
+            if r.get("name") == name and (r.get("app") or {}).get("slug") == GATE_APP_SLUG]
     if not runs:
-        return False, f"no '{name}' check-run on this SHA"
+        return False, f"no '{name}' check-run from the {GATE_APP_SLUG} app on this SHA"
     runs.sort(key=lambda r: (r.get("completed_at") or r.get("started_at") or ""))
     last = runs[-1]
     if last.get("status") != "completed":
@@ -132,6 +152,21 @@ def verify(client, pr_number: int, wait: int = 0, interval: int = 30, sleep=time
         if not only_gate_pending or time.monotonic() >= deadline:
             return v
         sleep(interval)
+
+
+def arm_or_merge(client, res: dict) -> str:
+    """Enable auto-merge for the promotion PR. Reuse edge cases are not errors: auto-merge already
+    enabled is fine; a PR that is already clean (all required checks satisfied, e.g. the Promotion gate
+    finished before we got here) is merged directly with a merge commit, but only after the policy is
+    re-verified on the exact head. Returns `enabled`, `already-enabled` or `merged`."""
+    outcome = client.enable_auto_merge(res["node_id"], res["sha"])
+    if outcome != "clean":
+        return outcome
+    verdict = verify(client, res["number"])
+    if not verdict.ok:
+        raise RuntimeError("PR is clean but promotion policy is violated, not merging: " + "; ".join(verdict.problems))
+    client.merge_pull_request(res["node_id"], res["sha"])
+    return "merged"
 
 
 def pr_text(candidate_sha: str, ahead: int) -> tuple[str, str]:
@@ -197,11 +232,12 @@ def main(argv: Optional[list] = None) -> int:
             if isinstance(val, (str, int)):
                 set_output(f"pr_{k}" if k != "action" else "action", str(val))
         if res["action"] in ("created", "reused"):
-            client.enable_auto_merge(res["node_id"], res["sha"])
-            print(f"promotion PR #{res['number']} {res['action']}; auto-merge (merge commit) enabled for {res['sha'][:12]}")
+            how = arm_or_merge(client, res)
+            res["merge"] = how
+            print(f"promotion PR #{res['number']} {res['action']}; merge commit via {how} for {res['sha'][:12]}")
         else:
             print(f"{res['action']}: {res.get('reason', '')}")
-        write_summary(f"### Promotion\n\n- action: `{res['action']}`\n- {res.get('reason', '')}")
+        write_summary(f"### Promotion\n\n- action: `{res['action']}`\n- merge: `{res.get('merge', 'n/a')}`\n- {res.get('reason', '')}")
         return 0 if res["action"] != "blocked-gate" else 1
     except (GhError, RuntimeError) as exc:
         annotate("error", str(exc))

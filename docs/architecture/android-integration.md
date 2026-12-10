@@ -23,8 +23,10 @@ native libraries and build targets. Decisions: [ADR-0016](decisions/0016-android
   <https://developer.android.com/guide/practices/page-sizes>, accessed 2026-12-10; apps targeting
   Android 15 (API 35)+ must support 16 KB pages on 64-bit devices on Google Play, and from
   2027-02-01 updates that do not cannot be released).
-- CI verification on the release candidate: `llvm-readelf -l` on each `.so` shows `LOAD` `Align 0x4000`;
-  `zipalign -c -P 16 4 app.apk`; smoke on a 16 KB emulator image ([testing strategy](../engineering/testing-strategy.md)).
+- CI verification on the release candidate (static, in `scripts/release/verify_apk.py`): every `PT_LOAD`
+  segment of each `lib/*/*.so` is aligned to at least `0x4000`, and `zipalign -c -P 16 4 app.apk` passes.
+  A smoke run on a 16 KB emulator image is future work, not a current gate
+  ([ADR-0016](decisions/0016-android-targets-and-toolchain.md), [testing strategy](../engineering/testing-strategy.md)).
 - ABIs: arm64-v8a (devices) and x86_64 (emulator/CI). armeabi-v7a is excluded initially to cut size
   and build time; revisit with install data. Build with `--target-platform android-arm64,android-x64`
   and matching Rust targets `aarch64-linux-android`, `x86_64-linux-android`.

@@ -28,6 +28,40 @@ native-code: 'arm64-v8a' 'x86_64'
 """
 
 
+class TestElfAlignment(unittest.TestCase):
+    """Pure-Python static 16 KB check (equivalent of the LOAD Align column of llvm-readelf -l)."""
+
+    def test_aligned_64_and_32_bit_both_endians(self):
+        for cls in (1, 2):
+            for enc in (1, 2):
+                self.assertEqual(va.elf_load_alignments(make_elf(0x4000, cls, enc, loads=3)), [0x4000] * 3, (cls, enc))
+        self.assertEqual(va.elf_load_alignments(make_elf(0x10000)), [0x10000])
+
+    def test_small_alignment_detected(self):
+        self.assertEqual(va.elf_load_alignments(make_elf(0x1000)), [0x1000])
+
+    def test_garbage_rejected(self):
+        for blob in (b"", b"MZ" + b"\0" * 100, b"\x7fELF" + b"\0" * 100, make_elf()[:70]):
+            with self.assertRaises(ValueError):
+                va.elf_load_alignments(blob)
+
+    def test_apk_level_check(self):
+        with tempfile.TemporaryDirectory() as td:
+            def build(name, data):
+                p = Path(td) / name
+                with zipfile.ZipFile(p, "w") as z:
+                    z.writestr("lib/arm64-v8a/libx.so", data)
+                    z.writestr("lib/x86_64/liby.so", make_elf(0x4000))
+                    z.writestr("assets/not-a-lib.so.txt", b"x")
+                return p
+            self.assertEqual(va.check_elf_alignment(build("ok.apk", make_elf(0x4000))), [])
+            bad = va.check_elf_alignment(build("bad.apk", make_elf(0x1000)))
+            self.assertEqual(len(bad), 1)
+            self.assertIn("lib/arm64-v8a/libx.so", bad[0])
+            self.assertIn("0x1000", bad[0])
+            self.assertEqual(len(va.check_elf_alignment(build("junk.apk", b"not elf"))), 1)
+
+
 class TestParsers(unittest.TestCase):
     def test_signer(self):
         d = va.parse_signer_output(SIGNER_OUT.format(fp="AB" * 32))
@@ -59,7 +93,22 @@ HAVE_TOOLS = all([APKSIGNER, AAPT2, ZIPALIGN, ANDROID_JAR, KEYTOOL])
 BT = str(Path(APKSIGNER).parent) if APKSIGNER else None
 
 
-def make_apk(td: Path, *, so: bool = True, align: bool = True, dn: str = "CN=WallHub Test", abis=("arm64-v8a",)) -> tuple[Path, str]:
+def make_elf(align: int = 0x4000, cls: int = 2, enc: int = 1, loads: int = 1) -> bytes:
+    """Minimal ELF with `loads` PT_LOAD program headers aligned to `align` (header fields only)."""
+    import struct
+    e = "<" if enc == 1 else ">"
+    ident = b"\x7fELF" + bytes([cls, enc, 1]) + b"\0" * 9
+    if cls == 2:
+        head = ident + struct.pack(e + "HHIQQQIHHHHHH", 3, 183, 1, 0, 64, 0, 0, 64, 56, loads, 0, 0, 0)
+        ph = b"".join(struct.pack(e + "IIQQQQQQ", 1, 5, 0, 0, 0, 0, 0, align) for _ in range(loads))
+    else:
+        head = ident + struct.pack(e + "HHIIIIIHHHHHH", 3, 40, 1, 0, 52, 0, 0, 52, 32, loads, 0, 0, 0)
+        ph = b"".join(struct.pack(e + "IIIIIIII", 1, 0, 0, 0, 0, 0, 5, align) for _ in range(loads))
+    return head + ph + b"\0" * 5000
+
+
+def make_apk(td: Path, *, so: bool = True, align: bool = True, dn: str = "CN=WallHub Test", abis=("arm64-v8a",),
+             elf_align: int = 0x4000) -> tuple[Path, str]:
     manifest = td / "AndroidManifest.xml"
     manifest.write_text('<?xml version="1.0" encoding="utf-8"?>\n'
                         '<manifest xmlns:android="http://schemas.android.com/apk/res/android" '
@@ -74,7 +123,7 @@ def make_apk(td: Path, *, so: bool = True, align: bool = True, dn: str = "CN=Wal
             for abi in abis:
                 zi = zipfile.ZipInfo(f"lib/{abi}/libwallhub.so")
                 zi.compress_type = zipfile.ZIP_STORED
-                z.writestr(zi, b"\x7fELF" + b"\0" * 5000)
+                z.writestr(zi, make_elf(elf_align))
     aligned = td / "aligned.apk"
     if align:
         subprocess.run([ZIPALIGN, "-f", "-P", "16", "4", str(base), str(aligned)], check=True, capture_output=True)
@@ -159,6 +208,20 @@ class TestRealTools(unittest.TestCase):
         apk, _ = make_apk(d, abis=("arm64-v8a", "x86_64"))
         _, problems = self.verify(apk)
         self.assertTrue(any("ABIs" in p for p in problems), problems)
+
+    def test_both_shipped_abis_pass(self):
+        d = self.td / "both"
+        d.mkdir()
+        apk, _ = make_apk(d, abis=("arm64-v8a", "x86_64"))
+        _, problems = self.verify(apk, expected_abis=["arm64-v8a", "x86_64"])
+        self.assertEqual(problems, [])
+
+    def test_elf_with_4k_load_alignment_rejected_even_when_zip_is_aligned(self):
+        d = self.td / "elf4k"
+        d.mkdir()
+        apk, _ = make_apk(d, abis=("arm64-v8a", "x86_64"), elf_align=0x1000)
+        _, problems = self.verify(apk, expected_abis=["arm64-v8a", "x86_64"])
+        self.assertTrue(any("PT_LOAD alignment 0x1000" in p for p in problems), problems)
 
     def test_unaligned_native_libs_rejected(self):
         d = self.td / "unaligned"

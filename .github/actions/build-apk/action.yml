@@ -2,10 +2,27 @@ name: Build and verify APK
 description: >
   Builds the release APK (app mode only), optionally signs it with the release keystore, verifies it,
   writes release-manifest.json + SHA256SUMS (signed builds only) and uploads the artifact.
-  Signing secrets are read from the CALLER JOB's environment (ANDROID_KEYSTORE_BASE64,
-  ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS, ANDROID_KEY_PASSWORD); they are never inputs.
+  Composite actions cannot read the `secrets` context, so the caller's signed job passes the four signing
+  secrets as inputs (keystore-base64, keystore-password, key-alias, key-password). Each is mapped into the
+  env of ONLY the steps that need it (check/materialize: all four; signed Gradle build: password, alias,
+  key password + the materialized path); never into job-level env.
 
 inputs:
+  commit:
+    description: Full 40-hex SHA that was checked out and is being built (recorded in release-manifest.json)
+    required: true
+  keystore-base64:
+    description: ANDROID_KEYSTORE_BASE64 secret (signed builds only)
+    default: ""
+  keystore-password:
+    description: ANDROID_KEYSTORE_PASSWORD secret (signed builds only)
+    default: ""
+  key-alias:
+    description: ANDROID_KEY_ALIAS secret (signed builds only)
+    default: ""
+  key-password:
+    description: ANDROID_KEY_PASSWORD secret (signed builds only)
+    default: ""
   sign:
     description: '"true" to sign with the release keystore; "false" builds a verification-only APK'
     required: true
@@ -22,8 +39,8 @@ inputs:
     description: Artifact retention
     default: "14"
   abis:
-    description: Comma separated ABI list
-    default: arm64-v8a
+    description: Comma separated ABI list (ADR-0016)
+    default: arm64-v8a,x86_64
 
 outputs:
   version:
@@ -43,7 +60,7 @@ runs:
         flutter: "true"
         java: "true"
         rust: "true"
-        rust-targets: aarch64-linux-android,armv7-linux-androideabi,x86_64-linux-android
+        rust-targets: aarch64-linux-android,x86_64-linux-android
         android: "true"
 
     - name: Read version and application id
@@ -54,9 +71,23 @@ runs:
         python3 scripts/release/version.py read --pubspec app/pubspec.yaml >> "$GITHUB_OUTPUT"
         echo "application_id=$(python3 scripts/ci/project_info.py android.application_id)" >> "$GITHUB_OUTPUT"
 
+    - name: Verify the checked-out commit is the requested one
+      shell: bash
+      env:
+        COMMIT: ${{ inputs.commit }}
+      run: |
+        set -euo pipefail
+        [[ "$COMMIT" =~ ^[0-9a-f]{40}$ ]] || { echo "::error::commit input must be a full 40-hex SHA"; exit 1; }
+        [ "$(git rev-parse HEAD)" = "$COMMIT" ] || { echo "::error::checked-out HEAD is not $COMMIT"; exit 1; }
+
     - name: Check signing secrets
       if: inputs.sign == 'true'
       shell: bash
+      env:
+        ANDROID_KEYSTORE_BASE64: ${{ inputs.keystore-base64 }}
+        ANDROID_KEYSTORE_PASSWORD: ${{ inputs.keystore-password }}
+        ANDROID_KEY_ALIAS: ${{ inputs.key-alias }}
+        ANDROID_KEY_PASSWORD: ${{ inputs.key-password }}
       run: python3 scripts/release/signing.py check
 
     - name: Materialize keystore
@@ -65,17 +96,34 @@ runs:
       env:
         REQUIRE_PIN: ${{ inputs.require-pin }}
         ANDROID_SIGNING_CERT_SHA256: ${{ inputs.cert-pin }}
+        ANDROID_KEYSTORE_BASE64: ${{ inputs.keystore-base64 }}
+        ANDROID_KEYSTORE_PASSWORD: ${{ inputs.keystore-password }}
+        ANDROID_KEY_ALIAS: ${{ inputs.key-alias }}
+        ANDROID_KEY_PASSWORD: ${{ inputs.key-password }}
       run: |
         set -euo pipefail
         args=()
         if [ "$REQUIRE_PIN" = "true" ]; then args+=(--require-pin); fi
         python3 scripts/release/signing.py materialize "${args[@]}"
 
-    - name: Build release APK
+    - name: Build release APK (unsigned verification build)
+      if: inputs.sign != 'true'
       shell: bash
       env:
         OUT_DIR: ${{ runner.temp }}/wallhub-out
         ABIS: ${{ inputs.abis }}
+      run: bash scripts/ci/build_apk.sh "$OUT_DIR" "$ABIS"
+
+    - name: Build release APK (signed)
+      if: inputs.sign == 'true'
+      shell: bash
+      env:
+        OUT_DIR: ${{ runner.temp }}/wallhub-out
+        ABIS: ${{ inputs.abis }}
+        # ANDROID_KEYSTORE_PATH comes from the materialize step (GITHUB_ENV); the base64 blob is NOT needed here.
+        ANDROID_KEYSTORE_PASSWORD: ${{ inputs.keystore-password }}
+        ANDROID_KEY_ALIAS: ${{ inputs.key-alias }}
+        ANDROID_KEY_PASSWORD: ${{ inputs.key-password }}
       run: bash scripts/ci/build_apk.sh "$OUT_DIR" "$ABIS"
 
     - name: Remove keystore
@@ -114,7 +162,7 @@ runs:
         VERSION_CODE: ${{ steps.info.outputs.version_code }}
         APP_ID: ${{ steps.info.outputs.application_id }}
         ABIS: ${{ inputs.abis }}
-        COMMIT: ${{ github.sha }}
+        COMMIT: ${{ inputs.commit }}
         RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
       run: |
         set -euo pipefail

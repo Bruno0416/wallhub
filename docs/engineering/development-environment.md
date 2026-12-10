@@ -14,7 +14,7 @@ Check matrix by project mode: [quality-gates.md](quality-gates.md).
 | JDK | OpenJDK 21.0.12 | Temurin 21 (`actions/setup-java` v6.3.0) | Gradle/AGP and `keytool` |
 | Android SDK | `~/Android/Sdk`, build-tools 35.0.0, 36.0.0, 36.1.0, 37.0.0 | build-tools 36.0.0 via `sdkmanager` | **36.1.0 contains only `zipalign`**; `apksigner`/`aapt2` live in 35.0.0, 36.0.0, 37.0.0 |
 | Android NDK | 28.2.13676358, 30.0.14904198 | 28.2.13676358, exported as `ANDROID_NDK_HOME` | CI verifies `source.properties`; the runner's preinstalled NDK would otherwise win |
-| adb | 1.0.41 | emulator runner (API 35, Pixel 6) | |
+| adb | 1.0.41 | emulator runner (x86_64 image, API 35, Pixel 6; no 16 KB image in CI) | |
 | Gradle | via sdkman | project wrapper only (validated by `gradle/actions/wrapper-validation`) | |
 | Python | 3.14.5 | `actions/setup-python` v7.1.0, 3.14 | CI scripts are stdlib-only except `check_workflows.py` (PyYAML 6.0.3, hash-pinned in `scripts/requirements-ci.txt`) |
 | Node | 26.15.0 | not used by CI | only for optional `mmdc` |

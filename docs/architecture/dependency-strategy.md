@@ -54,7 +54,7 @@ CI fails if the versions differ ([bridge](flutter-rust-bridge.md#1-version-lock)
 | Rate limiter | in-house instead of `governor` ([networking](networking.md#rate-limiting)) |
 | Cache | SQLite + disk LRU, no `moka` ([cache](cache.md)) |
 | Image loading in Flutter | `Image.file` + `ResizeImage`; no `cached_network_image` (Dart-side HTTP and sqflite cache would bypass Rust, rate limits and the cache); no `photo_view` (unmaintained since 2024-04), `InteractiveViewer` for zoom ([ADR-0018](decisions/0018-image-loading-and-thumbnail-cache.md)) |
-| State management | Riverpod 3 with hand-written `Notifier`/`AsyncNotifier`; no `riverpod_generator`/`build_runner`/`freezed` (ADR-0005) |
+| State management | Riverpod 3 with hand-written `Notifier`/`AsyncNotifier`; no `riverpod_generator` and no hand-written `build_runner`/`freezed` code (ADR-0005); FRB-generated code may add `freezed_annotation`/`freezed`/`build_runner`, to be confirmed in the M2 spike |
 | Rejected | `sqlx` (async, heavier, compile-time DB not needed), `refinery` (heavier than `rusqlite_migration`), `chrono` (use integer epoch millis), `moka`, `kmeans_colors` (unused by Huegen), `palette`, `rayon`, `anyhow` in library code, `drift`/`sqflite`/`sqlite3` (Dart must not touch SQLite), `uuid`, `time` |
 
 ## 5. Licence and notices

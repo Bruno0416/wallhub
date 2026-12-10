@@ -10,7 +10,8 @@ only covers how the UI holds and shows them. All type names below are conceptual
 ## Conventions
 
 - `flutter_riverpod` 3.x, **manual** `Notifier` / `AsyncNotifier` / `NotifierProvider.family`. No `riverpod_generator`,
-  no `build_runner`, no `freezed` for state (Dart 3 sealed classes and records are enough; FRB generates DTOs).
+  no hand-written `build_runner`/`freezed` code for state (Dart 3 sealed classes and records are enough; FRB generates DTOs, and
+  the generated bridge code may itself depend on `freezed`/`build_runner`, see [flutter-rust-bridge.md](flutter-rust-bridge.md) section 7).
 - State classes are immutable; updates by `copyWith` or sealed-class transitions.
 - Notifiers live in `features/<f>/application/`, call the bridge only through the facade (below), and expose view state
   to widgets. Widgets read with `ref.watch(provider.select(...))`.
