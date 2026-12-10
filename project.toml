@@ -1,4 +1,4 @@
-# WallHub project stage. The ONLY source of truth for the CI "project mode".
+# Project stage. The ONLY source of truth for the CI "project mode".
 # Mode is never inferred from missing files. See docs/architecture/decisions/0013-project-mode-bootstrap.md
 #
 #   bootstrap : documentation/governance/CI foundation only. No app/ or rust/ directories.
@@ -8,10 +8,15 @@
 
 [project]
 name = "wallhub"
-mode = "bootstrap"
+mode = "app"
+
+[product]
+# Commercial identity, the single source for platform labels (Gradle reads it for the launcher label
+# and the gallery folder; app/lib/app/config/product.dart must match, checked by a test).
+name = "WallHub"
 
 [android]
-# PLACEHOLDER pending owner confirmation (docs/project/open-questions.md).
+# Decided in v0.1.0 (OQ-001, docs/project/decisions.md); the review build adds ".review".
 # Irreversible after the first published release.
 application_id = "io.github.bruno0416.wallhub"
 

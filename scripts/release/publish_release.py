@@ -136,7 +136,7 @@ class GhReleaseClient:
         req = urllib.request.Request(
             f"https://api.github.com/repos/{self.repo}/releases/assets/{asset['id']}",
             headers={"Accept": "application/octet-stream", "Authorization": f"Bearer {self.token}",
-                     "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "wallhub-release"})
+                     "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "release-publisher"})
         try:
             with urllib.request.build_opener(_StripAuth).open(req, timeout=300) as resp, open(dest, "wb") as out:
                 while chunk := resp.read(1 << 20):
@@ -503,7 +503,7 @@ def main(argv: Optional[list] = None) -> int:
             d = decide(client, mode=ns.mode,
                        pubspec_text=pub.read_text(encoding="utf-8") if pub.is_file() else "",
                        changelog_text=Path(ns.changelog).read_text(encoding="utf-8"),
-                       repo_url=repo_url if os.environ.get("WALLHUB_REQUIRE_COMPARE_LINKS") else None)
+                       repo_url=repo_url if os.environ.get("REQUIRE_COMPARE_LINKS") else None)
             adopt, adopt_reason = False, "not checked"
             if d.release and ns.sha:
                 with tempfile.TemporaryDirectory() as td:

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Resolve the WallHub project mode from project.toml and validate its invariants.
+"""Resolve the project mode from project.toml and validate its invariants.
 
 Mode comes ONLY from project.toml; it is never inferred from missing files.
 Outputs (GitHub outputs): mode, valid, flutter, rust, android, release_capable.
