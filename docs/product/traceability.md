@@ -1,0 +1,99 @@
+# Traceability matrix
+
+This matrix links every requirement id to the user stories that specify it, the version in which it is planned and the planned test groups that will verify it, so that no requirement exists without a story, a version and a test, and no story exists without a requirement. It is a planning artefact: all tests are planned, none exist. Update it in the same change as any requirement, story or test change; rows are grouped by contiguous id ranges that share the same story, version and tests.
+
+Test groups (names are stable handles used by [testing strategy](../engineering/testing-strategy.md)): **T-RU-*** Rust unit, **T-RI-*** Rust integration with fixtures, **T-W-*** Flutter widget/golden, **T-E2E-*** emulator integration/smoke against the fixture server, **T-MD-*** manual device evidence, **T-CI-*** CI static checks.
+
+## Functional requirements
+
+| Requirement ids | Stories | Version | Planned tests |
+|---|---|---|---|
+| FR-EXPLORE-001, -002, -004, -013 | US-EXPLORE-001 | v0.1.0 (M4) | T-RI-WALLHAVEN-PAGE1, T-W-SKELETON, T-E2E-COLDSTART |
+| FR-EXPLORE-003 | US-EXPLORE-002, US-SETTINGS-001 | v0.1.0 (M4, M8) | T-W-DENSITY, T-RU-PREFS |
+| FR-EXPLORE-005..-010 | US-EXPLORE-002 | v0.1.0 (M3, M4) | T-RU-QUERY-SORTS, T-RI-RANDOM-SEED, T-W-SORTMENU-CAPS |
+| FR-EXPLORE-011 | US-EXPLORE-002 | v0.1.0 (M4) | T-W-REFRESH, T-E2E-REFRESH |
+| FR-EXPLORE-012 | US-EXPLORE-003, US-EXPLORE-001 | v0.1.0 (M4) | T-RI-ERRORS-TYPED, T-W-STATES-GOLDEN |
+| FR-PAGINATION-001..-005 | US-PAGINATION-001 | v0.1.0 (M3, M4) | T-RU-PAGINATION-SM, T-RI-PAGING-END-EMPTY-DUP-401-429-OFFLINE, T-RI-PAGING-CONCURRENCY (FR-PAGINATION-002/-003: one in-flight request, stale generations dropped), T-RI-PAGING-CACHE (stale-while-revalidate, cache rebuild), T-E2E-SCROLL5 |
+| FR-PAGINATION-006 | US-PAGINATION-001 | v0.1.0 (M5) | T-RU-LOOKAHEAD |
+| FR-PAGINATION-007 | US-PAGINATION-001, US-PROVIDER-003 | v0.1.0 (known/inferred); v0.2.0 (capped) | T-RI-PAGING-END, T-RI-ALPHA-INVALID-PAGE |
+| FR-PAGINATION-008 | US-EXPLORE-004 | v0.3.0 | T-RI-STATIC-CATALOGUE |
+| FR-PAGINATION-009 | US-PROVIDER-001 | v0.1.0 (M4) | T-W-SCROLL-RESTORE |
+| FR-DETAIL-001, -004..-006, -010 | US-DETAIL-001 | v0.1.0 (M6) | T-RI-WALLHAVEN-DETAIL, T-W-DETAIL-STATES, T-E2E-DETAIL |
+| FR-DETAIL-002, -003 | US-DETAIL-002 | v0.1.0 (M6) | T-W-ZOOM-GESTURES, T-MD-LARGE-IMAGE |
+| FR-DETAIL-007 | US-DETAIL-001, US-SETTINGS-004, US-DETAIL-003 | v0.1.0 / v0.3.0 | T-W-ATTRIBUTION, T-RI-PERITEM-LICENCE (v0.3.0) |
+| FR-DETAIL-008, -009 | US-DETAIL-001, US-SEARCH-001, US-COLOR-001 | v0.1.0 (M6) | T-W-TAG-CHIPS, T-E2E-TAG-SEARCH |
+| FR-DETAIL-011 | US-DEVICE-001 | v0.1.0 (M6) | T-W-FIT-BADGE |
+| FR-SEARCH-001..-003 | US-SEARCH-001 | v0.1.0 (M5) | T-RU-QUERY-BUILDER, T-RI-WALLHAVEN-SEARCH, T-E2E-SEARCH |
+| FR-SEARCH-004..-008, -010, -011 | US-SEARCH-002 | v0.1.0 (M5) | T-RU-QUERY-BUILDER-CAPS, T-W-FILTER-SHEET-CAPS, T-E2E-FILTERS |
+| FR-SEARCH-009 | US-COLOR-001 | v0.1.0 (M5) | see FR-COLOR |
+| FR-SEARCH-012 | US-SEARCH-005 | v0.1.0 (M6) | T-RU-QUERY-LIKE, T-E2E-RELATED |
+| FR-SEARCH-013 | US-SEARCH-004 | v0.1.0 (M5) | T-RU-HISTORY-REPO, T-W-HISTORY |
+| FR-SEARCH-014 | US-SEARCH-004, US-SEARCH-006 | v0.2.0 | T-RU-SAVED-SEARCH-REPO |
+| FR-SEARCH-015, -016 | US-SEARCH-003 | v0.1.0 (M5) | T-RU-FILTER-REDUCER, T-W-CHIP-ROW |
+| FR-SEARCH-017..-019 | US-SEARCH-001, US-SEARCH-002, US-PROVIDER-001 | v0.1.0 (M4, M5) | T-RU-STATE-PER-PROVIDER, T-W-LOCAL-LABEL, T-RU-GENERATION |
+| FR-PROVIDER-001..-005 | US-PROVIDER-001, US-PROVIDER-002 | v0.1.0 (M4) | T-W-DRAWER-FROM-DESCRIPTORS |
+| FR-PROVIDER-006, -007 | US-PROVIDER-001 | v0.1.0 (M4) | T-CI-NO-ALL-PROVIDERS, T-W-SWITCH-REPLACES-CAPS |
+| FR-PROVIDER-008, -009 | US-PROVIDER-001, US-PROVIDER-004 | v0.1.0 in-memory (M4); v0.2.0 restore | T-RU-SNAPSHOT-LRU, T-RI-PAGING-CACHE, T-RI-PAGING-CONCURRENCY (switch before response), T-E2E-SWITCH-RESTORE, T-MD-RESTORE-AFTER-KILL |
+| FR-PROVIDER-010, -011 | US-SETTINGS-002 | v0.1.0 (M8) | T-RU-PREFS, T-E2E-DEFAULT-PROVIDER |
+| FR-PROVIDER-012 | US-PROVIDER-001, US-EXPLORE-003 | v0.1.0 (M4) | T-RI-PROVIDER-DOWN-ISOLATION |
+| FR-PROVIDER-013 | US-PROVIDER-003 | v0.2.0 | Review + T-RI-ALPHA-FIXTURES with no generic-UI diff |
+| FR-LIBRARY-001, -007, -010, -011 | US-LIBRARY-001 | v0.1.0 (M7) | T-RU-LIBRARY-REPO, T-W-HEART, T-E2E-FAVORITE |
+| FR-LIBRARY-002, -003 | US-LIBRARY-002 | v0.1.0 (M7) | T-RU-FOLDERS-M2M, T-W-FOLDER-SHEET |
+| FR-LIBRARY-004, -005, -009, -013 | US-LIBRARY-003 | v0.1.0 (M7) | T-RU-LIBRARY-QUERY, T-RU-BENCH-10K, T-E2E-OFFLINE-LIBRARY |
+| FR-LIBRARY-006 | US-LIBRARY-005 | v0.1.0 (M7) | T-RU-DOWNLOAD-HISTORY |
+| FR-LIBRARY-008 | US-LIBRARY-004 | v0.1.0 (M7) | T-RI-404-ITEM, T-W-UNAVAILABLE |
+| FR-LIBRARY-012 | US-LIBRARY-006 | v0.2.0 | T-RU-CHECKSUM-DUP |
+| FR-DOWNLOAD-001, -002, -006..-008, -010, -012, -013 | US-DOWNLOAD-001 | v0.1.0 (M6) | T-RU-ATOMIC-WRITE, T-RI-DOWNLOAD-FIXTURES, T-E2E-DOWNLOAD, T-MD-GALLERY-VISIBLE |
+| FR-DOWNLOAD-003, -004, -009, -011 | US-DOWNLOAD-002 | v0.1.0 (M6) | T-RI-FAILURE-INJECTION, T-E2E-KILL-RESTART |
+| FR-DOWNLOAD-005 | US-DOWNLOAD-003 | v0.1.0 (M6) | T-RU-DUP-DETECT, T-E2E-DUP-DIALOG |
+| FR-DOWNLOAD-014 | US-SETTINGS-003 | v0.1.0 (M8) | T-RU-FILENAME-TEMPLATE |
+| FR-DOWNLOAD-015 | US-EXPLORE-005, US-PROVIDER-005 | v0.4.0 | T-RI-RIGHTS-VALIDATION |
+| FR-SETTINGS-001, -003 | US-SETTINGS-002 | v0.1.0 (M8) | T-RU-PREFS, T-W-CONTENT-PREFS |
+| FR-SETTINGS-002 | US-PROVIDER-002 | v0.1.0 (M3, M8) | T-RI-401, T-RU-REDACTION, T-MD-SECURE-STORAGE |
+| FR-SETTINGS-004, -005 | US-SETTINGS-001 | v0.1.0 (M8) | T-W-THEME-GOLDEN, T-MD-THEME |
+| FR-SETTINGS-006 | US-SETTINGS-003 | v0.1.0 (M8) | T-W-DOWNLOAD-PREFS |
+| FR-SETTINGS-007, -008 | US-SETTINGS-003 | v0.1.0 (M8) | T-RU-CACHE-LRU, T-E2E-CLEAR-DATA |
+| FR-SETTINGS-009 | US-SETTINGS-004 | v0.1.0 (M8, M9) | T-W-ABOUT, T-CI-VERSION-MATCH |
+| FR-SETTINGS-010 | US-L10N-001 | v0.1.0 (M8) | T-W-LOCALE-SWITCH |
+| FR-SETTINGS-011 | US-DEVICE-001 | v0.1.0 (M5) | T-W-DEVICE-OVERRIDE |
+| FR-COLOR-001, -002, -004 | US-COLOR-001 | v0.1.0 (M5) | T-RU-COLOR-PARSE, T-W-COLOR-INPUT |
+| FR-COLOR-003 | US-COLOR-001 | v0.1.0 (M5) | T-W-PICKER |
+| FR-COLOR-007, -008 | US-COLOR-001 | v0.1.0 (M1, M5) | T-RU-NEAREST-29-TABLE, T-RI-COLOR-QUERY |
+| FR-COLOR-009 | US-COLOR-001 | v0.1.0 (M5) | T-RU-LOCAL-REFINE, T-E2E-COLOR |
+| FR-COLOR-006 | US-COLOR-002 | v0.2.0 | T-RU-DOMINANT-GOLDEN |
+| FR-COLOR-005, -010..-017 | US-COLOR-003 | v0.3.0 | T-RU-CLASSIFY-CALIBRATION, T-RU-PALETTE-STORE |
+| FR-DEVICE-001, -002 | US-DEVICE-001 | v0.1.0 (M5) | T-W-DEVICE-METRICS, T-MD-TWO-SCREENS |
+| FR-DEVICE-003, -004, -007, -008 | US-DEVICE-001 | v0.1.0 (M1, M5) | T-RU-FIT-TABLE (6 examples + 4x4 matrix + boundaries) |
+| FR-DEVICE-005 | US-DEVICE-001 | v0.1.0 (M6) | T-W-FIT-PREVIEW |
+| FR-DEVICE-006 | US-DEVICE-001 | v0.1.0 (M5) | T-RU-FIT-QUERY-MAPPING, T-W-LOCAL-LABEL |
+| FR-L10N-001..-005 | US-L10N-001 | v0.1.0 (M0, M8) | T-CI-ARB-PARITY, T-W-LOCALE, T-MD-SYSTEM-LANG |
+
+## Non-functional requirements
+
+| Requirement ids | Version | Verification group |
+|---|---|---|
+| NFR-PERFORMANCE-001..-006, -009 | v0.1.0 (M9) | T-MD-PERF-REFERENCE-DEVICE |
+| NFR-PERFORMANCE-007 | v0.1.0 (M2 onward) | T-CI-LINT-UI-ISOLATE, review |
+| NFR-PERFORMANCE-008 | v0.1.0 (M7) | T-RU-BENCH-10K |
+| NFR-ENERGY-001 | v0.1.0 (M0 onward) | T-CI-MANIFEST-NO-SERVICES |
+| NFR-ENERGY-002..-005 | v0.1.0 (M4, M9) | T-RU-CANCEL, T-MD-BATTERY-SAVER |
+| NFR-PRIVACY-001..-006 | v0.1.0 (M8, M9) | T-CI-DEPS-REVIEW, T-MD-NETWORK-CAPTURE, T-RU-REDACTION |
+| NFR-SECURITY-001, -002, -005 | v0.1.0 (M0 onward) | T-CI-SECRET-SCAN, T-CI-MANIFEST-PERMISSIONS |
+| NFR-SECURITY-003, -004, -006, -007 | v0.1.0 (M2, M6) | T-CI-NETWORK-SECURITY-CONFIG, T-RI-DOWNLOAD-FIXTURES, T-CI-LOCKFILES |
+| NFR-ACCESSIBILITY-001..-007 | v0.1.0 (M8, M9) | T-W-SEMANTICS, T-W-TEXT-SCALE, T-MD-TALKBACK |
+| NFR-RELIABILITY-001..-006 | v0.1.0 (M3 onward) | T-RI-MALFORMED-PAYLOAD, T-RU-MIGRATIONS, T-E2E-AIRPLANE |
+| NFR-RELIABILITY-007 | v0.1.0 (M9) | T-E2E-RELEASE-SMOKE |
+| NFR-MAINTAINABILITY-001 | v0.2.0 (validated) | review gate + second provider |
+| NFR-MAINTAINABILITY-002..-005 | v0.1.0 (M0 onward) | T-CI-FRB-DIFF, T-CI-LINT, docs checks |
+| NFR-COMPLIANCE-001..-006 | v0.1.0 (M3) and each provider | provider compliance checklist, T-RU-RATELIMIT |
+| NFR-COMPLIANCE-007 | v0.4.0 / v0.5.0 gates | [risks](../roadmap/risks.md) |
+
+## Coverage check (manual until automated)
+
+- Every FR area has at least one story (area index in [user-stories](user-stories.md)).
+- FR ids with only a later-version story: FR-COLOR-005/-006/-010..-017, FR-SEARCH-014, FR-LIBRARY-012, FR-DOWNLOAD-015, FR-PAGINATION-008, FR-PROVIDER-013.
+- A future `scripts/validation` check should verify that every id in [requirements](requirements.md) appears in this file.
+
+## Related
+
+[Requirements](requirements.md) - [NFRs](non-functional-requirements.md) - [User stories](user-stories.md) - [Testing strategy](../engineering/testing-strategy.md) - [Roadmap](../roadmap/overview.md)
