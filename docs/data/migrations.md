@@ -3,10 +3,16 @@
 How the SQLite schema evolves. Workflow for authors:
 [`.agents/workflows/database-migration.md`](../../.agents/workflows/database-migration.md). Rules:
 [`.agents/rules/rust.md`](../../.agents/rules/rust.md) §SQLite. Decision:
-[ADR-0004](../architecture/decisions/0004-sqlite-rusqlite.md). Planned for v0.1.0; no migration
-exists yet.
+[ADR-0004](../architecture/decisions/0004-sqlite-rusqlite.md). Migration 1 exists (see
+[schema](schema.md#migration-1-as-implemented)).
 
 ## Mechanism
+
+**As implemented:** `rusqlite_migration` is not a dependency. `storage/migrations.rs` holds a static
+ordered `MIGRATIONS` list (`include_str!` of `storage/migrations/NNNN_*.sql`); each pending entry runs
+in its own `BEGIN IMMEDIATE` transaction together with the `PRAGMA user_version` bump and a
+`foreign_key_check`. A database with a higher `user_version` is refused untouched
+(`DatabaseFailure`, "schema too new"). The paragraphs below describe the original design.
 
 - Library: `rusqlite_migration` 2.9.0 (Apache-2.0) with `rusqlite` 0.44. It stores the applied count in
   SQLite's `user_version` pragma, applies pending migrations in order and atomically (docs:
