@@ -45,6 +45,9 @@ case "$scope" in
     ;;
   android-lint)
     (cd app && flutter pub get --enforce-lockfile)
+    # pub get writes a plugin registrant that includes dev dependencies (integration_test), which the
+    # release variant does not compile; --config-only regenerates the release configuration first.
+    (cd app && flutter build apk --release --config-only)
     (cd app/android && ./gradlew --no-daemon --warning-mode=all :app:lintRelease)
     ;;
   *)
