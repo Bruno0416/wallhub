@@ -35,7 +35,7 @@ flowchart TD
 ## 2. Determinism
 
 - No live network in deterministic suites. Providers are tested against **recorded JSON fixtures**
-  (`rust/crates/wallhub_core/tests/fixtures/<provider>/`, trimmed real responses with date and
+  (`rust/crates/engine/tests/fixtures/<provider>/`, trimmed real responses with date and
   endpoint, no keys) and an **in-process mock HTTP server** (`axum`-based, dev-dependency).
 - The same server is exposed as `examples/fixture_server.rs` for the emulator: it serves
   provider-shaped routes plus image files, with scripted behaviour (delay, status, truncated body,
@@ -82,9 +82,9 @@ flowchart TD
 |---|---|
 | Rust format/lint | `cargo fmt --manifest-path rust/Cargo.toml --check` and `cargo clippy --manifest-path rust/Cargo.toml --workspace --all-targets --locked -- -D warnings` |
 | Rust tests | `cargo test --manifest-path rust/Cargo.toml --workspace --locked` |
-| Rust live contract (opt-in) | `WALLHUB_LIVE=1 cargo test --manifest-path rust/Cargo.toml -p wallhub_core -- --ignored` |
+| Rust live contract (opt-in) | `WALLHUB_LIVE=1 cargo test --manifest-path rust/Cargo.toml -p engine -- --ignored` |
 | Rust deny/audit | `cargo deny --manifest-path rust/Cargo.toml check` and `cargo audit` once adopted |
-| FRB verification | `flutter_rust_bridge_codegen generate` then `git diff --exit-code -- app/lib/src/rust rust/crates/wallhub_bridge/src` |
+| FRB verification | `flutter_rust_bridge_codegen generate` then `git diff --exit-code -- app/lib/core/bridge/generated rust/crates/engine_bridge/src` |
 | Dart analyse/test | `cd app && flutter analyze && flutter test` |
 | Flutter integration | `cd app && flutter test integration_test -d <emulator>` with the fixture server running |
 | Emulator smoke | `scripts/tests/` entry point (owned by DevOps/QA), documented there |
@@ -95,7 +95,7 @@ Exact CI wiring is in `docs/release/` and [`.agents/rules/ci-cd.md`](../../.agen
 ## 6. Pagination case test map
 
 The 15 cases map to test groups so the traceability matrix can reference them. The first column is
-the test function in `rust/crates/wallhub_core/tests/pagination_cases.rs`.
+the test function in `rust/crates/engine/tests/pagination_cases.rs`.
 
 | Test | Case | Handle |
 |---|---|---|

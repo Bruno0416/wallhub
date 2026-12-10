@@ -164,7 +164,7 @@ after `EXPLAIN QUERY PLAN` review.
 
 ## Migration 1 as implemented
 
-The executable schema is `rust/crates/wallhub_core/src/storage/migrations/0001_initial.sql`
+The executable schema is `rust/crates/engine/src/storage/migrations/0001_initial.sql`
 (`user_version` = 1). It implements a subset of this document; everything else below is
 **planned, not in migration 1** and will arrive as additive migrations.
 

@@ -8,7 +8,7 @@ detailed reference. Planned for v0.1.0.
 
 Four roles exist; they map onto folders, not onto four packages each.
 
-| Role | Rust (`wallhub_core`) | Dart (`app/lib`) |
+| Role | Rust (`engine`) | Dart (`app/lib`) |
 |---|---|---|
 | Presentation | - | `features/<f>/presentation/` widgets, screens |
 | Application | `service.rs` of a module: use-cases, orchestration | `features/<f>/application/` Riverpod notifiers: user intent to bridge call, DTO to view state |
@@ -19,7 +19,7 @@ Rules: domain code imports no infrastructure; infrastructure never calls up into
 module without real logic does not get all four files. A Dart feature without state of its own
 (for example a pure list screen) has no `application/` folder.
 
-## 2. Rust modules (`rust/crates/wallhub_core/src/`)
+## 2. Rust modules (`rust/crates/engine/src/`)
 
 | Module | Owns | Public surface (summary) |
 |---|---|---|
@@ -35,15 +35,15 @@ module without real logic does not get all four files. A Dart feature without st
 | `colors` | HEX parsing, sRGB→OKLab, OKLab distance, nearest palette colour (Wallhaven mapping), palette distance; written in WallHub ([ADR-0021](decisions/0021-independent-colour-engine.md)). `fit` holds the fit-my-screen maths | `ColorService` |
 | `diagnostics` | `tracing` setup, redaction layer, ring-buffer log export | `LogSink` |
 
-`wallhub_bridge/src/api/` mirrors the feature list: `core.rs` (init, credentials, preferences),
+`engine_bridge/src/api/` mirrors the feature list: `core.rs` (init, credentials, preferences),
 `providers.rs`, `feed.rs`, `images.rs`, `library.rs`, `downloads.rs`, `colors.rs`, `diagnostics.rs`.
 No file contains logic beyond argument checks, calls into core and DTO/error mapping
 ([bridge](flutter-rust-bridge.md)).
 
 ### Allowed Rust dependencies
 
-Rows may use columns marked `Y`. Anything not marked is forbidden; `wallhub_core` never depends on
-`wallhub_bridge`, Flutter or FRB types.
+Rows may use columns marked `Y`. Anything not marked is forbidden; `engine` never depends on
+`engine_bridge`, Flutter or FRB types.
 
 | from \ to | runtime | error | providers | pagination | net | cache | storage | library | downloads | colors |
 |---|---|---|---|---|---|---|---|---|---|---|

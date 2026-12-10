@@ -16,7 +16,7 @@ native libraries and build targets. Decisions: [ADR-0016](decisions/0016-android
 
 ## 2. Native libraries and 16 KB pages
 
-- The only own native library is `libwallhub_bridge.so` (Rust, includes `wallhub_core` and bundled
+- The only own native library is `libengine_bridge.so` (Rust, includes `engine` and bundled
   SQLite). No other `.so` is allowed without checking its alignment.
 - NDK r28+ links 16 KB-aligned by default; AGP at or above 8.5.1 aligns uncompressed `.so` in the
   APK on 16 KB boundaries (Android Developers, "Support 16 KB page sizes",

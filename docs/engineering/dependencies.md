@@ -22,7 +22,7 @@ was not fixed by the research and is resolved then (never invented here).
 | `cargo-deny` | 0.22.3 | MIT OR Apache-2.0 | licences/advisories/bans, CI |
 | `cargo-audit` | at adoption | MIT OR Apache-2.0 | advisories |
 
-## Rust crates (`wallhub_core`, `wallhub_bridge`)
+## Rust crates (`engine`, `engine_bridge`)
 
 | Crate | Version | Licence | Purpose | Notes / features |
 |---|---|---|---|---|

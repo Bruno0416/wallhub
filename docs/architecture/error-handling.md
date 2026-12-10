@@ -8,7 +8,7 @@ How failures are typed, converted, logged and shown. Rules:
 
 ```mermaid
 flowchart LR
-    Mod["Module errors (thiserror):<br/>ProviderError, StorageError, DownloadError, CacheError, NetworkError, ColorError"] --> Core["CoreError (wallhub_core)"]
+    Mod["Module errors (thiserror):<br/>ProviderError, StorageError, DownloadError, CacheError, NetworkError, ColorError"] --> Core["CoreError (engine)"]
     Core --> Bridge["BridgeError (stable codes)"]
     Bridge --> Dart["Dart: exception -> UiError -> localised message + action"]
 ```

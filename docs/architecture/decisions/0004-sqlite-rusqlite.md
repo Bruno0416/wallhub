@@ -20,7 +20,7 @@ not reachable from Rust.
   `spawn_blocking`; pragmas `WAL`, `synchronous=NORMAL`, `foreign_keys=ON`, `busy_timeout`.
 - Schema evolves through `rusqlite_migration` 2.x: forward-only SQL migrations, `user_version`,
   tested from every released version ([migrations](../../data/migrations.md)).
-- Only `wallhub_core::storage` executes SQL; static statements with bound parameters.
+- Only `engine::data::storage` executes SQL; static statements with bound parameters.
 - No image BLOBs and no secrets in the database.
 - Times are `INTEGER` epoch milliseconds; `STRICT` tables with `CHECK` constraints.
 

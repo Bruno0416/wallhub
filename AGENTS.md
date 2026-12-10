@@ -74,6 +74,20 @@ never restate or fork rules.
   credentials go to Android Keystore-backed secure storage only.
 - No expensive work (decoding, hashing, colour extraction, JSON parsing) on the UI isolate.
 
+- **Product-agnostic naming.** The product name is never a technical identifier: no file,
+  directory, class, function, provider, constant, crate, module, package or generated symbol is
+  prefixed or suffixed with it. The commercial identity lives only in `project.toml`
+  `[product] name` (mirrored by `Product.name`), brand assets, docs and distribution metadata.
+  Stable technical ids (applicationId, keystore, secure-storage keys) never follow the product name.
+  ([ADR-0023](docs/architecture/decisions/0023-product-agnostic-naming-and-clean-architecture.md))
+- **Clean Architecture, feature-first.** Every Flutter feature separates `domain` (contracts, pure
+  rules), `data` (bridge/platform adapters) and `presentation` (`screens/`, `widgets/`, `state/`).
+  Widgets never call the bridge, platform channels or business rules; no cycles between features.
+  The Rust engine is layered `domain` ← `application` ← `data`/`infrastructure`. Files stay cohesive:
+  a new capability is a new widget/notifier/module, not a longer screen or service.
+- **External project independence.** No dependency, submodule, copied code or local path to another
+  project of the owner (Huegen, Prism, Morph sources…) without an explicit ADR.
+
 ### Engineering invariants
 
 - Never disable, skip or weaken a test, lint or CI gate to get green. Fix the cause or report.

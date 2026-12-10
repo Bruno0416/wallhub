@@ -6,12 +6,20 @@ Applies to everything under `app/`. Architecture:
 
 ## Structure
 
-- Feature-first: `app/lib/features/<feature>/{presentation,application}/`, shared UI in
-  `app/lib/shared/`, app shell (theme, router, l10n setup) in `app/lib/app/`.
-- `presentation/` = widgets and screens; `application/` = Riverpod notifiers/state that call the
-  bridge. There is no Dart `domain/` or `data/` layer: domain and data live in Rust.
-- Generated bridge code lives in `app/lib/src/rust/` (FRB default) and is imported only by
-  `application/` code, never by widgets directly.
+- Feature-first Clean Architecture (ADR-0023): `app/lib/features/<feature>/{domain,data,presentation}/`;
+  `presentation/{screens,widgets,state}` (+ `sheets/`, `dialogs/` when real). App shell in
+  `app/lib/app/{bootstrap,config,navigation,theme}`; cross-cutting technical code in
+  `app/lib/core/`; components reused by several features in `app/lib/shared/`.
+- `domain/` holds repository contracts and pure rules; entities are the generated bridge data
+  types (never re-declared in Dart). `data/` implements contracts over the bridge or platform
+  channels. `presentation/state` declares each `xRepositoryProvider` (default
+  `UnimplementedError`); `app/bootstrap/dependencies.dart` binds implementations; tests override
+  them with fakes (`test/helpers/fake_rust.dart` `testDependencies()`).
+- Generated bridge code lives in `app/lib/core/bridge/generated/`. Only `data/` (and the
+  composition root) import its function modules; `presentation` may import the data types in
+  `api/mirror.dart` and `api/error.dart`.
+- Screens compose small widgets; no `build()` that mixes header, filters, grid, paging and error
+  handling. The product name in UI comes from `Product.name`; never as an identifier.
 
 ## State management
 

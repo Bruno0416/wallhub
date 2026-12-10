@@ -18,7 +18,7 @@ in its own `BEGIN IMMEDIATE` transaction together with the `PRAGMA user_version`
   SQLite's `user_version` pragma, applies pending migrations in order and atomically (docs:
   <https://docs.rs/rusqlite_migration/2.9.0/rusqlite_migration/>, accessed 2026-12-10). It requires that
   nothing else touches `user_version`; WallHub never does.
-- Definition: SQL files `rust/crates/wallhub_core/src/storage/migrations/NNNN_<name>.sql`
+- Definition: SQL files `rust/crates/engine/src/storage/migrations/NNNN_<name>.sql`
   (`0001_initial.sql`, ...) embedded with `include_str!` into a `const`
   `Migrations::from_slice(&[M::up(...), ...])`. Version = number of migrations; version 1 is the
   [schema](schema.md) in this folder.

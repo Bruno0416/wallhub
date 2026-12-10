@@ -18,7 +18,7 @@ exists on `origin/feature/huegen-v1-rust-engine` (release candidate, still movin
 
 ## Decision
 
-Copy a **minimal slice** into `wallhub_core/src/colors/vendored/` at the pinned commit
+Copy a **minimal slice** into `engine/src/colors/vendored/` at the pinned commit
 `6911b80` and adapt it: `color`, `quant`, `scoring` (subset), `theme_mode`, and the `RgbColor` /
 `ColorCluster` types. Adaptations: replace the `palette` crate by in-file OKLab conversions,
 remove `rayon`, quantise a 5-bit weighted histogram instead of every pixel, fix the WCAG sRGB

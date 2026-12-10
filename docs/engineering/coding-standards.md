@@ -20,6 +20,11 @@ wins and this file is fixed.
 
 ## Additions
 
+- Product-agnostic naming and feature-first Clean Architecture are mandatory
+  ([ADR-0023](../architecture/decisions/0023-product-agnostic-naming-and-clean-architecture.md),
+  [architecture rules](../../.agents/rules/architecture.md)); `scripts/validation/check_architecture.py`
+  enforces them.
+
 **Rust**
 - Formatting and lints are the gate: `cargo fmt --check`, `cargo clippy ... -D warnings` with
   `#![forbid(unsafe_code)]`. Workspace lints are declared once in `rust/Cargo.toml` (`[workspace.lints]`),

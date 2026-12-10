@@ -1,6 +1,6 @@
 # Rust core
 
-Internal design of `wallhub_core`: how it is initialised, structured and shut down. Rules are in
+Internal design of `engine`: how it is initialised, structured and shut down. Rules are in
 [`.agents/rules/rust.md`](../../.agents/rules/rust.md); module ownership in
 [module-boundaries](module-boundaries.md). Planned for v0.1.0.
 
@@ -12,7 +12,7 @@ service. There are no `static` singletons except the `tracing` subscriber and th
 ```rust
 // conceptual
 pub struct CoreConfig {
-    pub data_dir: PathBuf,      // from Dart path_provider (app support dir): wallhub.db
+    pub data_dir: PathBuf,      // from Dart path_provider (app support dir): library.db
     pub cache_dir: PathBuf,     // app cache dir: thumbs/, previews/, tmp/downloads/
     pub app_version: String,
     pub locale: String,         // BCP 47, for provider Accept-Language only if documented
@@ -53,7 +53,7 @@ the process without calling it; correctness never depends on it ([integrity](../
 ```mermaid
 sequenceDiagram
     participant D as Dart notifier
-    participant B as wallhub_bridge
+    participant B as engine_bridge
     participant F as FeedManager
     participant P as Provider (wallhaven)
     participant N as net (limiter + client)
@@ -75,7 +75,7 @@ sequenceDiagram
   receives commands over an `mpsc` channel. Each `FeedSession` is such a task, which serialises
   its own state transitions without locks ([concurrency](concurrency.md)).
 - **Errors**: `thiserror` enum per module; conversions in `error`; mapping to the bridge error in
-  `wallhub_bridge` ([error-handling](error-handling.md)).
+  `engine_bridge` ([error-handling](error-handling.md)).
 - **Time**: injected `Clock` trait (system clock in prod, manual in tests) for TTLs, backoff and
   rate limiter; `tokio::time::pause` for async tests. Persisted times are Unix epoch milliseconds
   (`INTEGER`), UTC.

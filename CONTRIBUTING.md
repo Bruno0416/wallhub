@@ -24,11 +24,12 @@ Details: [`docs/release/branching.md`](docs/release/branching.md),
 ## Local checks
 
 ```bash
-scripts/ci/run_infra_checks.sh        # docs, agents, workflows, scripts, secrets, tests
+scripts/ci/run_infra_checks.sh        # docs, agents, workflows, scripts, secrets, architecture, tests
+scripts/ci/run_checks.sh rust         # fmt, clippy, tests, FRB codegen drift
+scripts/ci/run_checks.sh flutter      # generators, format, l10n, analyze, tests
 ```
 
-Application checks (Flutter/Rust) are added with the application in `v0.1.0`; see
-[`docs/engineering/quality-gates.md`](docs/engineering/quality-gates.md).
+See [`docs/engineering/quality-gates.md`](docs/engineering/quality-gates.md).
 
 ## Rules that are easy to miss
 
@@ -36,6 +37,9 @@ Application checks (Flutter/Rust) are added with the application in `v0.1.0`; se
 - Business logic in Rust; Dart never talks to provider APIs or SQLite.
 - Never commit secrets; never weaken tests or gates to get green.
 - English in the repository; reports to the owner in Spanish.
+- The product name is never a code identifier ([ADR-0023](docs/architecture/decisions/0023-product-agnostic-naming-and-clean-architecture.md)).
+- Flutter features keep `domain` / `data` / `presentation` apart; widgets never call the bridge.
+- No dependency on other projects of the owner without an ADR.
 
 ## Reporting security issues
 

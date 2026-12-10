@@ -24,7 +24,7 @@ Design of colour discovery in Rust: the maths, the classifications
 > **Superseded by [ADR-0021](decisions/0021-independent-colour-engine.md).** WallHub and Huegen are
 > independent projects: nothing below is vendored or used. v0.1.0 implements only HEX parsing,
 > sRGB→OKLab, OKLab distance, nearest palette colour and palette distance in
-> `wallhub_core::colors`, written in WallHub. The table is kept only as a record of the earlier plan.
+> `engine::domain::colors`, written in WallHub. The table is kept only as a record of the earlier plan.
 
 Source: `Bruno0416/huegen` (private, MIT, copyright 2026 Bruno0416), `origin/main` at commit
 `6911b80ceaf7bbaf91ce5d3b1d605033ebad4560` (v0.6.0, 2026-11-15). Read-only audit on 2026-12-10;
@@ -43,7 +43,7 @@ line counts are from that commit.
 | `media/*` (ffmpeg subprocess, Wallpaper Engine packages) | - | **Never** | Unusable on Android and unwanted |
 | Crates `theme-export`, `huegen` CLI | - | **Not used** | Editor/terminal exporters |
 
-Total vendored: about 1,200-1,400 lines after trimming, into `wallhub_core/src/colors/vendored/`
+Total vendored: about 1,200-1,400 lines after trimming, into `engine/src/colors/vendored/`
 with a header per file (`Adapted from huegen@6911b80, MIT, (c) 2026 Bruno0416`) and the licence
 text in `THIRD_PARTY.md`. No git dependency (private repository, CI access, ffmpeg baggage). Newer
 design lives on `origin/feature/huegen-v1-rust-engine` (rc, in flux); it is not used. The only

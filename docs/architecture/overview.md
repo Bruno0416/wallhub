@@ -32,8 +32,8 @@ architecture, who owns what, and links to the detailed documents. Everything des
 ```mermaid
 flowchart TD
     UI["Flutter UI (Morph Expressive widgets)"] --> State["Presentation state (Riverpod, Dart)"]
-    State --> Bridge["FRB generated API + wallhub_bridge"]
-    Bridge --> Core["wallhub_core application services"]
+    State --> Bridge["FRB generated API + engine_bridge"]
+    Bridge --> Core["engine application services"]
     Core --> Providers["Providers (Wallhaven, ...)"]
     Core --> Library["Library (favorites, folders, history)"]
     Core --> Downloads["Downloads"]
@@ -55,7 +55,7 @@ storage adapter is the only Kotlin code besides the generated Flutter plugin glu
 
 ## 4. Responsibilities: Flutter vs Rust vs FRB
 
-| Concern | Flutter / Dart | Rust (`wallhub_core`) | FRB (`wallhub_bridge`) |
+| Concern | Flutter / Dart | Rust (`engine`) | FRB (`engine_bridge`) |
 |---|---|---|---|
 | Rendering, layout, animation, a11y, l10n | owns | - | - |
 | Navigation, screen state, scroll, selection | owns | - | - |

@@ -15,13 +15,13 @@ algorithms (Aurora, Umbra, colour-scheme generation) must not be incorporated.
 
 ## Decision
 
-1. `wallhub_core::colors` contains only the maths WallHub's colour search needs, written in this
+1. `engine::domain::colors` contains only the maths WallHub's colour search needs, written in this
    repository from public definitions: HEX parsing/formatting, sRGB → linear → OKLab (Björn
    Ottosson's published matrices), Euclidean OKLab distance, nearest provider-palette colour with a
    deterministic tie-break, palette distance for local ordering, and match-quality bands
    (`Exact`, `Close` ≤ 0.10, `Approximate` ≤ 0.20, `Distant`; OQ-012 working values).
 2. No code, files, headers or algorithms are copied from Huegen. No `THIRD_PARTY.md` entry for it.
-3. Fit-my-screen maths lives in its own module `wallhub_core::fit`.
+3. Fit-my-screen maths lives in its own module `engine::domain::fit`.
 4. Features that would need extraction from images (dominant colours, clustering, light/dark
    classification) are out of v0.1.0 scope; when planned, they are designed and written in WallHub
    under a new ADR.
