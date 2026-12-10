@@ -1,0 +1,42 @@
+# 0005. Manual Riverpod 3 for presentation state
+
+- **Status:** Accepted
+- **Date:** 2026-12-10
+- **Deciders:** owner / orchestrator
+- **Related:** [ADR-0002](0002-flutter-ui-rust-core.md), [ADR-0017](0017-pagination-model.md), [state-management.md](../state-management.md), [.agents/rules/flutter.md](../../../.agents/rules/flutter.md)
+
+## Context
+
+The Flutter app holds presentation state only; logic is in Rust. Requirements that shape the choice:
+
+- Independent exploration state per provider (query, filters, results, cursor, scroll), switched from a drawer without
+  resetting the others ([ADR-0003](0003-single-active-provider.md)).
+- FRB exposes async functions and streams (downloads, loading events); state must map to them without boilerplate.
+- Tests must replace the bridge with fakes.
+- Minimal tooling: no build_runner step in a repository whose CI already verifies FRB codegen.
+
+Facts (pub.dev, checked 2026-12-10): `flutter_riverpod` 3.5.0 (MIT, Dart ^3.12); `riverpod_generator` 4.0.10 exists but is optional.
+
+## Decision
+
+Use `flutter_riverpod` 3.x with **manually written** `Notifier`, `AsyncNotifier`, `StreamProvider` and `.family`
+providers. Do not use `riverpod_generator`, `riverpod_annotation`, `build_runner` or `freezed` for state. Conventions
+are in [state-management.md](../state-management.md): family keyed by provider id, immutable state, bridge reached
+only through an abstract facade overridden in tests, `select` for fine-grained rebuilds, scroll offsets stored in
+state but applied through widget `ScrollController`s.
+
+## Alternatives considered
+
+| Option | Why not chosen |
+|---|---|
+| Riverpod with codegen | Adds `build_runner` and generated files for little gain; a second generation pipeline beside FRB |
+| flutter_bloc 9 | Needs manual instance lifecycle per provider and more boilerplate for query/filter/cursor; no family equivalent |
+| signals / ChangeNotifier | No built-in family, disposal or async state; would reimplement Riverpod |
+| Provider + own notifiers | Superseded by Riverpod; weaker testing and async support |
+
+## Consequences
+
+- Positive: per-provider isolation by construction; direct mapping of FRB futures and streams; simple fakes; no codegen.
+- Negative / costs: slightly more boilerplate than codegen; `family` and `ref` usage conventions must be kept by review.
+- Follow-ups: if Riverpod mutations leave experimental status they may be adopted for favourite/download actions
+  (needs a note here, not a new ADR, if the decision is unchanged).
