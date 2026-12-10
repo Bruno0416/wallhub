@@ -1,0 +1,57 @@
+{
+  "navExplore": "Explore",
+  "navLibrary": "Library",
+  "navColors": "Colours",
+  "actionRetry": "Retry",
+  "actionCancel": "Cancel",
+  "actionSave": "Save",
+  "actionDelete": "Delete",
+  "actionClose": "Close",
+  "actionBack": "Back",
+  "actionDone": "Done",
+  "actionClear": "Clear",
+  "actionApply": "Apply",
+  "actionReset": "Reset",
+  "actionOpen": "Open",
+  "actionCopy": "Copy",
+  "actionRename": "Rename",
+  "actionCreate": "Create",
+  "actionMore": "More options",
+  "startupErrorTitle": "{product} could not start",
+  "@startupErrorTitle": {
+    "description": "Shown when the engine cannot start.",
+    "placeholders": {
+      "product": {
+        "type": "String"
+      }
+    }
+  },
+  "startupErrorBody": "Local storage could not be opened. Try again; if it keeps failing, clear the app data from Android settings.",
+  "errorOffline": "You're offline. Check your connection and try again.",
+  "errorTimeout": "The provider took too long to answer.",
+  "errorConnection": "Couldn't reach the provider.",
+  "errorRateLimited": "Too many requests. Wait a moment and try again.",
+  "errorRateLimitedSeconds": "Too many requests. Try again in {seconds} s.",
+  "@errorRateLimitedSeconds": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "errorInvalidApiKey": "The API key was rejected by the provider.",
+  "errorAuthenticationRequired": "This content needs an API key.",
+  "errorContentRestricted": "This content is restricted.",
+  "errorNotFound": "Not found. It may have been removed.",
+  "errorUnsupported": "This provider doesn't support that option.",
+  "errorInvalidResponse": "The provider sent an unexpected answer.",
+  "errorInvalidQuery": "This combination of filters isn't valid.",
+  "errorInvalidInput": "Check the value and try again.",
+  "errorAlreadyExists": "That name is already in use.",
+  "errorDatabase": "Local data couldn't be read or saved.",
+  "errorStorage": "The file couldn't be saved.",
+  "errorInsufficientSpace": "Not enough free space on the device.",
+  "errorDownloadInterrupted": "The download was interrupted.",
+  "errorIntegrity": "The file failed verification and was discarded.",
+  "errorUnexpected": "Something went wrong."
+}
