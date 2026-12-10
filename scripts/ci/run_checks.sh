@@ -1,0 +1,43 @@
+#!/usr/bin/env bash
+# App-mode quality checks, one scope per CI job. Never called in bootstrap mode.
+# Usage: scripts/ci/run_checks.sh flutter|rust|android-lint
+set -euo pipefail
+
+root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+cd "$root"
+scope="${1:?usage: run_checks.sh flutter|rust|android-lint}"
+
+case "$scope" in
+  flutter)
+    cd app
+    flutter --version
+    flutter pub get --enforce-lockfile
+    dart format --output=none --set-exit-if-changed lib test
+    flutter gen-l10n
+    git diff --exit-code -- . ':(exclude)pubspec.lock' || { echo "::error::flutter gen-l10n changed tracked files; commit the result"; exit 1; }
+    flutter analyze --fatal-infos
+    flutter test --reporter expanded
+    ;;
+  rust)
+    # Rust unit tests + lints, then verify committed FRB output equals a fresh codegen run.
+    (
+      cd rust
+      cargo fmt --all -- --check
+      cargo clippy --locked --workspace --all-targets -- -D warnings
+      cargo test --locked --workspace
+    )
+    frb="$(python3 scripts/ci/frb_version.py rust/Cargo.lock)"
+    cargo install flutter_rust_bridge_codegen --locked --version "$frb"
+    (cd app && flutter pub get --enforce-lockfile && flutter_rust_bridge_codegen generate)
+    git diff --exit-code -- app/lib/src/rust rust/crates/wallhub_bridge || {
+      echo "::error::FRB generated code is out of date; run flutter_rust_bridge_codegen generate and commit"; exit 1; }
+    ;;
+  android-lint)
+    (cd app && flutter pub get --enforce-lockfile)
+    (cd app/android && ./gradlew --no-daemon --warning-mode=all :app:lintRelease)
+    ;;
+  *)
+    echo "unknown scope: $scope" >&2
+    exit 2
+    ;;
+esac

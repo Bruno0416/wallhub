@@ -1,0 +1,26 @@
+# WallHub project stage. The ONLY source of truth for the CI "project mode".
+# Mode is never inferred from missing files. See docs/architecture/decisions/0013-project-mode-bootstrap.md
+#
+#   bootstrap : documentation/governance/CI foundation only. No app/ or rust/ directories.
+#   app       : application exists. app/ and rust/ are mandatory and fully checked.
+#
+# Switching mode is an explicit, reviewed change of this file (bootstrap -> app only).
+
+[project]
+name = "wallhub"
+mode = "bootstrap"
+
+[android]
+# PLACEHOLDER pending owner confirmation (docs/project/open-questions.md).
+# Irreversible after the first published release.
+application_id = "io.github.bruno0416.wallhub"
+
+[paths]
+app = "app"
+rust = "rust"
+pubspec = "app/pubspec.yaml"
+changelog = "CHANGELOG.md"
+
+[branches]
+main = "main"
+candidate = "candidate"
