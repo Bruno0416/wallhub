@@ -1,0 +1,51 @@
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+*.iml
+.vscode/*
+!.vscode/extensions.json
+
+# Secrets and local config — never commit
+.env
+.env.*
+*.jks
+*.keystore
+*.p12
+*.pem
+key.properties
+local.properties
+google-services.json
+
+# Flutter / Dart
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+build/
+coverage/
+app/android/.gradle/
+app/android/app/.cxx/
+app/android/captures/
+app/android/app/debug/
+app/android/app/profile/
+app/android/app/release/
+
+# Rust
+target/
+rust/target/
+
+# Python tooling
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+
+# CI / local outputs
+dist/
+out/
+.tools/
+*.log
+
+# Claude Code local settings
+.claude/settings.local.json

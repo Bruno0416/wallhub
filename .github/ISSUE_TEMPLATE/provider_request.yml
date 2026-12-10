@@ -1,0 +1,40 @@
+name: Provider request
+description: Propose a new wallpaper provider.
+labels: ["type: provider", "status: triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Providers are integrated only through official, documented APIs whose terms allow a
+        third-party mobile client to display and download images. See
+        `.agents/checklists/provider-compliance.md` and `docs/providers/excluded-providers.md`.
+  - type: input
+    id: name
+    attributes:
+      label: Provider name
+    validations:
+      required: true
+  - type: input
+    id: api_docs
+    attributes:
+      label: Official API documentation URL
+    validations:
+      required: true
+  - type: input
+    id: terms
+    attributes:
+      label: API terms / policy URL
+    validations:
+      required: true
+  - type: textarea
+    id: capabilities
+    attributes:
+      label: Capabilities offered (search, tags, colours, resolution, random, pagination model…)
+  - type: textarea
+    id: auth
+    attributes:
+      label: Authentication and rate limits
+  - type: textarea
+    id: licensing
+    attributes:
+      label: Licensing and attribution requirements
