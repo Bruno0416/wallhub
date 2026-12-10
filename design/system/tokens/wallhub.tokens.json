@@ -1760,7 +1760,7 @@
         "$value": "Plus Jakarta Sans",
         "$extensions": {
           "wallhub": {
-            "flutterFamily": "PlusJakartaSans",
+            "flutterFamily": "Plus Jakarta Sans",
             "asset": "design/system/typography/fonts/PlusJakartaSans[wght].ttf",
             "italicAsset": "design/system/typography/fonts/PlusJakartaSans-Italic[wght].ttf",
             "licence": "OFL-1.1",

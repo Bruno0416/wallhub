@@ -1256,8 +1256,8 @@
       "path": "design/system/tokens/wallhub.tokens.json",
       "group": "tokens",
       "kind": "json",
-      "bytes": 67908,
-      "sha256": "fda3a4a16655f828579aeb1682091c0a8c0e097b10ceda46f7b1d2646145236b",
+      "bytes": 67910,
+      "sha256": "f4cdff6173ba640a21d706e3f6ff8e7674aa267ea008ddc7bea71cf1ead97faf",
       "generator": "design/tools/tokens_build.py"
     },
     {
