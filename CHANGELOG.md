@@ -8,5 +8,5 @@ Conventional Commits at release preparation (`scripts/release/changelog.py`); se
 
 ## [Unreleased]
 
-No application release yet. Foundation work (governance, documentation, CI/CD, brand
-exploration) is internal and not listed in release notes.
+No application release yet. Foundation work (governance, documentation, CI/CD) is internal and
+not listed in release notes.

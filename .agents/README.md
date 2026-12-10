@@ -16,10 +16,13 @@ Loading model:
 | You are about to… | Read |
 |---|---|
 | Do anything | [rules/general.md](rules/general.md), [rules/git.md](rules/git.md) |
+| Start or finish a task (feature or bug fix) | [workflows/feature-development.md](workflows/feature-development.md), [checklists/definition-of-ready.md](checklists/definition-of-ready.md), [checklists/definition-of-done.md](checklists/definition-of-done.md) |
+| Open or review a pull request | [workflows/code-review.md](workflows/code-review.md), [checklists/pull-request.md](checklists/pull-request.md) |
+| Change architecture or a structural decision | [workflows/architecture-change.md](workflows/architecture-change.md) |
 | Touch module boundaries, add a module/crate/feature folder | [rules/architecture.md](rules/architecture.md) |
 | Write Rust | [rules/rust.md](rules/rust.md), [rules/testing.md](rules/testing.md) |
-| Change the Dart↔Rust API | [rules/flutter-rust-bridge.md](rules/flutter-rust-bridge.md) |
-| Write Flutter/Dart UI | [rules/flutter.md](rules/flutter.md), [rules/design-system.md](rules/design-system.md) |
+| Change the Dart↔Rust API | [rules/flutter-rust-bridge.md](rules/flutter-rust-bridge.md), [rules/testing.md](rules/testing.md) |
+| Write Flutter/Dart UI | [rules/flutter.md](rules/flutter.md), [rules/design-system.md](rules/design-system.md), [rules/testing.md](rules/testing.md) |
 | Touch SQLite schema or queries | [rules/rust.md](rules/rust.md) §SQLite, [workflows/database-migration.md](workflows/database-migration.md) |
 | Add or change a provider, pagination, filters | [rules/providers.md](rules/providers.md), [workflows/provider-integration.md](workflows/provider-integration.md), [checklists/provider-compliance.md](checklists/provider-compliance.md) |
 | Networking, cache, downloads, colour engine | [rules/rust.md](rules/rust.md) §Networking/§Downloads/§Colour |
