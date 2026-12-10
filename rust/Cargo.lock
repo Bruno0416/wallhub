@@ -429,6 +429,37 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "92773504d58c093f6de2459af4af33faa518c13451eb8f2b5698ed3d36e7c813"
 
 [[package]]
+name = "engine"
+version = "0.0.0"
+dependencies = [
+ "axum",
+ "futures-util",
+ "reqwest",
+ "rusqlite",
+ "rustls",
+ "serde",
+ "serde_json",
+ "sha2",
+ "tempfile",
+ "thiserror",
+ "tokio",
+ "tokio-util",
+ "tracing",
+ "tracing-subscriber",
+ "url",
+ "webpki-roots",
+]
+
+[[package]]
+name = "engine_bridge"
+version = "0.0.0"
+dependencies = [
+ "engine",
+ "flutter_rust_bridge",
+ "tracing",
+]
+
+[[package]]
 name = "env_filter"
 version = "0.1.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2018,37 +2049,6 @@ checksum = "b42e295b7452c4604982280d8586001fcad9b8b201cac67bca9771e7a7475403"
 dependencies = [
  "same-file",
  "winapi-util",
-]
-
-[[package]]
-name = "wallhub_bridge"
-version = "0.0.0"
-dependencies = [
- "flutter_rust_bridge",
- "tracing",
- "wallhub_core",
-]
-
-[[package]]
-name = "wallhub_core"
-version = "0.0.0"
-dependencies = [
- "axum",
- "futures-util",
- "reqwest",
- "rusqlite",
- "rustls",
- "serde",
- "serde_json",
- "sha2",
- "tempfile",
- "thiserror",
- "tokio",
- "tokio-util",
- "tracing",
- "tracing-subscriber",
- "url",
- "webpki-roots",
 ]
 
 [[package]]

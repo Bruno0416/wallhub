@@ -1,6 +1,6 @@
 [workspace]
 resolver = "3"
-members = ["crates/wallhub_core", "crates/wallhub_bridge"]
+members = ["crates/engine", "crates/engine_bridge"]
 
 [workspace.package]
 version = "0.0.0"
@@ -10,7 +10,7 @@ license = "LicenseRef-Proprietary"
 publish = false
 
 [workspace.dependencies]
-wallhub_core = { path = "crates/wallhub_core" }
+engine = { path = "crates/engine" }
 flutter_rust_bridge = "=2.13.0"
 tokio = { version = "1.54.1", default-features = false, features = ["rt-multi-thread", "time", "sync", "fs", "macros", "io-util"] }
 tokio-util = "0.7.20"
