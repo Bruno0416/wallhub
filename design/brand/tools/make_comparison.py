@@ -92,7 +92,7 @@ class Sheet:
         )
 
 
-def build(round_dir: Path, names: list[str]) -> str:
+def build(round_dir: Path, names: list[str], title: str = "logo comparison") -> str:
     full, fg, mono = {}, {}, {}
     for n in names:
         sym = inner((round_dir / n / "symbol.svg").read_text())
@@ -121,7 +121,7 @@ def build(round_dir: Path, names: list[str]) -> str:
     p.append(f'<rect width="{width}" height="{height}" fill="#FFFFFF"/>')
     p.append(
         f'<text x="24" y="40" {FONT} font-size="26" font-weight="bold" fill="{TEXT}">'
-        f"WallHub · logo round 01</text>"
+        f"WallHub · {title}</text>"
     )
     for i, n in enumerate(names):
         cx = LABEL_W + CELL * i + CELL / 2
@@ -142,7 +142,7 @@ def build(round_dir: Path, names: list[str]) -> str:
             f'<text x="24" y="{y + h / 2 + 6}" {FONT} font-size="18" fill="{TEXT}">{label}</text>'
         )
         for i, n in enumerate(names):
-            pre = f"{n}{kind}{arg}".replace("#", "")
+            pre = re.sub(r"[^A-Za-z0-9]", "", f"{n}{kind}{arg}")
             cx = LABEL_W + CELL * i + CELL / 2
             if kind == "small":
                 xs = cx - 70
@@ -199,7 +199,8 @@ def main() -> int:
     names = sys.argv[2:] or sorted(
         d.name for d in round_dir.iterdir() if (d / "symbol.svg").is_file()
     )
-    svg = build(round_dir, names)
+    svg = build(round_dir, names, f"{round_dir.parent.name}/{round_dir.name}"
+                if round_dir.parent.name.startswith("round-") else f"logo {round_dir.name}")
     out_svg = round_dir / "comparison.svg"
     out_svg.write_text(svg)
     out_png = round_dir / "comparison.png"
