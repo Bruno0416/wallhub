@@ -1,0 +1,2 @@
+final frame (t = 710 ms) vs master composite at 1080 px: differing pixels (AE) = 0
+loop-end fade only exists in the SMIL preview; the shipped sequence ends at the master pose.
