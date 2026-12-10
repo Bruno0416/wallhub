@@ -253,6 +253,44 @@ async fn cross_host_redirect_is_refused_and_key_not_forwarded() {
 }
 
 #[tokio::test]
+async fn scheme_change_redirect_is_refused() {
+    // Same host and port, different scheme: following it could move the key to cleartext.
+    let location = std::sync::Arc::new(std::sync::Mutex::new(String::new()));
+    let shared = location.clone();
+    let server = TestServer::start(move |_, _| {
+        Resp::json(302, "").with_header("Location", &shared.lock().unwrap())
+    })
+    .await;
+    *location.lock().unwrap() = server.origin().replacen("http://", "https://", 1) + "/moved";
+    let creds = CredentialStore::default();
+    creds.set("wallhaven", Some(KEY.into()));
+    let p = provider_for(&server, &creds, fast_http());
+    assert_eq!(
+        search(&p, &SearchQuery::default()).await.unwrap_err().kind,
+        ErrorKind::InvalidResponse
+    );
+    assert_eq!(server.requests().len(), 1);
+}
+
+#[tokio::test]
+async fn long_retry_after_blocks_later_requests_to_the_host() {
+    let server =
+        TestServer::start(|_, _| Resp::json(429, "{}").with_header("Retry-After", "120")).await;
+    let p = provider_for(&server, &CredentialStore::default(), fast_http());
+    search(&p, &SearchQuery::default()).await.unwrap_err();
+    let second = tokio::time::timeout(
+        std::time::Duration::from_millis(300),
+        search(&p, &SearchQuery::default()),
+    )
+    .await;
+    assert!(
+        second.is_err(),
+        "the next request waits for the penalty window"
+    );
+    assert_eq!(server.requests().len(), 1);
+}
+
+#[tokio::test]
 async fn same_host_redirect_is_followed_with_key() {
     let server = TestServer::start(|r, _| {
         if r.path_and_query.starts_with("/moved") {

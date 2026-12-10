@@ -238,7 +238,10 @@ impl HttpClient {
             let (err, wait) = match outcome {
                 Ok(r) if r.status == 429 => {
                     let ra = r.retry_after_ms.map(Duration::from_millis);
-                    if ra.is_some_and(|d| d > self.retry.max_retry_after) {
+                    if let Some(d) = ra.filter(|d| *d > self.retry.max_retry_after) {
+                        // Too long to retry here, but the server's penalty window still applies to
+                        // every later request on this host.
+                        limiter.block_for(d);
                         return Err(status_error(
                             StatusCode::TOO_MANY_REQUESTS,
                             r.retry_after_ms,
@@ -320,7 +323,11 @@ impl HttpClient {
                     let Some(next) = next else {
                         return Err(CoreError::new(ErrorKind::InvalidResponse, "bad redirect"));
                     };
-                    if host_key(&next) != host_key(url) || hops >= self.retry.max_redirects {
+                    // Same scheme and host only: a downgrade to http would expose the API key.
+                    if next.scheme() != url.scheme()
+                        || host_key(&next) != host_key(url)
+                        || hops >= self.retry.max_redirects
+                    {
                         return Err(CoreError::new(
                             ErrorKind::InvalidResponse,
                             "cross-host or excessive redirect refused",
