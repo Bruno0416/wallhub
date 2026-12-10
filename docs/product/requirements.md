@@ -236,6 +236,7 @@ The wallpaper is assumed shown as a static, centre-cropped "cover" fit (the usua
 4. Upscale need: `s > 1` means the image must be enlarged by `s`; `s <= 1` means it is downscaled (sharp).
 5. Effective pixels shown: `Wd*Hd / s^2` of the source pixels (the source resolution actually used).
 6. Quality note from `s` (hypothesis): `s <= 1.00` sharp; `1.00 < s <= 1.25` very slight softening; `1.25 < s <= 2.00` visibly soft; `s > 2.00` poor.
+7a. Exact arithmetic: compute `c` with exact integer/rational arithmetic (cross-multiplication of `Wi*Hd` against `Hi*Wd`), never with floating-point equality. Class boundaries are inclusive at exactly 3%, 10%, 25% and 40% (the lower class wins).
 7. Class from `c` (hypothesis): Perfect `c <= 3%`; Excellent `3% < c <= 10%`; Compatible `10% < c <= 25%`; Flexible `25% < c <= 40%`; Any `c > 40%`.
 8. Ranking inside "Fits my screen": by class, then by quality note, then by provider order. Upscale never changes the class, only the quality note (an `s > 2` item in class Perfect is shown as Perfect with a "low resolution" warning).
 
@@ -262,6 +263,17 @@ Derivation for 1440x2560: `s = max(1080/1440, 2400/2560) = max(0.75, 0.9375) = 0
 | 9:20 (0.4500) | 20.0% Compatible | 10.0% Excellent | 2.5% Perfect | 0% Perfect |
 
 (Boundary: exactly 10.0% is Excellent because the upper bound is inclusive.)
+
+Planned boundary tests (group `T-RU-FIT-TABLE`, [traceability](traceability.md)); each uses exact rational arithmetic:
+
+| Image | Device | Exact c | Expected class |
+|---|---|---|---|
+| 9:18 | 9:20 | 1/10 | Excellent |
+| 970x1000 | 1000x1000 | 3/100 | Perfect |
+| 3:4 | 9:16 | 1/4 | Compatible |
+| 1:1 | 3:5 | 2/5 | Flexible |
+| 1080x2160 | 1080x2400 | 1/10 | Excellent (same class at any scale) |
+| 901x1800 | 900x2000 | 1 - 810/901 = 91/901 (just above 1/10) | Compatible |
 
 Open points: whether to expose thresholds as user setting (default no); whether to consider the Android launcher's parallax/scrolling mode; how foldables report display metrics. Tracked in [open questions](../project/open-questions.md).
 

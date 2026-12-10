@@ -4,19 +4,24 @@ This document describes the main user journeys and the navigation model of WallH
 
 ## Navigation model
 
-- One navigation drawer (Morph navigation drawer) is the global switch. Sections: **Providers** (one entry per released provider; exactly one selected), then **Library** and **Settings**. There is no "All providers" entry ([ADR-0003](../architecture/decisions/0003-single-active-provider.md)).
-- Selecting a provider shows its **Explore** screen (feed + search + filters). Selecting Library or Settings leaves the exploration context but does not clear any provider's preserved state.
+- Top-level navigation is a bottom `MorphNavigationBar` on compact widths and a `MorphNavigationRail` on medium and wider, with three destinations: **Explore**, **Library**, **Colours** ([information architecture](../design/information-architecture.md), [ADR-0006](../architecture/decisions/0006-navigation-go-router.md)).
+- The **provider drawer** (Morph navigation drawer) is opened only from Explore (menu button or edge swipe) and switches the one active provider; there is no "All providers" entry ([ADR-0003](../architecture/decisions/0003-single-active-provider.md)). **Settings** (and About / licences) is reached from the drawer footer as a pushed route.
+- Switching between Explore, Library and Colours does not clear any provider's preserved state.
 - Detail, fullscreen, filter sheet, folder sheet and colour picker are pushed routes or sheets above the current destination; back returns to the exact scroll position.
-- Routes (go_router, [ADR-0006](../architecture/decisions/0006-navigation-go-router.md)): `/explore/:providerId`, `/explore/:providerId/wallpaper/:externalId`, `/library` (+ `/library/folder/:id`, `/library/downloads`), `/settings` (+ `/settings/provider/:providerId`). Final route table lives in the design docs.
+- Routes (go_router, ADR-0006): `/explore`, `/library` (+ `/library/collections/:folderId`), `/colors`, `/settings`, `/w/:providerId/:externalId` (+ `/view`). The active provider is state, not a route. Final route table: ADR-0006 and the design docs.
 
 ```mermaid
 flowchart LR
-  Drawer[Navigation drawer] --> P1[Provider: Wallhaven Explore]
-  Drawer --> P2[Provider: other released]
-  Drawer --> Lib[Library]
-  Drawer --> Set[Settings]
-  P1 --> Search[Search and filters]
-  P1 --> Detail[Detail]
+  Nav[Bottom bar or rail] --> Exp[Explore]
+  Nav --> Lib[Library]
+  Nav --> Col[Colours]
+  Exp -->|menu button| Drawer[Provider drawer]
+  Drawer -->|select provider| Exp
+  Drawer -->|footer| Set[Settings]
+  Drawer -->|row settings action| Prov
+  Exp --> Search[Search and filters]
+  Exp --> Detail[Detail]
+  Col --> Exp
   Detail --> Full[Fullscreen and zoom]
   Detail --> Folder[Folder sheet]
   Detail --> Rel[Related results]
@@ -54,10 +59,10 @@ Notes: no permission dialogs and no key prompts on this path. Language and theme
 ```mermaid
 sequenceDiagram
   actor U as User
-  participant D as Drawer
+  participant D as Provider drawer (from Explore)
   participant S as State store (per provider)
   participant R as Rust core
-  U->>D: open drawer
+  U->>D: open drawer from Explore
   D-->>U: providers with selected, configured, auth-needed marks
   U->>D: select provider B
   D->>S: save snapshot of A (query, filters, sort, seed, cursor, scroll, results, load state)
@@ -138,7 +143,7 @@ flowchart TD
 
 ```mermaid
 flowchart TD
-  A[Drawer entry settings or Settings > Providers] --> B[Provider settings]
+  A[Drawer row settings action or Settings > Providers] --> B[Provider settings]
   B --> C{Credential state}
   C -- none --> D[Enter key]
   C -- present --> E[Masked, replace or remove]

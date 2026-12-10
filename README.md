@@ -28,7 +28,7 @@ stay on the device.
 |---|---|
 | [`AGENTS.md`](AGENTS.md), [`.agents/`](.agents/) | Rules and procedures for coding agents and contributors |
 | [`docs/`](docs/README.md) | Product, architecture, data, providers, design, engineering, release, project status |
-| [`design/`](design/) | Brand brief and logo exploration rounds |
+| [`design/`](design/) | Brand brief and design tooling (logo rounds in progress) |
 | [`.github/`](.github/), [`scripts/`](scripts/) | CI/CD workflows, release automation and their tests |
 | [`project.toml`](project.toml) | Project stage (`bootstrap` / `app`) read by CI |
 

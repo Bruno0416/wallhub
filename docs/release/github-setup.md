@@ -6,7 +6,7 @@ secret material. Never paste secrets into a chat; use the `gh secret set --env` 
 Repository: `Bruno0416/wallhub` (private, personal account). Verified against docs.github.com on
 2026-12-10; plan-dependent items are marked.
 
-Order matters: 1 -> 7. Steps 1-3 and 6 are safe to do before any workflow runs.
+Order matters: 1 -> 8. Steps 1-3 and 6 are safe to do before any workflow runs.
 
 ## 1. Repository settings (API)
 
@@ -132,7 +132,30 @@ job that references them.
 `release-prepare.yml` must exist on it). Create `candidate` from `main` once:
 `gh api --method POST repos/$REPO/git/refs -f ref=refs/heads/candidate -f sha=$(gh api repos/$REPO/git/ref/heads/main -q .object.sha)`.
 
-## 7. First-run verification checklist
+## 7. Audit the settings (read-only, manual)
+
+```bash
+.tools/venv/bin/python scripts/ci/check_github_settings.py [--repo Bruno0416/wallhub]
+```
+
+Uses the authenticated `gh` with GET requests only (any other method is refused in code) and prints one
+PASS/FAIL line per fact; exit 0 = all PASS, 1 = a FAIL, 2 = could not query. It is **not** run in PR CI
+(it needs a token with repository administration read access, which PR workflows must never have). Run it
+after any settings change and before the first release. It asserts:
+
+- repository: `allow_auto_merge`, merge commits and squash merges allowed, rebase merges off;
+- Actions: default `GITHUB_TOKEN` permissions `read`, Actions cannot approve PRs;
+- environments `automation` and `release-signing` exist, use custom branch policies and are restricted to
+  **exactly** `candidate` and `main` (no extra branch, no wildcard, no protected-branches shortcut);
+- rulesets `protect-main`, `protect-candidate`, `protect-release-tags` exist, are `active`, have no bypass
+  actors and carry the same rule types, merge methods and required checks (with source app) as
+  `scripts/ci/rulesets/*.json`.
+
+CODEOWNERS-required review is deliberately **not** enabled (single developer; it would block unattended
+promotion). The resulting "a PR can edit its own gate workflow" risk and its compensating controls are
+recorded in [ci-cd.md](ci-cd.md#accepted-risk-a-pr-can-edit-its-own-gate-workflow).
+
+## 8. First-run verification checklist
 
 - [ ] A PR into `candidate` shows a check named exactly `Candidate gate` (green in bootstrap mode, with
       NOT APPLICABLE rows for Flutter/Rust/Android in the job summary).

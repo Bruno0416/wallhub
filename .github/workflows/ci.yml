@@ -40,12 +40,20 @@ jobs:
       - name: Resolve project mode
         id: resolve
         env:
-          BASE_REF: ${{ github.base_ref || 'main' }}
+          BASE_REF: ${{ github.base_ref }}
+          EVENT_NAME: ${{ github.event_name }}
+          BEFORE_SHA: ${{ github.event.before }}
         run: |
           set -euo pipefail
-          # Mode comes only from project.toml. Regression (app -> bootstrap) is compared to main and to the PR base.
-          python3 scripts/ci/resolve_mode.py --base-ref "origin/main"
-          if [ "$BASE_REF" != "main" ]; then python3 scripts/ci/resolve_mode.py --base-ref "origin/${BASE_REF}" > /dev/null; fi
+          # Mode comes only from project.toml. Mode regression (app -> bootstrap) and [paths] changes in app
+          # mode are compared against main, the PR base and, on push, the previous tip of the branch.
+          # An unreadable base fails closed (no --allow-missing-base in CI).
+          args=(--base-ref origin/main)
+          if [ -n "$BASE_REF" ] && [ "$BASE_REF" != "main" ]; then args+=(--base-ref "origin/${BASE_REF}"); fi
+          if [ "$EVENT_NAME" = "push" ] && [[ "$BEFORE_SHA" =~ ^[0-9a-f]{40}$ ]] && [[ ! "$BEFORE_SHA" =~ ^0{40}$ ]]; then
+            args+=(--base-ref "$BEFORE_SHA")
+          fi
+          python3 scripts/ci/resolve_mode.py "${args[@]}"
 
   infra-checks:
     name: Infrastructure checks
@@ -105,7 +113,7 @@ jobs:
     uses: ./.github/workflows/android-package.yml
     permissions:
       contents: read
-    secrets: inherit
+    # no `secrets: inherit`: the signed job declares environment `release-signing` itself and reads its own secrets
     with:
       ref: ${{ github.sha }}
       signing: ${{ github.event_name == 'push' }}
@@ -156,16 +164,17 @@ jobs:
       cancel-in-progress: false
     env:
       APP_CLIENT_ID: ${{ vars.WALLHUB_APP_CLIENT_ID || secrets.WALLHUB_APP_CLIENT_ID }}
-      APP_PRIVATE_KEY: ${{ secrets.WALLHUB_APP_PRIVATE_KEY }}
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - name: Preflight (automation GitHub App configured?)
+        env:
+          HAS_APP_KEY: ${{ secrets.WALLHUB_APP_PRIVATE_KEY != '' }}   # boolean only; the key itself is never in this env
         run: |
           set -euo pipefail
-          if [ -z "$APP_CLIENT_ID" ] || [ -z "$APP_PRIVATE_KEY" ]; then
+          if [ -z "$APP_CLIENT_ID" ] || [ "$HAS_APP_KEY" != "true" ]; then
             msg="BLOCKED: automation app not configured (WALLHUB_APP_CLIENT_ID / WALLHUB_APP_PRIVATE_KEY missing in environment 'automation'). Candidate gate is green; promotion did not run. See docs/release/github-setup.md."
             echo "::error title=Promotion BLOCKED::${msg}"
             echo "### Promotion BLOCKED" >> "$GITHUB_STEP_SUMMARY"
@@ -177,7 +186,7 @@ jobs:
         uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         with:
           client-id: ${{ env.APP_CLIENT_ID }}
-          private-key: ${{ env.APP_PRIVATE_KEY }}
+          private-key: ${{ secrets.WALLHUB_APP_PRIVATE_KEY }}
           permission-contents: write
           permission-pull-requests: write
           permission-checks: read

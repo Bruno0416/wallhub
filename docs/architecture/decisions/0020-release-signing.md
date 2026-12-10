@@ -25,8 +25,8 @@ sign unattended, yet pull requests and forks must never reach the key.
 - Repository variable `ANDROID_SIGNING_CERT_SHA256` pins the expected signer certificate. Release
   builds fail when it is unset or differs; the Android debug certificate is always rejected.
 - Verification (`verify_apk.py`): `apksigner verify --print-certs` (v2/v3, single signer), pin,
-  package/version/versionCode via `aapt2`, exact ABI set, native libraries present,
-  `zipalign -c -P 16 4` (16 KB page alignment), APK listed in `release-manifest.json` with SHA-256.
+  package/version/versionCode via `aapt2`, exact ABI set (`arm64-v8a`, `x86_64`), native libraries present,
+  `zipalign -c -P 16 4` plus ELF `PT_LOAD` alignment >= `0x4000` of every `.so` (16 KB pages, static), APK listed in `release-manifest.json` with SHA-256.
 - Tests generate disposable keystores with `keytool` at test time; no key material is committed
   (`check_secrets.py` enforces).
 

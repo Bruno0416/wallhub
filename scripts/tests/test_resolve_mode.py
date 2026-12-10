@@ -111,5 +111,89 @@ class TestResolveMode(unittest.TestCase):
         self.assertTrue(r.valid, r.problems)
 
 
+class TestBaseComparison(unittest.TestCase):
+    """Fail-closed base comparison and [paths] protection (real git repositories)."""
+
+    def repo(self, base_toml: str) -> Path:
+        import os
+        import subprocess
+        root = tree("bootstrap")
+        env = {"GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@example.invalid", "GIT_COMMITTER_NAME": "t",
+               "GIT_COMMITTER_EMAIL": "t@example.invalid", "PATH": os.environ["PATH"], "HOME": str(root)}
+
+        def g(*a):
+            subprocess.run(["git", "-C", str(root), "-c", "commit.gpgsign=false", *a], check=True,
+                           capture_output=True, text=True, env=env)
+        head = (root / "project.toml").read_text()
+        (root / "project.toml").write_text(base_toml)
+        g("init", "-q", "-b", "main")
+        g("add", "project.toml")
+        g("commit", "-q", "-m", "base")
+        (root / "project.toml").write_text(head)
+        return root
+
+    def run_cli(self, root, *args):
+        import contextlib
+        import io
+        with contextlib.redirect_stdout(io.StringIO()):
+            return rm.main(["--root", str(root), *args])
+
+    BOOT = '[project]\nname = "wallhub"\nmode = "bootstrap"\n'
+
+    def test_readable_base_passes(self):
+        self.assertEqual(self.run_cli(self.repo(self.BOOT), "--base-ref", "main"), 0)
+
+    def test_unreadable_ref_fails_closed(self):
+        root = self.repo(self.BOOT)
+        self.assertEqual(self.run_cli(root, "--base-ref", "origin/does-not-exist"), 1)
+
+    def test_ref_without_project_toml_fails_unless_allowed(self):
+        import subprocess
+        root = self.repo(self.BOOT)
+        subprocess.run(["git", "-C", str(root), "rm", "-q", "--cached", "project.toml"], check=True)
+        subprocess.run(["git", "-C", str(root), "-c", "user.name=t", "-c", "user.email=t@example.invalid",
+                        "-c", "commit.gpgsign=false", "commit", "-q", "-m", "drop"], check=True, capture_output=True)
+        self.assertEqual(self.run_cli(root, "--base-ref", "HEAD"), 1)
+        self.assertEqual(self.run_cli(root, "--base-ref", "HEAD", "--allow-missing-base"), 0)
+
+    def test_multiple_base_refs_all_checked(self):
+        root = self.repo(self.BOOT)
+        self.assertEqual(self.run_cli(root, "--base-ref", "main", "--base-ref", "HEAD"), 0)
+        self.assertEqual(self.run_cli(root, "--base-ref", "main", "--base-ref", "nope"), 1)
+
+    def test_regression_against_any_base_fails(self):
+        root = self.repo(self.BOOT.replace("bootstrap", "app"))
+        self.assertEqual(self.run_cli(root, "--base-ref", "main"), 1)
+
+    def test_paths_change_in_app_mode_fails(self):
+        base = ("app", {**rm.DEFAULT_PATHS})
+        root = tree("app")
+        (root / "project.toml").write_text('[project]\nname = "wallhub"\nmode = "app"\n[paths]\napp = "mobile"\n')
+        (root / "mobile").mkdir()
+        r = rm.resolve(root, base[0], base[1])
+        self.assertFalse(r.valid)
+        self.assertTrue(any("paths changed; requires ADR" in p for p in r.problems))
+
+    def test_paths_unchanged_in_app_mode_passes(self):
+        r = rm.resolve(tree("app"), "app", {**rm.DEFAULT_PATHS})
+        self.assertTrue(r.valid, r.problems)
+
+    def test_paths_change_allowed_in_bootstrap(self):
+        r = rm.resolve(tree("bootstrap"), "bootstrap", {**rm.DEFAULT_PATHS, "app": "elsewhere"})
+        self.assertTrue(r.valid, r.problems)
+
+    def test_paths_change_via_git_base_in_app_mode(self):
+        app_toml = '[project]\nname = "wallhub"\nmode = "app"\n'
+        root = self.repo(app_toml)
+        shutil_tree = tree("app")
+        for sub in ("app", "rust"):
+            import shutil
+            shutil.copytree(shutil_tree / sub, root / sub)
+        (root / "project.toml").write_text(app_toml + '[paths]\nrust = "core"\n')
+        self.assertEqual(self.run_cli(root, "--base-ref", "main"), 1)
+        (root / "project.toml").write_text(app_toml)
+        self.assertEqual(self.run_cli(root, "--base-ref", "main"), 0)
+
+
 if __name__ == "__main__":
     unittest.main()

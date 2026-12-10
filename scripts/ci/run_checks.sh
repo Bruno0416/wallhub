@@ -27,7 +27,14 @@ case "$scope" in
       cargo test --locked --workspace
     )
     frb="$(python3 scripts/ci/frb_version.py rust/Cargo.lock)"
-    cargo install flutter_rust_bridge_codegen --locked --version "$frb"
+    # The binary is cached by the workflow keyed on the FRB version; install only when absent or another version.
+    have_frb=""
+    if command -v flutter_rust_bridge_codegen >/dev/null 2>&1; then
+      have_frb="$(flutter_rust_bridge_codegen --version 2>/dev/null || true)"
+    fi
+    if [[ "$have_frb" != *"$frb"* ]]; then
+      cargo install flutter_rust_bridge_codegen --locked --version "$frb"
+    fi
     (cd app && flutter pub get --enforce-lockfile && flutter_rust_bridge_codegen generate)
     git diff --exit-code -- app/lib/src/rust rust/crates/wallhub_bridge || {
       echo "::error::FRB generated code is out of date; run flutter_rust_bridge_codegen generate and commit"; exit 1; }

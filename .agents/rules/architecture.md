@@ -31,7 +31,8 @@ Dependency direction is strictly downward. Domain types never import infrastruct
    functions/repositories; Dart never touches the database file.
 2. **HTTP**: one shared HTTP client in Rust (`wallhub_core::net`). Providers receive it; they never
    build their own. Flutter makes no HTTP requests to providers. (Image bytes for thumbnails are
-   fetched according to [ADR on image loading](../../docs/architecture/decisions/); follow it.)
+   fetched by Rust into a disk cache per
+   [ADR-0018](../../docs/architecture/decisions/0018-image-loading-and-thumbnail-cache.md).)
 3. **Providers**: each provider is a module implementing the provider contract. Provider-specific
    code lives only there (Rust) and, if needed, in a provider-specific UI folder that generic
    widgets do not import.

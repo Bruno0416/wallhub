@@ -11,6 +11,11 @@ Rules (see .agents/rules/ci-cd.md):
 - exactly one job named "Candidate gate" and one named "Promotion gate" across workflows,
   both with `if: always()`
 - job display names are unique across workflows (required-check ambiguity)
+- no `secrets: inherit` (called jobs read their own environment secrets)
+- no secret in workflow-level or job-level `env:` (map it into the env of the one step that needs it);
+  the non-sensitive automation App client id is the only allowed exception
+- reusable workflows and composite actions never read `github.sha` (it is the CALLER's event SHA, which is
+  wrong for workflow_dispatch of an older SHA); callers pass the commit explicitly
 """
 from __future__ import annotations
 
@@ -37,6 +42,38 @@ UNTRUSTED = re.compile(
     r"github\.event\b|github\.head_ref|github\.ref_name|github\.base_ref|\binputs\.|"
     r"\.title\b|\.body\b|\.head\.ref|\.message\b|github\.actor\b|"
     r"pull_request\.|head_commit|commits\[")
+
+
+SECRET_REF = re.compile(r"\bsecrets\.([A-Za-z0-9_]+)")
+SHA_REF = re.compile(r"\bgithub\.sha\b")
+ENV_SECRET_ALLOWED = {"WALLHUB_APP_CLIENT_ID"}  # an identifier, not a credential
+
+
+def strings(node):
+    if isinstance(node, str):
+        yield node
+    elif isinstance(node, dict):
+        for k, v in node.items():
+            yield from strings(k)
+            yield from strings(v)
+    elif isinstance(node, list):
+        for v in node:
+            yield from strings(v)
+
+
+def check_secret_hygiene(doc: dict, rel: str, f: Findings, reusable: bool) -> None:
+    def env_secrets(env, where: str) -> None:
+        for name in {m for t in strings(env) for m in SECRET_REF.findall(t)} - ENV_SECRET_ALLOWED:
+            f.error(f"{rel}: {where} `env:` exposes secrets.{name}; map it into the env/with of only the step that needs it")
+
+    env_secrets(doc.get("env"), "workflow-level")
+    for jid, job in (doc.get("jobs") or {}).items():
+        job = job or {}
+        if str(job.get("secrets", "")).strip() == "inherit":
+            f.error(f"{rel}: job '{jid}' uses `secrets: inherit`; the called job reads its own environment secrets")
+        env_secrets(job.get("env"), f"job '{jid}'")
+    if reusable and any(SHA_REF.search(e) for t in strings(doc) for e in re.findall(r"\$\{\{(.*?)\}\}", t, re.S)):
+        f.error(f"{rel}: reusable workflow reads github.sha (the caller's event SHA); take the commit as an input")
 
 
 def load(path: Path):
@@ -113,8 +150,11 @@ def check(root: Path, f: Findings) -> None:
         check_uses(p, rel, f)
         check_steps(doc, rel, f)
         if p in actions:
+            if any(SHA_REF.search(e) for t in strings(doc) for e in re.findall(r"\$\{\{(.*?)\}\}", t, re.S)):
+                f.error(f"{rel}: composite action reads github.sha; take the commit as an input")
             continue
         trig = on_block(doc)
+        check_secret_hygiene(doc, rel, f, reusable=isinstance(trig, dict) and "workflow_call" in trig)
         if trig is None:
             f.error(f"{rel}: missing `on:`")
         elif "pull_request_target" in (trig if isinstance(trig, (dict, list, str)) else []):

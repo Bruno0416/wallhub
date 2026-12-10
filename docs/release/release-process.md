@@ -30,8 +30,8 @@ Review the section (it becomes the release notes verbatim), merge. Everything be
 
 | Step | Job | Fails closed when |
 |---|---|---|
-| Verify exact SHA | `decide` / `verify_main.py` | not a 2-parent merge; tree differs from promoted candidate head; no green `Candidate gate` on it |
-| Decide | `publish_release.py status` | version lower than latest; changelog missing/invalid; versionCode not increasing; manifest of latest release unreadable |
+| Verify exact SHA | `decide` / `verify_main.py` | not a 2-parent merge; tree differs from promoted candidate head; that head is not an ancestor of `origin/candidate`; no green `Candidate gate` (from the `github-actions` app) on it; parentless commit other than the pinned bootstrap root |
+| Decide | `publish_release.py status` | version lower than latest; changelog missing/invalid; versionCode not increasing; manifest of latest release unreadable. Also reports whether a complete draft for this SHA can be adopted (then `package`/`smoke` are skipped and the draft's bytes are published, see [release-recovery.md](release-recovery.md#what-each-recovery-action-does)) |
 | Package (signed) | `package` | missing secrets, wrong alias/password, pin unset or different, debug cert, ABI/alignment/version mismatch |
 | Smoke | `smoke` | emulator boot timeout, install/launch failure, process died, crash in logcat |
 | Publish | `publish` | any condition in the table below |
@@ -61,7 +61,7 @@ device and `apksigner verify --print-certs` shows the pinned fingerprint.
 
 | Asset | Content |
 |---|---|
-| `wallhub-X.Y.Z.apk` | signed release APK, `arm64-v8a`, 16 KB aligned |
+| `wallhub-X.Y.Z.apk` | signed release APK, `arm64-v8a` + `x86_64` ([ADR-0016](../architecture/decisions/0016-android-targets-and-toolchain.md)), 16 KB compatible (verified statically) |
 | `release-manifest.json` | product, version, versionCode, tag, commit, applicationId, buildType, ABIs, per-artifact size and SHA-256, signing certificate SHA-256, toolchain versions, CI run URL |
 | `SHA256SUMS` | `sha256sum -c` compatible list for the APK and the manifest |
 

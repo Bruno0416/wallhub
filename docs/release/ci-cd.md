@@ -13,7 +13,7 @@ and every result is PASS / FAIL / BLOCKED / NOT APPLICABLE, never a silent skip.
 
 | File | Trigger | Purpose | Secrets / environment |
 |---|---|---|---|
-| `ci.yml` | PR into `candidate`; push `candidate` | mode, infra checks, Flutter/Rust/Android checks, package, smoke, **`Candidate gate`**, `promote` | `promote`: env `automation`; signed package (push only): env `release-signing` |
+| `ci.yml` | PR into `candidate`; push `candidate` | mode, infra checks, Flutter/Rust/Android checks, package, smoke, **`Candidate gate`**, `promote` | `promote`: env `automation`; signed package (push only): env `release-signing` (no `secrets: inherit`) |
 | `promotion.yml` | PR into `main` | **`Promotion gate`**: policy + mode + infra on the merge result | none (read-only token) |
 | `release.yml` | push `main`; `workflow_dispatch` (SHA) | verify SHA, decide, package, smoke, publish | env `release-signing` (package); `contents: write` only in `publish` |
 | `release-prepare.yml` | `workflow_dispatch` (version) | bump version + changelog, open PR into `candidate` | env `automation` |
@@ -21,7 +21,16 @@ and every result is PASS / FAIL / BLOCKED / NOT APPLICABLE, never a silent skip.
 | `android-package.yml` | `workflow_call` | build + verify (+ sign, manifest) | `package-signed`: env `release-signing` |
 | `android-smoke.yml` | `workflow_call` | emulator smoke on a local fixture server | none |
 | composite `setup-toolchain` | `uses:` | Python always; Flutter/Java/Rust/Android on request | none |
-| composite `build-apk` | `uses:` | sign, build, verify, manifest, upload | caller job env |
+| composite `build-apk` | `uses:` | sign, build, verify, manifest, upload | signing secrets passed as inputs by the signed job, mapped into the env of only the steps that need them |
+
+No workflow uses `secrets: inherit` and no secret sits in workflow- or job-level `env:`; a called job that
+declares an `environment:` reads that environment's secrets itself, and each secret is mapped into the
+env (or `with:`) of the single step that needs it (the App private key only in
+`actions/create-github-app-token`; keystore base64 only in the check/materialize steps; the Gradle
+signing step gets password, alias and key password plus the materialized path). Reusable workflows and
+composite actions never read `github.sha`: `android-package.yml` takes `ref` and passes it to `build-apk`
+as `commit`, which is what `release-manifest.json` records (a `workflow_dispatch` of an older main SHA
+therefore records that SHA, and the action refuses to run if the checked-out HEAD differs).
 
 Every workflow has top-level `permissions: {}`, per-job minimal permissions, `timeout-minutes` on every
 job, and `persist-credentials: false` on every checkout. No `pull_request_target`. Untrusted values
@@ -44,7 +53,12 @@ flowchart TD
 ```
 
 - **mode** outputs `mode`, `valid`, `flutter`, `rust`, `android` (`applicable|not_applicable`),
-  `release_capable`, and fails on any invariant violation or `app -> bootstrap` regression.
+  `release_capable`, and fails on any invariant violation. It compares `project.toml` against `main`, the PR
+  base and (on push) the previous branch tip (`github.event.before`): `app -> bootstrap` regression fails,
+  and so does any change to `[paths]` while the base is in `app` mode ("paths changed; requires
+  ADR/explicit override"; allowed in bootstrap and on the bootstrap -> app transition). A base ref or
+  base `project.toml` that cannot be read **fails** (fail closed); `--allow-missing-base` exists only for
+  the very first introduction of `project.toml` and CI never passes it.
 - **infra-checks** runs `scripts/ci/run_infra_checks.sh`: actionlint, ShellCheck, workflow policy,
   docs/agents/roadmap/design/secret validators and the full unit-test suite (see
   [quality-gates.md](../engineering/quality-gates.md)). Runs in every mode.
@@ -53,7 +67,13 @@ flowchart TD
 - **android-package** (app mode): PRs build an unsigned/verification APK with no environment and no
   secrets; pushes to `candidate` build the signed APK through `package-signed`
   (environment `release-signing`).
-- **android-smoke**: push only, app mode: emulator API 35 Pixel 6 profile, 45-minute cap.
+- **android-smoke**: push only, app mode: x86_64 emulator, API 35 Pixel 6 profile, 45-minute cap (the
+  APK ships `arm64-v8a` and `x86_64`, [ADR-0016](../architecture/decisions/0016-android-targets-and-toolchain.md);
+  `armeabi-v7a` is not built, so Rust targets are `aarch64-linux-android` and `x86_64-linux-android`).
+  Report artifacts are named `smoke-report-<sha>-<run_attempt>` so re-runs do not collide. 16 KB page
+  compatibility is **not** tested on an emulator in CI: it is verified statically in `verify_apk.py`
+  (`zipalign -c -P 16 4` plus every `PT_LOAD` segment of every `lib/*/*.so` aligned to >= `0x4000`, the
+  fact `llvm-readelf -l` shows). A 16 KB emulator image is a possible future addition, not a current gate.
 - **gate** (`Candidate gate`) uses `scripts/ci/evaluate_gate.py`: only `success` passes; `skipped`
   passes only for jobs the resolver declared `not_applicable` (or smoke on a PR event);
   `failure`, `cancelled`, a missing dependency or an invalid mode always fail.
@@ -89,7 +109,11 @@ Sources (docs.github.com, accessed 2026-12-10):
 candidate is not ahead of `main`; refuse if `Candidate gate` is not `success` on the tip; otherwise
 create the single PR or reuse it, then enable auto-merge (GraphQL `enablePullRequestAutoMerge`,
 `mergeMethod: MERGE`, `expectedHeadOid` = the verified SHA, so enabling fails if the PR head already
-moved). If candidate moves after auto-merge was enabled, the PR head moves with it and the merge
+moved). On reuse, "auto-merge already enabled" is a success, and "pull request is in clean status" (GitHub
+refuses to arm auto-merge because nothing is left to wait for) is handled by re-running the promotion
+policy and, if it holds, merging directly with `mergePullRequest` (`MERGE`, pinned to the same
+`expectedHeadOid`). The `Candidate gate` check-run is only trusted when created by the `github-actions`
+app, so another app cannot satisfy the gate by posting a same-named check. If candidate moves after auto-merge was enabled, the PR head moves with it and the merge
 still waits for `Promotion gate` to pass on the new head SHA, which only passes after that SHA's own
 `Candidate gate` is green.
 
@@ -98,18 +122,50 @@ still waits for `Promotion gate` to pass on the new head SHA, which only passes 
 any other violation. `Promotion gate` aggregates `policy`, project mode and infra checks and requires
 all three to be `success`.
 
-Known limitation: `pull_request` workflows run from the PR's merge commit, so a PR author can alter
-the policy script. The repository has a single writer, forks are not used, and the ruleset restricts
-who may merge; do not enable fork PR workflows for this repository without revisiting this.
+### Accepted risk: a PR can edit its own gate workflow
+
+`pull_request` workflows run from the PR's merge commit, so a PR into `candidate` can change `ci.yml`
+(`Candidate gate`) and a PR into `main` can change `promotion.yml` or `promotion.py` (`Promotion gate`)
+and make its own gate pass. A required review by CODEOWNERS would close this, but it is **not adopted**:
+the project has a single developer who cannot approve their own PR, and a required review would block
+unattended promotion ([`.agents/rules/git.md`](../../.agents/rules/git.md)). The risk is accepted for both
+gates, with these compensating controls:
+
+- same-repository PRs only; forks are not used and fork PR workflows must stay disabled;
+- environments `automation` and `release-signing` accept only the branches `candidate` and `main`
+  (custom branch policies), so a feature branch or PR ref can never read the App key or the keystore;
+  `scripts/ci/check_github_settings.py` asserts it;
+- PR workflows have no secrets and a read-only token; signing and promotion happen only after the
+  change is already on `candidate`;
+- `verify_main.py` at release time re-checks on the real `main` history, independent of any gate
+  workflow: two parents, tree equal to the promoted candidate head, that head an ancestor of
+  `origin/candidate`, `Candidate gate` success reported by the `github-actions` app, and only the
+  bootstrap root `ef2b744d80b5d2e1c2062fe27631ef38074697fc` allowed to be parentless;
+- the owner is the sole writer of the repository, and rulesets have no bypass actors.
+
+### Required checks are not strict
+
+Both rulesets set `strict_required_status_checks_policy: false`, so a PR may merge when its gate was
+green on an older base than the current tip of the target branch. Strict mode would force `main` to be
+back-synced into `candidate` ([branching.md](branching.md#why-no-back-sync)). Mitigations: the promotion
+PR's head is `candidate` itself and `promotion.py` requires the head SHA to equal the current candidate
+tip with a green `Candidate gate`; the squash merge into `candidate` re-runs the full gate on the pushed
+result before anything is promoted.
 
 ## Release (`release.yml`)
 
 1. `decide`: validates the target SHA (`workflow_dispatch` input must be a 40-hex commit on `main`),
-   runs `verify_main.py` (two-parent merge, tree equal to promoted candidate head, green gate on it),
-   `resolve_mode.py` and `publish_release.py status`.
-2. `package` (only if release due): signed APK for the exact SHA, `require-pin` on.
-3. `smoke` on the release APK.
-4. `publish`: re-downloads and verifies, then publishes. See [release-process.md](release-process.md)
+   runs `verify_main.py` (two-parent merge, tree equal to promoted candidate head, that head an
+   ancestor of `origin/candidate`, green `github-actions` gate on it; the parentless commit is accepted
+   only if it is the pinned bootstrap root SHA), `resolve_mode.py` and
+   `publish_release.py status --sha <target>`, which also reports `adopt` (a complete, consistent draft
+   for this SHA exists).
+2. `package` (only if a release is due and `adopt` is false): signed APK for the exact SHA (the manifest
+   records that SHA), `require-pin` on.
+3. `smoke` on the release APK (skipped with `package` when adopting).
+4. `publish`: with `adopt=true` it downloads the draft, re-verifies it (manifest, checksums,
+   `apksigner`/`aapt2`/`zipalign`/ELF alignment, pinned cert) and publishes **those** bytes; otherwise it
+   uploads the built set, re-downloads and verifies, then publishes. See [release-process.md](release-process.md)
    and [release-recovery.md](release-recovery.md). Concurrency group `release-main`, no cancellation.
 
 Release does not re-run unit/lint checks on `main`: tree equality with a candidate head whose gate was
@@ -133,7 +189,8 @@ by a newer one; release is therefore driven by repository state, not by events
 
 | Script | Role | Tests |
 |---|---|---|
-| `scripts/ci/resolve_mode.py` | mode + invariants + regression | `test_resolve_mode.py` |
+| `scripts/ci/resolve_mode.py` | mode + invariants + regression + `[paths]` guard (fail closed on unreadable base) | `test_resolve_mode.py` |
+| `scripts/ci/check_github_settings.py` | read-only audit of repo/Actions/environment/ruleset settings (run manually) | `test_github_settings.py` |
 | `scripts/ci/evaluate_gate.py` | gate aggregation (`--profile promotion`) | `test_evaluate_gate.py` |
 | `scripts/ci/run_infra_checks.sh` | local/CI infrastructure check table | exercised in CI |
 | `scripts/ci/install_tools.sh` | pinned actionlint + ShellCheck (SHA-256 verified) | n/a (checksums) |
@@ -142,6 +199,7 @@ by a newer one; release is therefore driven by repository state, not by events
 | `scripts/release/version.py`, `changelog.py`, `prepare_release.py` | versioning | `test_version_changelog.py` |
 | `scripts/release/manifest.py`, `verify_apk.py`, `signing.py` | artifacts and signing | `test_manifest_signing.py`, `test_verify_apk.py` |
 | `scripts/release/publish_release.py`, `promotion.py`, `verify_main.py` | GitHub state machines (fake client in tests) | `test_publish_release.py`, `test_promotion.py`, `test_verify_main.py`, `test_gh_client.py` |
+| workflow wiring (commit input, secrets scope, ABIs, adopt conditions) | static facts about the real YAML | `test_workflow_wiring.py`, `test_validators.py` |
 
 ## What is not (yet) proven
 
@@ -150,6 +208,8 @@ by a newer one; release is therefore driven by repository state, not by events
   rehearsal on a throwaway pre-release version ([release-recovery.md](release-recovery.md#rehearsal)).
 - Emulator smoke, Flutter/Rust/Android checks and signed packaging need the app (v0.1.0); they are
   scaffolded and reachable only in app mode.
+- The FRB codegen binary is cached by FRB version (`actions/cache` on `~/.cargo/bin/flutter_rust_bridge_codegen`);
+  `run_checks.sh` reinstalls it only if absent or another version.
 - That auto-merge performed on behalf of the App triggers `push` workflows on `main` is expected
   (App-attributed) but unverified; fallback is `workflow_dispatch` of `release.yml`.
 

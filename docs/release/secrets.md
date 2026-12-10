@@ -28,7 +28,11 @@ from any workflow.
   policy). Environments on private repositories require a paid plan (verified by use on the owner's
   other private repository; re-check on this one with the commands in
   [github-setup.md](github-setup.md#5-environments-api-for-creation-owner-for-secrets)).
-- Secrets enter steps only through `env:` of the step or job that needs them; they are never
+- Secrets enter steps only through the `env:` (or `with:`) of the single step that needs them: never
+  job-level or workflow-level `env:`, never `secrets: inherit` (a called job declaring an `environment:`
+  reads that environment's secrets itself; `check_workflows.py` enforces both). The composite
+  `build-apk` receives the keystore secrets as inputs and maps them per step (check/materialize get all
+  four, the signed Gradle build gets password, alias and key password plus the materialized path). They are never
   arguments, never echoed, and the keystore file lives in `$RUNNER_TEMP` with mode 0600 and is wiped
   by an `always()` step.
 - The App token is minted per job with `permission-*` down-scoping and revoked at job end by the

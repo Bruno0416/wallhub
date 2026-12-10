@@ -92,8 +92,10 @@ lowercase `rrggbb`. Alpha is ignored.
 | `APPROX` | <= 0.20 | worst accepted when mapping to a provider's fixed colour set; beyond this the UI warns |
 
 These are engineering constants chosen from the spacing of Wallhaven's 29 colours (nearest-neighbour
-distances 0.04-0.17 in the computation below) and ordinary perceptual-difference intuition; they are
-calibrated with a labelled sample before v0.1.0 ships and recorded in tests.
+distances 0.04-0.35 in OKLab, recomputed 2026-12-10 from the computation below) and ordinary perceptual-difference intuition; they are
+calibrated with a labelled sample before v0.1.0 ships and recorded in tests. Some gaps between Wallhaven's palette
+colours exceed `APPROX` (0.20), so a colour falling in such a gap cannot be mapped within the accepted distance:
+mapping quality labels must be calibrated against the real palette ([OQ-012](../project/open-questions.md)).
 
 ## 4. Extraction pipeline
 

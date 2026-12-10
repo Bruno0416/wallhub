@@ -58,6 +58,7 @@ flowchart TD
 | Cache | LRU eviction by size, atomic writes, single-flight, interest counting, invalidation on credential change |
 | Storage | Migrations ([migrations](../data/migrations.md)), constraints, collector never removes referenced rows, WAL kill/recover |
 | Downloads | State machine, validation failures, cancel at every state, duplicate rules, orphan cleanup, fake adapter |
+| Device fit | Class boundaries and exact-arithmetic cases: see [fit-my-screen boundary tests](../product/requirements.md#specification-hypotheses-to-validate-on-real-devices-in-m6m9) |
 | Colour | Maths reference values, nearest-of-29 table test, classifier golden set with recorded precision, determinism |
 | Redaction | A fake key never appears in captured logs, URLs, errors or DB |
 | Bridge | Mapping of every `BridgeError` code; stream ends on cancel/close; no secret in any DTO |

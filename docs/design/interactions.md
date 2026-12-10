@@ -19,6 +19,8 @@ under reduced motion all transitions resolve to their end state ([accessibility]
 
 Menu button or edge swipe opens `MorphNavigationDrawer`. Selecting a provider closes it and cross-fades the feed to that
 provider's remembered state (no reload). Dragging closed is allowed. Predictive back closes the drawer first.
+The trailing settings icon on a provider row (only for providers with settings) opens that provider's settings as a pushed
+route without changing the active provider; back returns to the drawer's Explore context.
 
 ## Search, chips and filters
 

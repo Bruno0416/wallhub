@@ -18,7 +18,11 @@ No secrets and no image BLOBs anywhere.
 | `id` | TEXT | PK (e.g. `wallhaven`) |
 | `enabled` | INTEGER | NOT NULL DEFAULT 1, CHECK 0/1 |
 | `sort_order` | INTEGER | NOT NULL DEFAULT 0 |
+| `status` | TEXT | NOT NULL DEFAULT 'active', CHECK IN ('active','retired') |
 | `first_used_at`, `last_used_at` | INTEGER | NULL |
+
+Provider rows are never deleted. A provider no longer present in the code descriptors is set to `retired` (hidden from the
+drawer; its library items stay readable), so `wallpapers.provider_id` always resolves.
 
 ### `wallpapers`
 | Column | Type | Constraints |
@@ -156,7 +160,7 @@ after `EXPLAIN QUERY PLAN` review.
 | `wallpapers` | `wallpaper_colors`, `wallpaper_color_profiles` | CASCADE |
 | `folders` | `folder_items` | CASCADE |
 | `cached_queries` | `cached_query_items` | CASCADE |
-| `providers` | `provider_preferences`, `cached_queries` | CASCADE; providers with library references are never deleted |
+| `providers` | `provider_preferences`, `cached_queries` | CASCADE; provider rows are never deleted (removed providers become `retired`) |
 
 ## Related
 

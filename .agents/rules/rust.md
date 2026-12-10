@@ -38,7 +38,7 @@ Applies to everything under `rust/`. Architecture: [`docs/architecture/rust-core
 
 ## SQLite
 
-- Library: per [ADR on persistence](../../docs/architecture/decisions/) (`rusqlite`, bundled).
+- Library: `rusqlite` with the bundled SQLite ([ADR-0004](../../docs/architecture/decisions/0004-sqlite-rusqlite.md)).
 - Only `wallhub_core::storage` runs SQL. Queries are static strings with bound parameters; never
   `format!` user input into SQL.
 - Schema changes only through ordered migrations (`docs/data/migrations.md`), each tested
@@ -64,8 +64,8 @@ Applies to everything under `rust/`. Architecture: [`docs/architecture/rust-core
 
 ## Downloads
 
-- Stream to a temporary file in the same storage volume, verify size/type/(hash when provided),
-  then atomically rename / commit via the Android storage adapter.
+- Stream to a temporary file in app storage, verify size/type/(hash when provided), then commit
+  through the Android storage adapter (MediaStore `IS_PENDING` or SAF); never expose a partial file.
 - Check free space before starting; handle cancellation and resume/retry explicitly; clean up
   partial files on failure.
 - Download originals only when the provider allows it.

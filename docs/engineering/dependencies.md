@@ -56,7 +56,7 @@ tests for benches (at adoption). Not used: `sqlx`, `refinery`, `chrono`, `moka`,
 | `flutter_rust_bridge` | 2.13.0 | MIT | Generated bridge runtime | exact, equals the Rust crate |
 | `morph_expressive` | ^1.0.0 | MIT | Design system (owner's package, pub.dev) | requires `material_ui`; keep LICENSE/NOTICE ([ADR-0015](../architecture/decisions/0015-morph-expressive-distribution.md)) |
 | `material_ui` | 1.13.0 (Morph requires ^1.6.0) | BSD-3-Clause | Material components used by Morph | spike early |
-| `flutter_riverpod` | 3.5.0 | MIT | State management, hand-written providers | no `riverpod_generator`, `build_runner`, `freezed` |
+| `flutter_riverpod` | 3.5.0 | MIT | State management, hand-written providers | no `riverpod_generator`; no hand-written `build_runner`/`freezed` code (FRB-generated code may need them, verify in M2 spike, see [flutter-rust-bridge.md](../architecture/flutter-rust-bridge.md)) |
 | `go_router` | 18.2.0 | BSD-3-Clause | Navigation | |
 | `flutter_secure_storage` | 11.2.0 | BSD-3-Clause | Keystore-backed credential storage | |
 | `intl` | 0.20.3 | BSD-3-Clause | Localisation formatting (gen-l10n) | with SDK `flutter_localizations` |
@@ -66,7 +66,7 @@ tests for benches (at adoption). Not used: `sqlx`, `refinery`, `chrono`, `moka`,
 
 Lint package: chosen by the Flutter rules (`flutter_lints` 6.0.0 or `very_good_analysis` 11.1.0 were
 the candidates found); recorded here when decided. Not used: `cached_network_image`, `photo_view`,
-`sqflite`/`drift`/`sqlite3`, `dio`/`http` for providers, `bloc`, `signals`, `freezed`.
+`sqflite`/`drift`/`sqlite3`, `dio`/`http` for providers, `bloc`, `signals`, and `freezed` in hand-written code (see above).
 
 ## Review log
 
