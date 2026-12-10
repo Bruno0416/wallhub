@@ -131,6 +131,11 @@ def check(root: Path, f: Findings) -> None:
                 if other and other != f"{rel}:{jid}":
                     f.error(f"{rel}: job display name '{display}' duplicates {other}")
                 names[display] = f"{rel}:{jid}"
+            cond_all = str(job.get("if", ""))
+            if re.search(r"needs\.[A-Za-z0-9_-]+\.result", cond_all) and "always()" not in cond_all:
+                f.error(f"{rel}: job '{jid}' tests needs.<job>.result without `always()`; the implicit "
+                        "success() also requires every transitive dependency to succeed, so a skipped "
+                        "not-applicable job would silently skip this job")
             if display in gates:
                 gates[display].append(rel)
                 cond = str(job.get("if", ""))
