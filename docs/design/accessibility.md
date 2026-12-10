@@ -33,7 +33,11 @@ the provider name remains reachable; chips wrap; dialogs scroll. Fixed-height co
 
 WCAG 2.2 AA: 4.5:1 body text, 3:1 large text and essential icons on **app surfaces**. Text/icons over wallpapers always sit
 on a scrim (gradient or solid) tuned to meet 4.5:1 against the worst-case image; no dense text over images. Morph colour roles
-are the source for UI colours; final palette checked after brand approval ([brand.md](brand.md)). Do not rely on colour alone:
+are the source for UI colours. The final light, dark and AMOLED roles pass every required pair (71 PASS, 0 FAIL,
+6 documented exemptions for disabled/decorative elements per theme) in the generated
+[contrast report](../../design/system/accessibility/contrast-report.md); the image-scrim opacities in the tokens
+(`opacity.imageScrim*`) were sized for white text over a bright image. The logo's mint and lavender are below 3:1 on
+white, so the symbol on light backgrounds follows [logo-usage.md](../../design/brand/guidelines/logo-usage.md). Do not rely on colour alone:
 selected chips and swatches use check marks, favourited state uses a filled icon plus label.
 
 ## Reduced motion

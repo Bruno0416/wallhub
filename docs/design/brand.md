@@ -1,43 +1,62 @@
 # Brand
 
-**Status: brand identity selection is PENDING.** No logo, palette, typography or iconography is approved. Round 1 of
-logo exploration happens in project session 01 with five independent candidates produced from the
-[logo brief](../../design/brand/brief.md). Candidates will live under `design/brand/` for review; only the owner can
-approve one.
+**Status: FINAL.** The WallHub identity was approved by the owner in session 01. It covers the
+logo, palette, typography, iconography, Android icon and splash, graphic language and marketing
+assets. How it was chosen: [brand-decision-record.md](brand-decision-record.md).
 
-## Rules until approval
+The binding contract (what may and may not change) is [`design/README.md`](../../design/README.md).
+This page is the entry point; the detailed guidelines live next to the assets in `design/`.
 
-- Nothing in the app, store listing or documentation presents a candidate as the final identity.
-- App code uses Morph defaults and a neutral placeholder seed colour ([design-system](design-system.md#deferred-until-brand-approval)).
-- Approved assets go to `design/brand/final/` and are never altered afterwards
-  ([design-system rules](../../.agents/rules/design-system.md)). Candidates are not copied into `app/`.
-- Brand colour is independent of wallpaper-extracted colours; wallpapers remain the protagonists
-  ([principles](principles.md)).
+## The identity in one paragraph
 
-## Process
+"Swatch Fan": four tapered colour swatches, mint → azure → violet → a lavender front card, fan out
+from a white hub dot on a deep night-blue tile. It reads as *choice and variety, gathered in one
+place*, without drawing a frame, a mountain or a letter. The wordmark "WallHub" is set in Plus
+Jakarta Sans Bold, outlined and kerned by hand. Wallpapers remain the protagonists: brand colour at
+full strength appears in the symbol and in promotional graphics, while the app UI uses calm tonal
+roles derived from it.
 
-```mermaid
-flowchart LR
-    Brief["brief.md"] --> R1["Round 1: 5 independent candidates"]
-    R1 --> Review["Evaluation table (100 pts) + owner review"]
-    Review -->|owner approves one| Final["design/brand/final/"]
-    Review -->|none approved| R2["Round 2 with feedback"]
-    Final --> Defs["Palette, typography, iconography defined"]
-    Defs --> Tokens["App design tokens + launcher icon"]
-```
+## Where things are
 
-## What this document will contain after approval
+| Topic | Guideline | Assets |
+|---|---|---|
+| Logo: master, variants, clear space, minimum sizes, misuse | [`logo-usage.md`](../../design/brand/guidelines/logo-usage.md) | `design/brand/logos/`, `design/brand/exports/` |
+| Colour: brand palette, tonal ramps, light/dark/AMOLED roles | [`brand-colors.md`](../../design/brand/guidelines/brand-colors.md) | `design/system/tokens/` |
+| Typography | [`typography.md`](../../design/brand/guidelines/typography.md) | `design/system/typography/` |
+| Voice and tone | [`brand-voice.md`](../../design/brand/guidelines/brand-voice.md) | |
+| Graphic language: shapes, patterns, wallpapers | [`shapes.md`](../../design/brand/graphics/shapes/shapes.md), [`patterns.md`](../../design/brand/graphics/patterns/patterns.md), [`wallpapers.md`](../../design/brand/graphics/wallpapers/wallpapers.md) | `design/brand/graphics/` |
+| Android: adaptive icon, Play icon, splash | [`design/android/README.md`](../../design/android/README.md) | `design/android/` |
+| Iconography | [`iconography/README.md`](../../design/system/iconography/README.md) | Fluent System Icons via `fluent_icons_kit` |
+| Motion and logo animation | [`motion/README.md`](../../design/system/motion/README.md), [`logo-animation.md`](../../design/system/motion/logo-animation.md) | `design/system/motion/` |
+| GitHub, releases, web | [`marketing/web/README.md`](../../design/marketing/web/README.md) | `design/marketing/` |
+| Tokens (canonical) | [`tokens/README.md`](../../design/system/tokens/README.md) | `design/system/tokens/wallhub.tokens.json` |
+| Contrast and accessibility | [`accessibility/README.md`](../../design/system/accessibility/README.md) | `design/system/accessibility/contrast-report.md` |
+| Asset inventory | | `design/asset-manifest.json` |
 
-1. The approved logo: symbol, wordmark/lockups, clear space, minimum sizes, monochrome version, usage do/don't.
-2. **Palette**: brand seed colour(s), how they map to Morph colour roles (`MorphColorScheme`, `MorphVariant`), light and dark
-   values, contrast verification, and the policy on Material You dynamic colour.
-3. **Typography**: typeface(s), licences, mapping to Morph type roles, fallback fonts and Spanish/English glyph coverage.
-4. **Iconography**: icon set (FluentIcons weights used), custom icon rules, illustration style for empty states.
-5. **Android icon**: adaptive icon layers (foreground, background, monochrome), notification small icon, splash.
-6. **Voice**: tone for UI copy in English and Spanish ([localization](localization.md)).
-7. **Asset index**: file paths under `design/brand/final/` with checksums.
+## Palette (exact, from the master)
+
+| Token | HEX | Role |
+|---|---|---|
+| `brand.night` | `#0E1A2B` | Icon tile, neutral hue source |
+| `brand.mint` | `#3DDBB5` | Tertiary family |
+| `brand.azure` | `#4F8BF0` | Secondary family |
+| `brand.violet` | `#6F4DD1` | Primary family (light) |
+| `brand.lavender` | `#B8A1FF` | Primary family (dark), front card |
+| `brand.spark` | `#FFFFFF` | Hub dot |
+
+The UI never uses these HEX values directly; it uses the tonal roles in the tokens file.
+Brand colours, UI roles, user-chosen colours, wallpaper-extracted colours and provider colour-search
+palettes are separate systems ([brand-colors.md](../../design/brand/guidelines/brand-colors.md)).
+
+## Rules
+
+- Never change the master `design/brand/logos/symbol.svg` (geometry, HEX, background); never add
+  gradients or shadows to the symbol; never propose a new logo.
+- On light backgrounds use `symbol-light.svg` (hub in Night) or the Night tile.
+- Material You dynamic colour does not override the brand palette in v0.1.0 (owner may revisit).
+- Assets used by the app are copied from `design/` with their manifest path recorded.
 
 ## Related
 
-[design-system.md](design-system.md) · [`design/brand/brief.md`](../../design/brand/brief.md) ·
-[`.agents/workflows/visual-design.md`](../../.agents/workflows/visual-design.md)
+[design-system.md](design-system.md) · [principles.md](principles.md) ·
+[accessibility.md](accessibility.md) · [`.agents/workflows/visual-design.md`](../../.agents/workflows/visual-design.md)

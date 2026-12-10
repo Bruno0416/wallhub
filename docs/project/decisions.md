@@ -38,6 +38,13 @@ Index of architecture decision records and other approved decisions. ADR files l
 | Provider order: Alpha Coders v0.2.0, CalyxOS + NASA SVS v0.3.0, Wallpapers.com v0.4.0 (conditional), DeviantArt v0.5.0 (conditional) | [`docs/roadmap/overview.md`](../roadmap/overview.md) |
 | Unsplash, Pexels, ArtStation, Apple excluded | [`docs/providers/excluded-providers.md`](../providers/excluded-providers.md) |
 | `.agents/` is the canonical instruction set; `CLAUDE.md` only imports it | [`AGENTS.md`](../../AGENTS.md) |
+| Logo: "Swatch Fan", round 03 / E / p3, master `design/brand/logos/symbol.svg` (immutable) | [brand-decision-record.md](../design/brand-decision-record.md) |
+| Brand palette night/mint/azure/violet/lavender/spark; primary from violet/lavender, secondary azure, tertiary mint | [`design/README.md`](../../design/README.md) |
+| UI colour: `MorphColorScheme` const constructor from HCT tonal roles (not `fromSeed`); dynamic colour off in v0.1.0; AMOLED future | [`design/system/tokens/README.md`](../../design/system/tokens/README.md) |
+| Single type family: Plus Jakarta Sans (OFL 1.1) | [typography.md](../../design/brand/guidelines/typography.md) |
+| Icons: Fluent System Icons via `fluent_icons_kit` (no second family) | [iconography](../../design/system/iconography/README.md) |
+| Canonical design tokens: `design/system/tokens/wallhub.tokens.json` (DTCG); Dart mirrors it | [tokens README](../../design/system/tokens/README.md) |
+| Android: adaptive icon only (minSdk 29, no legacy PNGs), Night background, monochrome layer; splash via `core-splashscreen`, no animation in v0.1.0 | [`design/android/README.md`](../../design/android/README.md) |
 | Work branches squash-merge into `candidate`; promotion uses merge commits; no back-sync | [ADR-0010](../architecture/decisions/0010-branching-and-promotion.md) |
 | No open-source licence; proprietary | [`README.md`](../../README.md) |
 | `minSdk` 29; no `WRITE_EXTERNAL_STORAGE` ever (MediaStore/SAF only) — 2026-12-10 | [ADR-0016](../architecture/decisions/0016-android-targets-and-toolchain.md), [downloads](../architecture/downloads.md) |
