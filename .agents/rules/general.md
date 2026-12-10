@@ -58,8 +58,9 @@
 - A new dependency needs: a concrete need that the standard library or an existing dependency
   cannot meet reasonably; active maintenance (release or commit in the last 12 months, or a
   documented reason); a licence compatible with a private, closed-source Android app (MIT,
-  Apache-2.0, BSD, ISC, Zlib, MPL-2.0 file-level OK; GPL/AGPL/LGPL-static not allowed without an
-  ADR); reasonable size for an APK.
+  Apache-2.0, BSD, ISC, Zlib, Unicode-3.0, CDLA-Permissive-2.0 (data such as root certificates),
+  MPL-2.0 file-level OK; GPL/AGPL/LGPL-static not allowed without an ADR); reasonable size for
+  an APK.
 - Record it in `docs/engineering/dependencies.md` (name, version, licence, purpose).
 - Pin via lockfiles (`pubspec.lock`, `Cargo.lock`), both committed.
 
