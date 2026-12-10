@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:material_ui/material_ui.dart'
     show
@@ -94,14 +95,33 @@ abstract final class AppTheme {
   /// drop the host-widget styling of [light] and [dark] (snackbar, dialog, bottom
   /// sheet, scaffold colour, text selection). The app `Theme` is therefore
   /// re-installed just inside the Morph theme.
+  ///
+  /// It also declares the default system bar style for the theme. Screens that
+  /// draw under the status bar (the wallpaper viewer) override it with their own
+  /// region; without this default their style would stay after they close.
   static Widget builder(BuildContext context, Widget? child) {
     final Brightness brightness = Theme.of(context).brightness;
-    return MorphTheme(
-      data: morphData(brightness),
-      child: Theme(
-        data: brightness == Brightness.dark ? _materialDark : _materialLight,
-        child: child ?? const SizedBox.shrink(),
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: systemUiStyle(brightness),
+      child: MorphTheme(
+        data: morphData(brightness),
+        child: Theme(
+          data: brightness == Brightness.dark ? _materialDark : _materialLight,
+          child: child ?? const SizedBox.shrink(),
+        ),
       ),
+    );
+  }
+
+  /// Transparent system bars with icons that contrast with the theme surface.
+  static SystemUiOverlayStyle systemUiStyle(Brightness brightness) {
+    final base = brightness == Brightness.dark
+        ? SystemUiOverlayStyle.light
+        : SystemUiOverlayStyle.dark;
+    return base.copyWith(
+      statusBarColor: const Color(0x00000000),
+      systemNavigationBarColor: const Color(0x00000000),
+      systemNavigationBarContrastEnforced: false,
     );
   }
 
