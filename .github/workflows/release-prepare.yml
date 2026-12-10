@@ -1,0 +1,93 @@
+name: Release prepare
+
+# The only manual release decision. Dispatch it on `main` (GitHub only dispatches workflows that exist on the
+# default branch); the job itself works on `candidate`. Creates branch release/prepare-vX.Y.Z from candidate containing the
+# version bump (app/pubspec.yaml) and the generated CHANGELOG section, and opens a PR into candidate.
+# Refuses in bootstrap mode. Uses the automation GitHub App token (so the PR gets CI checks).
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "New version X.Y.Z (SemVer, optional -rc.N). Must be greater than the latest release."
+        required: true
+        type: string
+
+permissions: {}
+
+concurrency:
+  group: release-prepare
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    name: Prepare release PR
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: automation
+    permissions:
+      contents: read
+    env:
+      APP_CLIENT_ID: ${{ vars.WALLHUB_APP_CLIENT_ID || secrets.WALLHUB_APP_CLIENT_ID }}
+      APP_PRIVATE_KEY: ${{ secrets.WALLHUB_APP_PRIVATE_KEY }}
+      INPUT_VERSION: ${{ inputs.version }}
+    steps:
+      - name: Validate version input
+        run: |
+          set -euo pipefail
+          re='^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(-(rc|beta|alpha)\.[1-9][0-9]*)?$'
+          if ! [[ "$INPUT_VERSION" =~ $re ]]; then
+            echo "::error::version must look like 1.2.3 or 1.2.3-rc.1"; exit 1
+          fi
+      - name: Checkout candidate with full history and tags
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: candidate
+          fetch-depth: 0
+          fetch-tags: true
+          persist-credentials: false
+      - name: Refuse in bootstrap mode
+        id: mode
+        run: python3 scripts/ci/resolve_mode.py
+      - name: Require release-capable mode
+        env:
+          MODE: ${{ steps.mode.outputs.mode }}
+        run: |
+          if [ "$MODE" != "app" ]; then
+            echo "::error title=Release preparation refused::project mode is '$MODE'; releases exist only in app mode (project.toml)."
+            exit 1
+          fi
+      - name: Preflight (automation GitHub App configured?)
+        run: |
+          set -euo pipefail
+          if [ -z "$APP_CLIENT_ID" ] || [ -z "$APP_PRIVATE_KEY" ]; then
+            echo "::error title=BLOCKED::automation app not configured (see docs/release/github-setup.md)"; exit 1
+          fi
+      - name: Create automation token
+        id: app-token
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ env.APP_CLIENT_ID }}
+          private-key: ${{ env.APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+      - name: Bump version and generate changelog
+        run: python3 scripts/release/prepare_release.py --version "$INPUT_VERSION"
+      - name: Commit, push branch and open PR into candidate
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          branch="release/prepare-v${INPUT_VERSION}"
+          git config user.name "wallhub-automation[bot]"
+          git config user.email "wallhub-automation[bot]@users.noreply.github.com"
+          git checkout -b "$branch"
+          git add app/pubspec.yaml CHANGELOG.md
+          git commit -m "chore(release): prepare v${INPUT_VERSION}"
+          auth="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic ${auth}" push origin "$branch"
+          gh pr create --repo "$REPO" --base candidate --head "$branch" \
+            --title "chore(release): prepare v${INPUT_VERSION}" \
+            --body "Automated release preparation for v${INPUT_VERSION}. Review the generated CHANGELOG section (it becomes the GitHub Release notes) and merge into candidate. Everything after the merge is automatic."

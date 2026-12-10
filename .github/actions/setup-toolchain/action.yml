@@ -1,0 +1,124 @@
+name: Setup toolchain
+description: >
+  Installs only the toolchains a job asks for. Python is always installed (all CI logic is Python).
+  Versions are the single source of truth for CI (see docs/engineering/development-environment.md).
+
+inputs:
+  python-version:
+    description: Python version
+    default: "3.14"
+  install-pyyaml:
+    description: Install pinned PyYAML (needed by check_workflows.py)
+    default: "false"
+  flutter:
+    description: Install Flutter ("true"/"false")
+    default: "false"
+  flutter-version:
+    description: Flutter SDK version (exact)
+    default: "3.50.2"
+  java:
+    description: Install JDK ("true"/"false")
+    default: "false"
+  java-version:
+    description: JDK major version
+    default: "21"
+  rust:
+    description: Install Rust ("true"/"false")
+    default: "false"
+  rust-version:
+    description: Rust toolchain version (exact; also pinned by rust/rust-toolchain.toml)
+    default: "1.95.0"
+  rust-targets:
+    description: Comma separated rustup targets
+    default: ""
+  rust-components:
+    description: Comma separated rustup components
+    default: "rustfmt,clippy"
+  android:
+    description: Install Android SDK packages/NDK ("true"/"false")
+    default: "false"
+  ndk-version:
+    description: Android NDK version
+    default: "28.2.13676358"
+  build-tools-version:
+    description: Android build-tools version (must contain apksigner/aapt2/zipalign)
+    default: "36.0.0"
+
+outputs:
+  build-tools-dir:
+    description: Path of the installed Android build-tools directory (when android=true)
+    value: ${{ steps.android.outputs.build-tools-dir }}
+
+runs:
+  using: composite
+  steps:
+    - name: Set up Python
+      uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+      with:
+        python-version: ${{ inputs.python-version }}
+
+    - name: Install PyYAML (pinned)
+      if: inputs.install-pyyaml == 'true'
+      shell: bash
+      run: python -m pip install --disable-pip-version-check --require-hashes -r "$GITHUB_ACTION_PATH/../../../scripts/requirements-ci.txt"
+
+    - name: Set up Java
+      if: inputs.java == 'true' || inputs.android == 'true'
+      uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+      with:
+        distribution: temurin
+        java-version: ${{ inputs.java-version }}
+
+    - name: Set up Flutter
+      if: inputs.flutter == 'true'
+      uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
+      with:
+        flutter-version: ${{ inputs.flutter-version }}
+        channel: stable
+        cache: true
+
+    - name: Set up Rust
+      if: inputs.rust == 'true'
+      shell: bash
+      env:
+        RUST_VERSION: ${{ inputs.rust-version }}
+        RUST_TARGETS: ${{ inputs.rust-targets }}
+        RUST_COMPONENTS: ${{ inputs.rust-components }}
+      run: |
+        set -euo pipefail
+        args=(--profile minimal --no-self-update)
+        IFS=',' read -r -a comps <<< "$RUST_COMPONENTS"
+        for c in "${comps[@]}"; do [ -n "$c" ] && args+=(-c "$c"); done
+        IFS=',' read -r -a tgts <<< "$RUST_TARGETS"
+        for t in "${tgts[@]}"; do [ -n "$t" ] && args+=(-t "$t"); done
+        rustup toolchain install "$RUST_VERSION" "${args[@]}"
+        rustup default "$RUST_VERSION"
+        rustc --version
+        cargo --version
+
+    - name: Set up Android SDK packages
+      id: android
+      if: inputs.android == 'true'
+      shell: bash
+      env:
+        NDK_VERSION: ${{ inputs.ndk-version }}
+        BUILD_TOOLS_VERSION: ${{ inputs.build-tools-version }}
+      run: |
+        set -euo pipefail
+        sdk="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}"
+        [ -n "$sdk" ] || { echo "::error::ANDROID_HOME is not set on this runner"; exit 1; }
+        mgr="$sdk/cmdline-tools/latest/bin/sdkmanager"
+        [ -x "$mgr" ] || { echo "::error::sdkmanager not found at $mgr"; exit 1; }
+        # Not `yes | sdkmanager`: under pipefail `yes` dies with SIGPIPE and fails the step.
+        set +o pipefail
+        "$mgr" --licenses < <(yes) > /dev/null || true
+        set -o pipefail
+        "$mgr" "build-tools;${BUILD_TOOLS_VERSION}" "ndk;${NDK_VERSION}" > /dev/null
+        props="$sdk/ndk/${NDK_VERSION}/source.properties"
+        grep -q "Pkg.Revision = ${NDK_VERSION}" "$props" || { echo "::error::NDK ${NDK_VERSION} not installed correctly"; exit 1; }
+        # Cargo/NDK builds prefer the env var over the runner's preinstalled NDK.
+        {
+          echo "ANDROID_NDK_HOME=$sdk/ndk/${NDK_VERSION}"
+          echo "ANDROID_NDK_ROOT=$sdk/ndk/${NDK_VERSION}"
+        } >> "$GITHUB_ENV"
+        echo "build-tools-dir=$sdk/build-tools/${BUILD_TOOLS_VERSION}" >> "$GITHUB_OUTPUT"

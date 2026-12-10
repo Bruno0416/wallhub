@@ -1,0 +1,6 @@
+# Pinned, hash-checked Python dependencies for CI checks (everything else is stdlib).
+# Install: python -m pip install --require-hashes -r scripts/requirements-ci.txt
+# Hashes from https://pypi.org/pypi/PyYAML/6.0.3/json (2026-12-10): cp314 manylinux x86_64 wheel + sdist.
+pyyaml==6.0.3 \
+    --hash=sha256:c458b6d084f9b935061bc36216e8a69a7e293a2f1e68bf956dcd9e6cbcd143f5 \
+    --hash=sha256:d76623373421df22fb4cf8817020cbb7ef15c725b9d5e45f17e189bfc384190f

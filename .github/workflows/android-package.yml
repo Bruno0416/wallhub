@@ -1,0 +1,95 @@
+name: Android package
+
+# Reusable. Builds and verifies the release APK for an exact commit.
+#   signing=false : verification build for PRs (no secrets, no environment). Never distributable.
+#   signing=true  : signed with the release keystore inside a job bound to the `release-signing`
+#                   environment (restricted to candidate/main branches by environment policy).
+# Only callable in app mode (callers gate on the mode resolver).
+
+on:
+  workflow_call:
+    inputs:
+      ref:
+        description: Exact commit SHA to build
+        type: string
+        required: true
+      signing:
+        description: Sign with the release keystore (trusted refs only)
+        type: boolean
+        default: false
+      release:
+        description: Release build (cert pin mandatory, long retention)
+        type: boolean
+        default: false
+      artifact-name:
+        type: string
+        required: true
+    outputs:
+      version:
+        description: Version built
+        value: ${{ jobs.package-signed.outputs.version || jobs.package-unsigned.outputs.version }}
+      version-code:
+        description: versionCode built
+        value: ${{ jobs.package-signed.outputs.version-code || jobs.package-unsigned.outputs.version-code }}
+      artifact-name:
+        description: Uploaded artifact name
+        value: ${{ inputs.artifact-name }}
+
+permissions: {}
+
+jobs:
+  package-unsigned:
+    name: Package (verification build)
+    if: ${{ !inputs.signing }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    outputs:
+      version: ${{ steps.build.outputs.version }}
+      version-code: ${{ steps.build.outputs.version-code }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.ref }}
+          persist-credentials: false
+      - name: Build and verify (unsigned)
+        id: build
+        uses: ./.github/actions/build-apk
+        with:
+          sign: "false"
+          artifact-name: ${{ inputs.artifact-name }}
+          retention-days: "7"
+
+  package-signed:
+    name: Package (signed)
+    if: ${{ inputs.signing }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    environment: release-signing
+    permissions:
+      contents: read
+    env:
+      ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+      ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+      ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+      ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+    outputs:
+      version: ${{ steps.build.outputs.version }}
+      version-code: ${{ steps.build.outputs.version-code }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.ref }}
+          persist-credentials: false
+      - name: Build, sign and verify
+        id: build
+        uses: ./.github/actions/build-apk
+        with:
+          sign: "true"
+          require-pin: ${{ inputs.release && 'true' || 'false' }}
+          cert-pin: ${{ vars.ANDROID_SIGNING_CERT_SHA256 }}
+          artifact-name: ${{ inputs.artifact-name }}
+          retention-days: ${{ inputs.release && '90' || '30' }}

@@ -1,0 +1,137 @@
+name: Build and verify APK
+description: >
+  Builds the release APK (app mode only), optionally signs it with the release keystore, verifies it,
+  writes release-manifest.json + SHA256SUMS (signed builds only) and uploads the artifact.
+  Signing secrets are read from the CALLER JOB's environment (ANDROID_KEYSTORE_BASE64,
+  ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS, ANDROID_KEY_PASSWORD); they are never inputs.
+
+inputs:
+  sign:
+    description: '"true" to sign with the release keystore; "false" builds a verification-only APK'
+    required: true
+  require-pin:
+    description: '"true" to fail when ANDROID_SIGNING_CERT_SHA256 is not set (release builds)'
+    default: "false"
+  cert-pin:
+    description: Expected signer certificate SHA-256 (repository variable ANDROID_SIGNING_CERT_SHA256)
+    default: ""
+  artifact-name:
+    description: Name of the uploaded artifact
+    required: true
+  retention-days:
+    description: Artifact retention
+    default: "14"
+  abis:
+    description: Comma separated ABI list
+    default: arm64-v8a
+
+outputs:
+  version:
+    description: Version (X.Y.Z[-pre]) read from app/pubspec.yaml
+    value: ${{ steps.info.outputs.version }}
+  version-code:
+    description: versionCode read from app/pubspec.yaml
+    value: ${{ steps.info.outputs.version_code }}
+
+runs:
+  using: composite
+  steps:
+    - name: Set up toolchains
+      id: toolchain
+      uses: ./.github/actions/setup-toolchain
+      with:
+        flutter: "true"
+        java: "true"
+        rust: "true"
+        rust-targets: aarch64-linux-android,armv7-linux-androideabi,x86_64-linux-android
+        android: "true"
+
+    - name: Read version and application id
+      id: info
+      shell: bash
+      run: |
+        set -euo pipefail
+        python3 scripts/release/version.py read --pubspec app/pubspec.yaml >> "$GITHUB_OUTPUT"
+        echo "application_id=$(python3 scripts/ci/project_info.py android.application_id)" >> "$GITHUB_OUTPUT"
+
+    - name: Check signing secrets
+      if: inputs.sign == 'true'
+      shell: bash
+      run: python3 scripts/release/signing.py check
+
+    - name: Materialize keystore
+      if: inputs.sign == 'true'
+      shell: bash
+      env:
+        REQUIRE_PIN: ${{ inputs.require-pin }}
+        ANDROID_SIGNING_CERT_SHA256: ${{ inputs.cert-pin }}
+      run: |
+        set -euo pipefail
+        args=()
+        if [ "$REQUIRE_PIN" = "true" ]; then args+=(--require-pin); fi
+        python3 scripts/release/signing.py materialize "${args[@]}"
+
+    - name: Build release APK
+      shell: bash
+      env:
+        OUT_DIR: ${{ runner.temp }}/wallhub-out
+        ABIS: ${{ inputs.abis }}
+      run: bash scripts/ci/build_apk.sh "$OUT_DIR" "$ABIS"
+
+    - name: Remove keystore
+      if: always() && inputs.sign == 'true'
+      shell: bash
+      run: python3 scripts/release/signing.py cleanup
+
+    - name: Verify APK
+      shell: bash
+      env:
+        OUT_DIR: ${{ runner.temp }}/wallhub-out
+        VERSION: ${{ steps.info.outputs.version }}
+        VERSION_CODE: ${{ steps.info.outputs.version_code }}
+        APP_ID: ${{ steps.info.outputs.application_id }}
+        ABIS: ${{ inputs.abis }}
+        SIGN: ${{ inputs.sign }}
+        CERT_PIN: ${{ inputs.cert-pin }}
+        BUILD_TOOLS: ${{ steps.toolchain.outputs.build-tools-dir }}
+      run: |
+        set -euo pipefail
+        args=(--build-tools "$BUILD_TOOLS" --package "$APP_ID" --version-name "$VERSION" --version-code "$VERSION_CODE"
+              --abis "$ABIS" --json-out "$OUT_DIR/verify-facts.json")
+        if [ "$SIGN" = "true" ]; then
+          [ -z "$CERT_PIN" ] || args+=(--cert-sha256 "$CERT_PIN")
+        else
+          args+=(--allow-debug-cert)
+        fi
+        python3 scripts/release/verify_apk.py "$OUT_DIR/wallhub-${VERSION}.apk" "${args[@]}"
+
+    - name: Write release manifest and checksums
+      if: inputs.sign == 'true'
+      shell: bash
+      env:
+        OUT_DIR: ${{ runner.temp }}/wallhub-out
+        VERSION: ${{ steps.info.outputs.version }}
+        VERSION_CODE: ${{ steps.info.outputs.version_code }}
+        APP_ID: ${{ steps.info.outputs.application_id }}
+        ABIS: ${{ inputs.abis }}
+        COMMIT: ${{ github.sha }}
+        RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+      run: |
+        set -euo pipefail
+        cert="$(python3 -c 'import json,os,sys; print(json.load(open(os.environ["OUT_DIR"] + "/verify-facts.json"))["certSha256"])')"
+        flutter_v="$(flutter --version --machine | python3 -c 'import json,sys; print(json.load(sys.stdin)["frameworkVersion"])')"
+        python3 scripts/release/manifest.py generate --dir "$OUT_DIR" --version "$VERSION" --version-code "$VERSION_CODE" \
+          --commit "$COMMIT" --application-id "$APP_ID" --artifact "wallhub-${VERSION}.apk" --abis "$ABIS" \
+          --cert-sha256 "$cert" --run-url "$RUN_URL" \
+          --toolchain "flutter=$flutter_v" --toolchain "rust=$(rustc --version | cut -d' ' -f2)" \
+          --toolchain "java=$(java -version 2>&1 | sed -n '1s/.*"\(.*\)".*/\1/p')" --toolchain "ndk=${ANDROID_NDK_HOME##*/}" \
+          --toolchain "runner=${ImageOS:-unknown}"
+        python3 scripts/release/manifest.py verify --dir "$OUT_DIR" --version "$VERSION" --commit "$COMMIT"
+
+    - name: Upload artifact
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      with:
+        name: ${{ inputs.artifact-name }}
+        path: ${{ runner.temp }}/wallhub-out
+        retention-days: ${{ inputs.retention-days }}
+        if-no-files-found: error

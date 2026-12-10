@@ -1,0 +1,413 @@
+import struct
+import tempfile
+import textwrap
+import unittest
+import zlib
+from pathlib import Path
+
+import helpers  # noqa: F401
+import check_agents
+import check_design_assets
+import check_docs
+import check_roadmap
+import check_secrets
+import check_workflows
+from lib.common import Findings
+
+
+def write(root: Path, rel: str, text: str) -> Path:
+    p = root / rel
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(textwrap.dedent(text).lstrip("\n"), encoding="utf-8")
+    return p
+
+
+def tmp() -> Path:
+    d = tempfile.TemporaryDirectory()
+    tmp.keep = getattr(tmp, "keep", []) + [d]
+    return Path(d.name)
+
+
+def run(mod, root, **kw):
+    f = Findings("t")
+    mod.check(root, f, **kw)
+    return f
+
+
+# ---------------------------------------------------------------- workflows
+GOOD_CI = """
+name: CI
+on:
+  push:
+    branches: [candidate]
+permissions: {}
+jobs:
+  checks:
+    name: Checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: echo "$TITLE"
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
+  gate:
+    name: Candidate gate
+    if: always()
+    needs: [checks]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: echo ok
+"""
+GOOD_PROMO = """
+name: Promotion
+on: pull_request
+permissions: {}
+jobs:
+  gate:
+    name: Promotion gate
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: echo ok
+"""
+
+
+def wf_root(ci=GOOD_CI, promo=GOOD_PROMO):
+    root = tmp()
+    write(root, ".github/workflows/ci.yml", ci)
+    write(root, ".github/workflows/promotion.yml", promo)
+    return root
+
+
+class TestWorkflows(unittest.TestCase):
+    def errors(self, ci=GOOD_CI, promo=GOOD_PROMO):
+        return run(check_workflows, wf_root(ci, promo)).errors
+
+    def test_good_fixture_passes(self):
+        self.assertEqual(self.errors(), [])
+
+    def test_unpinned_action(self):
+        errs = self.errors(GOOD_CI.replace("3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1", "v4"))
+        self.assertTrue(any("40-hex" in e for e in errs), errs)
+
+    def test_sha_without_version_comment(self):
+        errs = self.errors(GOOD_CI.replace(" # v7.0.1", ""))
+        self.assertTrue(any("version comment" in e for e in errs), errs)
+
+    def test_local_actions_are_exempt(self):
+        errs = self.errors(GOOD_CI.replace("      - run: echo ok\n", "      - uses: ./.github/actions/setup-toolchain\n", 1))
+        self.assertEqual(errs, [])
+
+    def test_missing_permissions(self):
+        errs = self.errors(GOOD_CI.replace("permissions: {}\n", "", 1))
+        self.assertTrue(any("permissions" in e for e in errs), errs)
+
+    def test_missing_timeout(self):
+        errs = self.errors(GOOD_CI.replace("    timeout-minutes: 5\n    permissions", "    permissions"))
+        self.assertTrue(any("timeout-minutes" in e for e in errs), errs)
+
+    def test_untrusted_interpolation_in_run(self):
+        for expr in ("github.event.pull_request.title", "github.head_ref", "github.event.issue.body",
+                     "inputs.version", "github.ref_name", "github.event.head_commit.message"):
+            bad = GOOD_CI.replace('echo "$TITLE"', 'echo "${{ %s }}"' % expr)
+            errs = self.errors(bad)
+            self.assertTrue(any("untrusted expression" in e for e in errs), (expr, errs))
+
+    def test_safe_expressions_in_run_allowed(self):
+        ok = GOOD_CI.replace('echo "$TITLE"', 'echo "${{ github.sha }} ${{ runner.temp }} ${{ needs.x.result }}"')
+        self.assertEqual(self.errors(ok), [])
+
+    def test_env_interpolation_allowed(self):
+        self.assertEqual(self.errors(GOOD_CI), [])  # TITLE: ${{ github.event... }} lives in env, not run
+
+    def test_pull_request_target_forbidden(self):
+        errs = self.errors(GOOD_CI.replace("push:\n    branches: [candidate]", "pull_request_target:"))
+        self.assertTrue(any("pull_request_target" in e for e in errs), errs)
+
+    def test_gate_names_required_exactly(self):
+        errs = self.errors(GOOD_CI.replace("Candidate gate", "CI gate"))
+        self.assertTrue(any("'Candidate gate'" in e for e in errs), errs)
+        errs = self.errors(promo=GOOD_PROMO.replace("Promotion gate", "Promotion Gate"))
+        self.assertTrue(any("'Promotion gate'" in e for e in errs), errs)
+
+    def test_gate_requires_always(self):
+        errs = self.errors(GOOD_CI.replace("    if: always()\n", ""))
+        self.assertTrue(any("always()" in e for e in errs), errs)
+
+    def test_gate_must_not_be_reusable_call(self):
+        bad = GOOD_CI.replace("    runs-on: ubuntu-latest\n    timeout-minutes: 5\n    steps:\n      - run: echo ok",
+                              "    uses: ./.github/workflows/x.yml")
+        errs = self.errors(bad)
+        self.assertTrue(any("reusable" in e for e in errs), errs)
+
+    def test_checkout_must_not_persist_credentials(self):
+        errs = self.errors(GOOD_CI.replace("persist-credentials: false", "fetch-depth: 0"))
+        self.assertTrue(any("persist-credentials" in e for e in errs), errs)
+
+    def test_duplicate_job_names(self):
+        errs = self.errors(promo=GOOD_PROMO.replace("jobs:\n", "jobs:\n  other:\n    name: Checks\n    runs-on: x\n    timeout-minutes: 1\n    steps:\n      - run: 'true'\n"))
+        self.assertTrue(any("duplicates" in e for e in errs), errs)
+
+    def test_untrusted_in_github_script(self):
+        bad = GOOD_CI.replace("      - run: echo ok\n", "      - uses: actions/github-script@" + "a" * 40 + " # v7.0.0\n        with:\n          script: |\n            core.info('${{ github.event.pull_request.title }}')\n")
+        self.assertTrue(any("untrusted" in e for e in self.errors(bad)))
+
+    def test_real_repo_workflows(self):
+        root = Path(__file__).resolve().parents[2]
+        if not (root / ".github/workflows").is_dir():
+            self.skipTest("no workflows yet")
+        f = run(check_workflows, root)
+        self.assertEqual(f.errors, [])
+
+
+# ---------------------------------------------------------------- secrets
+def fake(prefix: str, n: int = 36) -> str:  # built at runtime so this file itself is clean
+    return prefix + "A1b2C3d4E5" * (n // 10 + 1)
+
+
+class TestSecrets(unittest.TestCase):
+    def scan(self, files: dict, allow=None):
+        root = tmp()
+        for rel, text in files.items():
+            write(root, rel, text)
+        f = Findings("s")
+        check_secrets.scan(root, f, allow)
+        return f.errors
+
+    def test_clean(self):
+        self.assertEqual(self.scan({"a.md": "hello\n", "b.py": "x = 1\n"}), [])
+
+    def test_private_key(self):
+        begin = "-----BEGIN " + "RSA PRIVATE KEY-----"
+        self.assertTrue(self.scan({"k.txt": begin + "\nabc\n"}))
+        self.assertTrue(self.scan({"k.txt": "-----BEGIN " + "PRIVATE KEY-----"}))
+
+    def test_tokens(self):
+        for prefix in ("gho_", "ghp_", "ghs_", "github_pat_"):
+            self.assertTrue(self.scan({"t.txt": f"token={fake(prefix)}\n"}), prefix)
+        self.assertTrue(self.scan({"t.txt": "AKIA" + "ABCDEFGHIJKLMNOP\n"}))
+
+    def test_base64_keystore_magic(self):
+        import base64
+        blob = base64.b64encode(b"\xfe\xed\xfe\xed" + bytes(range(256))).decode()
+        self.assertTrue(self.scan({"secret.txt": blob}))
+
+    def test_keystore_files_forbidden(self):
+        for name in ("release.jks", "x.keystore", "a.p12", "key.properties", ".env", "app.pem"):
+            self.assertTrue(self.scan({name: "x"}), name)
+
+    def test_password_assignment(self):
+        self.assertTrue(self.scan({"gradle.properties": "storePassword=hunter22\n"}))
+        self.assertEqual(self.scan({"gradle.properties": "storePassword=${ANDROID_KEYSTORE_PASSWORD}\n"}), [])
+
+    def test_allowlist(self):
+        files = {"fixtures/t.txt": f"token={fake('ghp_')}\n"}
+        self.assertTrue(self.scan(files))
+        self.assertEqual(self.scan(files, allow=["fixtures/*"]), [])
+
+    def test_binary_keystore_magic(self):
+        root = tmp()
+        (root / "blob.bin").write_bytes(b"\xfe\xed\xfe\xed\0\0\0\x02")
+        f = Findings("s")
+        check_secrets.scan(root, f)
+        self.assertTrue(f.errors)
+
+    def test_repo_is_clean(self):
+        f = Findings("s")
+        check_secrets.scan(Path(__file__).resolve().parents[2], f)
+        self.assertEqual(f.errors, [])
+
+
+# ---------------------------------------------------------------- docs / agents
+class TestDocs(unittest.TestCase):
+    def docs(self, files: dict):
+        root = tmp()
+        for rel, text in files.items():
+            write(root, rel, text)
+        return run(check_docs, root, run_mmdc=False).errors
+
+    GOOD = {
+        "docs/README.md": "# Docs\n\n- [A](a.md)\n- [B](sub/b.md#section-one)\n",
+        "docs/a.md": "# A\n\nText [back](README.md).\n",
+        "docs/sub/b.md": "# B\n\n## Section One\n\ntext\n\n```mermaid\ngraph TD; A-->B\n```\n",
+    }
+
+    def test_good(self):
+        self.assertEqual(self.docs(self.GOOD), [])
+
+    def test_broken_link(self):
+        self.assertTrue(any("broken link" in e for e in self.docs({**self.GOOD, "docs/a.md": "# A\n\n[x](nope.md)\n"})))
+
+    def test_broken_anchor(self):
+        errs = self.docs({**self.GOOD, "docs/a.md": "# A\n\n[x](sub/b.md#missing)\n"})
+        self.assertTrue(any("anchor" in e for e in errs), errs)
+
+    def test_same_file_anchor(self):
+        self.assertEqual(self.docs({**self.GOOD, "docs/a.md": "# A\n\n## Two Words\n\n[x](#two-words)\n"}), [])
+        self.assertTrue(self.docs({**self.GOOD, "docs/a.md": "# A\n\n[x](#nope)\n"}))
+
+    def test_unreachable_doc(self):
+        errs = self.docs({**self.GOOD, "docs/orphan.md": "# Orphan\n\ncontent\n"})
+        self.assertTrue(any("not reachable" in e for e in errs), errs)
+
+    def test_empty_doc(self):
+        errs = self.docs({**self.GOOD, "docs/a.md": "# A\n"})
+        self.assertTrue(any("empty" in e for e in errs), errs)
+
+    def test_empty_mermaid(self):
+        errs = self.docs({**self.GOOD, "docs/sub/b.md": "# B\n\n## Section One\n\ntext\n\n```mermaid\n\n```\n"})
+        self.assertTrue(any("empty mermaid" in e for e in errs), errs)
+
+    def test_links_in_code_blocks_ignored(self):
+        self.assertEqual(self.docs({**self.GOOD, "docs/a.md": "# A\n\n```\n[x](nope.md)\n```\n\n`[y](nope2.md)`\n"}), [])
+
+    def test_external_links_ignored(self):
+        self.assertEqual(self.docs({**self.GOOD, "docs/a.md": "# A\n\n[x](https://example.invalid/x) [m](mailto:a@b.c)\n"}), [])
+
+    def test_missing_index(self):
+        files = dict(self.GOOD)
+        del files["docs/README.md"]
+        self.assertTrue(any("README.md is missing" in e for e in self.docs(files)))
+
+    def test_mermaid_without_mmdc_is_reported_not_applicable(self):
+        f = Findings("d")
+        root = tmp()
+        for rel, text in self.GOOD.items():
+            write(root, rel, text)
+        status = check_docs.check(root, f, run_mmdc=False)
+        self.assertIn("NOT APPLICABLE", status)
+
+
+class TestAgents(unittest.TestCase):
+    FILES = {
+        "AGENTS.md": "# Agents\n\nSee [rules](.agents/rules/a.md).\n",
+        "CLAUDE.md": "# CLAUDE.md\n\n@AGENTS.md\n@.agents/README.md\n\n## Claude Code specifics\n\n- x\n",
+        ".agents/README.md": "# Index\n\n[a](rules/a.md)\n",
+        ".agents/rules/a.md": "# A\n\ntext\n",
+    }
+
+    def errors(self, files):
+        root = tmp()
+        for rel, text in {**self.FILES, **files}.items():
+            write(root, rel, text)
+        return run(check_agents, root).errors
+
+    def test_good(self):
+        self.assertEqual(self.errors({}), [])
+
+    def test_unreachable_agent_file(self):
+        self.assertTrue(any("not reachable" in e for e in self.errors({".agents/rules/orphan.md": "# O\n\nx\n"})))
+
+    def test_broken_agents_link(self):
+        self.assertTrue(any("broken link" in e for e in self.errors({"AGENTS.md": "# A\n\n[x](nope.md)\n"})))
+
+    def test_claude_import_missing(self):
+        self.assertTrue(any("@import" in e for e in self.errors({"CLAUDE.md": "# C\n\n@AGENTS.md\n@missing.md\n"})))
+
+    def test_claude_duplicating_rules(self):
+        errs = self.errors({"CLAUDE.md": "# C\n\n@AGENTS.md\n\n## Git rules\n\n- never push\n"})
+        self.assertTrue(any("duplicates rules" in e for e in errs), errs)
+
+    def test_claude_must_import_agents(self):
+        self.assertTrue(any("@AGENTS.md" in e for e in self.errors({"CLAUDE.md": "# C\n\ntext\n"})))
+
+
+# ---------------------------------------------------------------- roadmap / design
+class TestRoadmap(unittest.TestCase):
+    def errs(self, files):
+        root = tmp()
+        for rel, text in files.items():
+            write(root, rel, text)
+        return run(check_roadmap, root).errors
+
+    OK = {
+        "docs/roadmap/overview.md": "# Roadmap\n\n| v0.1.0 | [x](v0.1.0.md) |\n| v0.2.0 | y |\n",
+        "docs/roadmap/v0.1.0.md": "# v0.1.0\n\nImplements FR-SEARCH-001.\n",
+        "docs/roadmap/v0.2.0.md": "# v0.2.0\n\nNFR-SECURITY-002\n",
+        "docs/product/requirements.md": "# Req\n\n- FR-SEARCH-001 a\n- NFR-SECURITY-002 b\n",
+    }
+
+    def test_ok(self):
+        self.assertEqual(self.errs(self.OK), [])
+
+    def test_missing_version_file(self):
+        files = dict(self.OK)
+        del files["docs/roadmap/v0.2.0.md"]
+        self.assertTrue(any("v0.2.0.md" in e for e in self.errs(files)))
+
+    def test_undefined_requirement(self):
+        files = {**self.OK, "docs/roadmap/v0.1.0.md": "# v\n\nFR-SEARCH-999\n"}
+        self.assertTrue(any("FR-SEARCH-999" in e for e in self.errs(files)))
+
+    def test_missing_overview_and_requirements_fail(self):
+        self.assertTrue(self.errs({}))
+        files = dict(self.OK)
+        del files["docs/product/requirements.md"]
+        self.assertTrue(any("requirements.md is missing" in e for e in self.errs(files)))
+
+    def test_traceability_doc_checked(self):
+        files = {**self.OK, "docs/product/traceability.md": "# T\n\nFR-DOWNLOAD-004\n"}
+        self.assertTrue(any("FR-DOWNLOAD-004" in e for e in self.errs(files)))
+
+
+def png_bytes() -> bytes:
+    def chunk(t, d):
+        return struct.pack(">I", len(d)) + t + d + struct.pack(">I", zlib.crc32(t + d) & 0xFFFFFFFF)
+    raw = zlib.compress(b"\x00\x00\x00\x00\x00")
+    return b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", 1, 1, 8, 0, 0, 0, 0)) + chunk(b"IDAT", raw) + chunk(b"IEND", b"")
+
+
+class TestDesignAssets(unittest.TestCase):
+    SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><path d="M0 0h10v10z"/></svg>'
+
+    def errs(self, files: dict, binary: dict | None = None):
+        root = tmp()
+        for rel, text in files.items():
+            write(root, rel, text)
+        for rel, data in (binary or {}).items():
+            (root / rel).parent.mkdir(parents=True, exist_ok=True)
+            (root / rel).write_bytes(data)
+        f = Findings("d")
+        n = check_design_assets.check(root, f)
+        return f.errors, n
+
+    def test_no_design_dir_is_not_applicable(self):
+        errs, n = self.errs({})
+        self.assertEqual((errs, n), ([], 0))
+
+    def test_valid(self):
+        errs, n = self.errs({"design/brand/symbol.svg": self.SVG}, {"design/x.png": png_bytes()})
+        self.assertEqual((errs, n), ([], 2))
+
+    def test_invalid_xml(self):
+        self.assertTrue(self.errs({"design/a.svg": "<svg"})[0])
+
+    def test_missing_viewbox(self):
+        self.assertTrue(any("viewBox" in e for e in self.errs({"design/a.svg": '<svg xmlns="http://www.w3.org/2000/svg"/>'})[0]))
+
+    def test_image_and_external_refs_and_script(self):
+        ns = 'xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1 1"'
+        self.assertTrue(any("<image>" in e for e in self.errs({"design/a.svg": f"<svg {ns}><image href='a.png'/></svg>"})[0]))
+        self.assertTrue(any("external" in e for e in self.errs({"design/a.svg": f"<svg {ns}><use xlink:href='https://x.invalid/a.svg#i'/></svg>"})[0]))
+        self.assertTrue(any("external" in e for e in self.errs({"design/a.svg": f"<svg {ns}><use href='file:///etc/x'/></svg>"})[0]))
+        self.assertTrue(any("script" in e for e in self.errs({"design/a.svg": f"<svg {ns}><script>1</script></svg>"})[0]))
+
+    def test_text_in_symbol_file_only(self):
+        txt = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 9 9"><text>W</text></svg>'
+        self.assertTrue(any("<text>" in e for e in self.errs({"design/wallhub-symbol.svg": txt})[0]))
+        self.assertEqual(self.errs({"design/wallhub-wordmark.svg": txt})[0], [])
+        self.assertEqual(self.errs({"design/banner.svg": txt})[0], [])
+
+    def test_bad_png(self):
+        self.assertTrue(self.errs({}, {"design/a.png": b"not a png at all, definitely"})[0])
+
+
+if __name__ == "__main__":
+    unittest.main()
