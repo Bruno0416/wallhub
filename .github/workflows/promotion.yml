@@ -1,0 +1,95 @@
+name: Promotion
+
+# Required check on main: "Promotion gate". Runs for pull requests into main only.
+# No secrets; read-only token. Policy (scripts/release/promotion.py verify):
+#   same repository, base main, head candidate, head SHA == current candidate tip,
+#   "Candidate gate" check-run green on that exact SHA, candidate ahead of main.
+# While the Candidate gate on the head SHA is still running the policy job waits (bounded).
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
+
+permissions: {}
+
+concurrency:
+  group: promotion-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  mode:
+    name: Promotion project mode
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    outputs:
+      mode: ${{ steps.resolve.outputs.mode }}
+      valid: ${{ steps.resolve.outputs.valid }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Resolve project mode (no regression versus main)
+        id: resolve
+        run: python3 scripts/ci/resolve_mode.py --base-ref origin/main
+
+  infra-checks:
+    name: Promotion infrastructure checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up Python
+        uses: ./.github/actions/setup-toolchain
+        with:
+          install-pyyaml: "true"
+      - name: Run infrastructure checks on the merge result
+        run: bash scripts/ci/run_infra_checks.sh
+
+  policy:
+    name: Promotion policy
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    permissions:
+      contents: read
+      checks: read
+      pull-requests: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Verify promotion policy
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: python3 scripts/release/promotion.py verify --pr "$PR_NUMBER" --wait 2700
+
+  gate:
+    name: Promotion gate
+    if: always()
+    needs: [mode, infra-checks, policy]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Evaluate dependencies (every job must be success)
+        env:
+          NEEDS_JSON: ${{ toJSON(needs) }}
+          EVENT: ${{ github.event_name }}
+        run: python3 scripts/ci/evaluate_gate.py --profile promotion --event "$EVENT"
