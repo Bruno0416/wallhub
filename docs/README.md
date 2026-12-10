@@ -63,7 +63,7 @@ Current state of the repository: [project/status.md](project/status.md).
 | [architecture/concurrency.md](architecture/concurrency.md) | Runtime, cancellation, locks |
 | [architecture/performance.md](architecture/performance.md) | Performance budgets |
 | [architecture/security.md](architecture/security.md) | Threat model |
-| [architecture/color-engine.md](architecture/color-engine.md) | Colour engine and Huegen reuse |
+| [architecture/color-engine.md](architecture/color-engine.md) | Colour engine |
 | [architecture/android-integration.md](architecture/android-integration.md) | Android platform integration |
 | [architecture/dependency-strategy.md](architecture/dependency-strategy.md) | Dependency policy |
 | [architecture/decisions/](project/decisions.md) | ADRs — indexed in [project/decisions.md](project/decisions.md); template: [decisions/template.md](architecture/decisions/template.md) |

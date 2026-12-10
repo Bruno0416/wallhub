@@ -42,7 +42,6 @@ was not fixed by the research and is resolved then (never invented here).
 | `image` | 0.25.10 | MIT OR Apache-2.0 | Decode thumbnails for colour analysis | `default-features=false`, `jpeg`, `png`, `webp`; MSRV 1.88 |
 | `sha2` | 0.11.3 | MIT OR Apache-2.0 | SHA-256 for cache keys and download hashes | 0.11 API differs from 0.10 |
 | `url` | 2.5.9 | MIT OR Apache-2.0 | URL parsing/validation | |
-| Vendored Huegen slice | `huegen@6911b80` | MIT, (c) 2026 Bruno0416 | Colour maths, quantiser, scoring, theme mode | in-tree under `colors/vendored/`; listed in `THIRD_PARTY.md` ([color-engine](../architecture/color-engine.md)) |
 
 Dev-dependencies (Rust): `axum` 0.8.9 (MIT; in-process and example fixture server), `proptest` 1.12.0
 (MIT OR Apache-2.0; state-machine properties), `tempfile` (at adoption), `criterion` or plain timing

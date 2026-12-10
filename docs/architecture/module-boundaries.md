@@ -32,7 +32,7 @@ module without real logic does not get all four files. A Dart feature without st
 | `storage` | the only module executing SQL: connection setup, migrations, repositories | `Storage`, `*Repo` |
 | `library` | favorites, folders, search history, saved searches, provider preferences (use-cases over `storage`) | `LibraryService` |
 | `downloads` | queue, streaming to temp file, validation, duplicate policy, commit through `StorageCommitter` trait | `DownloadManager` |
-| `colors` | vendored Huegen slice (OKLab, quantiser, scoring, theme mode) plus classifier, palettes, Wallhaven colour mapping | `ColorService` |
+| `colors` | HEX parsing, sRGB→OKLab, OKLab distance, nearest palette colour (Wallhaven mapping), palette distance; written in WallHub ([ADR-0021](decisions/0021-independent-colour-engine.md)). `fit` holds the fit-my-screen maths | `ColorService` |
 | `diagnostics` | `tracing` setup, redaction layer, ring-buffer log export | `LogSink` |
 
 `wallhub_bridge/src/api/` mirrors the feature list: `core.rs` (init, credentials, preferences),

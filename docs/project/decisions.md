@@ -21,13 +21,14 @@ Index of architecture decision records and other approved decisions. ADR files l
 | [0011](../architecture/decisions/0011-version-source-of-truth.md) | Version source of truth | Release | Accepted |
 | [0012](../architecture/decisions/0012-automation-auth-github-app.md) | Automation authentication with a GitHub App | CI/CD | Accepted |
 | [0013](../architecture/decisions/0013-project-mode-bootstrap.md) | Explicit project mode (bootstrap/app) | CI/CD | Accepted |
-| [0014](../architecture/decisions/0014-color-engine-huegen-vendoring.md) | Colour engine: vendor a minimal Huegen slice | Rust | Accepted |
+| [0014](../architecture/decisions/0014-color-engine-huegen-vendoring.md) | Colour engine: vendor a minimal Huegen slice | Rust | Superseded by 0021 |
 | [0015](../architecture/decisions/0015-morph-expressive-distribution.md) | Morph Expressive from pub.dev | Flutter | Accepted |
 | [0016](../architecture/decisions/0016-android-targets-and-toolchain.md) | Android targets, ABIs and toolchain | Android | Accepted |
 | [0017](../architecture/decisions/0017-pagination-model.md) | Common pagination model | Architecture | Accepted |
 | [0018](../architecture/decisions/0018-image-loading-and-thumbnail-cache.md) | Rust-owned image loading and thumbnail cache | Architecture | Accepted |
 | [0019](../architecture/decisions/0019-repository-language-english.md) | Repository language English; owner reports Spanish | Process | Accepted |
 | [0020](../architecture/decisions/0020-release-signing.md) | Release signing | Release | Accepted |
+| [0021](../architecture/decisions/0021-independent-colour-engine.md) | Colour engine written in WallHub, independent of Huegen | Rust | Accepted |
 
 ## Other approved decisions (session 01)
 

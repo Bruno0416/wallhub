@@ -1,6 +1,6 @@
 # 0014. Colour engine: vendor a minimal slice of Huegen
 
-- **Status:** Accepted
+- **Status:** Superseded by [ADR-0021](0021-independent-colour-engine.md) (owner, 2026-12-10: WallHub and Huegen are independent; nothing is vendored)
 - **Date:** 2026-12-10
 - **Deciders:** owner / orchestrator
 - **Related:** [color-engine](../color-engine.md), [dependency strategy](../dependency-strategy.md), FR-COLOR-006..017, FR-COLOR-007

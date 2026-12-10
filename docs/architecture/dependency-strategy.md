@@ -50,7 +50,7 @@ CI fails if the versions differ ([bridge](flutter-rust-bridge.md#1-version-lock)
 |---|---|
 | `morph_expressive` + `material_ui` | `morph_expressive ^1.0.0` from pub.dev (MIT). It requires `material_ui` (^1.6.0) as a direct dependency and its examples import `material_ui` rather than `package:flutter/material.dart`; early spike must confirm coexistence with `flutter_localizations`, `go_router` and `flutter_secure_storage`. Details: [ADR-0015](decisions/0015-morph-expressive-distribution.md) and design-system rules |
 | TLS roots | `webpki-roots` (data licensed CDLA-Permissive-2.0, accepted in the licence policy) instead of `rustls-platform-verifier` to avoid JNI ([networking](networking.md)) |
-| Huegen | vendored, not a git dependency ([ADR-0014](decisions/0014-color-engine-huegen-vendoring.md)) |
+| Huegen | not used: independent project ([ADR-0021](decisions/0021-independent-colour-engine.md)) |
 | Rate limiter | in-house instead of `governor` ([networking](networking.md#rate-limiting)) |
 | Cache | SQLite + disk LRU, no `moka` ([cache](cache.md)) |
 | Image loading in Flutter | `Image.file` + `ResizeImage`; no `cached_network_image` (Dart-side HTTP and sqflite cache would bypass Rust, rate limits and the cache); no `photo_view` (unmaintained since 2024-04), `InteractiveViewer` for zoom ([ADR-0018](decisions/0018-image-loading-and-thumbnail-cache.md)) |
