@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 2000">
+  <title>WallHub wallpaper: Chromatic Burst</title>
+  <defs>
+    <path id="sw" d="M-4.8 -45.74A8.74 8.74 0 0 1 0.77 -44.45A2 2 0 0 1 1.6 -42.14L-6.68 -16.63A2 2 0 0 1 -10.58 -17.04L-12.58 -36.14A8.74 8.74 0 0 1 -4.8 -45.74Z"/>
+    <filter id="grain" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="2" seed="11" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0.9 0.9 0 0 -0.62"/>
+    </filter>
+  </defs>
+  <rect width="900" height="2000" fill="#241552"/>
+  <use href="#sw" transform="translate(330 1380) rotate(0) scale(30)" fill="#3DDBB5"/>
+  <use href="#sw" transform="translate(330 1380) rotate(24) scale(30)" fill="#43C0C9"/>
+  <use href="#sw" transform="translate(330 1380) rotate(48) scale(30)" fill="#49A6DC"/>
+  <use href="#sw" transform="translate(330 1380) rotate(72) scale(30)" fill="#4F8BF0"/>
+  <use href="#sw" transform="translate(330 1380) rotate(96) scale(30)" fill="#5A76E6"/>
+  <use href="#sw" transform="translate(330 1380) rotate(120) scale(30)" fill="#6462DB"/>
+  <use href="#sw" transform="translate(330 1380) rotate(144) scale(30)" fill="#6F4DD1"/>
+  <use href="#sw" transform="translate(330 1380) rotate(168) scale(30)" fill="#8769E0"/>
+  <use href="#sw" transform="translate(330 1380) rotate(192) scale(30)" fill="#A085F0"/>
+  <use href="#sw" transform="translate(330 1380) rotate(216) scale(30)" fill="#B8A1FF"/>
+  <use href="#sw" transform="translate(330 1380) rotate(240) scale(30)" fill="#CBBBFF"/>
+  <use href="#sw" transform="translate(330 1380) rotate(264) scale(30)" fill="#DFD4FF"/>
+  <use href="#sw" transform="translate(330 1380) rotate(288) scale(30)" fill="#F2EEFF"/>
+  <use href="#sw" transform="translate(330 1380) rotate(312) scale(30)" fill="#B6E8E6"/>
+  <use href="#sw" transform="translate(330 1380) rotate(336) scale(30)" fill="#79E1CE"/>
+  <use href="#sw" transform="translate(330 1380) rotate(12) scale(8.6)" fill="#F2EEFF"/>
+  <use href="#sw" transform="translate(330 1380) rotate(36) scale(8.6)" fill="#DFD4FF"/>
+  <use href="#sw" transform="translate(330 1380) rotate(60) scale(8.6)" fill="#CBBBFF"/>
+  <use href="#sw" transform="translate(330 1380) rotate(84) scale(8.6)" fill="#B8A1FF"/>
+  <use href="#sw" transform="translate(330 1380) rotate(108) scale(8.6)" fill="#A085F0"/>
+  <use href="#sw" transform="translate(330 1380) rotate(132) scale(8.6)" fill="#8769E0"/>
+  <use href="#sw" transform="translate(330 1380) rotate(156) scale(8.6)" fill="#6F4DD1"/>
+  <use href="#sw" transform="translate(330 1380) rotate(180) scale(8.6)" fill="#6462DB"/>
+  <use href="#sw" transform="translate(330 1380) rotate(204) scale(8.6)" fill="#5A76E6"/>
+  <use href="#sw" transform="translate(330 1380) rotate(228) scale(8.6)" fill="#4F8BF0"/>
+  <use href="#sw" transform="translate(330 1380) rotate(252) scale(8.6)" fill="#49A6DC"/>
+  <use href="#sw" transform="translate(330 1380) rotate(276) scale(8.6)" fill="#43C0C9"/>
+  <use href="#sw" transform="translate(330 1380) rotate(300) scale(8.6)" fill="#3DDBB5"/>
+  <use href="#sw" transform="translate(330 1380) rotate(324) scale(8.6)" fill="#79E1CE"/>
+  <use href="#sw" transform="translate(330 1380) rotate(348) scale(8.6)" fill="#B6E8E6"/>
+  <circle cx="330" cy="1380" r="40.00" fill="#FFFFFF"/>
+  <rect width="900" height="2000" filter="url(#grain)" opacity="0.04"/>
+</svg>
