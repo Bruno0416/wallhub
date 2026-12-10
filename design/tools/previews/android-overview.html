@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>WallHub Android overview</title>
+<link rel="stylesheet" href="sheet.css">
+<style>
+  .phones { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .phones img { width: 100%; border-radius: 28px; display: block; }
+  .splash { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; align-items: start; }
+  .splash img { width: 100%; border-radius: 24px; display: block; }
+  .play { display: grid; grid-template-columns: 300px 1fr; gap: 24px; align-items: center; }
+  .play img { width: 100%; border-radius: 30%; display: block; }
+</style>
+</head>
+<body>
+<header>
+  <img src="../../brand/logos/lockup-horizontal-dark.svg" alt="">
+  <div class="meta"><b>Android</b><br>Adaptive icon · themed icon · splash · Play icon<br>Sources: design/android/</div>
+</header>
+<main>
+  <section>
+    <h2>Adaptive icon in launcher masks</h2>
+    <img class="fit" src="../../android/previews/masks.png" alt="">
+  </section>
+  <section>
+    <h2>Launcher, light and dark wallpaper</h2>
+    <div class="phones">
+      <img src="../../android/previews/launcher-light.png" alt="">
+      <img src="../../android/previews/launcher-dark.png" alt="">
+    </div>
+  </section>
+  <section>
+    <h2>Themed (monochrome) icons</h2>
+    <img class="fit" src="../../android/previews/themed-icons.png" alt="">
+  </section>
+  <section>
+    <h2>Splash screen (core-splashscreen, no animation in v0.1.0)</h2>
+    <div class="splash">
+      <div><img src="../../android/splash/preview-light.png" alt=""><div class="cap">Light</div></div>
+      <div><img src="../../android/splash/preview-dark.png" alt=""><div class="cap">Dark</div></div>
+      <div><img src="../../android/splash/splash_icon_keylines.png" alt=""><div class="cap">Icon keylines (240 dp canvas, 160 dp circle)</div></div>
+    </div>
+  </section>
+  <section class="play">
+    <img src="../../android/distribution/play_store_icon_512.png" alt="">
+    <div>
+      <h2>Distribution icon</h2>
+      <p style="font-size:18px;line-height:1.6">512 × 512 px, 32-bit sRGB PNG, full square: the store applies its own mask and shadow.<br>
+      Small sizes and keylines: <span class="mono">design/android/previews/small-sizes.png</span>,
+      <span class="mono">design/android/adaptive-icon/ic_launcher_keylines.png</span>.</p>
+    </div>
+  </section>
+</main>
+<footer>Rendered by design/tools/previews_build.sh from the files in design/. Not a source of truth: see design/android/README.md.</footer>
+</body>
+</html>

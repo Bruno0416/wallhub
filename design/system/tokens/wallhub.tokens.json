@@ -1,0 +1,2861 @@
+{
+  "$description": "WallHub design tokens (Design Tokens Community Group format). This file is the ONLY source of truth for colour, type, space, shape, elevation, motion and component foundations. CSS, docs and Dart derive from it. Palette ramps are filled by design/tools/tokens_palette.py from the hue/chroma seeds stored in each palette group; everything else is edited by hand. Units: 'px' in dimension values means Android logical pixels (dp).",
+  "$extensions": {
+    "wallhub": {
+      "schemaVersion": 1,
+      "morphExpressive": "1.0.0",
+      "scope": "Mapping to morph_expressive 1.0.0 is documented in design/system/tokens/README.md with file:line citations.",
+      "customTypes": [
+        "spring",
+        "scale"
+      ]
+    }
+  },
+  "brand": {
+    "$description": "Immutable brand colours, exact values from design/brand/logos/symbol.svg. Never edit. Full strength only in the mark and promotional graphics.",
+    "night": {
+      "$type": "color",
+      "$value": "#0E1A2B",
+      "$description": "Icon background tile. Source of the neutral tint."
+    },
+    "mint": {
+      "$type": "color",
+      "$value": "#3DDBB5",
+      "$description": "Swatch 1. Source of the tertiary family."
+    },
+    "azure": {
+      "$type": "color",
+      "$value": "#4F8BF0",
+      "$description": "Swatch 2. Source of the secondary family."
+    },
+    "violet": {
+      "$type": "color",
+      "$value": "#6F4DD1",
+      "$description": "Swatch 3. Source of the primary family (light theme)."
+    },
+    "lavender": {
+      "$type": "color",
+      "$value": "#B8A1FF",
+      "$description": "Swatch 4, the chosen card. Source of the primary family (dark theme)."
+    },
+    "spark": {
+      "$type": "color",
+      "$value": "#FFFFFF",
+      "$description": "Hub dot."
+    }
+  },
+  "palette": {
+    "$description": "Tonal ramps 0-100 in HCT (CAM16 hue/chroma, CIE L* tone). Seeds (hue, chroma) are in $extensions.wallhub.hct of each group; regenerate with design/tools/tokens_palette.py.",
+    "primary": {
+      "$extensions": {
+        "wallhub": {
+          "hct": {
+            "hue": 297.4,
+            "chroma": 60
+          },
+          "from": "brand.violet (H297.4 C65.2 T43.2) and brand.lavender (H297.7 C49.1 T71.5)"
+        }
+      },
+      "0": {
+        "$type": "color",
+        "$value": "#000000"
+      },
+      "2": {
+        "$type": "color",
+        "$value": "#0A002E"
+      },
+      "4": {
+        "$type": "color",
+        "$value": "#12003F"
+      },
+      "5": {
+        "$type": "color",
+        "$value": "#150045"
+      },
+      "6": {
+        "$type": "color",
+        "$value": "#17004C"
+      },
+      "10": {
+        "$type": "color",
+        "$value": "#200060"
+      },
+      "12": {
+        "$type": "color",
+        "$value": "#25006B"
+      },
+      "15": {
+        "$type": "color",
+        "$value": "#2C007A"
+      },
+      "17": {
+        "$type": "color",
+        "$value": "#300085"
+      },
+      "20": {
+        "$type": "color",
+        "$value": "#370C8D"
+      },
+      "22": {
+        "$type": "color",
+        "$value": "#3C1491"
+      },
+      "24": {
+        "$type": "color",
+        "$value": "#401C96"
+      },
+      "25": {
+        "$type": "color",
+        "$value": "#421F98"
+      },
+      "30": {
+        "$type": "color",
+        "$value": "#4E2EA4"
+      },
+      "35": {
+        "$type": "color",
+        "$value": "#5A3CB0"
+      },
+      "40": {
+        "$type": "color",
+        "$value": "#6649BD"
+      },
+      "50": {
+        "$type": "color",
+        "$value": "#8063D8"
+      },
+      "60": {
+        "$type": "color",
+        "$value": "#9A7DF4"
+      },
+      "70": {
+        "$type": "color",
+        "$value": "#B49CFF"
+      },
+      "80": {
+        "$type": "color",
+        "$value": "#CDBDFF"
+      },
+      "87": {
+        "$type": "color",
+        "$value": "#E0D4FF"
+      },
+      "90": {
+        "$type": "color",
+        "$value": "#E8DDFF"
+      },
+      "92": {
+        "$type": "color",
+        "$value": "#EDE4FF"
+      },
+      "94": {
+        "$type": "color",
+        "$value": "#F2EAFF"
+      },
+      "95": {
+        "$type": "color",
+        "$value": "#F5EEFF"
+      },
+      "96": {
+        "$type": "color",
+        "$value": "#F8F1FF"
+      },
+      "98": {
+        "$type": "color",
+        "$value": "#FDF7FF"
+      },
+      "99": {
+        "$type": "color",
+        "$value": "#FFFBFA"
+      },
+      "100": {
+        "$type": "color",
+        "$value": "#FFFFFF"
+      }
+    },
+    "secondary": {
+      "$extensions": {
+        "wallhub": {
+          "hct": {
+            "hue": 265.2,
+            "chroma": 28
+          },
+          "from": "brand.azure (H265.2 C58.3 T58.4), chroma reduced for a supporting role"
+        }
+      },
+      "0": {
+        "$type": "color",
+        "$value": "#000000"
+      },
+      "2": {
+        "$type": "color",
+        "$value": "#00061E"
+      },
+      "4": {
+        "$type": "color",
+        "$value": "#000D2A"
+      },
+      "5": {
+        "$type": "color",
+        "$value": "#00102E"
+      },
+      "6": {
+        "$type": "color",
+        "$value": "#001233"
+      },
+      "10": {
+        "$type": "color",
+        "$value": "#041B3C"
+      },
+      "12": {
+        "$type": "color",
+        "$value": "#091F41"
+      },
+      "15": {
+        "$type": "color",
+        "$value": "#112547"
+      },
+      "17": {
+        "$type": "color",
+        "$value": "#16294C"
+      },
+      "20": {
+        "$type": "color",
+        "$value": "#1D3052"
+      },
+      "22": {
+        "$type": "color",
+        "$value": "#213457"
+      },
+      "24": {
+        "$type": "color",
+        "$value": "#26395C"
+      },
+      "25": {
+        "$type": "color",
+        "$value": "#283B5E"
+      },
+      "30": {
+        "$type": "color",
+        "$value": "#34476A"
+      },
+      "35": {
+        "$type": "color",
+        "$value": "#405277"
+      },
+      "40": {
+        "$type": "color",
+        "$value": "#4C5E83"
+      },
+      "50": {
+        "$type": "color",
+        "$value": "#65779E"
+      },
+      "60": {
+        "$type": "color",
+        "$value": "#7E91B9"
+      },
+      "70": {
+        "$type": "color",
+        "$value": "#99ABD4"
+      },
+      "80": {
+        "$type": "color",
+        "$value": "#B4C7F1"
+      },
+      "87": {
+        "$type": "color",
+        "$value": "#CBDAFF"
+      },
+      "90": {
+        "$type": "color",
+        "$value": "#D7E2FF"
+      },
+      "92": {
+        "$type": "color",
+        "$value": "#E0E8FF"
+      },
+      "94": {
+        "$type": "color",
+        "$value": "#E8EDFF"
+      },
+      "95": {
+        "$type": "color",
+        "$value": "#EDF0FF"
+      },
+      "96": {
+        "$type": "color",
+        "$value": "#F1F3FF"
+      },
+      "98": {
+        "$type": "color",
+        "$value": "#F9F9FF"
+      },
+      "99": {
+        "$type": "color",
+        "$value": "#FEFBFF"
+      },
+      "100": {
+        "$type": "color",
+        "$value": "#FFFFFF"
+      }
+    },
+    "tertiary": {
+      "$extensions": {
+        "wallhub": {
+          "hct": {
+            "hue": 175.1,
+            "chroma": 40
+          },
+          "from": "brand.mint (H175.1 C53.8 T79.0)"
+        }
+      },
+      "0": {
+        "$type": "color",
+        "$value": "#000000"
+      },
+      "2": {
+        "$type": "color",
+        "$value": "#000A06"
+      },
+      "4": {
+        "$type": "color",
+        "$value": "#00120C"
+      },
+      "5": {
+        "$type": "color",
+        "$value": "#00150E"
+      },
+      "6": {
+        "$type": "color",
+        "$value": "#001811"
+      },
+      "10": {
+        "$type": "color",
+        "$value": "#002118"
+      },
+      "12": {
+        "$type": "color",
+        "$value": "#00251C"
+      },
+      "15": {
+        "$type": "color",
+        "$value": "#002C22"
+      },
+      "17": {
+        "$type": "color",
+        "$value": "#003126"
+      },
+      "20": {
+        "$type": "color",
+        "$value": "#00382C"
+      },
+      "22": {
+        "$type": "color",
+        "$value": "#003D30"
+      },
+      "24": {
+        "$type": "color",
+        "$value": "#004234"
+      },
+      "25": {
+        "$type": "color",
+        "$value": "#004436"
+      },
+      "30": {
+        "$type": "color",
+        "$value": "#005140"
+      },
+      "35": {
+        "$type": "color",
+        "$value": "#005E4B"
+      },
+      "40": {
+        "$type": "color",
+        "$value": "#006B56"
+      },
+      "50": {
+        "$type": "color",
+        "$value": "#21866E"
+      },
+      "60": {
+        "$type": "color",
+        "$value": "#42A087"
+      },
+      "70": {
+        "$type": "color",
+        "$value": "#5FBBA1"
+      },
+      "80": {
+        "$type": "color",
+        "$value": "#7CD7BB"
+      },
+      "87": {
+        "$type": "color",
+        "$value": "#8FEBCF"
+      },
+      "90": {
+        "$type": "color",
+        "$value": "#98F4D7"
+      },
+      "92": {
+        "$type": "color",
+        "$value": "#9DFADD"
+      },
+      "94": {
+        "$type": "color",
+        "$value": "#A7FFE3"
+      },
+      "95": {
+        "$type": "color",
+        "$value": "#B9FFE7"
+      },
+      "96": {
+        "$type": "color",
+        "$value": "#C9FFEB"
+      },
+      "98": {
+        "$type": "color",
+        "$value": "#E6FFF4"
+      },
+      "99": {
+        "$type": "color",
+        "$value": "#F3FFF9"
+      },
+      "100": {
+        "$type": "color",
+        "$value": "#FFFFFF"
+      }
+    },
+    "neutral": {
+      "$extensions": {
+        "wallhub": {
+          "hct": {
+            "hue": 259.8,
+            "chroma": 8
+          },
+          "from": "brand.night (H259.8 C17.5 T9.0), desaturated to C8 so dark surfaces carry Night's blue hue"
+        }
+      },
+      "0": {
+        "$type": "color",
+        "$value": "#000000"
+      },
+      "2": {
+        "$type": "color",
+        "$value": "#05070D"
+      },
+      "4": {
+        "$type": "color",
+        "$value": "#0B0E15"
+      },
+      "5": {
+        "$type": "color",
+        "$value": "#0D1117"
+      },
+      "6": {
+        "$type": "color",
+        "$value": "#10131A"
+      },
+      "10": {
+        "$type": "color",
+        "$value": "#181C22"
+      },
+      "12": {
+        "$type": "color",
+        "$value": "#1C2026"
+      },
+      "15": {
+        "$type": "color",
+        "$value": "#22262D"
+      },
+      "17": {
+        "$type": "color",
+        "$value": "#262A31"
+      },
+      "20": {
+        "$type": "color",
+        "$value": "#2D3038"
+      },
+      "22": {
+        "$type": "color",
+        "$value": "#31353C"
+      },
+      "24": {
+        "$type": "color",
+        "$value": "#363941"
+      },
+      "25": {
+        "$type": "color",
+        "$value": "#383B43"
+      },
+      "30": {
+        "$type": "color",
+        "$value": "#43474E"
+      },
+      "35": {
+        "$type": "color",
+        "$value": "#4F525A"
+      },
+      "40": {
+        "$type": "color",
+        "$value": "#5B5E66"
+      },
+      "50": {
+        "$type": "color",
+        "$value": "#74777F"
+      },
+      "60": {
+        "$type": "color",
+        "$value": "#8D9199"
+      },
+      "70": {
+        "$type": "color",
+        "$value": "#A8ABB4"
+      },
+      "80": {
+        "$type": "color",
+        "$value": "#C4C6CF"
+      },
+      "87": {
+        "$type": "color",
+        "$value": "#D7DAE3"
+      },
+      "90": {
+        "$type": "color",
+        "$value": "#E0E2EC"
+      },
+      "92": {
+        "$type": "color",
+        "$value": "#E5E8F1"
+      },
+      "94": {
+        "$type": "color",
+        "$value": "#EBEEF7"
+      },
+      "95": {
+        "$type": "color",
+        "$value": "#EEF0FA"
+      },
+      "96": {
+        "$type": "color",
+        "$value": "#F1F3FD"
+      },
+      "98": {
+        "$type": "color",
+        "$value": "#F9F9FF"
+      },
+      "99": {
+        "$type": "color",
+        "$value": "#FDFCFF"
+      },
+      "100": {
+        "$type": "color",
+        "$value": "#FFFFFF"
+      }
+    },
+    "neutralVariant": {
+      "$extensions": {
+        "wallhub": {
+          "hct": {
+            "hue": 259.8,
+            "chroma": 13
+          },
+          "from": "brand.night, C13"
+        }
+      },
+      "0": {
+        "$type": "color",
+        "$value": "#000000"
+      },
+      "2": {
+        "$type": "color",
+        "$value": "#020712"
+      },
+      "4": {
+        "$type": "color",
+        "$value": "#070E1A"
+      },
+      "5": {
+        "$type": "color",
+        "$value": "#09111D"
+      },
+      "6": {
+        "$type": "color",
+        "$value": "#0C141F"
+      },
+      "10": {
+        "$type": "color",
+        "$value": "#141C28"
+      },
+      "12": {
+        "$type": "color",
+        "$value": "#18202C"
+      },
+      "15": {
+        "$type": "color",
+        "$value": "#1F2632"
+      },
+      "17": {
+        "$type": "color",
+        "$value": "#232A37"
+      },
+      "20": {
+        "$type": "color",
+        "$value": "#29313D"
+      },
+      "22": {
+        "$type": "color",
+        "$value": "#2E3542"
+      },
+      "24": {
+        "$type": "color",
+        "$value": "#323946"
+      },
+      "25": {
+        "$type": "color",
+        "$value": "#343C49"
+      },
+      "30": {
+        "$type": "color",
+        "$value": "#404754"
+      },
+      "35": {
+        "$type": "color",
+        "$value": "#4B5360"
+      },
+      "40": {
+        "$type": "color",
+        "$value": "#575F6D"
+      },
+      "50": {
+        "$type": "color",
+        "$value": "#707786"
+      },
+      "60": {
+        "$type": "color",
+        "$value": "#8991A0"
+      },
+      "70": {
+        "$type": "color",
+        "$value": "#A4ABBB"
+      },
+      "80": {
+        "$type": "color",
+        "$value": "#BFC7D7"
+      },
+      "87": {
+        "$type": "color",
+        "$value": "#D3DAEB"
+      },
+      "90": {
+        "$type": "color",
+        "$value": "#DBE3F3"
+      },
+      "92": {
+        "$type": "color",
+        "$value": "#E1E8F9"
+      },
+      "94": {
+        "$type": "color",
+        "$value": "#E7EEFF"
+      },
+      "95": {
+        "$type": "color",
+        "$value": "#EBF1FF"
+      },
+      "96": {
+        "$type": "color",
+        "$value": "#F0F3FF"
+      },
+      "98": {
+        "$type": "color",
+        "$value": "#F9F9FF"
+      },
+      "99": {
+        "$type": "color",
+        "$value": "#FDFCFF"
+      },
+      "100": {
+        "$type": "color",
+        "$value": "#FFFFFF"
+      }
+    },
+    "error": {
+      "$extensions": {
+        "wallhub": {
+          "hct": {
+            "hue": 25,
+            "chroma": 84
+          },
+          "from": "Material 3 error hue"
+        }
+      },
+      "0": {
+        "$type": "color",
+        "$value": "#000000"
+      },
+      "2": {
+        "$type": "color",
+        "$value": "#1D0000"
+      },
+      "4": {
+        "$type": "color",
+        "$value": "#290000"
+      },
+      "5": {
+        "$type": "color",
+        "$value": "#2E0000"
+      },
+      "6": {
+        "$type": "color",
+        "$value": "#330000"
+      },
+      "10": {
+        "$type": "color",
+        "$value": "#420001"
+      },
+      "12": {
+        "$type": "color",
+        "$value": "#4A0001"
+      },
+      "15": {
+        "$type": "color",
+        "$value": "#550002"
+      },
+      "17": {
+        "$type": "color",
+        "$value": "#5D0003"
+      },
+      "20": {
+        "$type": "color",
+        "$value": "#690004"
+      },
+      "22": {
+        "$type": "color",
+        "$value": "#710005"
+      },
+      "24": {
+        "$type": "color",
+        "$value": "#7A0006"
+      },
+      "25": {
+        "$type": "color",
+        "$value": "#7E0006"
+      },
+      "30": {
+        "$type": "color",
+        "$value": "#940009"
+      },
+      "35": {
+        "$type": "color",
+        "$value": "#A80710"
+      },
+      "40": {
+        "$type": "color",
+        "$value": "#BA1A1A"
+      },
+      "50": {
+        "$type": "color",
+        "$value": "#DE3730"
+      },
+      "60": {
+        "$type": "color",
+        "$value": "#FF5449"
+      },
+      "70": {
+        "$type": "color",
+        "$value": "#FF897D"
+      },
+      "80": {
+        "$type": "color",
+        "$value": "#FFB4AB"
+      },
+      "87": {
+        "$type": "color",
+        "$value": "#FFCFC9"
+      },
+      "90": {
+        "$type": "color",
+        "$value": "#FFDAD5"
+      },
+      "92": {
+        "$type": "color",
+        "$value": "#FFE2DE"
+      },
+      "94": {
+        "$type": "color",
+        "$value": "#FFE9E6"
+      },
+      "95": {
+        "$type": "color",
+        "$value": "#FFEDEA"
+      },
+      "96": {
+        "$type": "color",
+        "$value": "#FFF0EE"
+      },
+      "98": {
+        "$type": "color",
+        "$value": "#FFF8F7"
+      },
+      "99": {
+        "$type": "color",
+        "$value": "#FFFBFA"
+      },
+      "100": {
+        "$type": "color",
+        "$value": "#FFFFFF"
+      }
+    },
+    "success": {
+      "$extensions": {
+        "wallhub": {
+          "hct": {
+            "hue": 148,
+            "chroma": 40
+          },
+          "from": "semantic green, not a brand colour"
+        }
+      },
+      "0": {
+        "$type": "color",
+        "$value": "#000000"
+      },
+      "2": {
+        "$type": "color",
+        "$value": "#000B00"
+      },
+      "4": {
+        "$type": "color",
+        "$value": "#001301"
+      },
+      "5": {
+        "$type": "color",
+        "$value": "#001602"
+      },
+      "6": {
+        "$type": "color",
+        "$value": "#001803"
+      },
+      "10": {
+        "$type": "color",
+        "$value": "#002205"
+      },
+      "12": {
+        "$type": "color",
+        "$value": "#002607"
+      },
+      "15": {
+        "$type": "color",
+        "$value": "#002D09"
+      },
+      "17": {
+        "$type": "color",
+        "$value": "#00320B"
+      },
+      "20": {
+        "$type": "color",
+        "$value": "#00390F"
+      },
+      "22": {
+        "$type": "color",
+        "$value": "#003E11"
+      },
+      "24": {
+        "$type": "color",
+        "$value": "#054315"
+      },
+      "25": {
+        "$type": "color",
+        "$value": "#084517"
+      },
+      "30": {
+        "$type": "color",
+        "$value": "#185122"
+      },
+      "35": {
+        "$type": "color",
+        "$value": "#255D2C"
+      },
+      "40": {
+        "$type": "color",
+        "$value": "#326A37"
+      },
+      "50": {
+        "$type": "color",
+        "$value": "#4B844E"
+      },
+      "60": {
+        "$type": "color",
+        "$value": "#649E65"
+      },
+      "70": {
+        "$type": "color",
+        "$value": "#7EB97E"
+      },
+      "80": {
+        "$type": "color",
+        "$value": "#98D597"
+      },
+      "87": {
+        "$type": "color",
+        "$value": "#ABE9AA"
+      },
+      "90": {
+        "$type": "color",
+        "$value": "#B4F2B2"
+      },
+      "92": {
+        "$type": "color",
+        "$value": "#B9F8B7"
+      },
+      "94": {
+        "$type": "color",
+        "$value": "#BFFEBC"
+      },
+      "95": {
+        "$type": "color",
+        "$value": "#C7FFC3"
+      },
+      "96": {
+        "$type": "color",
+        "$value": "#D4FFCF"
+      },
+      "98": {
+        "$type": "color",
+        "$value": "#EBFFE6"
+      },
+      "99": {
+        "$type": "color",
+        "$value": "#F6FFF0"
+      },
+      "100": {
+        "$type": "color",
+        "$value": "#FFFFFF"
+      }
+    },
+    "warning": {
+      "$extensions": {
+        "wallhub": {
+          "hct": {
+            "hue": 68,
+            "chroma": 56
+          },
+          "from": "semantic amber, not a brand colour"
+        }
+      },
+      "0": {
+        "$type": "color",
+        "$value": "#000000"
+      },
+      "2": {
+        "$type": "color",
+        "$value": "#170200"
+      },
+      "4": {
+        "$type": "color",
+        "$value": "#1B0A00"
+      },
+      "5": {
+        "$type": "color",
+        "$value": "#1E0C00"
+      },
+      "6": {
+        "$type": "color",
+        "$value": "#220F00"
+      },
+      "10": {
+        "$type": "color",
+        "$value": "#2C1600"
+      },
+      "12": {
+        "$type": "color",
+        "$value": "#321A00"
+      },
+      "15": {
+        "$type": "color",
+        "$value": "#3A2000"
+      },
+      "17": {
+        "$type": "color",
+        "$value": "#402300"
+      },
+      "20": {
+        "$type": "color",
+        "$value": "#492900"
+      },
+      "22": {
+        "$type": "color",
+        "$value": "#4F2D00"
+      },
+      "24": {
+        "$type": "color",
+        "$value": "#553100"
+      },
+      "25": {
+        "$type": "color",
+        "$value": "#583300"
+      },
+      "30": {
+        "$type": "color",
+        "$value": "#673D00"
+      },
+      "35": {
+        "$type": "color",
+        "$value": "#774700"
+      },
+      "40": {
+        "$type": "color",
+        "$value": "#885200"
+      },
+      "50": {
+        "$type": "color",
+        "$value": "#AA6800"
+      },
+      "60": {
+        "$type": "color",
+        "$value": "#CD7F00"
+      },
+      "70": {
+        "$type": "color",
+        "$value": "#EF981A"
+      },
+      "80": {
+        "$type": "color",
+        "$value": "#FFB866"
+      },
+      "87": {
+        "$type": "color",
+        "$value": "#FFD2A3"
+      },
+      "90": {
+        "$type": "color",
+        "$value": "#FFDDBA"
+      },
+      "92": {
+        "$type": "color",
+        "$value": "#FFE3C9"
+      },
+      "94": {
+        "$type": "color",
+        "$value": "#FFEAD8"
+      },
+      "95": {
+        "$type": "color",
+        "$value": "#FFEEDF"
+      },
+      "96": {
+        "$type": "color",
+        "$value": "#FFF1E6"
+      },
+      "98": {
+        "$type": "color",
+        "$value": "#FFF8F4"
+      },
+      "99": {
+        "$type": "color",
+        "$value": "#FFFBFA"
+      },
+      "100": {
+        "$type": "color",
+        "$value": "#FFFFFF"
+      }
+    },
+    "info": {
+      "$extensions": {
+        "wallhub": {
+          "hct": {
+            "hue": 232,
+            "chroma": 40
+          },
+          "from": "semantic cyan-blue, deliberately distinct from secondary (azure) and tertiary (mint)"
+        }
+      },
+      "0": {
+        "$type": "color",
+        "$value": "#000000"
+      },
+      "2": {
+        "$type": "color",
+        "$value": "#000911"
+      },
+      "4": {
+        "$type": "color",
+        "$value": "#00101A"
+      },
+      "5": {
+        "$type": "color",
+        "$value": "#00131E"
+      },
+      "6": {
+        "$type": "color",
+        "$value": "#001621"
+      },
+      "10": {
+        "$type": "color",
+        "$value": "#001F2C"
+      },
+      "12": {
+        "$type": "color",
+        "$value": "#002331"
+      },
+      "15": {
+        "$type": "color",
+        "$value": "#00293A"
+      },
+      "17": {
+        "$type": "color",
+        "$value": "#002E3F"
+      },
+      "20": {
+        "$type": "color",
+        "$value": "#003548"
+      },
+      "22": {
+        "$type": "color",
+        "$value": "#00394E"
+      },
+      "24": {
+        "$type": "color",
+        "$value": "#003E54"
+      },
+      "25": {
+        "$type": "color",
+        "$value": "#004157"
+      },
+      "30": {
+        "$type": "color",
+        "$value": "#004D67"
+      },
+      "35": {
+        "$type": "color",
+        "$value": "#005977"
+      },
+      "40": {
+        "$type": "color",
+        "$value": "#006687"
+      },
+      "50": {
+        "$type": "color",
+        "$value": "#287FA4"
+      },
+      "60": {
+        "$type": "color",
+        "$value": "#499ABF"
+      },
+      "70": {
+        "$type": "color",
+        "$value": "#66B4DB"
+      },
+      "80": {
+        "$type": "color",
+        "$value": "#83D0F8"
+      },
+      "87": {
+        "$type": "color",
+        "$value": "#ACE1FF"
+      },
+      "90": {
+        "$type": "color",
+        "$value": "#C1E8FF"
+      },
+      "92": {
+        "$type": "color",
+        "$value": "#CEEDFF"
+      },
+      "94": {
+        "$type": "color",
+        "$value": "#DBF1FF"
+      },
+      "95": {
+        "$type": "color",
+        "$value": "#E2F3FF"
+      },
+      "96": {
+        "$type": "color",
+        "$value": "#E8F6FF"
+      },
+      "98": {
+        "$type": "color",
+        "$value": "#F4FAFF"
+      },
+      "99": {
+        "$type": "color",
+        "$value": "#FBFCFF"
+      },
+      "100": {
+        "$type": "color",
+        "$value": "#FFFFFF"
+      }
+    }
+  },
+  "color": {
+    "$description": "Every MorphColorScheme field (morph_color_scheme.dart:21-69). 'light' and 'dark' are the MVP themes; 'amoled' is a documented future dark variant.",
+    "light": {
+      "$extensions": {
+        "wallhub": {
+          "brightness": "light",
+          "seedColor": "{brand.violet}",
+          "dynamicSchemeVariant": "tonalSpot",
+          "contrastLevel": 0.0
+        }
+      },
+      "primary": {
+        "$type": "color",
+        "$value": "{palette.primary.40}"
+      },
+      "onPrimary": {
+        "$type": "color",
+        "$value": "{palette.primary.100}"
+      },
+      "primaryContainer": {
+        "$type": "color",
+        "$value": "{palette.primary.90}"
+      },
+      "onPrimaryContainer": {
+        "$type": "color",
+        "$value": "{palette.primary.30}"
+      },
+      "secondary": {
+        "$type": "color",
+        "$value": "{palette.secondary.40}"
+      },
+      "onSecondary": {
+        "$type": "color",
+        "$value": "{palette.secondary.100}"
+      },
+      "secondaryContainer": {
+        "$type": "color",
+        "$value": "{palette.secondary.90}"
+      },
+      "onSecondaryContainer": {
+        "$type": "color",
+        "$value": "{palette.secondary.30}"
+      },
+      "tertiary": {
+        "$type": "color",
+        "$value": "{palette.tertiary.40}"
+      },
+      "onTertiary": {
+        "$type": "color",
+        "$value": "{palette.tertiary.100}"
+      },
+      "tertiaryContainer": {
+        "$type": "color",
+        "$value": "{palette.tertiary.90}"
+      },
+      "onTertiaryContainer": {
+        "$type": "color",
+        "$value": "{palette.tertiary.30}"
+      },
+      "error": {
+        "$type": "color",
+        "$value": "{palette.error.40}"
+      },
+      "onError": {
+        "$type": "color",
+        "$value": "{palette.error.100}"
+      },
+      "errorContainer": {
+        "$type": "color",
+        "$value": "{palette.error.90}"
+      },
+      "onErrorContainer": {
+        "$type": "color",
+        "$value": "{palette.error.10}"
+      },
+      "surface": {
+        "$type": "color",
+        "$value": "{palette.neutral.98}"
+      },
+      "onSurface": {
+        "$type": "color",
+        "$value": "{palette.neutral.10}"
+      },
+      "onSurfaceVariant": {
+        "$type": "color",
+        "$value": "{palette.neutralVariant.30}"
+      },
+      "surfaceContainerLowest": {
+        "$type": "color",
+        "$value": "{palette.neutral.100}"
+      },
+      "surfaceContainerLow": {
+        "$type": "color",
+        "$value": "{palette.neutral.96}"
+      },
+      "surfaceContainer": {
+        "$type": "color",
+        "$value": "{palette.neutral.94}"
+      },
+      "surfaceContainerHigh": {
+        "$type": "color",
+        "$value": "{palette.neutral.92}"
+      },
+      "surfaceContainerHighest": {
+        "$type": "color",
+        "$value": "{palette.neutral.90}"
+      },
+      "surfaceDim": {
+        "$type": "color",
+        "$value": "{palette.neutral.87}"
+      },
+      "surfaceBright": {
+        "$type": "color",
+        "$value": "{palette.neutral.98}"
+      },
+      "inverseSurface": {
+        "$type": "color",
+        "$value": "{palette.neutral.20}"
+      },
+      "onInverseSurface": {
+        "$type": "color",
+        "$value": "{palette.neutral.95}"
+      },
+      "inversePrimary": {
+        "$type": "color",
+        "$value": "{palette.primary.80}"
+      },
+      "outline": {
+        "$type": "color",
+        "$value": "{palette.neutralVariant.50}"
+      },
+      "outlineVariant": {
+        "$type": "color",
+        "$value": "{palette.neutralVariant.80}"
+      },
+      "shadow": {
+        "$type": "color",
+        "$value": "{palette.neutral.0}"
+      },
+      "scrim": {
+        "$type": "color",
+        "$value": "{palette.neutral.0}"
+      },
+      "surfaceTint": {
+        "$type": "color",
+        "$value": "{palette.primary.40}"
+      },
+      "emphasis": {
+        "$type": "color",
+        "$value": "{palette.primary.40}"
+      },
+      "onEmphasis": {
+        "$type": "color",
+        "$value": "{palette.primary.100}"
+      },
+      "info": {
+        "$type": "color",
+        "$value": "{palette.info.40}"
+      },
+      "success": {
+        "$type": "color",
+        "$value": "{palette.success.40}"
+      },
+      "warning": {
+        "$type": "color",
+        "$value": "{palette.warning.40}"
+      },
+      "danger": {
+        "$type": "color",
+        "$value": "{palette.error.40}"
+      },
+      "surfaceStrong": {
+        "$type": "color",
+        "$value": "#F0EEFB",
+        "$extensions": {
+          "wallhub": {
+            "derived": "alphaBlend(primary @ 0.06 over surface), same formula as MorphColorScheme.fromColorScheme (morph_color_scheme.dart:109-112); value written by tokens_palette.py"
+          }
+        }
+      },
+      "onSurfaceStrong": {
+        "$type": "color",
+        "$value": "{palette.neutral.10}"
+      },
+      "outlineStrong": {
+        "$type": "color",
+        "$value": "{palette.neutralVariant.40}",
+        "$description": "WallHub choice: Morph default is outline; a stronger value gives a real 4.5:1-class separator."
+      },
+      "extension": {
+        "$description": "WallHub app-level roles NOT in MorphColorScheme (kept in app/lib/shared/ui/tokens.dart). Containers for banners and badges of success/warning/info, and content on wallpapers.",
+        "successContainer": {
+          "$type": "color",
+          "$value": "{palette.success.90}"
+        },
+        "onSuccessContainer": {
+          "$type": "color",
+          "$value": "{palette.success.10}"
+        },
+        "warningContainer": {
+          "$type": "color",
+          "$value": "{palette.warning.90}"
+        },
+        "onWarningContainer": {
+          "$type": "color",
+          "$value": "{palette.warning.10}"
+        },
+        "infoContainer": {
+          "$type": "color",
+          "$value": "{palette.info.90}"
+        },
+        "onInfoContainer": {
+          "$type": "color",
+          "$value": "{palette.info.10}"
+        },
+        "onImage": {
+          "$type": "color",
+          "$value": "{palette.neutral.98}",
+          "$description": "Text and icons drawn on a wallpaper, always over an image scrim."
+        },
+        "imageScrim": {
+          "$type": "color",
+          "$value": "{palette.neutral.0}",
+          "$description": "Base colour of the scrim gradient over wallpapers (same as scheme.scrim)."
+        }
+      }
+    },
+    "dark": {
+      "$extensions": {
+        "wallhub": {
+          "brightness": "dark",
+          "seedColor": "{brand.violet}",
+          "dynamicSchemeVariant": "tonalSpot",
+          "contrastLevel": 0.0
+        }
+      },
+      "primary": {
+        "$type": "color",
+        "$value": "{palette.primary.80}"
+      },
+      "onPrimary": {
+        "$type": "color",
+        "$value": "{palette.primary.20}"
+      },
+      "primaryContainer": {
+        "$type": "color",
+        "$value": "{palette.primary.30}"
+      },
+      "onPrimaryContainer": {
+        "$type": "color",
+        "$value": "{palette.primary.90}"
+      },
+      "secondary": {
+        "$type": "color",
+        "$value": "{palette.secondary.80}"
+      },
+      "onSecondary": {
+        "$type": "color",
+        "$value": "{palette.secondary.20}"
+      },
+      "secondaryContainer": {
+        "$type": "color",
+        "$value": "{palette.secondary.30}"
+      },
+      "onSecondaryContainer": {
+        "$type": "color",
+        "$value": "{palette.secondary.90}"
+      },
+      "tertiary": {
+        "$type": "color",
+        "$value": "{palette.tertiary.80}"
+      },
+      "onTertiary": {
+        "$type": "color",
+        "$value": "{palette.tertiary.20}"
+      },
+      "tertiaryContainer": {
+        "$type": "color",
+        "$value": "{palette.tertiary.30}"
+      },
+      "onTertiaryContainer": {
+        "$type": "color",
+        "$value": "{palette.tertiary.90}"
+      },
+      "error": {
+        "$type": "color",
+        "$value": "{palette.error.80}"
+      },
+      "onError": {
+        "$type": "color",
+        "$value": "{palette.error.20}"
+      },
+      "errorContainer": {
+        "$type": "color",
+        "$value": "{palette.error.30}"
+      },
+      "onErrorContainer": {
+        "$type": "color",
+        "$value": "{palette.error.90}"
+      },
+      "surface": {
+        "$type": "color",
+        "$value": "{palette.neutral.6}"
+      },
+      "onSurface": {
+        "$type": "color",
+        "$value": "{palette.neutral.90}",
+        "$description": "No pure white text in dark theme."
+      },
+      "onSurfaceVariant": {
+        "$type": "color",
+        "$value": "{palette.neutralVariant.80}"
+      },
+      "surfaceContainerLowest": {
+        "$type": "color",
+        "$value": "{palette.neutral.4}"
+      },
+      "surfaceContainerLow": {
+        "$type": "color",
+        "$value": "{palette.neutral.10}"
+      },
+      "surfaceContainer": {
+        "$type": "color",
+        "$value": "{palette.neutral.12}"
+      },
+      "surfaceContainerHigh": {
+        "$type": "color",
+        "$value": "{palette.neutral.17}"
+      },
+      "surfaceContainerHighest": {
+        "$type": "color",
+        "$value": "{palette.neutral.22}"
+      },
+      "surfaceDim": {
+        "$type": "color",
+        "$value": "{palette.neutral.6}"
+      },
+      "surfaceBright": {
+        "$type": "color",
+        "$value": "{palette.neutral.24}"
+      },
+      "inverseSurface": {
+        "$type": "color",
+        "$value": "{palette.neutral.90}"
+      },
+      "onInverseSurface": {
+        "$type": "color",
+        "$value": "{palette.neutral.20}"
+      },
+      "inversePrimary": {
+        "$type": "color",
+        "$value": "{palette.primary.40}"
+      },
+      "outline": {
+        "$type": "color",
+        "$value": "{palette.neutralVariant.60}"
+      },
+      "outlineVariant": {
+        "$type": "color",
+        "$value": "{palette.neutralVariant.30}"
+      },
+      "shadow": {
+        "$type": "color",
+        "$value": "{palette.neutral.0}"
+      },
+      "scrim": {
+        "$type": "color",
+        "$value": "{palette.neutral.0}"
+      },
+      "surfaceTint": {
+        "$type": "color",
+        "$value": "{palette.primary.80}"
+      },
+      "emphasis": {
+        "$type": "color",
+        "$value": "{palette.primary.80}"
+      },
+      "onEmphasis": {
+        "$type": "color",
+        "$value": "{palette.primary.20}"
+      },
+      "info": {
+        "$type": "color",
+        "$value": "{palette.info.80}"
+      },
+      "success": {
+        "$type": "color",
+        "$value": "{palette.success.80}"
+      },
+      "warning": {
+        "$type": "color",
+        "$value": "{palette.warning.80}"
+      },
+      "danger": {
+        "$type": "color",
+        "$value": "{palette.error.80}"
+      },
+      "surfaceStrong": {
+        "$type": "color",
+        "$value": "#1B1D28",
+        "$extensions": {
+          "wallhub": {
+            "derived": "alphaBlend(primary @ 0.06 over surface); value written by tokens_palette.py"
+          }
+        }
+      },
+      "onSurfaceStrong": {
+        "$type": "color",
+        "$value": "{palette.neutral.90}"
+      },
+      "outlineStrong": {
+        "$type": "color",
+        "$value": "{palette.neutralVariant.70}"
+      },
+      "extension": {
+        "successContainer": {
+          "$type": "color",
+          "$value": "{palette.success.30}"
+        },
+        "onSuccessContainer": {
+          "$type": "color",
+          "$value": "{palette.success.90}"
+        },
+        "warningContainer": {
+          "$type": "color",
+          "$value": "{palette.warning.30}"
+        },
+        "onWarningContainer": {
+          "$type": "color",
+          "$value": "{palette.warning.90}"
+        },
+        "infoContainer": {
+          "$type": "color",
+          "$value": "{palette.info.30}"
+        },
+        "onInfoContainer": {
+          "$type": "color",
+          "$value": "{palette.info.90}"
+        },
+        "onImage": {
+          "$type": "color",
+          "$value": "{palette.neutral.98}"
+        },
+        "imageScrim": {
+          "$type": "color",
+          "$value": "{palette.neutral.0}"
+        }
+      }
+    },
+    "amoled": {
+      "$description": "FUTURE, not MVP. Dark variant for OLED: only the surface roles are overridden, everything else is taken from color.dark. Surface is near-black (tone 2, not pure #000) and the container ladder keeps visible separation (tones 2/6/9/13/17) plus a stronger outlineVariant, so cards, sheets and dialogs stay distinguishable without shadows.",
+      "$extensions": {
+        "wallhub": {
+          "status": "future",
+          "extends": "color.dark"
+        }
+      },
+      "surface": {
+        "$type": "color",
+        "$value": "{palette.neutral.2}"
+      },
+      "surfaceDim": {
+        "$type": "color",
+        "$value": "{palette.neutral.0}"
+      },
+      "surfaceBright": {
+        "$type": "color",
+        "$value": "{palette.neutral.17}"
+      },
+      "surfaceContainerLowest": {
+        "$type": "color",
+        "$value": "{palette.neutral.0}"
+      },
+      "surfaceContainerLow": {
+        "$type": "color",
+        "$value": "{palette.neutral.6}"
+      },
+      "surfaceContainer": {
+        "$type": "color",
+        "$value": "{palette.neutral.10}"
+      },
+      "surfaceContainerHigh": {
+        "$type": "color",
+        "$value": "{palette.neutral.12}"
+      },
+      "surfaceContainerHighest": {
+        "$type": "color",
+        "$value": "{palette.neutral.17}"
+      },
+      "outlineVariant": {
+        "$type": "color",
+        "$value": "{palette.neutralVariant.40}"
+      }
+    }
+  },
+  "state": {
+    "$description": "Interaction states. Hover/focus/pressed/dragged/disabled are Morph tokens (MorphStateOpacity, morph_state_layer.dart:10-30). Morph has NO selected opacity: selection is expressed by swapping the container role to secondaryContainer / onSecondaryContainer (e.g. chips, morph_chip_theme.dart:185 and :226-227), so selected is modelled here as role aliases, not as an opacity. A state layer is the content colour of the component painted at the given opacity over its container; only the highest-priority state shows (pressed > focus > hover; dragged first, morph_state_layer.dart:63-77).",
+    "opacity": {
+      "hover": {
+        "$type": "number",
+        "$value": 0.08,
+        "$description": "MorphStateOpacity.hover, morph_state_layer.dart:13-14"
+      },
+      "focus": {
+        "$type": "number",
+        "$value": 0.1,
+        "$description": "MorphStateOpacity.focus, :16-17. Only when keyboard focus rings are not active (MorphInteractionState.showFocusFill, :59-60)."
+      },
+      "pressed": {
+        "$type": "number",
+        "$value": 0.1,
+        "$description": "MorphStateOpacity.pressed, :19-20"
+      },
+      "dragged": {
+        "$type": "number",
+        "$value": 0.16,
+        "$description": "MorphStateOpacity.dragged, :22-23"
+      },
+      "disabledContent": {
+        "$type": "number",
+        "$value": 0.38,
+        "$description": "MorphStateOpacity.disabledContent, :25-26; applied to onSurface for icons and labels"
+      },
+      "disabledContainer": {
+        "$type": "number",
+        "$value": 0.12,
+        "$description": "MorphStateOpacity.disabledContainer, :28-29; applied to onSurface for containers and outlines"
+      }
+    },
+    "selected": {
+      "container": {
+        "$type": "string",
+        "$value": "secondaryContainer",
+        "$description": "MorphColorScheme role name (resolved through the active light/dark scheme). Always paired with a check mark or filled icon, never colour alone."
+      },
+      "content": {
+        "$type": "string",
+        "$value": "onSecondaryContainer"
+      },
+      "indicator": {
+        "$type": "string",
+        "$value": "check-icon-or-filled-icon"
+      }
+    },
+    "focusRing": {
+      "width": {
+        "$type": "dimension",
+        "$value": "2px",
+        "$description": "MorphFocusRingTheme.width, morph_focus_ring_theme.dart:10. Chips use a 3px indicator, morph_chip_theme.dart:30."
+      },
+      "gap": {
+        "$type": "dimension",
+        "$value": "2px",
+        "$description": "MorphFocusRingTheme.gap, morph_focus_ring_theme.dart:10"
+      },
+      "color": {
+        "$type": "string",
+        "$value": "scheme.primary",
+        "$description": "Default resolution, morph_focus_ring_theme.dart:28"
+      }
+    }
+  },
+  "typography": {
+    "$description": "Plus Jakarta Sans (SIL OFL 1.1), variable wght 200-800. Scale = MorphTypeScaleTokens.variableBaseline (morph_type_style_tokens.dart:320-413): the M3 sizes and line heights, zero tracking. 'emphasized' = variableEmphasized (:415-). lineHeight is a ratio (dp line height / dp size); the absolute dp value is in $extensions.wallhub.lineHeightDp.",
+    "family": {
+      "base": {
+        "$type": "fontFamily",
+        "$value": "Plus Jakarta Sans",
+        "$extensions": {
+          "wallhub": {
+            "flutterFamily": "PlusJakartaSans",
+            "asset": "design/system/typography/fonts/PlusJakartaSans[wght].ttf",
+            "italicAsset": "design/system/typography/fonts/PlusJakartaSans-Italic[wght].ttf",
+            "licence": "OFL-1.1",
+            "axes": {
+              "wght": [
+                200,
+                800
+              ]
+            }
+          }
+        }
+      }
+    },
+    "weight": {
+      "regular": {
+        "$type": "fontWeight",
+        "$value": 400
+      },
+      "medium": {
+        "$type": "fontWeight",
+        "$value": 500
+      },
+      "bold": {
+        "$type": "fontWeight",
+        "$value": 700
+      }
+    },
+    "scale": {
+      "$type": "typography",
+      "displayLarge": {
+        "$value": {
+          "fontFamily": "{typography.family.base}",
+          "fontSize": "57px",
+          "fontWeight": 400,
+          "letterSpacing": "0px",
+          "lineHeight": 1.1228
+        },
+        "$extensions": {
+          "wallhub": {
+            "lineHeightDp": 64,
+            "usage": "Reserved; empty-state hero numerals only"
+          }
+        }
+      },
+      "displayMedium": {
+        "$value": {
+          "fontFamily": "{typography.family.base}",
+          "fontSize": "45px",
+          "fontWeight": 400,
+          "letterSpacing": "0px",
+          "lineHeight": 1.1556
+        },
+        "$extensions": {
+          "wallhub": {
+            "lineHeightDp": 52,
+            "usage": "Reserved"
+          }
+        }
+      },
+      "displaySmall": {
+        "$value": {
+          "fontFamily": "{typography.family.base}",
+          "fontSize": "36px",
+          "fontWeight": 400,
+          "letterSpacing": "0px",
+          "lineHeight": 1.2222
+        },
+        "$extensions": {
+          "wallhub": {
+            "lineHeightDp": 44,
+            "usage": "Onboarding and empty-state headline"
+          }
+        }
+      },
+      "headlineLarge": {
+        "$value": {
+          "fontFamily": "{typography.family.base}",
+          "fontSize": "32px",
+          "fontWeight": 400,
+          "letterSpacing": "0px",
+          "lineHeight": 1.25
+        },
+        "$extensions": {
+          "wallhub": {
+            "lineHeightDp": 40,
+            "usage": "Large screen titles (expanded layouts)"
+          }
+        }
+      },
+      "headlineMedium": {
+        "$value": {
+          "fontFamily": "{typography.family.base}",
+          "fontSize": "28px",
+          "fontWeight": 400,
+          "letterSpacing": "0px",
+          "lineHeight": 1.2857
+        },
+        "$extensions": {
+          "wallhub": {
+            "lineHeightDp": 36,
+            "usage": "Screen titles, large app bar"
+          }
+        }
+      },
+      "headlineSmall": {
+        "$value": {
+          "fontFamily": "{typography.family.base}",
+          "fontSize": "24px",
+          "fontWeight": 400,
+          "letterSpacing": "0px",
+          "lineHeight": 1.3333
+        },
+        "$extensions": {
+          "wallhub": {
+            "lineHeightDp": 32,
+            "usage": "Section headers, dialog titles"
+          }
+        }
+      },
+      "titleLarge": {
+        "$value": {
+          "fontFamily": "{typography.family.base}",
+          "fontSize": "22px",
+          "fontWeight": 400,
+          "letterSpacing": "0px",
+          "lineHeight": 1.2727
+        },
+        "$extensions": {
+          "wallhub": {
+            "lineHeightDp": 28,
+            "usage": "App bar title, wallpaper detail title"
+          }
+        }
+      },
+      "titleMedium": {
+        "$value": {
+          "fontFamily": "{typography.family.base}",
+          "fontSize": "16px",
+          "fontWeight": 500,
+          "letterSpacing": "0px",
+          "lineHeight": 1.5
+        },
+        "$extensions": {
+          "wallhub": {
+            "lineHeightDp": 24,
+            "usage": "List item titles, provider names"
+          }
+        }
+      },
+      "titleSmall": {
+        "$value": {
+          "fontFamily": "{typography.family.base}",
+          "fontSize": "14px",
+          "fontWeight": 500,
+          "letterSpacing": "0px",
+          "lineHeight": 1.4286
+        },
+        "$extensions": {
+          "wallhub": {
+            "lineHeightDp": 20,
+            "usage": "Subheaders, tab labels"
+          }
+        }
+      },
+      "bodyLarge": {
+        "$value": {
+          "fontFamily": "{typography.family.base}",
+          "fontSize": "16px",
+          "fontWeight": 400,
+          "letterSpacing": "0px",
+          "lineHeight": 1.5
+        },
+        "$extensions": {
+          "wallhub": {
+            "lineHeightDp": 24,
+            "usage": "Reading text, descriptions, attribution"
+          }
+        }
+      },
+      "bodyMedium": {
+        "$value": {
+          "fontFamily": "{typography.family.base}",
+          "fontSize": "14px",
+          "fontWeight": 400,
+          "letterSpacing": "0px",
+          "lineHeight": 1.4286
+        },
+        "$extensions": {
+          "wallhub": {
+            "lineHeightDp": 20,
+            "usage": "Default body, list supporting text"
+          }
+        }
+      },
+      "bodySmall": {
+        "$value": {
+          "fontFamily": "{typography.family.base}",
+          "fontSize": "12px",
+          "fontWeight": 400,
+          "letterSpacing": "0px",
+          "lineHeight": 1.3333
+        },
+        "$extensions": {
+          "wallhub": {
+            "lineHeightDp": 16,
+            "usage": "Metadata (resolution, size), captions"
+          }
+        }
+      },
+      "labelLarge": {
+        "$value": {
+          "fontFamily": "{typography.family.base}",
+          "fontSize": "14px",
+          "fontWeight": 500,
+          "letterSpacing": "0px",
+          "lineHeight": 1.4286
+        },
+        "$extensions": {
+          "wallhub": {
+            "lineHeightDp": 20,
+            "usage": "Buttons, chips, selected tab"
+          }
+        }
+      },
+      "labelMedium": {
+        "$value": {
+          "fontFamily": "{typography.family.base}",
+          "fontSize": "12px",
+          "fontWeight": 500,
+          "letterSpacing": "0px",
+          "lineHeight": 1.3333
+        },
+        "$extensions": {
+          "wallhub": {
+            "lineHeightDp": 16,
+            "usage": "Navigation bar labels, small chips"
+          }
+        }
+      },
+      "labelSmall": {
+        "$value": {
+          "fontFamily": "{typography.family.base}",
+          "fontSize": "11px",
+          "fontWeight": 500,
+          "letterSpacing": "0px",
+          "lineHeight": 1.4545
+        },
+        "$extensions": {
+          "wallhub": {
+            "lineHeightDp": 16,
+            "usage": "Provider badge, overline. Smallest allowed size."
+          }
+        }
+      }
+    },
+    "emphasizedWeight": {
+      "$description": "Weight of the emphasized scale (variableEmphasized, morph_type_style_tokens.dart:415-). Sizes and line heights equal 'scale'.",
+      "$type": "fontWeight",
+      "displayLarge": {
+        "$value": 500
+      },
+      "displayMedium": {
+        "$value": 500
+      },
+      "displaySmall": {
+        "$value": 500
+      },
+      "headlineLarge": {
+        "$value": 500
+      },
+      "headlineMedium": {
+        "$value": 500
+      },
+      "headlineSmall": {
+        "$value": 500
+      },
+      "titleLarge": {
+        "$value": 500
+      },
+      "titleMedium": {
+        "$value": 700
+      },
+      "titleSmall": {
+        "$value": 700
+      },
+      "bodyLarge": {
+        "$value": 500
+      },
+      "bodyMedium": {
+        "$value": 500
+      },
+      "bodySmall": {
+        "$value": 500
+      },
+      "labelLarge": {
+        "$value": 700
+      },
+      "labelMedium": {
+        "$value": 700
+      },
+      "labelSmall": {
+        "$value": 700
+      }
+    },
+    "textScale": {
+      "supportedMax": {
+        "$type": "number",
+        "$value": 2.0,
+        "$description": "Layouts must hold at 200 percent (docs/design/accessibility.md)."
+      },
+      "chipsWrapAbove": {
+        "$type": "number",
+        "$value": 1.5,
+        "$description": "docs/design/responsive-layout.md: chips row switches from scroll to Wrap."
+      }
+    }
+  },
+  "spacing": {
+    "$description": "4-point scale. Names and values equal MorphDimensions.space* (morph_dimensions.dart:10-59) and MorphSpacing.regular (morph_spacing.dart:21-28).",
+    "$type": "dimension",
+    "0": {
+      "$value": "0px",
+      "$description": "space0, morph_dimensions.dart:11"
+    },
+    "1": {
+      "$value": "4px",
+      "$description": "space4 = MorphSpacing.xs, :14,:44"
+    },
+    "2": {
+      "$value": "8px",
+      "$description": "space8 = sm, :17,:47"
+    },
+    "3": {
+      "$value": "12px",
+      "$description": "space12 = md, :20,:50"
+    },
+    "4": {
+      "$value": "16px",
+      "$description": "space16 = lg, :23,:53"
+    },
+    "5": {
+      "$value": "20px",
+      "$description": "space20, :26"
+    },
+    "6": {
+      "$value": "24px",
+      "$description": "space24 = xl, :29,:56"
+    },
+    "7": {
+      "$value": "28px",
+      "$description": "space28, :32"
+    },
+    "8": {
+      "$value": "32px",
+      "$description": "space32 = xxl, :35,:59"
+    },
+    "10": {
+      "$value": "40px",
+      "$description": "space40, :38"
+    },
+    "12": {
+      "$value": "48px",
+      "$description": "space48, :41"
+    },
+    "14": {
+      "$value": "56px",
+      "$description": "WallHub extension (4-point multiple)"
+    },
+    "16": {
+      "$value": "64px",
+      "$description": "WallHub extension (4-point multiple)"
+    },
+    "screenMargin": {
+      "$description": "Horizontal screen margin by window width class (M3 window size classes, docs/design/responsive-layout.md).",
+      "compact": {
+        "$value": "16px",
+        "$description": "width < 600"
+      },
+      "medium": {
+        "$value": "24px",
+        "$description": "600 <= width < 840"
+      },
+      "expanded": {
+        "$value": "24px",
+        "$description": "width >= 840"
+      }
+    },
+    "gridGutter": {
+      "$description": "Gap between wallpaper tiles by grid density option. 2px is the only value below the 4-point step and applies only to the Dense image-only grid.",
+      "comfortable": {
+        "$value": "8px"
+      },
+      "compact": {
+        "$value": "4px"
+      },
+      "dense": {
+        "$value": "2px"
+      }
+    },
+    "touchTarget": {
+      "$value": "48px",
+      "$description": "Minimum interactive size (docs/design/accessibility.md)."
+    },
+    "touchTargetGap": {
+      "$value": "8px",
+      "$description": "Minimum gap between adjacent targets."
+    }
+  },
+  "shape": {
+    "$description": "Corner radii. Names and values equal MorphShapes / MorphDimensions (morph_shapes.dart:13-42, morph_dimensions.dart:61-89).",
+    "$type": "dimension",
+    "none": {
+      "$value": "0px",
+      "$description": "MorphShapes.none, morph_shapes.dart:14"
+    },
+    "extraSmall": {
+      "$value": "4px",
+      "$description": "morph_shapes.dart:17"
+    },
+    "small": {
+      "$value": "8px",
+      "$description": ":20"
+    },
+    "medium": {
+      "$value": "12px",
+      "$description": ":23"
+    },
+    "large": {
+      "$value": "16px",
+      "$description": ":26"
+    },
+    "largeIncreased": {
+      "$value": "20px",
+      "$description": "expressive, :29"
+    },
+    "extraLarge": {
+      "$value": "28px",
+      "$description": ":32"
+    },
+    "extraLargeIncreased": {
+      "$value": "32px",
+      "$description": "expressive, :35-36"
+    },
+    "extraExtraLarge": {
+      "$value": "48px",
+      "$description": "expressive, :39"
+    },
+    "full": {
+      "$value": "9999px",
+      "$description": "Sentinel resolving to a stadium, :42; morph_dimensions.dart:89"
+    },
+    "roundSet": {
+      "$description": "MorphShapes.roundSet, morph_shapes.dart:88-94",
+      "xs": {
+        "$value": "999px"
+      },
+      "sm": {
+        "$value": "20px"
+      },
+      "md": {
+        "$value": "28px"
+      },
+      "lg": {
+        "$value": "44px"
+      },
+      "xl": {
+        "$value": "64px"
+      }
+    },
+    "squareSet": {
+      "$description": "MorphShapes.squareSet, morph_shapes.dart:97-103",
+      "xs": {
+        "$value": "6px"
+      },
+      "sm": {
+        "$value": "8px"
+      },
+      "md": {
+        "$value": "12px"
+      },
+      "lg": {
+        "$value": "16px"
+      },
+      "xl": {
+        "$value": "20px"
+      }
+    },
+    "thumbnail": {
+      "$description": "Wallpaper tile radius by grid density. Modest on purpose: no expressive cut-outs on wallpapers.",
+      "comfortable": {
+        "$value": "{shape.medium}"
+      },
+      "compact": {
+        "$value": "{shape.small}"
+      },
+      "dense": {
+        "$value": "{shape.extraSmall}"
+      }
+    }
+  },
+  "elevation": {
+    "$description": "MorphElevation levels in dp (morph_elevation.dart:7-23). WallHub expresses hierarchy with tonal surface containers; shadows only on FAB, menus, dialogs and sheets.",
+    "$type": "dimension",
+    "level0": {
+      "$value": "0px",
+      "$description": "morph_elevation.dart:8"
+    },
+    "level1": {
+      "$value": "1px",
+      "$description": ":11"
+    },
+    "level2": {
+      "$value": "3px",
+      "$description": ":14"
+    },
+    "level3": {
+      "$value": "6px",
+      "$description": ":17"
+    },
+    "level4": {
+      "$value": "8px",
+      "$description": ":20"
+    },
+    "level5": {
+      "$value": "12px",
+      "$description": ":23"
+    },
+    "usage": {
+      "$type": "string",
+      "tile": {
+        "$value": "level0"
+      },
+      "card": {
+        "$value": "level0 (tonal)"
+      },
+      "appBar": {
+        "$value": "level0"
+      },
+      "fab": {
+        "$value": "level3"
+      },
+      "menu": {
+        "$value": "level2"
+      },
+      "dialog": {
+        "$value": "level3"
+      },
+      "bottomSheet": {
+        "$value": "level1"
+      },
+      "snackbar": {
+        "$value": "level3"
+      }
+    }
+  },
+  "motion": {
+    "$description": "Mirrors MorphMotion (morph_motion.dart). Reduced motion: MorphMotion.durationOf returns zero and springs resolve to their final state (morph_motion.dart:13-19).",
+    "duration": {
+      "$type": "duration",
+      "short1": {
+        "$value": "50ms",
+        "$description": "morph_motion.dart:48"
+      },
+      "short2": {
+        "$value": "100ms",
+        "$description": ":51"
+      },
+      "short3": {
+        "$value": "150ms",
+        "$description": ":54"
+      },
+      "short4": {
+        "$value": "200ms",
+        "$description": ":57"
+      },
+      "medium1": {
+        "$value": "250ms",
+        "$description": ":60"
+      },
+      "medium2": {
+        "$value": "300ms",
+        "$description": ":63"
+      },
+      "medium3": {
+        "$value": "350ms",
+        "$description": ":66"
+      },
+      "medium4": {
+        "$value": "400ms",
+        "$description": ":69"
+      },
+      "long1": {
+        "$value": "450ms",
+        "$description": ":72"
+      },
+      "long2": {
+        "$value": "500ms",
+        "$description": ":75"
+      },
+      "long3": {
+        "$value": "550ms",
+        "$description": ":78"
+      },
+      "long4": {
+        "$value": "600ms",
+        "$description": ":81"
+      },
+      "extraLong1": {
+        "$value": "700ms",
+        "$description": ":84"
+      },
+      "extraLong2": {
+        "$value": "800ms",
+        "$description": ":87"
+      },
+      "extraLong3": {
+        "$value": "900ms",
+        "$description": ":90"
+      },
+      "extraLong4": {
+        "$value": "1000ms",
+        "$description": ":93"
+      },
+      "chip": {
+        "$value": "289ms",
+        "$description": "MorphMotion.chipDuration, :114"
+      },
+      "chipStretchDelay": {
+        "$value": "77ms",
+        "$description": ":117"
+      },
+      "selection": {
+        "$value": "340ms",
+        "$description": "selectionDuration, :155"
+      },
+      "selectionFlip": {
+        "$value": "220ms",
+        "$description": ":158"
+      },
+      "selectionExit": {
+        "$value": "90ms",
+        "$description": ":161"
+      },
+      "carouselPulse": {
+        "$value": "180ms",
+        "$description": ":164"
+      },
+      "carouselReturn": {
+        "$value": "220ms",
+        "$description": ":167"
+      },
+      "selectionStretchDelay": {
+        "$value": "90ms",
+        "$description": ":170"
+      }
+    },
+    "easing": {
+      "$type": "cubicBezier",
+      "enter": {
+        "$value": [
+          0.12,
+          0.75,
+          0.12,
+          1.0
+        ],
+        "$description": "No overshoot; opacity and colour. :98"
+      },
+      "exit": {
+        "$value": [
+          0.62,
+          0.0,
+          0.96,
+          0.25
+        ],
+        "$description": ":101"
+      },
+      "spatial": {
+        "$value": [
+          0.18,
+          0.0,
+          0.2,
+          1.085
+        ],
+        "$description": "= subtleOvershoot; geometry only, never alpha. :105,:111"
+      },
+      "standard": {
+        "$value": [
+          0.72,
+          0.0,
+          0.17,
+          1.0
+        ],
+        "$description": ":108"
+      },
+      "standardAccelerate": {
+        "$value": [
+          0.45,
+          0.0,
+          0.92,
+          0.22
+        ],
+        "$description": ":229"
+      },
+      "standardDecelerate": {
+        "$value": [
+          0.08,
+          0.74,
+          0.1,
+          1.0
+        ],
+        "$description": ":232"
+      },
+      "emphasized": {
+        "$value": [
+          0.22,
+          0.0,
+          0.06,
+          1.0
+        ],
+        "$description": ":235"
+      },
+      "emphasizedAccelerate": {
+        "$value": [
+          0.44,
+          0.0,
+          0.84,
+          0.16
+        ],
+        "$description": ":238"
+      },
+      "emphasizedDecelerate": {
+        "$value": [
+          0.045,
+          0.82,
+          0.09,
+          1.0
+        ],
+        "$description": ":241"
+      },
+      "linear": {
+        "$value": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "$description": ":244"
+      }
+    },
+    "spring": {
+      "$type": "spring",
+      "$description": "stiffness / damping ratio (1.0 = critically damped). Values from morph_motion.dart.",
+      "dialogSpatial": {
+        "$value": {
+          "stiffness": 1800,
+          "damping": 0.98
+        },
+        "$description": ":180"
+      },
+      "dialogEffects": {
+        "$value": {
+          "stiffness": 2100,
+          "damping": 1
+        },
+        "$description": ":186"
+      },
+      "dropdownOpen": {
+        "$value": {
+          "stiffness": 650,
+          "damping": 0.94
+        },
+        "$description": ":192"
+      },
+      "dropdownClose": {
+        "$value": {
+          "stiffness": 420,
+          "damping": 1
+        },
+        "$description": ":198"
+      },
+      "connectedSelection": {
+        "$value": {
+          "stiffness": 350,
+          "damping": 0.89
+        },
+        "$description": ":205"
+      },
+      "navigationSelection": {
+        "$value": {
+          "stiffness": 320,
+          "damping": 0.92
+        },
+        "$description": ":211"
+      },
+      "navigationEffects": {
+        "$value": {
+          "stiffness": 480,
+          "damping": 1
+        },
+        "$description": ":217"
+      },
+      "buttonMorph": {
+        "$value": {
+          "stiffness": 1150,
+          "damping": 0.82
+        },
+        "$description": ":223"
+      },
+      "spatialFast": {
+        "$value": {
+          "stiffness": 1400,
+          "damping": 0.86
+        },
+        "$description": ":247"
+      },
+      "spatialDefault": {
+        "$value": {
+          "stiffness": 700,
+          "damping": 0.86
+        },
+        "$description": ":253"
+      },
+      "spatialSlow": {
+        "$value": {
+          "stiffness": 300,
+          "damping": 0.91
+        },
+        "$description": ":259"
+      },
+      "aospSpatial": {
+        "$value": {
+          "stiffness": 380,
+          "damping": 1
+        },
+        "$description": ":267"
+      },
+      "expressiveSpatialFast": {
+        "$value": {
+          "stiffness": 1150,
+          "damping": 0.82
+        },
+        "$description": ":273"
+      },
+      "expressiveSpatialDefault": {
+        "$value": {
+          "stiffness": 720,
+          "damping": 0.84
+        },
+        "$description": ":279"
+      },
+      "expressiveSpatialPress": {
+        "$value": {
+          "stiffness": 1050,
+          "damping": 0.81
+        },
+        "$description": ":285"
+      },
+      "expressiveSpatialSlow": {
+        "$value": {
+          "stiffness": 300,
+          "damping": 0.94
+        },
+        "$description": ":291"
+      },
+      "effectsFast": {
+        "$value": {
+          "stiffness": 3800,
+          "damping": 1
+        },
+        "$description": ":297"
+      },
+      "effectsDefault": {
+        "$value": {
+          "stiffness": 1600,
+          "damping": 1
+        },
+        "$description": ":303"
+      },
+      "effectsSlow": {
+        "$value": {
+          "stiffness": 800,
+          "damping": 1
+        },
+        "$description": ":309"
+      }
+    },
+    "usage": {
+      "$description": "WallHub choice of Morph motion per interaction (proposal; reduced motion collapses all of them).",
+      "$type": "string",
+      "tileToDetail": {
+        "$value": "MorphCardContainerTransform; spatialDefault"
+      },
+      "chipSelect": {
+        "$value": "chip duration 289ms; effects springs for colour"
+      },
+      "drawer": {
+        "$value": "navigationSelection / navigationEffects"
+      },
+      "viewerChrome": {
+        "$value": "effectsDefault (opacity, no overshoot), enter/exit easing"
+      },
+      "dialog": {
+        "$value": "dialogSpatial / dialogEffects"
+      },
+      "gridImageFadeIn": {
+        "$value": "short4 200ms, enter easing; none under reduced motion"
+      }
+    }
+  },
+  "opacity": {
+    "$type": "number",
+    "$description": "Alpha tokens. disabled* alias state.opacity. scrimModal is the Morph default modal backdrop (0.32: morph_search_view_theme.dart:41, morph_card_theme.dart:26). Image scrim values are computed and verified by tokens_build.py (see contrast-report.md, section on wallpapers).",
+    "disabledContent": {
+      "$value": "{state.opacity.disabledContent}"
+    },
+    "disabledContainer": {
+      "$value": "{state.opacity.disabledContainer}"
+    },
+    "scrimModal": {
+      "$value": 0.32
+    },
+    "imageScrimMedium": {
+      "$value": 0.45,
+      "$description": "Bottom stop of the scrim gradient on tiles and viewer chrome. Gives >= 4.5:1 for onImage text on a mid-grey (#808080) image; verified."
+    },
+    "imageScrimStrong": {
+      "$value": 0.62,
+      "$description": "Bottom stop when text may sit on a very bright image (up to #FFFFFF). Gives >= 4.5:1; verified."
+    },
+    "imageScrimTop": {
+      "$value": 0.45,
+      "$description": "Top stop for viewer top bar icons (3:1 graphics target on white); verified."
+    },
+    "badgeBackdrop": {
+      "$value": 0.62,
+      "$description": "Provider badge / counter pill over a tile: scheme.scrim at this alpha behind onImage text."
+    }
+  },
+  "icon": {
+    "$type": "dimension",
+    "$description": "Icon sizes (FluentIcons via fluent_icons_kit). 18 is the Morph chip icon size (morph_chip_theme.dart:12).",
+    "small": {
+      "$value": "18px"
+    },
+    "medium": {
+      "$value": "24px"
+    },
+    "large": {
+      "$value": "32px"
+    },
+    "hero": {
+      "$value": "48px"
+    }
+  },
+  "component": {
+    "$description": "Component foundations. Heights of Morph buttons: morph_button_enums.dart:48 (xs 32, sm 40, md 56, lg 96, xl 136); chip height 32 (morph_chip_theme.dart:11). Visual heights below 48 keep a 48 hit area.",
+    "button": {
+      "$type": "dimension",
+      "heightXs": {
+        "$value": "32px"
+      },
+      "heightSm": {
+        "$value": "40px"
+      },
+      "heightMd": {
+        "$value": "56px"
+      },
+      "heightLg": {
+        "$value": "96px"
+      },
+      "heightXl": {
+        "$value": "136px"
+      },
+      "defaultSize": {
+        "$type": "string",
+        "$value": "sm (40) for inline, md (56) for primary page actions"
+      }
+    },
+    "chip": {
+      "$type": "dimension",
+      "height": {
+        "$value": "32px",
+        "$description": "morph_chip_theme.dart:11"
+      },
+      "cornerRadius": {
+        "$value": "{shape.large}",
+        "$description": "morph_chip_theme.dart:13"
+      },
+      "hitHeight": {
+        "$value": "{spacing.touchTarget}"
+      }
+    },
+    "card": {
+      "radius": {
+        "$type": "dimension",
+        "$value": "{shape.medium}",
+        "$description": "morph_card_theme.dart:17"
+      }
+    },
+    "dialog": {
+      "radius": {
+        "$type": "dimension",
+        "$value": "{shape.extraLarge}",
+        "$description": "morph_dialog_theme.dart:34"
+      }
+    },
+    "bottomSheet": {
+      "topRadius": {
+        "$type": "dimension",
+        "$value": "{shape.extraLarge}",
+        "$description": "morph_bottom_sheet_theme.dart:20"
+      }
+    },
+    "thumbnail": {
+      "minTileWidth": {
+        "$type": "dimension",
+        "$value": "150px",
+        "$description": "docs/design/responsive-layout.md: about 150 dp for Comfortable"
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": "{shape.thumbnail.comfortable}"
+      },
+      "badgeSize": {
+        "$type": "dimension",
+        "$value": "24px"
+      },
+      "fallbackAspect": {
+        "$type": "string",
+        "$value": "9:16"
+      }
+    },
+    "grid": {
+      "$description": "Columns by window width class and grid density. Compact+Comfortable=2, Compact+Compact=3, Compact+Dense=4 and one more column per class step (docs/design/responsive-layout.md).",
+      "$type": "number",
+      "compact": {
+        "comfortable": {
+          "$value": 2
+        },
+        "compact": {
+          "$value": 3
+        },
+        "dense": {
+          "$value": 4
+        }
+      },
+      "medium": {
+        "comfortable": {
+          "$value": 3
+        },
+        "compact": {
+          "$value": 4
+        },
+        "dense": {
+          "$value": 5
+        }
+      },
+      "expanded": {
+        "comfortable": {
+          "$value": 4
+        },
+        "compact": {
+          "$value": 5
+        },
+        "dense": {
+          "$value": 6
+        }
+      }
+    },
+    "breakpoint": {
+      "$type": "dimension",
+      "medium": {
+        "$value": "600px"
+      },
+      "expanded": {
+        "$value": "840px"
+      }
+    }
+  },
+  "android": {
+    "$description": "Android splash and launcher surfaces, consumed by the Android build instead of hardcoded values.",
+    "splash": {
+      "background": {
+        "$type": "color",
+        "light": {
+          "$value": "{palette.primary.96}"
+        },
+        "dark": {
+          "$value": "{brand.night}"
+        }
+      },
+      "iconBackground": {
+        "$type": "color",
+        "$value": "{brand.night}"
+      }
+    }
+  }
+}

@@ -1,3 +1,9 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="design/marketing/github/banner-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="design/marketing/github/banner-light.png">
+  <img alt="WallHub: find your next favorite wallpaper." src="design/marketing/github/banner-light.png" width="100%">
+</picture>
+
 # WallHub
 
 WallHub is a private Android app for discovering, searching, organizing and downloading
@@ -5,8 +11,8 @@ wallpapers from independent providers, each explored on its own through its offi
 Wallhaven is the default provider.
 
 > **Status: foundation stage.** There is no application code yet. The repository holds
-> governance, product and architecture documentation, CI/CD infrastructure and brand
-> exploration. The first functional version, `v0.1.0`, is planned but not released.
+> governance, product and architecture documentation, CI/CD infrastructure, and the final
+> brand identity and design-system foundations. The first functional version, `v0.1.0`, is planned but not released.
 > Real state: [`docs/project/status.md`](docs/project/status.md).
 
 ## Planned stack
@@ -28,7 +34,7 @@ stay on the device.
 |---|---|
 | [`AGENTS.md`](AGENTS.md), [`.agents/`](.agents/) | Rules and procedures for coding agents and contributors |
 | [`docs/`](docs/README.md) | Product, architecture, data, providers, design, engineering, release, project status |
-| [`design/`](design/) | Brand brief and design tooling (logo rounds in progress) |
+| [`design/`](design/README.md) | Brand identity, Android icon and splash, marketing graphics, design tokens and system foundations ([brand overview](docs/design/brand.md)) |
 | [`.github/`](.github/), [`scripts/`](scripts/) | CI/CD workflows, release automation and their tests |
 | [`project.toml`](project.toml) | Project stage (`bootstrap` / `app`) read by CI |
 

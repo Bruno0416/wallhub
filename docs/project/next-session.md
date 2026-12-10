@@ -1,8 +1,7 @@
 # Next session handoff
 
 Purpose: let the next session start `v0.1.0` implementation without prior conversation context.
-This file is finalized at the end of session 01 (phase P8); until then it reflects the current
-foundation state.
+Finalized at the end of session 01. The next session implements `v0.1.0`.
 
 ## Repository state
 
@@ -22,7 +21,10 @@ foundation state.
    [provider-system](../architecture/provider-system.md),
    [pagination](../architecture/pagination.md)
 5. [providers/wallhaven.md](../providers/wallhaven.md), [data/schema.md](../data/schema.md)
-6. [engineering/testing-strategy.md](../engineering/testing-strategy.md),
+6. [design/brand.md](../design/brand.md), [`design/README.md`](../../design/README.md) and
+   [`.agents/rules/design-system.md`](../../.agents/rules/design-system.md): the identity is final;
+   take colours, type, icons, launcher icon and splash from `design/`, never invent them
+7. [engineering/testing-strategy.md](../engineering/testing-strategy.md),
    [engineering/quality-gates.md](../engineering/quality-gates.md),
    [release/ci-cd.md](../release/ci-cd.md)
 
@@ -34,8 +36,13 @@ foundation state.
 3. Create `app/` and `rust/` per [ADR-0007](../architecture/decisions/0007-repository-and-workspace-layout.md),
    switch `project.toml` to `mode = "app"` in the same PR (CI then requires all app components;
    see [ADR-0013](../architecture/decisions/0013-project-mode-bootstrap.md)).
+4. Apply the identity in M0 (see [roadmap M0](../roadmap/v0.1.0.md#m0-app-skeleton-and-ci-app-mode)):
+   adaptive icon from `design/android/adaptive-icon/`, splash colours from the tokens, Plus Jakarta
+   Sans from `design/system/typography/fonts/`, `MorphColorScheme` from
+   `design/system/tokens/wallhub.tokens.json` plus a test that keeps Dart and JSON equal.
 
 ## Blockers and owner actions
 
 Listed in [open-questions.md](open-questions.md): automation GitHub App (OQ-002), production
-signing key (OQ-003), logo approval (OQ-010).
+signing key (OQ-003). Optional: upload the social preview
+(`design/marketing/github/social-preview.png`, manual step in GitHub settings).

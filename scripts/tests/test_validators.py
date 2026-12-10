@@ -460,6 +460,47 @@ class TestDesignAssets(unittest.TestCase):
     def test_bad_png(self):
         self.assertTrue(self.errs({}, {"design/a.png": b"not a png at all, definitely"})[0])
 
+    def test_exploration_folders_rejected(self):
+        for d in ("rounds", "round-03", "candidates", "archive"):
+            errs = self.errs({f"design/brand/{d}/a.svg": self.SVG})[0]
+            self.assertTrue(any("exploration folder" in e for e in errs), d)
+
+    def test_absolute_local_path_rejected(self):
+        errs = self.errs({"design/tools/x.py": "SRC = '/home/someone/logo.svg'\n"})[0]
+        self.assertTrue(any("absolute local path" in e for e in errs))
+        self.assertEqual(self.errs({"design/tools/x.py": "SRC = 'design/brand/logos/symbol.svg'\n"})[0], [])
+
+    def manifest(self, entries):
+        import json
+        return json.dumps({"version": 1, "assets": entries})
+
+    def test_manifest_valid_and_complete(self):
+        import hashlib
+        digest = hashlib.sha256(self.SVG.encode()).hexdigest()
+        files = {"design/brand/logos/symbol.svg": self.SVG,
+                 "design/tools/tool.py": "print(1)\n",
+                 "design/README.md": "# x\n",
+                 "design/asset-manifest.json": self.manifest(
+                     [{"path": "design/brand/logos/symbol.svg", "sha256": digest}])}
+        self.assertEqual(self.errs(files)[0], [])
+
+    def test_manifest_detects_missing_mismatch_unlisted_and_absolute(self):
+        files = {"design/brand/logos/symbol.svg": self.SVG,
+                 "design/brand/logos/other.svg": self.SVG,
+                 "design/asset-manifest.json": self.manifest([
+                     {"path": "design/brand/logos/symbol.svg", "sha256": "0" * 64},
+                     {"path": "design/brand/logos/gone.svg", "sha256": "0" * 64},
+                     {"path": "/abs/design/x.svg", "sha256": "0" * 64}])}
+        errs = self.errs(files)[0]
+        self.assertTrue(any("sha256 mismatch" in e for e in errs))
+        self.assertTrue(any("does not exist" in e for e in errs))
+        self.assertTrue(any("not listed: design/brand/logos/other.svg" in e for e in errs))
+        self.assertTrue(any("repository-relative" in e for e in errs))
+
+    def test_manifest_invalid_json(self):
+        errs = self.errs({"design/asset-manifest.json": "{nope"})[0]
+        self.assertTrue(any("invalid manifest" in e for e in errs))
+
 
 if __name__ == "__main__":
     unittest.main()

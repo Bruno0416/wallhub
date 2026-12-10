@@ -7,6 +7,8 @@
 *.jpg  binary
 *.jpeg binary
 *.webp binary
+*.ico  binary
+*.gif  binary
 *.ttf  binary
 *.otf  binary
 *.jar  binary

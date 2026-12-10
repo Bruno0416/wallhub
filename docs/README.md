@@ -106,7 +106,8 @@ Current state of the repository: [project/status.md](project/status.md).
 | [design/accessibility.md](design/accessibility.md) | Accessibility |
 | [design/localization.md](design/localization.md) | Localization |
 | [design/design-system.md](design/design-system.md) | Morph Expressive usage and gaps |
-| [design/brand.md](design/brand.md) | Brand (pending logo approval) |
+| [design/brand.md](design/brand.md) | Brand identity (final): entry point to `design/` |
+| [design/brand-decision-record.md](design/brand-decision-record.md) | How the logo was chosen (rounds, commits, reasons) |
 
 ## Engineering
 
