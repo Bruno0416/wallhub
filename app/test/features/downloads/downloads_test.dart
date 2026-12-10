@@ -1,3 +1,4 @@
+import 'package:app/core/bridge/generated/api/error.dart';
 import 'package:app/app/theme/theme.dart';
 import 'package:app/core/bridge/generated/api/mirror.dart';
 import 'package:app/features/downloads/presentation/widgets/downloads_tab.dart';
@@ -101,6 +102,30 @@ void main() {
     await pump(tester);
     expect(find.text('Saving'), findsOneWidget);
     expect(find.byType(MorphButton), findsNothing);
+  });
+
+  testWidgets('a refused commit is reported and the list resyncs', (
+    tester,
+  ) async {
+    seed([downloadRecord(1, DownloadState.awaitingCommit)]);
+    downloads.commitError = const BridgeError(kind: ErrorKind.invalidInput);
+    await pump(tester);
+    downloads.events$.add(
+      DownloadEvent(
+        kind: DownloadEventKind.readyToCommit,
+        downloadId: 1,
+        bytesDone: BigInt.zero,
+        commit: const CommitRequest(
+          downloadId: 1,
+          tempPath: '/tmp/1.jpg',
+          displayName: 'w1.jpg',
+          mime: 'image/jpeg',
+        ),
+      ),
+    );
+    await settle(tester);
+    expect(tester.takeException(), isNull);
+    expect(find.text('Saving'), findsOneWidget);
   });
 
   testWidgets('completed: open and remove from history', (tester) async {

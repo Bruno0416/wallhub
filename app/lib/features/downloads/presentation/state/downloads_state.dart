@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:app/core/bridge/engine.dart';
 import 'package:app/core/bridge/generated/api/mirror.dart';
@@ -77,8 +78,22 @@ class DownloadsNotifier extends AsyncNotifier<Map<int, DownloadRecord>> {
         ),
       };
       _put(record);
+    } on Object catch (e) {
+      // The commit runs unawaited from the event stream: never let it fail silently. Report it
+      // (type only, paths and URIs are not logged) and resync the visible state with the engine.
+      debugPrint('download $id commit failed: ${e.runtimeType}');
+      await _resync();
     } finally {
       _committing.remove(id);
+    }
+  }
+
+  Future<void> _resync() async {
+    try {
+      final records = await _repo.list();
+      state = AsyncData({for (final r in records) r.id.toInt(): r});
+    } on Object catch (e) {
+      debugPrint('download list resync failed: ${e.runtimeType}');
     }
   }
 

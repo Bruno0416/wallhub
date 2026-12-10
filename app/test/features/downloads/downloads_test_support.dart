@@ -40,6 +40,9 @@ class FakeDownloads implements DownloadsRepository {
   final List<int> missing = [];
   final List<WallpaperKey> started = [];
 
+  /// When set, [commitDone] fails with it (engine refused the commit, e.g. after a cancel).
+  Object? commitError;
+
   DownloadRecord _replace(int id, DownloadState state) {
     final i = records.indexWhere((r) => r.id == id);
     final old = records[i];
@@ -87,8 +90,11 @@ class FakeDownloads implements DownloadsRepository {
   }
 
   @override
-  Future<DownloadRecord> commitDone(int downloadId, String contentUri) async =>
-      _replace(downloadId, DownloadState.completed);
+  Future<DownloadRecord> commitDone(int downloadId, String contentUri) async {
+    final error = commitError;
+    if (error != null) throw error;
+    return _replace(downloadId, DownloadState.completed);
+  }
 
   @override
   Future<DownloadRecord> commitFailed(int downloadId, ErrorKind kind) async =>
