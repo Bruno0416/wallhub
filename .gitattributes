@@ -1,0 +1,21 @@
+* text=auto eol=lf
+
+*.sh   text eol=lf
+*.bat  text eol=crlf
+
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.webp binary
+*.ttf  binary
+*.otf  binary
+*.jar  binary
+*.so   binary
+*.apk  binary
+*.aab  binary
+
+# Generated code: collapsed in diffs
+app/lib/src/rust/**  linguist-generated=true
+rust/crates/wallhub_bridge/src/frb_generated.rs linguist-generated=true
+pubspec.lock   linguist-generated=true
+Cargo.lock     linguist-generated=true

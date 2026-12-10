@@ -1,0 +1,36 @@
+name: Feature request
+description: Propose a new capability or an improvement.
+labels: ["type: feature", "status: triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Check `docs/product/scope.md` first. Excluded by design: federated/global search across
+        providers, WallHub accounts or backend, cloud sync, automatic wallpaper setting, live
+        wallpapers, uploads, social features, scraping.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem / user need
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behaviour
+    validations:
+      required: true
+  - type: input
+    id: requirements
+    attributes:
+      label: Related requirement ids (if any)
+      placeholder: "FR-LIBRARY-003"
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Scope confirmation
+      options:
+        - label: This does not require mixing results from several providers.
+          required: true
+        - label: This does not require a WallHub account, backend or cloud sync.
+          required: true
