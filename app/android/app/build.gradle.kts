@@ -41,7 +41,9 @@ android {
 
     defaultConfig {
         applicationId = stableApplicationId
+        // app_name names the gallery folder (Pictures/<app_name>); launcher_label is what the launcher shows.
         resValue("string", "app_name", productName)
+        resValue("string", "launcher_label", productName)
         minSdk = 29
         targetSdk = 36
         versionCode = flutter.versionCode
@@ -73,6 +75,8 @@ android {
             if (isReview) {
                 applicationIdSuffix = ".review"
                 versionNameSuffix = "-review"
+                // The review build must be recognisable on the device next to a production install.
+                resValue("string", "launcher_label", "$productName Review")
             }
         }
     }
@@ -81,6 +85,9 @@ android {
         jniLibs {
             // Keep .so files uncompressed and page-aligned (16 KB page size support).
             useLegacyPackaging = false
+            // abiFilters does not reach prebuilt plugin libraries (jni ships armeabi-v7a); drop every
+            // 32-bit ABI explicitly so the APK holds arm64-v8a and x86_64 only (ADR-0016).
+            excludes += listOf("lib/armeabi-v7a/**", "lib/armeabi/**", "lib/x86/**")
         }
     }
 }
