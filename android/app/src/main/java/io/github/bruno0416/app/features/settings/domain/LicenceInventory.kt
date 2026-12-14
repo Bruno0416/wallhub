@@ -7,11 +7,21 @@ import kotlinx.serialization.Serializable
  * `scripts/release/licence_inventory.py` from the resolved Gradle and Cargo dependencies and the
  * bundled font and icons). Texts are referenced by id and read separately.
  */
+/** Name of the app's own entry in the generated inventory; the product name is set at runtime. */
+const val APP_NAME_TOKEN = "{app}"
+
 @Serializable
 data class LicenceInventory(val groups: List<LicenceGroup> = emptyList()) {
     /** The component [name] at [version], or null when the inventory has none. */
     fun find(name: String, version: String): LicenceComponent? =
         groups.asSequence().flatMap { it.components.asSequence() }.firstOrNull { it.name == name && it.version == version }
+
+    /** This inventory with the app's own entry, written as [APP_NAME_TOKEN], named [appName]. */
+    fun withAppName(appName: String): LicenceInventory = copy(
+        groups = groups.map { group ->
+            group.copy(components = group.components.map { if (it.name == APP_NAME_TOKEN) it.copy(name = appName) else it })
+        },
+    )
 
     /** Number of components, every group together. */
     val size: Int get() = groups.sumOf { it.components.size }

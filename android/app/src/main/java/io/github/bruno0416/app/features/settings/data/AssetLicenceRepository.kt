@@ -14,9 +14,12 @@ import kotlinx.serialization.json.Json
 /**
  * Reads the licence inventory and texts the Gradle build copies from `android/licenses` into the
  * assets (`licenses/inventory.json`, `licenses/texts/<id>.txt`). Works offline; the inventory is
- * parsed once per process.
+ * parsed once per process, with the app's own entry named [appName].
  */
-class AssetLicenceRepository(private val assets: AssetManager) : LicenceRepository {
+class AssetLicenceRepository(
+    private val assets: AssetManager,
+    private val appName: String,
+) : LicenceRepository {
     private val json = Json { ignoreUnknownKeys = true }
     private val mutex = Mutex()
     private var cached: LicenceInventory? = null
@@ -25,7 +28,7 @@ class AssetLicenceRepository(private val assets: AssetManager) : LicenceReposito
         cached ?: withContext(Dispatchers.IO) {
             val raw = assets.open("$DIR/inventory.json").bufferedReader().use { it.readText() }
             try {
-                json.decodeFromString(LicenceInventory.serializer(), raw)
+                json.decodeFromString(LicenceInventory.serializer(), raw).withAppName(appName)
             } catch (error: SerializationException) {
                 throw IOException("Licence inventory unreadable", error)
             }

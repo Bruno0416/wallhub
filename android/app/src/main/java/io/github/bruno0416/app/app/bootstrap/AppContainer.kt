@@ -258,7 +258,7 @@ class AppContainer(context: Context) {
 
     /** Open-source inventory and licence texts bundled in the assets (About > licences). */
     val licenceRepository: io.github.bruno0416.app.features.settings.domain.LicenceRepository by lazy {
-        io.github.bruno0416.app.features.settings.data.AssetLicenceRepository(appContext.assets)
+        io.github.bruno0416.app.features.settings.data.AssetLicenceRepository(appContext.assets, productName)
     }
 
     /** App-wide preferences; the root theme, the language and the settings screens read it. */

@@ -66,6 +66,7 @@ BUNDLED = [
     },
 ]
 
+APP_NAME_TOKEN = "{app}"
 # The app itself (GPL-3.0-only) and the owner's extracted libraries (Apache-2.0), shipped inside it.
 APP = {
     "role": "This app, free software under the GNU General Public License v3.0 only",
@@ -320,7 +321,9 @@ def own_components(texts: Texts) -> list[dict]:
     with (ROOT / "project.toml").open("rb") as fh:
         project = tomllib.load(fh)
     result = [{
-        "name": project["product"]["name"], "version": project["android"]["version_name"],
+        # The product name is never written into tracked technical files (ADR-0023): the app puts
+        # its own name in place of this token when it reads the inventory.
+        "name": APP_NAME_TOKEN, "version": project["android"]["version_name"],
         "licence": APP["licence"], "url": APP["url"],
         "texts": [texts.add((ROOT / APP["text"]).read_text(), "GPL-3.0-only")], "notices": [],
         "role": APP["role"], "author": "Bruno0416",
