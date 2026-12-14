@@ -12,9 +12,37 @@ This document defines the WallHub capability levels and maps each provider's ver
 | PerItem | Depends on each item (licence, downloadability, mature flag) | Evaluated per item at display and download time |
 | Unsupported | Not available and not emulated | Control not shown |
 
-A feature may combine levels, e.g. `Native + RequiresAuth` (Wallhaven NSFW) or `LocalRefinement` after a native partial filter.
+`Indexed` (filters over a complete local index of a curated catalogue) existed from v0.3.0 to v0.4.x and was removed in v0.5.0 with the last curated catalogue (D-0501). A feature may combine levels, e.g. `Native + RequiresAuth` (Wallhaven NSFW) or `LocalRefinement` after a native partial filter.
 
 ## Search and filter capabilities
+
+As implemented in v0.7.0 (2026-12-12), from the descriptors in code. Only Wallhaven and Alpha
+Coders are active; NASA SVS, Wallpapers.com, ArtPexels and NexWall were retired in v0.5.0
+(D-0501, see their documents) and CalyxOS in v0.4.0.
+
+| Capability | Wallhaven | Alpha Coders |
+|---|---|---|
+| Free text | Native | Native |
+| Min resolution / ratios | Native | Native |
+| Orientation | Native | Native |
+| Fit my screen | LocalRefinement | LocalRefinement |
+| Colour / palette | Native / LocalRefinement | LocalRefinement / LocalRefinement |
+| Sorts | see below | see below |
+| Tag search (`tag_id_filter`) / suggestions | Native (`id:N`) / Native | Native (`/tags/{id}`) / Native (`/tags?term=`) |
+| Hidden tags (`tag_exclusion`, v0.7.0) | Native (`-tag`, first 30; not with `id:N`) | LocalRefinement (listing tags) |
+| Pagination | Page (24) | Page (30, a raw page with fewer than 30 items ends the list), 200-page cap |
+| Authentication | Optional key | Required key |
+| Download (`DownloadAuthorization`) | Authorized | Authorized |
+| Attribution | Source page | Source page |
+
+`DownloadAuthorization` keeps its `PendingPermission` and `DisplayOnly` variants for future
+providers (DeviantArt). Capability fields that only retired providers declared were removed in
+v0.5.0: `tone_classes`, `collections`, `curated_catalog`, `keyword_search`, `result_limit`,
+`daily_pick`, `keyless_preview`, `min_query_chars` (serde ignores them in older JSON). The sorts
+`Downloads` and `Oldest` stay in `SortKey` because stored searches and sessions may name them.
+
+The table below is the original research matrix (2026-12-10, history); the table above and the
+provider documents are current.
 
 | Capability | Wallhaven (v0.1.0) | Alpha Coders (v0.2.0) | CalyxOS (v0.3.0) | NASA SVS (v0.3.0) | Wallpapers.com (v0.4.0, cond.) | DeviantArt (v0.5.0, cond.) |
 |---|---|---|---|---|---|---|
@@ -61,7 +89,8 @@ A feature may combine levels, e.g. `Native + RequiresAuth` (Wallhaven NSFW) or `
 |---|---|---|---|
 | Wallhaven | `atleast=<device>`; `ratios=<list>` only for ratios verified as accepted (landscape examples only are documented; portrait ratios stay `LocalRefinement` until verified) | crop %, class, upscaling, and every portrait ratio until verified | Nearest of the 29 allowed values + item `colors[]` refinement |
 | Alpha Coders | `width`/`height` with `operator=min`; `min_ratio`/`max_ratio` | crop %, class | Local extraction only (v0.2.0) |
-| Others | none | all local | Precomputed palettes (v0.3.0) |
+| CalyxOS, NASA SVS (retired) | none (no remote search) | all Indexed over the local index (until v0.4.x) | Precomputed weighted palettes and tones (v0.3.0 to v0.4.x) |
+| Others | none | all local | Precomputed palettes (planned) |
 
 ## Rules for using this matrix
 
@@ -71,4 +100,4 @@ A feature may combine levels, e.g. `Native + RequiresAuth` (Wallhaven NSFW) or `
 
 ## Related
 
-[Providers overview](overview.md) - [Requirements: FR-SEARCH](../product/requirements.md#fr-search) - [Provider system](../architecture/provider-system.md)
+[Providers overview](overview.md) - [Curated catalogues (retired)](../architecture/catalogs.md) - [Requirements: FR-SEARCH](../product/requirements.md#fr-search) - [Provider system](../architecture/provider-system.md)

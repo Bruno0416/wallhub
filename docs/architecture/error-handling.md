@@ -8,16 +8,16 @@ How failures are typed, converted, logged and shown. Rules:
 
 ```mermaid
 flowchart LR
-    Mod["Module errors (thiserror):<br/>ProviderError, StorageError, DownloadError, CacheError, NetworkError, ColorError"] --> Core["CoreError (wallhub_core)"]
+    Mod["Module errors (thiserror):<br/>ProviderError, StorageError, DownloadError, CacheError, NetworkError, ColorError"] --> Core["CoreError (engine)"]
     Core --> Bridge["BridgeError (stable codes)"]
-    Bridge --> Dart["Dart: exception -> UiError -> localised message + action"]
+    Bridge --> Kotlin["Kotlin: BridgeException(kind) -> ErrorUiKind -> localised message + action"]
 ```
 
 - Each module has its own enum with context fields; no `anyhow` in library code, no `Box<dyn Error>`
   in public APIs. `From` conversions live in `error`.
 - `CoreError` aggregates and adds a `kind()` returning the stable `ErrorKind` used for state
   machines (`Offline`, `RateLimited`, `Unauthorized`, `AuthRequired`, `Server`, `InvalidQuery`, ...).
-- `BridgeError` (the only error type FRB exposes): `Network`, `RateLimited{retry_after_ms}`,
+- `BridgeError` (the only error type the bridge exposes, serialised as `{"err": {"kind", "retry_after_ms"}}` by `engine_jni`; design-time variants): `Network`, `RateLimited{retry_after_ms}`,
   `Unauthorized`, `NotFound`, `InvalidInput{field}`, `Storage`, `Cancelled`, `Unsupported`,
   `Internal`. Each carries a short redacted `detail` for logs/support, never shown verbatim.
 
@@ -49,13 +49,13 @@ flowchart LR
 - A failed page never discards loaded results ([pagination](pagination.md)).
 - Provider response bodies are never logged. Malformed-data errors log the provider id, endpoint
   name, HTTP status and the serde error path.
-- Dart maps `BridgeError` to a sealed `UiError` once, in `shared/`; widgets never inspect raw codes.
+- Kotlin maps the `ErrorKind` of a `BridgeException` to an `ErrorUiKind` once, in `shared/components`; composables never inspect raw codes.
   User strings come from l10n, keyed by code.
-- Panics are caught by FRB; the core logs the panic location and continues. Repeated panics in one
+- Panics are caught by `engine_jni` (`catch_unwind`) and returned as `Unexpected`; the core logs the panic location and continues. Repeated panics in one
   session show a "restart recommended" notice.
 - Startup failures (migration, DB open) block the app with a recovery screen offering log export and
   "reset local data" behind a confirmation; they are never silently ignored.
 
 ## Related
 
-[flutter-rust-bridge](flutter-rust-bridge.md) · [networking](networking.md) · [observability](../engineering/observability.md)
+[rust-integration](rust-integration.md) · [networking](networking.md) · [observability](../engineering/observability.md)

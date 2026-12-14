@@ -25,7 +25,7 @@ flowchart TD
 | Version | Needs from the repository | Needs from outside |
 |---|---|---|
 | Foundation | Governance merged | Nothing blocking; owner actions queued ([session 01](session-01-foundation.md)) |
-| v0.1.0 | Foundation docs, ADRs, CI skeleton | Flutter 3.50.2/Dart 3.14.2, JDK 21, Rust 1.95.0, NDK 28.2.13676358, FRB 2.13.0, `morph_expressive ^1.0.0` (pub.dev), Wallhaven API reachable, owner: `applicationId`, signing keystore, GitHub App, reference device |
+| v0.1.0 | Foundation docs, ADRs, CI skeleton | JDK 21, Rust 1.95.0, NDK 28.2.13676358, Android SDK 37 with the Gradle version catalog (`android/gradle/libs.versions.toml`), Wallhaven API reachable, owner: `applicationId`, signing keystore, GitHub App, reference device |
 | v0.2.0 | v0.1.0 published; capability model proven by the fixture provider | Alpha Coders API 4.0 and owner's personal key; terms read ([R-02](risks.md)) |
 | v0.3.0 | v0.2.0 published; colour engine with extraction (v0.2.0) | NASA SVS API after 2026-12-16 ([R-01](risks.md)); CalyxOS repository `sources.yml` and Wikimedia/Ubuntu image hosts; licence review |
 | v0.4.0 | v0.3.0 published; no-paging model | Terms clarification for Wallpapers.com ([R-03](risks.md)) |

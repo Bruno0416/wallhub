@@ -4,7 +4,7 @@
 Input : design/brand/logos/symbol.svg (read-only master, 108 x 108 adaptive canvas)
 Output: design/android/adaptive-icon/*.svg          layers as SVG
         design/android/adaptive-icon/*.xml          layers as Android VectorDrawable + ic_launcher.xml
-        design/android/splash/res/**                reference splash resources
+        design/android/splash/res/**                splash colours (window and launch-fan pivot)
 
 Nothing is redrawn: the path data (including the A arc commands) is copied verbatim from the master, so every
 derived asset stays identical to it. VectorDrawable pathData supports the full SVG path grammar, arcs included.
@@ -111,26 +111,21 @@ write(A + "ic_launcher.xml", "\n".join([
     '    <monochrome android:drawable="@drawable/ic_launcher_monochrome" />',
     '</adaptive-icon>', '']))
 
-# Splash reference resources (proposed values; the tokens work may refine the light colour).
+# Splash colours (copied into android/app/src/main/res). The launch fan drawables themselves are the approved
+# native animation and live only in the app module: android/app/src/main/res/drawable{,-v31}/launch_fan.xml.
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from system_lib import ref_color  # noqa: E402  (colours come from design/system/tokens, never hardcoded)
 LIGHT_BG = ref_color("android.splash.background.light").upper()
 DARK_BG = ref_color("android.splash.background.dark").upper()
-ICON_BG = ref_color("android.splash.iconBackground").upper()
+LIGHT_PIVOT = ref_color("android.splash.pivot.light").upper()
+DARK_PIVOT = ref_color("android.splash.pivot.dark").upper()
 write("splash/res/values/splash_colors.xml", "\n".join([
     '<?xml version="1.0" encoding="utf-8"?>', '<resources>',
-    '    <!-- Generated from tokens android.splash.*: light = palette.primary.96, dark and icon tile = brand.night. -->',
+    '    <!-- Generated from tokens android.splash.*: window = palette.primary.96, pivot (launch fan hub) = brand.night. -->',
     f'    <color name="splash_background">{LIGHT_BG}</color>',
-    f'    <color name="splash_icon_background">{ICON_BG}</color>', '</resources>', '']))
+    f'    <color name="splash_pivot">{LIGHT_PIVOT}</color>', '</resources>', '']))
 write("splash/res/values-night/splash_colors.xml", "\n".join([
     '<?xml version="1.0" encoding="utf-8"?>', '<resources>',
+    '    <!-- Generated from tokens android.splash.*: window = brand.night, pivot (launch fan hub) = brand.spark. -->',
     f'    <color name="splash_background">{DARK_BG}</color>',
-    f'    <color name="splash_icon_background">{ICON_BG}</color>', '</resources>', '']))
-write("splash/res/values-v31/splash_theme.xml", "\n".join([
-    '<?xml version="1.0" encoding="utf-8"?>', '<resources>',
-    '    <!-- Android 12+ platform attributes. API 29-30 (no platform splash API) need the compat library or a windowBackground fallback: see splash.md. -->',
-    '    <style name="LaunchTheme" parent="@android:style/Theme.DeviceDefault.NoActionBar">',
-    '        <item name="android:windowSplashScreenBackground">@color/splash_background</item>',
-    '        <item name="android:windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>',
-    '        <item name="android:windowSplashScreenIconBackgroundColor">@color/splash_icon_background</item>',
-    '    </style>', '</resources>', '']))
+    f'    <color name="splash_pivot">{DARK_PIVOT}</color>', '</resources>', '']))

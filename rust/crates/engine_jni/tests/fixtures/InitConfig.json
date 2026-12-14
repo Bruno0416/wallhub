@@ -1,0 +1,14 @@
+{
+  "cache_dir": "/data/user/0/app/cache",
+  "data_dir": "/data/user/0/app/files",
+  "debug_base_urls": {
+    "wallhaven": "http://10.0.2.2:8787"
+  },
+  "deviantart": {
+    "account_testing": false,
+    "client_id": "",
+    "licence_gate_open": false,
+    "redirect_uri": "io.github.bruno0416.wallhub:/oauth/deviantart"
+  },
+  "user_agent": "app/1.0.0 (Android)"
+}

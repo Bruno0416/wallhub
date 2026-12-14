@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Header and search surface -->
+    <string name="explore_menu_cd">Abrir menú</string>
+    <string name="explore_search_hint">Buscar en %1$s</string>
+    <string name="explore_search_hint_generic">Buscar fondos</string>
+    <string name="explore_search_clear_cd">Borrar búsqueda</string>
+    <string name="explore_search_filters_applied">Filtros aplicados</string>
+    <string name="explore_period_cd">Período del ranking: %1$s</string>
+    <string name="explore_search_filters_cd">Búsqueda y filtros</string>
+
+    <!-- Quick filters -->
+    <string name="explore_quick_filters_cd">Filtros rápidos</string>
+    <string name="explore_sort_cd">Ordenar por: %1$s</string>
+    <string name="explore_sort_date_added">Fecha de subida</string>
+    <string name="explore_sort_relevance">Relevancia</string>
+    <string name="explore_sort_random">Aleatorio</string>
+    <string name="explore_sort_views">Visitas</string>
+    <string name="explore_sort_favourites">Favoritos</string>
+    <string name="explore_sort_highest_rated">Mejor valorados</string>
+    <string name="explore_sort_toplist">Los mejores</string>
+    <string name="explore_sort_downloads">Más descargados</string>
+    <string name="explore_sort_oldest">Más antiguos primero</string>
+    <string name="explore_category_general">General</string>
+    <string name="explore_category_anime">Anime</string>
+    <string name="explore_category_people">Personas</string>
+
+    <!-- Tiles -->
+    <string name="explore_tile_cd_with_category">%1$s, %2$s</string>
+
+    <!-- States -->
+    <string name="explore_empty_title">No se encontraron fondos</string>
+    <string name="explore_empty_body">Prueba con menos filtros o con otra búsqueda.</string>
+    <string name="explore_empty_action">Restablecer filtros</string>
+    <string name="explore_error_title">No se pudieron cargar los fondos</string>
+    <string name="explore_offline_title">Sin conexión</string>
+    <string name="explore_offline_body">Revisa tu conexión e inténtalo de nuevo. Tu biblioteca funciona sin internet.</string>
+    <string name="explore_rate_limited_title">Demasiadas solicitudes</string>
+    <string name="explore_rate_limited_body">El proveedor pidió que vayamos más despacio.</string>
+    <string name="explore_try_again">Reintentar</string>
+    <string name="explore_try_again_in">Reintentar en %1$d s</string>
+    <string name="explore_load_more_failed">No se pudieron cargar más fondos</string>
+    <string name="explore_end_reached">Has llegado al final</string>
+    <string name="explore_refinement_paused">Aún no hay coincidencias</string>
+    <string name="explore_refinement_paused_body">Ninguno de los fondos revisados hasta ahora coincide con tus filtros. Quedan más por revisar.</string>
+    <string name="explore_scanning">Buscando más fondos que coincidan con tus filtros…</string>
+    <string name="explore_relax_fit">Mostrar verticales</string>
+    <string name="explore_scan_more">Seguir buscando</string>
+    <string name="explore_favourite_failed">No se pudieron actualizar tus favoritos. Inténtalo de nuevo.</string>
+
+    <!-- Clave de API y errores de credenciales -->
+    <string name="explore_key_required_title">Se necesita una clave de API</string>
+    <string name="explore_key_required_body">%1$s necesita tu clave de API personal para mostrar fondos.</string>
+    <string name="explore_setup_provider">Configurar %1$s</string>
+    <string name="explore_account_required_title">Se necesita una cuenta</string>
+    <string name="explore_account_required_body">Conecta tu cuenta de %1$s para que pueda mostrar fondos.</string>
+    <string name="explore_open_provider_settings">Abrir ajustes del proveedor</string>
+    <string name="explore_invalid_key_title">Clave de API rechazada</string>
+    <string name="explore_invalid_key_body">El proveedor no aceptó tu clave de API. Revísala en los ajustes del proveedor.</string>
+    <string name="explore_auth_required_body">Este proveedor pidió tu clave de API. Añádela en los ajustes del proveedor.</string>
+    <string name="explore_quota_title">Límite diario alcanzado</string>
+
+    <!-- Pie del feed -->
+    <string name="explore_page_cap_reached">Se alcanzó el límite de páginas del plan de este proveedor</string>
+    <string name="explore_shuffle_again">Mezclar de nuevo</string>
+
+    <!-- Filtros de inicio sin texto -->
+    <string name="explore_orientation_portrait">Vertical</string>
+    <string name="explore_orientation_landscape">Horizontal</string>
+    <string name="explore_orientation_square">Cuadrado</string>
+    <string name="explore_orientation_any">Cualquier orientación</string>
+    <string name="explore_orientation_fit">Ajustado a mi pantalla</string>
+    <string name="explore_orientation_cd">Orientación: %1$s</string>
+    <string name="explore_resolution_cd">Tamaño mínimo</string>
+    <string name="explore_resolution_at_least">%1$s o más</string>
+    <string name="explore_resolution_any">Cualquier tamaño</string>
+    <string name="explore_resolution_placeholder">Tamaño mín.</string>
+    <string name="explore_colour">Color</string>
+    <string name="explore_colour_refines">Color (resultados cargados)</string>
+    <string name="explore_colour_cd">Filtro de color</string>
+    <string name="explore_colour_refines_cd">Filtro de color. Afina los resultados ya cargados, no todo el catálogo</string>
+    <string name="explore_colour_clear_cd">Quitar color</string>
+    <string name="explore_catalog_cd">Catálogo: %1$s</string>
+    <string name="explore_catalog_mobile">Móvil</string>
+    <string name="explore_catalog_desktop">Escritorio</string>
+
+    <!-- Resultados -->
+    <string name="explore_results_empty_body">Todavía no hay nada que coincida.</string>
+    <string name="explore_results_refines_note">Solo afina los resultados cargados, no todo el catálogo</string>
+    <plurals name="explore_palette_chip">
+        <item quantity="one">Paleta · %1$d color</item>
+        <item quantity="many">Paleta · %1$d colores</item>
+        <item quantity="other">Paleta · %1$d colores</item>
+    </plurals>
+    <plurals name="explore_palette_chip_refines">
+        <item quantity="one">Paleta · %1$d color (resultados cargados)</item>
+        <item quantity="many">Paleta · %1$d colores (resultados cargados)</item>
+        <item quantity="other">Paleta · %1$d colores (resultados cargados)</item>
+    </plurals>
+    <plurals name="explore_palette_chip_cd">
+        <item quantity="one">Búsqueda por paleta con %1$d color</item>
+        <item quantity="many">Búsqueda por paleta con %1$d colores</item>
+        <item quantity="other">Búsqueda por paleta con %1$d colores</item>
+    </plurals>
+    <plurals name="explore_palette_chip_refines_cd">
+        <item quantity="one">Paleta con %1$d color. Filtra los resultados ya cargados, no todo el catálogo</item>
+        <item quantity="many">Paleta con %1$d colores. Filtra los resultados ya cargados, no todo el catálogo</item>
+        <item quantity="other">Paleta con %1$d colores. Filtra los resultados ya cargados, no todo el catálogo</item>
+    </plurals>
+    <string name="explore_palette_clear_cd">Quitar paleta</string>
+
+    <!-- v0.4.0: feed aleatorio de un solo elemento -->
+    <string name="explore_shuffle_another">Otro más</string>
+
+    <!-- v0.7.0: etiqueta exacta y criterios de resultados -->
+    <string name="explore_tag_unnamed">Etiqueta exacta</string>
+    <string name="explore_results_tag_chip">Etiqueta: %1$s</string>
+    <string name="explore_results_similar_chip">Fondos parecidos</string>
+    <string name="explore_results_criterion_remove_cd">%1$s. Quítalo para explorar con los mismos filtros</string>
+
+    <!-- v0.7.0: aviso de etiquetas ocultas en los feeds (Explorar y Resultados) -->
+    <string name="hidden_tags_notice_lifted">Buscaste una etiqueta oculta: %1$s. Aquí se muestra.</string>
+    <string name="hidden_tags_notice_not_applicable">Las etiquetas ocultas no se pueden aplicar a esta búsqueda</string>
+    <string name="hidden_tags_notice_partial">Aquí solo se aplican algunas de tus %1$d etiquetas ocultas: esta búsqueda no admite todas</string>
+    <string name="hidden_tags_notice_manage">Gestionar etiquetas ocultas</string>
+    <string name="hidden_tags_notice_dismiss_cd">Cerrar este aviso</string>
+</resources>

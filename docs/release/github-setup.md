@@ -158,7 +158,7 @@ recorded in [ci-cd.md](ci-cd.md#accepted-risk-a-pr-can-edit-its-own-gate-workflo
 ## 8. First-run verification checklist
 
 - [ ] A PR into `candidate` shows a check named exactly `Candidate gate` (green in bootstrap mode, with
-      NOT APPLICABLE rows for Flutter/Rust/Android in the job summary).
+      NOT APPLICABLE rows for Kotlin/Rust/Android in the job summary).
 - [ ] Push to `candidate` runs `promote`: with the App configured it creates **one** PR `candidate ->
       main` and enables auto-merge; without it, it fails with `BLOCKED: automation app not configured`.
 - [ ] That PR shows `Promotion gate` (and `Promotion policy` waiting/green) and merges by itself with a

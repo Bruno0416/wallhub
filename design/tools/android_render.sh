@@ -30,7 +30,7 @@ lbl() { python3 "$root/design/tools/system_label.py" "$4" "$1" "$2" "$3"; }   # 
 tokcolor() { python3 -c "import sys; sys.path.insert(0, '$root/design/tools'); from system_lib import ref_color; print(ref_color('$1'))"; }
 
 SPLASH_LIGHT="$(tokcolor android.splash.background.light)"; SPLASH_DARK="$(tokcolor android.splash.background.dark)"
-SPLASH_ICON="$(tokcolor android.splash.iconBackground)"
+SPLASH_PIVOT_LIGHT="$(tokcolor android.splash.pivot.light)"; SPLASH_PIVOT_DARK="$(tokcolor android.splash.pivot.dark)"
 rend() { rsvg-convert -w "$2" -h "$2" "$1" -o "$3"; }   # svg size out
 # Visible 72 dp viewport of a layer at $1 px. $2 = layer svg, $3 = out, $4 = "bg" to put the background under it.
 viewport() { local big=$(( $1 * 108 / 72 ))
@@ -147,23 +147,25 @@ viewport 1024 "$L/ic_launcher_foreground.svg" "$tmp/sym.png"
 magick "$tmp/sym.png" -define png:color-type=6 "$A/distribution/symbol_transparent_1024.png"
 
 # ---------------------------------------------------------------- splash previews (360 x 780 dp phone at 1.5x = 540 x 1170 px)
-splash() { # window colour, icon background colour, out
+# Final pose of the launch fan (res/drawable/launch_fan.xml): no icon background, so the 288 dp icon canvas (432 px)
+# sits straight on the window and the hub takes the pivot colour of the mode.
+splash() { # window colour, pivot colour, out
   magick -size 540x1170 xc:"$1" "$tmp/sp.png"
-  # 240 dp icon canvas = 360 px, masked to a 160 dp = 240 px circle filled with the icon background colour
-  rend "$L/ic_launcher_foreground.svg" 360 "$tmp/sf.png"
-  magick -size 360x360 xc:none -fill white -draw "circle 180,180 180,60" "$tmp/smask.png"
-  magick -size 360x360 xc:"$2" "$tmp/sf.png" -compose Over -composite "$tmp/smask.png" -alpha off -compose CopyOpacity -composite "$tmp/sicon.png"
+  sed "s/id=\"hub\" \(.*\)fill=\"#[0-9A-Fa-f]*\"/id=\"hub\" \1fill=\"$2\"/" "$L/ic_launcher_foreground.svg" > "$tmp/sf.svg"
+  rend "$tmp/sf.svg" 432 "$tmp/sicon.png"
   magick "$tmp/sp.png" "$tmp/sicon.png" -gravity center -compose Over -composite "$3"; }
-splash "$SPLASH_LIGHT" "$SPLASH_ICON" "$A/splash/preview-light.png"
-splash "$SPLASH_DARK" "$SPLASH_ICON" "$A/splash/preview-dark.png"
+splash "$SPLASH_LIGHT" "$SPLASH_PIVOT_LIGHT" "$A/splash/preview-light.png"
+splash "$SPLASH_DARK" "$SPLASH_PIVOT_DARK" "$A/splash/preview-dark.png"
+# Keylines: 288 dp canvas, 192 dp mask circle (cyan), symbol extent at rest (magenta) and at the emblem's 1.125 peak (orange).
 python3 - "$L" "$tmp/sk.svg" <<'PY'
 import re, sys
 body = re.search(r"<svg[^>]*>(.*)</svg>", open(sys.argv[1] + "/ic_launcher_foreground.svg").read(), re.S).group(1)
-s = 240 / 108
-ov = ('<circle cx="120" cy="120" r="80" fill="none" stroke="#00B8D9" stroke-width="1" stroke-dasharray="4 3"/>'
-      f'<circle cx="120" cy="120" r="{31.9*s:.2f}" fill="none" stroke="#FF2BD6" stroke-width="1"/>'
-      '<rect x="0.5" y="0.5" width="239" height="239" fill="none" stroke="#999" stroke-width="1"/>')
-open(sys.argv[2], "w").write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240"><rect width="240" height="240" fill="#0E1A2B"/>'
+s = 288 / 108
+ov = ('<circle cx="144" cy="144" r="96" fill="none" stroke="#00B8D9" stroke-width="1" stroke-dasharray="4 3"/>'
+      f'<circle cx="144" cy="144" r="{31.9*s:.2f}" fill="none" stroke="#FF2BD6" stroke-width="1"/>'
+      f'<circle cx="144" cy="144" r="{31.9*1.125*s:.2f}" fill="none" stroke="#FF9F1C" stroke-width="1"/>'
+      '<rect x="0.5" y="0.5" width="287" height="287" fill="none" stroke="#999" stroke-width="1"/>')
+open(sys.argv[2], "w").write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 288 288"><rect width="288" height="288" fill="#0E1A2B"/>'
     f'<g transform="scale({s})">{body}</g>{ov}</svg>')
 PY
 rend "$tmp/sk.svg" 720 "$A/splash/splash_icon_keylines.png"

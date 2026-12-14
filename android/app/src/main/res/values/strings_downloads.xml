@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="downloads_section_in_progress">In progress</string>
+    <string name="downloads_section_needs_attention">Needs attention</string>
+    <string name="downloads_section_done">Done</string>
+
+    <string name="downloads_state_queued">Waiting</string>
+    <string name="downloads_state_running">Downloading</string>
+    <string name="downloads_state_saving">Saving</string>
+    <string name="downloads_state_completed">Saved</string>
+    <string name="downloads_state_failed">Failed</string>
+    <string name="downloads_state_cancelled">Cancelled</string>
+    <string name="downloads_state_missing">File missing</string>
+
+    <string name="downloads_progress">%1$s of %2$s</string>
+    <string name="downloads_progress_cd">Download progress</string>
+    <string name="downloads_row_cd">%1$s, %2$d by %3$d, %4$s</string>
+    <string name="downloads_row_cd_unknown_size">%1$s, %2$s</string>
+    <string name="downloads_title_unknown_size">Wallpaper</string>
+    <string name="downloads_failed_not_retryable">This download didn\'t finish and can\'t be retried: the source no longer allows saving.</string>
+    <string name="downloads_missing_hint">The file was moved or deleted outside the app.</string>
+
+    <string name="downloads_action_cancel">Cancel download</string>
+    <string name="downloads_action_retry">Retry download</string>
+    <string name="downloads_action_open">Open</string>
+    <string name="downloads_action_download_again">Download again</string>
+    <string name="downloads_action_more">More actions</string>
+    <string name="downloads_action_remove">Remove from list</string>
+    <string name="downloads_action_delete_file">Delete file</string>
+
+    <string name="downloads_empty_title">No downloads yet</string>
+    <string name="downloads_empty_body">Wallpapers you download appear here, whatever their provider.</string>
+    <string name="downloads_empty_action">Explore wallpapers</string>
+    <string name="downloads_load_error_title">Couldn\'t load your downloads</string>
+
+    <string name="downloads_removed">Removed from list</string>
+    <string name="downloads_file_deleted">File deleted</string>
+    <string name="downloads_delete_failed">The file couldn\'t be deleted.</string>
+    <string name="downloads_open_failed">Couldn\'t open the file. It may have been moved or deleted.</string>
+
+    <string name="downloads_dialog_title">Remove this download?</string>
+    <string name="downloads_dialog_body">Remove from list keeps the image in your gallery. Delete file also removes it from your device.</string>
+
+    <string name="downloads_error_offline">You\'re offline. Check your connection and try again.</string>
+    <string name="downloads_error_timeout">The provider took too long to answer.</string>
+    <string name="downloads_error_connection">Couldn\'t reach the provider.</string>
+    <string name="error_quota_exhausted">Daily request limit of this provider reached. Try again later.</string>
+    <string name="downloads_error_rate_limited">Too many requests. Wait a moment and try again.</string>
+    <string name="downloads_error_invalid_api_key">The API key was rejected by the provider.</string>
+    <string name="downloads_error_auth_required">This content needs an API key.</string>
+    <string name="downloads_error_restricted">This content is restricted.</string>
+    <string name="downloads_error_not_found">Not found. It may have been removed.</string>
+    <string name="downloads_error_invalid_response">The provider sent an unexpected answer.</string>
+    <string name="downloads_error_database">Local data couldn\'t be read or saved.</string>
+    <string name="downloads_error_storage">The file couldn\'t be saved.</string>
+    <string name="downloads_error_insufficient_space">Not enough free space on the device.</string>
+    <string name="downloads_error_interrupted">The download was interrupted.</string>
+    <string name="downloads_error_integrity">The file failed verification and was discarded.</string>
+    <string name="downloads_error_unexpected">Something went wrong.</string>
+    <string name="error_download_not_authorized">This source doesn’t allow saving its wallpapers. Open the original page instead.</string>
+</resources>

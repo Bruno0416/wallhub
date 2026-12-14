@@ -8,11 +8,11 @@ Reference device (to be fixed in M9): a mid-range Android phone from the last th
 
 | ID | Requirement | Target | Verification |
 |---|---|---|---|
-| NFR-PERFORMANCE-001 | Scrolling the thumbnail grid stays within the frame budget: no more than 1% of frames over budget (16.7 ms at 60 Hz; 8.3 ms at 120 Hz) over a 30-second scroll through 500 items. | target | Flutter profile-mode timeline / frame stats on device (M9) |
+| NFR-PERFORMANCE-001 | Scrolling the thumbnail grid stays within the frame budget: no more than 1% of frames over budget (16.7 ms at 60 Hz; 8.3 ms at 120 Hz) over a 30-second scroll through 500 items. | target | Perfetto trace / `dumpsys gfxinfo` frame stats on device (M9) |
 | NFR-PERFORMANCE-002 | Cold start to first rendered frame with skeletons (no network wait). | <= 1.5 s (target) | `adb shell am start -W`, M9 |
 | NFR-PERFORMANCE-003 | First page of the default provider shows thumbnails after cold start on a typical connection. | <= 3 s (target) | manual + timestamps in debug logs |
 | NFR-PERFORMANCE-004 | Next-page load is triggered before the user reaches the end so the end is rarely visible while more exist; page append does not drop frames. | trigger at about 1.5 screens from end (target) | profile run |
-| NFR-PERFORMANCE-005 | Memory: Dart image cache bounded (about 80 MB, `ResizeImage` with `cacheWidth` for every grid tile) and total app PSS under 400 MB in a 500-item browse session. | target | `dumpsys meminfo`, M9 |
+| NFR-PERFORMANCE-005 | Memory: Coil image memory cache bounded (about 80 MB, every grid tile decoded at its display size) and total app PSS under 400 MB in a 500-item browse session. | target | `dumpsys meminfo`, M9 |
 | NFR-PERFORMANCE-006 | The disk thumbnail/preview cache is bounded (default 512 MB, user cap 128 MB-2 GB) with LRU eviction. | target | Rust cache tests + manual |
 | NFR-PERFORMANCE-007 | No bridge call blocks the UI isolate; no decoding, hashing, JSON parsing or colour extraction on the UI isolate. | invariant | code review + tests ([architecture rules](../../.agents/rules/architecture.md)) |
 | NFR-PERFORMANCE-008 | Local library queries on 10,000 items return the first screen within 100 ms. | target | Rust benchmark/test on generated data |
@@ -38,6 +38,7 @@ Reference device (to be fixed in M9): a mid-range Android phone from the last th
 | NFR-PRIVACY-004 | Requests identify the app with a generic user agent that contains no device or user identifiers. | tests on request builder |
 | NFR-PRIVACY-005 | Logs are redacted (no keys, tokens, auth headers, user paths, library content in release builds). | log tests ([security](../../.agents/rules/security.md)) |
 | NFR-PRIVACY-006 | The app tells the user, in Settings > Privacy, that providers can see the IP address and the requests made to them. | UI review |
+| NFR-PRIVACY-007 | Hidden tags (v0.7.0) stay in SQLite on the device. They reach a provider only as part of a search that provider itself filters (Wallhaven `-tag` terms); providers filtered on the device (Alpha Coders) never receive them. The Hidden tags screen says so. ([ADR-0029](../architecture/decisions/0029-hidden-tags.md)) | engine tests (query builder, local refinement), UI review |
 
 ## Security
 
@@ -80,7 +81,7 @@ Reference device (to be fixed in M9): a mid-range Android phone from the last th
 | ID | Requirement | Verification |
 |---|---|---|
 | NFR-MAINTAINABILITY-001 | Adding a provider requires only a provider module, descriptor, fixtures and docs; no change in generic UI, pagination, library or download code. Proven by the second provider in v0.2.0. | review + v0.2.0 exit criterion |
-| NFR-MAINTAINABILITY-002 | Bridge contracts are defined once in Rust and generated for Dart; generated code is committed and verified in CI. | CI diff check |
+| NFR-MAINTAINABILITY-002 | Bridge contracts are defined once in Rust and mirrored in Kotlin `core/model`; Rust golden fixtures verified by a Kotlin contract test fail on drift. | Fixture check (Rust) + `ContractFixturesTest` |
 | NFR-MAINTAINABILITY-003 | Module boundaries follow [architecture rules](../../.agents/rules/architecture.md); generic UI contains no provider-specific code. | review, lints |
 | NFR-MAINTAINABILITY-004 | Every requirement has at least one planned test and docs are updated in the same change ([traceability](traceability.md)). | review |
 | NFR-MAINTAINABILITY-005 | Lints, formatters and tests are never disabled to get green. | CI policy |
@@ -92,7 +93,7 @@ Reference device (to be fixed in M9): a mid-range Android phone from the last th
 | NFR-COMPLIANCE-001 | Only official documented APIs within provider terms; no scraping, private endpoints or bulk downloads. A completed [provider compliance checklist](../../.agents/checklists/provider-compliance.md) is required before any provider code. | checklist in PR |
 | NFR-COMPLIANCE-002 | Provider rate limits are encoded in the descriptor and enforced client-side (e.g. Wallhaven 45/min). | tests |
 | NFR-COMPLIANCE-003 | Required attribution and credit links are displayed (FR-DETAIL-007, FR-SETTINGS-009); per-item licences are shown where the provider supplies them. | UI review |
-| NFR-COMPLIANCE-004 | Open-source licences of all dependencies are compatible with a private closed-source app and are listed in the app's licence page; Morph Expressive LICENSE/NOTICE retained. | licence check in CI, [dependencies](../engineering/dependencies.md) |
+| NFR-COMPLIANCE-004 | Open-source licences of all dependencies are compatible with a private closed-source app and are listed in the app's licence page; Fluent System Icons (MIT) and Google Sans Flex (OFL) licence texts retained. | licence check in CI, [dependencies](../engineering/dependencies.md) |
 | NFR-COMPLIANCE-005 | No shared API key is embedded in the APK; providers requiring per-user keys use the user's own key. | secret scan + review |
 | NFR-COMPLIANCE-006 | Provider-specific content rules are honoured (sensitive content off by default and gated by the provider's own rules). | tests |
 | NFR-COMPLIANCE-007 | Providers with unresolved terms (Wallpapers.com, DeviantArt) are not integrated until the blocking decisions are closed ([risks](../roadmap/risks.md)). | roadmap gate |

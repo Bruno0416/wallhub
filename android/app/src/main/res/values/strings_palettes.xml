@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Colour picker (shared) -->
+    <string name="colors_description">%1$s, %2$s</string>
+    <string name="colors_remove_cd">Remove %1$s</string>
+    <string name="colors_add">Add colour</string>
+
+    <!-- Search: colour coverage and palette search -->
+    <string name="search_palette_optional">Optional. Pick one colour, or up to %1$d to search a palette</string>
+    <string name="search_palette_count">%1$d of %2$d colours chosen</string>
+    <string name="search_palette_mode_cd">How the colours are matched</string>
+    <string name="search_palette_mode_any">Any colour</string>
+    <string name="search_palette_mode_all">Full palette</string>
+    <string name="search_palette_mode_any_explanation">Shows wallpapers with at least one of these colours</string>
+    <string name="search_palette_mode_all_explanation">Shows wallpapers that contain all of these colours</string>
+    <string name="search_saved_palettes_supporting">Use or save sets of colours</string>
+
+    <!-- Saved palettes -->
+    <string name="palettes_title">Saved palettes</string>
+    <string name="palettes_save_current">Save current colours</string>
+    <string name="palettes_empty">No saved palettes yet. Pick colours in Search, then save them here.</string>
+    <string name="palettes_empty_can_save">No saved palettes yet. Save the colours you picked to reuse them later.</string>
+    <string name="palettes_save_hint">Pick colours in Search to save them as a new palette.</string>
+    <string name="palettes_first_colour_only">This provider searches one colour: the first one is used</string>
+    <plurals name="palettes_colour_count">
+        <item quantity="one">%1$d colour</item>
+        <item quantity="other">%1$d colours</item>
+    </plurals>
+    <string name="palettes_edit_cd">Edit %1$s</string>
+    <string name="palettes_delete_cd">Delete %1$s</string>
+    <string name="palettes_load_failed">Saved palettes could not be loaded.</string>
+    <string name="palettes_new_title">Save palette</string>
+    <string name="palettes_edit_title">Edit palette</string>
+    <string name="palettes_name_label">Name</string>
+    <string name="palettes_name_hint">Up to %1$d characters</string>
+    <string name="palettes_colours_label">Colours (1 to %1$d)</string>
+    <string name="palettes_save">Save</string>
+    <string name="palettes_delete_title">Delete “%1$s”?</string>
+    <string name="palettes_delete_body">The palette is removed from this device. Searches are not affected.</string>
+
+    <!-- Saved palettes: errors -->
+    <string name="palettes_error_empty_name">Enter a name.</string>
+    <string name="palettes_error_name_too_long">The name is too long.</string>
+    <string name="palettes_error_no_colours">Add at least one colour.</string>
+    <string name="palettes_error_too_many_colours">A palette has at most 5 colours.</string>
+    <string name="palettes_error_invalid">This palette cannot be saved. Check the name and colours.</string>
+    <string name="palettes_error_duplicate">You already have a palette with this name.</string>
+    <string name="palettes_error_not_found">This palette no longer exists.</string>
+    <string name="palettes_error_failed">The palette could not be saved or deleted. Try again.</string>
+</resources>

@@ -8,7 +8,7 @@
 2. **Capabilities**: write the `ProviderDescriptor` (capabilities with support levels, sort
    options, categories, auth model, rate limits) in the doc, then in code.
 3. **Fixtures**: record representative responses (search page, last page, empty, detail, 401,
-   429) into `rust/crates/wallhub_core/tests/fixtures/<id>/`, with secrets removed. Recording uses
+   429) into `rust/crates/engine/tests/fixtures/<id>/`, with secrets removed. Recording uses
    the developer's own key outside CI; fixtures are reviewed for personal data.
 4. **Implement** the provider module: query builder, normalization, pagination adapter, error
    mapping, rate limiter config. No changes to generic UI code should be needed; if they are, the

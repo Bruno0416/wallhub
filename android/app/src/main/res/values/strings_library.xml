@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="library_title">Library</string>
+    <string name="library_open_menu">Open menu</string>
+    <string name="library_tab_favourites">Favourites</string>
+    <string name="library_tab_collections">Collections</string>
+    <string name="library_tab_downloads">Downloads</string>
+
+    <plurals name="library_wallpapers_count">
+        <item quantity="one">%1$d wallpaper</item>
+        <item quantity="other">%1$d wallpapers</item>
+    </plurals>
+    <string name="library_summary">%1$s · %2$s</string>
+    <string name="library_sort_newest">newest first</string>
+    <string name="library_sort_oldest">oldest first</string>
+    <string name="library_sort_change">Change sort order</string>
+
+    <string name="library_empty_title">No favourites yet</string>
+    <string name="library_empty_body">Tap the heart on a wallpaper to keep it here.</string>
+    <string name="library_removed_from_favourites">Removed from favourites</string>
+    <string name="library_undo">Undo</string>
+    <string name="library_action_failed">Couldn\'t update your favourites. Try again.</string>
+</resources>

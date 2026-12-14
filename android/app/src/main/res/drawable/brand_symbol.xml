@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Brand symbol for in-app use (About screen). Derived from the master
+    design/brand/logos/symbol.svg (asset-manifest "master"); never edit by hand.
+
+    Conversion (no redraw): every path keeps the master's exact pathData and HEX; the master
+    <rect> background becomes a full-canvas path and the hub <circle cx=40.87 cy=75.37 r=4.97>
+    becomes two arcs (same conversion as design/android/adaptive-icon/ic_launcher_foreground.xml).
+    The 108-unit adaptive-icon canvas is kept and only the viewport is cropped to the 72-unit
+    window a launcher shows (translate -18, -18): the outer adaptive-icon bleed is dropped, the
+    geometry, colours and background are unchanged. Draw with no tint.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="72dp"
+    android:height="72dp"
+    android:viewportWidth="72"
+    android:viewportHeight="72">
+    <group
+        android:translateX="-18"
+        android:translateY="-18">
+        <!-- background -->
+        <path
+            android:fillColor="#FF0E1A2B"
+            android:pathData="M0,0h108v108h-108z" />
+        <!-- swatch-1 -->
+        <path
+            android:fillColor="#FF3DDBB5"
+            android:pathData="M36.07 29.63 A8.74 8.74 0 0 1 41.64 30.92 A2 2 0 0 1 42.47 33.23 L34.19 58.74 A2 2 0 0 1 30.29 58.33 L28.29 39.23 A8.74 8.74 0 0 1 36.07 29.63 Z" />
+        <!-- swatch-2 -->
+        <path
+            android:fillColor="#FF4F8BF0"
+            android:pathData="M55.09 31.62 A8.74 8.74 0 0 1 59.65 35.08 A2 2 0 0 1 59.48 37.53 L41.53 57.46 A2 2 0 0 1 38.14 55.5 L44.08 37.24 A8.74 8.74 0 0 1 55.09 31.62 Z" />
+        <!-- swatch-3 -->
+        <path
+            android:fillColor="#FF6F4DD1"
+            android:pathData="M71.65 41.19 A8.74 8.74 0 0 1 74.42 46.2 A2 2 0 0 1 73.26 48.37 L48.76 59.27 A2 2 0 0 1 46.46 56.11 L59.31 41.84 A8.74 8.74 0 0 1 71.65 41.19 Z" />
+        <!-- swatch-4 -->
+        <path
+            android:fillColor="#FFB8A1FF"
+            android:pathData="M82.9 56.66 A8.74 8.74 0 0 1 78.47 68.2 L59.14 76.81 A8.74 8.74 0 0 1 47.6 72.38 A8.74 8.74 0 0 1 52.03 60.84 L71.36 52.23 A8.74 8.74 0 0 1 82.9 56.66 Z" />
+        <!-- hub -->
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:pathData="M35.9,75.37a4.97,4.97 0 1 0 9.94,0a4.97,4.97 0 1 0 -9.94,0z" />
+    </group>
+</vector>

@@ -136,7 +136,7 @@ class GhReleaseClient:
         req = urllib.request.Request(
             f"https://api.github.com/repos/{self.repo}/releases/assets/{asset['id']}",
             headers={"Accept": "application/octet-stream", "Authorization": f"Bearer {self.token}",
-                     "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "wallhub-release"})
+                     "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "release-publisher"})
         try:
             with urllib.request.build_opener(_StripAuth).open(req, timeout=300) as resp, open(dest, "wb") as out:
                 while chunk := resp.read(1 << 20):
@@ -178,12 +178,12 @@ def published_versions(releases: list) -> list:
     return out
 
 
-def decide(client, *, mode: str, pubspec_text: str, changelog_text: str, repo_url: Optional[str] = None) -> Decision:
+def decide(client, *, mode: str, project_text: str, changelog_text: str, repo_url: Optional[str] = None) -> Decision:
     """Decide whether this main SHA must produce a release. Raises PublishError when it must fail."""
     if mode != "app":
         return Decision(False, f"project mode is '{mode}': release impossible by construction (no version)")
     try:
-        v, code = ver.parse_pubspec_text(pubspec_text)
+        v, code = ver.parse_project_text(project_text)
     except ValueError as exc:
         raise PublishError("bad-version", str(exc)) from exc
     rel = v.release_str()
@@ -193,7 +193,7 @@ def decide(client, *, mode: str, pubspec_text: str, changelog_text: str, repo_ur
         return Decision(False, f"{tag} is already published; nothing to release", rel, tag, code)
     latest = max(pubs, key=lambda t: t[0]) if pubs else None
     if latest and v < latest[0]:
-        raise PublishError("lower-version", f"pubspec version {rel} is lower than latest published {latest[0]}")
+        raise PublishError("lower-version", f"project.toml version {rel} is lower than latest published {latest[0]}")
     problems = changelog_mod.validate(changelog_text, rel, repo_url)
     if problems:
         raise PublishError("changelog", "; ".join(problems))
@@ -480,7 +480,7 @@ def main(argv: Optional[list] = None) -> int:
     sub = ap.add_subparsers(dest="cmd", required=True)
     s = sub.add_parser("status", help="decide whether this main SHA releases (read-only)")
     s.add_argument("--mode", required=True)
-    s.add_argument("--pubspec", default="app/pubspec.yaml")
+    s.add_argument("--project", default="project.toml")
     s.add_argument("--changelog", default="CHANGELOG.md")
     s.add_argument("--sha", help="target main SHA; enables the adoptable-draft check (output `adopt`)")
     p = sub.add_parser("publish")
@@ -499,11 +499,11 @@ def main(argv: Optional[list] = None) -> int:
     repo_url = f"https://github.com/{ns.repo}"
     try:
         if ns.cmd == "status":
-            pub = Path(ns.pubspec)
+            pub = Path(ns.project)
             d = decide(client, mode=ns.mode,
-                       pubspec_text=pub.read_text(encoding="utf-8") if pub.is_file() else "",
+                       project_text=pub.read_text(encoding="utf-8") if pub.is_file() else "",
                        changelog_text=Path(ns.changelog).read_text(encoding="utf-8"),
-                       repo_url=repo_url if os.environ.get("WALLHUB_REQUIRE_COMPARE_LINKS") else None)
+                       repo_url=repo_url if os.environ.get("REQUIRE_COMPARE_LINKS") else None)
             adopt, adopt_reason = False, "not checked"
             if d.release and ns.sha:
                 with tempfile.TemporaryDirectory() as td:

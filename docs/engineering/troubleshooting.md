@@ -9,11 +9,11 @@ seen in WallHub). Update this file whenever a real failure is solved.
 
 | Symptom / risk | Cause | Fix | Status |
 |---|---|---|---|
-| Wrong NDK picked, link errors or missing `libc++` | Runner/dev machine has several NDKs; Cargo/cc prefer `ANDROID_NDK_HOME` over Gradle's `ndkVersion` | Pin NDK `28.2.13676358` (Flutter 3.50.2 default) in Gradle and **export `ANDROID_NDK_HOME`** to that path in CI and docs; verify `source.properties` `Pkg.Revision` after install | observed (Prism run 48462036775) |
+| Wrong NDK picked, link errors or missing `libc++` | Runner/dev machine has several NDKs; Cargo/cc prefer `ANDROID_NDK_HOME` over Gradle's `ndkVersion` | Pin NDK `28.2.13676358` (`pinnedNdkVersion` in `android/app/build.gradle.kts`) in Gradle and **export `ANDROID_NDK_HOME`** to that path in CI and docs; verify `source.properties` `Pkg.Revision` after install | observed (Prism run 48462036775) |
 | `sdkmanager` step fails although install succeeded | `yes \| sdkmanager` under `set -o pipefail`: `yes` dies of SIGPIPE | Use `sdkmanager ... < <(yes)` and check the exit status explicitly | observed (Prism) |
 | `error: toolchain/target not installed` | Targets not added for the pinned toolchain | `rust-toolchain.toml` lists `aarch64-linux-android`, `x86_64-linux-android`; do not rely on global `rustup target add` | anticipated |
-| Cargokit builds the wrong profile or ignores features | Gradle build type vs Cargo profile mapping | Check `app/rust_builder` glue and `cargokit_options.yaml`; verify with `cargo metadata`/build log which profile ran | anticipated |
-| `cc` cannot find the NDK clang for `rusqlite` bundled | Env vars `CC_*`/`AR_*` not set outside Cargokit | Always build through Cargokit/Gradle, or set `CC_aarch64_linux_android` to the NDK clang for manual `cargo build --target` | anticipated (research) |
+| Gradle builds the wrong Rust profile or ignores features | Gradle build type vs Cargo profile mapping | Check the `buildRustDebug` / `buildRustRelease` tasks in `android/app/build.gradle.kts`; verify in the build log which profile ran | anticipated |
+| `cc` cannot find the NDK clang for `rusqlite` bundled | Env vars `CC_*`/`AR_*` not set outside the Gradle task | Always build through Gradle (`buildRustDebug`), or set `CC_aarch64_linux_android` to the NDK clang for manual `cargo build --target` | anticipated (research) |
 | TLS build errors (`aws-lc-sys` needs cmake/NASM) or `ring` asm failures | reqwest 0.13 default TLS provider is `aws-lc-rs` | Decide in the v0.1.0 spike: keep `aws-lc-rs` and install the required build tools (cmake from the Android SDK), or fall back to `ring` via `rustls-no-provider` + a preconfigured client (ring is stale: last release 2025-03-11); record the result in ADR-0008 | anticipated |
 | App crashes on first HTTPS request on Android with JNI/`rustls-platform-verifier` errors | reqwest's default `rustls` feature pulls `rustls-platform-verifier`, which needs a Kotlin component and JNI init on Android (crate docs) | WallHub avoids it: bundled `webpki-roots` with a preconfigured rustls client ([networking](../architecture/networking.md)) | anticipated, avoided by design |
 | Panics kill the app instead of surfacing as exceptions | `panic = "abort"` in release profile | Keep `panic = "unwind"` ([rust-core](../architecture/rust-core.md)) | anticipated (research) |
@@ -23,27 +23,20 @@ seen in WallHub). Update this file whenever a real failure is solved.
 
 | Symptom / risk | Fix |
 |---|---|
-| Play/Android 15+ warns about unaligned libraries; app fails on 16 KB devices | NDK r28+ aligns by default; verify with `llvm-readelf -l libwallhub_bridge.so \| grep LOAD` (Align `0x4000`) and `zipalign -c -P 16 4 app.apk` (both run by `scripts/release/verify_apk.py`); optionally test on a 16 KB emulator image; a third-party `.so` that is not aligned must be rebuilt or removed ([android-integration](../architecture/android-integration.md)) |
-| Alignment check passes on `.so` but APK fails `zipalign` | AGP/zipalign too old or uncompressed `.so` not aligned in the APK: use the Flutter 3.50.2 template AGP (9.3.1) and check `android.packaging` settings |
+| Play/Android 15+ warns about unaligned libraries; app fails on 16 KB devices | NDK r28+ aligns by default; verify with `llvm-readelf -l libengine_jni.so \| grep LOAD` (Align `0x4000`) and `zipalign -c -P 16 4 app.apk` (both run by `scripts/release/verify_apk.py`); optionally test on a 16 KB emulator image; a third-party `.so` that is not aligned must be rebuilt or removed ([android-integration](../architecture/android-integration.md)) |
+| Alignment check passes on `.so` but APK fails `zipalign` | AGP/zipalign too old or uncompressed `.so` not aligned in the APK: use the pinned AGP (see `libs.versions.toml`) and check `android.packaging` settings (`useLegacyPackaging = false`) |
 
-## Flutter Rust Bridge
+## JNI bridge and Android dependencies
 
 | Symptom / risk | Cause | Fix | Status |
 |---|---|---|---|
-| Runtime error "content hash mismatch" / API mismatch at startup | Dart package, Rust crate and codegen differ in version or generated code is stale | The triplet is pinned to 2.13.0 and CI compares versions; regenerate with `flutter_rust_bridge_codegen generate` and commit ([flutter-rust-bridge](../architecture/flutter-rust-bridge.md#1-version-lock)) | anticipated |
-| Codegen fails with libclang / ffigen errors | Missing LLVM/libclang on the machine/runner | Install libclang as in FRB's ffigen troubleshooting page; set `LIBCLANG_PATH`/`CPATH` if needed | anticipated (research) |
-| CI diff after `generate` although nothing changed | Different codegen version, `dart format` differences or OS-dependent ordering | Use the pinned codegen, run Dart formatting as codegen does, regenerate on the CI image and commit the result | anticipated |
-| Hot restart leaves stale Rust state | Core initialised once per process | `init_core` is idempotent for equal config; do a full restart when the Rust code changed | anticipated |
-| Async call never returns after Dart disposal | Missing cancellation hooks | Always cancel jobs on provider dispose ([concurrency](../architecture/concurrency.md)) | anticipated |
-
-## Flutter and dependencies
-
-| Symptom / risk | Fix |
-|---|---|
-| `morph_expressive` needs `material_ui`; imports of `package:flutter/material.dart` vs `material_ui` clash | Early spike (M0/M2) building a screen with Morph, `go_router`, `flutter_localizations` and `flutter_secure_storage` together; record import conventions in the design-system rules ([dependency-strategy](../architecture/dependency-strategy.md)) |
-| Shaders missing in release builds | Verify Morph shader bundling on a release APK (Impeller) in the spike |
-| `flutter pub get` changes `pubspec.lock` in CI | Use `--enforce-lockfile`; update locks only in dependency PRs |
-| `flutter_secure_storage` fails on Android | Check its minimum SDK and Keystore requirements when adding it; test on emulator API 29 and 35 |
+| `UnsatisfiedLinkError` for `libengine_jni.so` | Rust library not built or not packaged for the device ABI (`-PskipNative=true` skips Rust) | Build without `skipNative`; check the APK for `lib/<abi>/libengine_jni.so` ([build-and-test](build-and-test.md)) | anticipated |
+| `ContractFixturesTest` fails after a Rust change | A bridged Rust type changed and `core/model` was not updated (or fixtures are stale) | `cd rust && UPDATE_FIXTURES=1 cargo test -p engine_jni --test fixtures`, mirror the change in `core/model`, commit both ([rust-integration](../architecture/rust-integration.md#evolving-the-contract)) | by design |
+| Every call returns `Unexpected` | `nativeCall` before `nativeInit`, or a panic in the engine | Open the engine first (`AppContainer.engineApi()` does it); check the Rust log | observed (design) |
+| `nativeCall` on the main thread freezes the UI | The call blocks until the engine answers | Only call from `Dispatchers.IO` (`NativeEngineClient` does) | by design |
+| Async call keeps running after the screen is gone | Missing coroutine cancellation | Launch in `viewModelScope`; cancellation calls `nativeCancel` ([concurrency](../architecture/concurrency.md)) | anticipated |
+| Experimental Material 3 API compile error after an upgrade | Expressive APIs change between releases | Opt-ins live in `app/theme` and a few components; adapt them and re-run the theme tests | anticipated |
+| Keystore secret unreadable after restore or lock reset | Key invalidated | Expected: the store clears the entry and the UI shows "no key set" ([android-platform](../architecture/android-platform.md#secretstore)) | by design |
 
 ## Emulator smoke lessons
 

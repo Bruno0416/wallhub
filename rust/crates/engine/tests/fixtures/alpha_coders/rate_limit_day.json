@@ -1,0 +1,5 @@
+{
+ "error": "rate_limit",
+ "window": "day",
+ "success": false
+}

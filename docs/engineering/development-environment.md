@@ -9,7 +9,7 @@ Check matrix by project mode: [quality-gates.md](quality-gates.md).
 
 | Tool | Local | CI (pinned) | Notes |
 |---|---|---|---|
-| Flutter / Dart | 3.50.2 / 3.14.2 | `subosito/flutter-action` v2.23.0, Flutter 3.50.2 stable | exact version in CI |
+| Gradle (wrapper) | 9.6.1 | `android/gradle/wrapper` (validated by `gradle/actions/wrapper-validation`) | build, tests, lint; see [build-and-test](build-and-test.md) |
 | Rust (rustc/cargo) | 1.95.0 | `rustup toolchain install 1.95.0` (+ `rust/rust-toolchain.toml` in v0.1.0) | rustfmt, clippy, Android targets on demand |
 | JDK | OpenJDK 21.0.12 | Temurin 21 (`actions/setup-java` v6.3.0) | Gradle/AGP and `keytool` |
 | Android SDK | `~/Android/Sdk`, build-tools 35.0.0, 36.0.0, 36.1.0, 37.0.0 | build-tools 36.0.0 via `sdkmanager` | **36.1.0 contains only `zipalign`**; `apksigner`/`aapt2` live in 35.0.0, 36.0.0, 37.0.0 |

@@ -61,7 +61,7 @@ protagonists.
 | `brand/guidelines/` | Logo usage, colours, typography, voice |
 | `brand/graphics/` | Shapes, patterns and the official wallpapers |
 | `android/` | Adaptive icon layers, legacy icons, distribution icon, splash, previews |
-| `marketing/` | GitHub banner and social preview, release template, web assets |
+| `marketing/` | GitHub banner and social preview, store screenshots (`store/`, with provenance), release template, web assets |
 | `system/` | Tokens, typography, shapes, components, motion, accessibility |
 | `previews/` | Presentation sheets (`identity-sheet.png`, `android-overview.png`) |
 | `tools/` | Scripts that regenerate exports and sheets ([tools/README.md](tools/README.md)) |

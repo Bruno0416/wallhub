@@ -1,27 +1,26 @@
 # User flows and navigation
 
-This document describes the main user journeys and the navigation model of WallHub as product behaviour, with Mermaid diagrams, so that design, Flutter and Rust work from the same flows. Screen-level layout is owned by [information architecture](../design/information-architecture.md), [screen inventory](../design/screen-inventory.md) and [interactions](../design/interactions.md); where they differ from this document, the design documents win for layout and this document wins for behaviour. All flows are planned for [v0.1.0](../roadmap/v0.1.0.md) unless stated.
+This document describes the main user journeys and the navigation model of WallHub as product behaviour, with Mermaid diagrams, so that design, Android and Rust work from the same flows. Screen-level layout is owned by [information architecture](../design/information-architecture.md), [screen inventory](../design/screen-inventory.md) and [interactions](../design/interactions.md); where they differ from this document, the design documents win for layout and this document wins for behaviour. All flows are planned for [v0.1.0](../roadmap/v0.1.0.md) unless stated.
 
 ## Navigation model
 
-- Top-level navigation is a bottom `MorphNavigationBar` on compact widths and a `MorphNavigationRail` on medium and wider, with three destinations: **Explore**, **Library**, **Colours** ([information architecture](../design/information-architecture.md), [ADR-0006](../architecture/decisions/0006-navigation-go-router.md)).
-- The **provider drawer** (Morph navigation drawer) is opened only from Explore (menu button or edge swipe) and switches the one active provider; there is no "All providers" entry ([ADR-0003](../architecture/decisions/0003-single-active-provider.md)). **Settings** (and About / licences) is reached from the drawer footer as a pushed route.
-- Switching between Explore, Library and Colours does not clear any provider's preserved state.
+- Top-level navigation is a bottom navigation bar with two destinations, **Explore** and **Library** (colour search is a colour wheel sheet of the search form), see [information architecture](../design/information-architecture.md) and [android-app](../architecture/android-app.md#5-navigation). A navigation rail for medium and wider windows is not implemented in v0.1.0.
+- The **provider drawer** (modal navigation drawer) is opened only from Explore (menu button or edge swipe) and switches the one active provider; there is no "All providers" entry ([ADR-0003](../architecture/decisions/0003-single-active-provider.md)). **Settings** (and About / licences) is reached from the drawer footer as a pushed route.
+- Switching between Explore and Library does not clear any provider's preserved state.
 - Detail, fullscreen, filter sheet, folder sheet and colour picker are pushed routes or sheets above the current destination; back returns to the exact scroll position.
-- Routes (go_router, ADR-0006): `/explore`, `/library` (+ `/library/collections/:folderId`), `/colors`, `/settings`, `/w/:providerId/:externalId` (+ `/view`). The active provider is state, not a route. Final route table: ADR-0006 and the design docs.
+- Routes (Navigation 3 keys in `app/navigation/Routes.kt`): `Explore` and `Library(section)` as tab roots, `Search`, `WallpaperDetail(summary)`, `CollectionDetail`, `Settings`, `ProviderSettings(providerId)`, `Storage`, `About`; the colour wheel is a sheet of the search form. The active provider is state, not a route. See [android-app](../architecture/android-app.md#5-navigation).
 
 ```mermaid
 flowchart LR
   Nav[Bottom bar or rail] --> Exp[Explore]
   Nav --> Lib[Library]
-  Nav --> Col[Colours]
   Exp -->|menu button| Drawer[Provider drawer]
   Drawer -->|select provider| Exp
   Drawer -->|footer| Set[Settings]
   Drawer -->|row settings action| Prov
   Exp --> Search[Search and filters]
   Exp --> Detail[Detail]
-  Col --> Exp
+  Search --> Col[Colour wheel sheet]
   Detail --> Full[Fullscreen and zoom]
   Detail --> Folder[Folder sheet]
   Detail --> Rel[Related results]

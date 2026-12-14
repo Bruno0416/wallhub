@@ -8,8 +8,18 @@ Applies to everything under `rust/`. Architecture: [`docs/architecture/rust-core
 - `cargo fmt --check`, `cargo clippy --workspace --all-targets -- -D warnings`, and
   `cargo test --workspace` must pass. `#[allow(clippy::…)]` requires a justification comment.
 - `Cargo.lock` is committed. CI uses `--locked`.
-- `unsafe` is forbidden in our crates (`#![forbid(unsafe_code)]`) except inside generated FRB
-  code.
+- `unsafe` is forbidden in our crates (`#![forbid(unsafe_code)]` / `deny`) except the JNI exports
+  in `engine_jni/src/jni_shim.rs`.
+
+
+## Layout (ADR-0023)
+
+- Crates `engine` (no JNI, no Android) and `engine_jni` (JNI bridge, [ADR-0024](../../docs/architecture/decisions/0024-kotlin-rust-jni-bridge.md)). `engine/src`: `domain` (model, errors,
+  colour/fit rules, provider port; no I/O crates) ← `application` (library, downloads, feeds) ←
+  `data` (providers, SQLite storage) and `infrastructure` (HTTP, image cache); `runtime.rs` wires
+  them. Conversions from I/O error types live with their adapter (`data::storage`).
+- No product name in crate, module, type or function names; user-visible strings such as the
+  HTTP User-Agent are supplied by the app configuration.
 
 ## Errors
 
@@ -39,7 +49,7 @@ Applies to everything under `rust/`. Architecture: [`docs/architecture/rust-core
 ## SQLite
 
 - Library: `rusqlite` with the bundled SQLite ([ADR-0004](../../docs/architecture/decisions/0004-sqlite-rusqlite.md)).
-- Only `wallhub_core::storage` runs SQL. Queries are static strings with bound parameters; never
+- Only `engine::data::storage` runs SQL. Queries are static strings with bound parameters; never
   `format!` user input into SQL.
 - Schema changes only through ordered migrations (`docs/data/migrations.md`), each tested
   from the previous version with fixture data. Migrations are forward-only and transactional.

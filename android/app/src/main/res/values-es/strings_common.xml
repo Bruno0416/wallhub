@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Acciones compartidas -->
+    <string name="common_retry">Reintentar</string>
+    <string name="common_cancel">Cancelar</string>
+    <string name="common_apply">Aplicar</string>
+    <string name="common_reset">Restablecer</string>
+    <string name="common_clear">Borrar</string>
+    <string name="common_done">Listo</string>
+    <string name="common_close">Cerrar</string>
+    <string name="common_delete">Eliminar</string>
+    <string name="common_back">Atrás</string>
+
+    <!-- Estados genéricos -->
+    <string name="common_empty_title">Aún no hay nada</string>
+    <string name="common_empty_body">Los elementos aparecerán aquí.</string>
+    <string name="common_error_generic_title">Algo salió mal</string>
+    <string name="common_error_generic_body">Inténtalo de nuevo en un momento.</string>
+    <string name="common_error_offline_title">Sin conexión</string>
+    <string name="common_error_offline_body">Comprueba tu conexión e inténtalo de nuevo.</string>
+    <string name="common_error_rate_limited_title">Demasiadas solicitudes</string>
+    <string name="common_error_rate_limited_body">El proveedor pidió reducir el ritmo. Inténtalo de nuevo en un minuto.</string>
+    <string name="common_error_auth_required_title">Se necesita acceso</string>
+    <string name="common_error_auth_required_body">Esto necesita una clave de API. Añádela en los ajustes del proveedor.</string>
+    <string name="common_error_not_found_title">No encontrado</string>
+    <string name="common_error_not_found_body">Este elemento ya no está disponible.</string>
+
+    <!-- Descripciones de contenido -->
+    <string name="common_cd_favourite">Favorito</string>
+    <string name="common_cd_loading">Cargando</string>
+    <string name="common_cd_drag_handle">Tirador</string>
+    <string name="common_cd_wallpaper">Fondo de pantalla, %1$s</string>
+    <string name="common_cd_wallpaper_no_description">Fondo de pantalla</string>
+    <string name="common_cd_selected">Seleccionado</string>
+
+    <!-- Plantillas de formato -->
+    <string name="common_added_on">Añadido el %1$s</string>
+</resources>

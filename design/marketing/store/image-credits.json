@@ -1,0 +1,287 @@
+{
+ "description": "Photographs shown inside the store screenshots (design/marketing/store/source/screens). They are not provider content: the real app (debug build) was pointed at the QA fixture server (rust/crates/engine/examples/fixture_server.rs, FIXTURE_GALLERY mode), which served these images as Wallhaven and Alpha Coders results. Every file is dedicated to the public domain under CC0 1.0 according to its Wikimedia Commons file page (licence read from the page metadata on 2026-12-14). Files whose author was unknown were excluded. Each was cropped to 9:16 and resized to 1080x1920.",
+ "licence": "CC0-1.0",
+ "checked": "2026-12-14",
+ "images": [
+  {
+   "id": "g01",
+   "title": "Mountain landscape (21827581301)",
+   "author": "StockyPics",
+   "licence": "CC0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Mountain_landscape_(21827581301).jpg",
+   "theme": "mountain",
+   "modification": "cropped to 9:16 and resized to 1080x1920"
+  },
+  {
+   "id": "g03",
+   "title": "Snow covered mountain peaks in Moraine Lake (Unsplash)",
+   "author": "Ezra Jeffrey emcomeau",
+   "licence": "CC0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Snow_covered_mountain_peaks_in_Moraine_Lake_(Unsplash).jpg",
+   "theme": "mountain",
+   "modification": "cropped to 9:16 and resized to 1080x1920"
+  },
+  {
+   "id": "g04",
+   "title": "Sunset over snow capped Ciucas Peak (Unsplash)",
+   "author": "David Marcu davidmarcu",
+   "licence": "CC0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Sunset_over_snow_capped_Ciucas_Peak_(Unsplash).jpg",
+   "theme": "mountain",
+   "modification": "cropped to 9:16 and resized to 1080x1920"
+  },
+  {
+   "id": "g05",
+   "title": "Kanchenjunga South Peak (Unsplash)",
+   "author": "Mukesh Jain hocus_phocus",
+   "licence": "CC0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Kanchenjunga_South_Peak_(Unsplash).jpg",
+   "theme": "mountain",
+   "modification": "cropped to 9:16 and resized to 1080x1920"
+  },
+  {
+   "id": "g06",
+   "title": "Tall snow-capped mountain peak (Unsplash)",
+   "author": "Les Anderson lesanderson",
+   "licence": "CC0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Tall_snow-capped_mountain_peak_(Unsplash).jpg",
+   "theme": "mountain",
+   "modification": "cropped to 9:16 and resized to 1080x1920"
+  },
+  {
+   "id": "g07",
+   "title": "Niesen mountain under snow (Unsplash)",
+   "author": "Santiago Gomez iamsantiago",
+   "licence": "CC0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Niesen_mountain_under_snow_(Unsplash).jpg",
+   "theme": "mountain",
+   "modification": "cropped to 9:16 and resized to 1080x1920"
+  },
+  {
+   "id": "g08",
+   "title": "View to the mountain peak Kobilica with ice cliffs, Shar Mountain, North Macedonia",
+   "author": "Делфина",
+   "licence": "CC0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "source_page": "https://commons.wikimedia.org/wiki/File:View_to_the_mountain_peak_Kobilica_with_ice_cliffs,_Shar_Mountain,_North_Macedonia.jpg",
+   "theme": "mountain",
+   "modification": "cropped to 9:16 and resized to 1080x1920"
+  },
+  {
+   "id": "g09",
+   "title": "Lake Mountain Landscape",
+   "author": "Bonnie Moreland",
+   "licence": "CC0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Lake_Mountain_Landscape.jpg",
+   "theme": "mountain",
+   "modification": "cropped to 9:16 and resized to 1080x1920"
+  },
+  {
+   "id": "g10",
+   "title": "Snowy mountain peaks touch the sky (Unsplash)",
+   "author": "Thomas Röggla troeggla",
+   "licence": "CC0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Snowy_mountain_peaks_touch_the_sky_(Unsplash).jpg",
+   "theme": "mountain",
+   "modification": "cropped to 9:16 and resized to 1080x1920"
+  },
+  {
+   "id": "g11",
+   "title": "Fern Leaves (Unsplash)",
+   "author": "Becky Phan beckyphan",
+   "licence": "CC0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Fern_Leaves_(Unsplash).jpg",
+   "theme": "nature",
+   "modification": "cropped to 9:16 and resized to 1080x1920"
+  },
+  {
+   "id": "g12",
+   "title": "Fern Leaf (Unsplash)",
+   "author": "Rowan Heuvel insolitus",
+   "licence": "CC0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Fern_Leaf_(Unsplash).jpg",
+   "theme": "nature",
+   "modification": "cropped to 9:16 and resized to 1080x1920"
+  },
+  {
+   "id": "g13",
+   "title": "Green fern leaves",
+   "author": "GeographUser",
+   "licence": "CC0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Green_fern_leaves.jpg",
+   "theme": "nature",
+   "modification": "cropped to 9:16 and resized to 1080x1920"
+  },
+  {
+   "id": "g14",
+   "title": "Leaves of a green fern",
+   "author": "Joselodos",
+   "licence": "CC0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Leaves_of_a_green_fern.jpg",
+   "theme": "nature",
+   "modification": "cropped to 9:16 and resized to 1080x1920"
+  },
+  {
+   "id": "g15",
+   "title": "Mossy branches and fern leaves (Unsplash)",
+   "author": "Matthew Smith whale",
+   "licence": "CC0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Mossy_branches_and_fern_leaves_(Unsplash).jpg",
+   "theme": "nature",
+   "modification": "cropped to 9:16 and resized to 1080x1920"
+  },
+  {
+   "id": "g16",
+   "title": "The Fern And The Stream (205443625)",
+   "author": "Fwx",
+   "licence": "CC0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "source_page": "https://commons.wikimedia.org/wiki/File:The_Fern_And_The_Stream_(205443625).jpeg",
+   "theme": "nature",
+   "modification": "cropped to 9:16 and resized to 1080x1920"
+  },
+  {
+   "id": "g17",
+   "title": "Cushion of yellow-green moss on a rock, Beacon Rock State Park",
+   "author": "Z3lvs",
+   "licence": "CC0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Cushion_of_yellow-green_moss_on_a_rock,_Beacon_Rock_State_Park.jpg",
+   "theme": "nature",
+   "modification": "cropped to 9:16 and resized to 1080x1920"
+  },
+  {
+   "id": "g18",
+   "title": "Multnomah Falls lower cascade with mossy basalt cliff",
+   "author": "Z3lvs",
+   "licence": "CC0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Multnomah_Falls_lower_cascade_with_mossy_basalt_cliff.jpg",
+   "theme": "nature",
+   "modification": "cropped to 9:16 and resized to 1080x1920"
+  },
+  {
+   "id": "g19",
+   "title": "Translucent leaf in macro (Unsplash)",
+   "author": "Joe Wroten sharpshark28",
+   "licence": "CC0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Translucent_leaf_in_macro_(Unsplash).jpg",
+   "theme": "nature",
+   "modification": "cropped to 9:16 and resized to 1080x1920"
+  },
+  {
+   "id": "g20",
+   "title": "Translucent leaf in macro 1 (Unsplash)",
+   "author": "Rodion Kutsaev frostroomhead",
+   "licence": "CC0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Translucent_leaf_in_macro_1_(Unsplash).jpg",
+   "theme": "nature",
+   "modification": "cropped to 9:16 and resized to 1080x1920"
+  },
+  {
+   "id": "g21",
+   "title": "Deep Wild Green (Unsplash)",
+   "author": "Amith Nair a_myth",
+   "licence": "CC0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Deep_Wild_Green_(Unsplash).jpg",
+   "theme": "nature",
+   "modification": "cropped to 9:16 and resized to 1080x1920"
+  },
+  {
+   "id": "g22",
+   "title": "Leigh-on-Sea beach sunset (Unsplash)",
+   "author": "Joshua Fuller joshuafuller",
+   "licence": "CC0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Leigh-on-Sea_beach_sunset_(Unsplash).jpg",
+   "theme": "sunset",
+   "modification": "cropped to 9:16 and resized to 1080x1920"
+  },
+  {
+   "id": "g23",
+   "title": "Sunset by the Sea, Vlore",
+   "author": "Albert1339",
+   "licence": "CC0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Sunset_by_the_Sea,_Vlore.jpg",
+   "theme": "sunset",
+   "modification": "cropped to 9:16 and resized to 1080x1920"
+  },
+  {
+   "id": "g24",
+   "title": "Orange and blue sunset (Unsplash)",
+   "author": "Sugar Bee sugarbee",
+   "licence": "CC0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Orange_and_blue_sunset_(Unsplash).jpg",
+   "theme": "sunset",
+   "modification": "cropped to 9:16 and resized to 1080x1920"
+  },
+  {
+   "id": "g25",
+   "title": "Silhouette branch and leaves with orange sky (Unsplash)",
+   "author": "Peter Hershey peterhershey",
+   "licence": "CC0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Silhouette_branch_and_leaves_with_orange_sky_(Unsplash).jpg",
+   "theme": "sunset",
+   "modification": "cropped to 9:16 and resized to 1080x1920"
+  },
+  {
+   "id": "g26",
+   "title": "Tree silhouettes against orange sky (Unsplash)",
+   "author": "freestocks.org freestocks",
+   "licence": "CC0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Tree_silhouettes_against_orange_sky_(Unsplash).jpg",
+   "theme": "sunset",
+   "modification": "cropped to 9:16 and resized to 1080x1920"
+  },
+  {
+   "id": "g27",
+   "title": "Colorful sky during sunset (Unsplash)",
+   "author": "Rowan Heuvel insolitus",
+   "licence": "CC0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Colorful_sky_during_sunset_(Unsplash).jpg",
+   "theme": "sunset",
+   "modification": "cropped to 9:16 and resized to 1080x1920"
+  },
+  {
+   "id": "g28",
+   "title": "Yellow-orange sunset with clouds",
+   "author": "dimitrisvetsikas1969",
+   "licence": "CC0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Yellow-orange_sunset_with_clouds.jpg",
+   "theme": "sunset",
+   "modification": "cropped to 9:16 and resized to 1080x1920"
+  },
+  {
+   "id": "g30",
+   "title": "Sunset behind a telecom tower",
+   "author": "W.carter",
+   "licence": "CC0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Sunset_behind_a_telecom_tower.jpg",
+   "theme": "sunset",
+   "modification": "cropped to 9:16 and resized to 1080x1920"
+  }
+ ]
+}

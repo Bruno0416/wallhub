@@ -1,0 +1,61 @@
+{
+  "descriptor": {
+    "auth": "RequiredApiKey",
+    "capabilities": {
+      "catalogs": [
+        "Mobile",
+        "Desktop"
+      ],
+      "categories": [],
+      "color_filter": "LocalRefinement",
+      "color_palette": [],
+      "default_catalog": "Mobile",
+      "default_categories": [],
+      "default_sort": "DateAdded",
+      "default_time_range": null,
+      "download": "Authorized",
+      "exact_resolutions": false,
+      "file_types": [],
+      "fit_screen": "LocalRefinement",
+      "max_page": 200,
+      "min_resolution": true,
+      "orientation": "Native",
+      "page_size": 30,
+      "pagination": "Page",
+      "palette_search": "LocalRefinement",
+      "random_single_batch": true,
+      "ratings": [
+        {
+          "rating": "Safe",
+          "requires_auth": false
+        }
+      ],
+      "ratios": true,
+      "seeded_random": false,
+      "similar": false,
+      "sort_order": false,
+      "sorts": [
+        "DateAdded",
+        "HighestRated",
+        "Random"
+      ],
+      "tag_exclusion": "LocalRefinement",
+      "tag_filters": false,
+      "tag_id_filter": true,
+      "tag_suggestions": true,
+      "text_search": true,
+      "time_ranges": [],
+      "uploader_filter": false
+    },
+    "content_notice": "Images are for private personal, non commercial use. All content remains copyright its original holder.",
+    "display_name": "Alpha Coders",
+    "id": "alpha-coders",
+    "key_help_url": "https://api.alphacoders.com/api/instructions",
+    "quota": {
+      "per_day": 500,
+      "per_minute": 30
+    },
+    "website_url": "https://alphacoders.com"
+  },
+  "has_credential": false
+}

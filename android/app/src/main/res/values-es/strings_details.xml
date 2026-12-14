@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="details_back">Atrás</string>
+    <string name="details_more">Más opciones</string>
+    <string name="details_open_source">Abrir en %1$s</string>
+    <!-- Short visible label of the toolbar action; its accessible name is details_open_page_on. -->
+    <string name="details_open_page">Abrir página</string>
+    <!-- Accessible name of that action: it contains the visible label (WCAG 2.5.3). -->
+    <string name="details_open_page_on">Abrir página en %1$s</string>
+    <string name="details_download_pending_permission">Las descargas aún no están habilitadas para esta fuente</string>
+    <string name="details_download_display_only">Esta fuente solo permite ver los fondos</string>
+    <string name="details_download_item_not_offered">Este fondo no se puede guardar; abre su página en su lugar</string>
+    <string name="details_copy_link">Copiar enlace</string>
+    <string name="details_link_copied">Enlace copiado</string>
+    <string name="details_open_source_failed">No se pudo abrir la página.</string>
+
+    <string name="details_info">Detalles</string>
+    <string name="details_favourite_added">Añadido a favoritos</string>
+    <string name="details_favourite_removed">Quitado de favoritos</string>
+    <string name="details_undo">Deshacer</string>
+    <string name="details_collection_add">Añadir a una colección</string>
+
+    <string name="details_download">Descargar</string>
+    <string name="details_download_again">Descargar de nuevo</string>
+    <string name="details_download_queued">En espera</string>
+    <string name="details_downloading">%1$d%%</string>
+    <string name="details_downloading_cd">Descargando %1$d%%</string>
+    <string name="details_downloading_unknown">Descargando</string>
+    <string name="details_download_saving">Guardando</string>
+    <string name="details_download_cancel">Cancelar descarga</string>
+    <string name="details_download_open_cd">Descargado. Abrir fondo de pantalla</string>
+    <string name="details_download_open">Abrir</string>
+    <string name="details_download_retry">Reintentar</string>
+    <string name="details_download_started">Descarga iniciada</string>
+    <string name="details_download_completed">Guardado en tu galería</string>
+    <string name="details_download_failed">La descarga falló. %1$s</string>
+    <string name="details_download_open_failed">No se pudo abrir el archivo. Puede que se haya eliminado.</string>
+
+    <string name="details_image_loading">Cargando vista previa</string>
+    <string name="details_image_error">No se pudo cargar la vista previa.</string>
+    <!-- The wallpaper's provider was retired: its images are never fetched. %1$s: provider, %2$s: app name. -->
+    <string name="details_image_unavailable_title">La imagen ya no está disponible</string>
+    <string name="details_image_unavailable_body">%1$s ya no se ofrece en %2$s. Sus detalles y el enlace a la fuente siguen en tu biblioteca.</string>
+    <string name="details_image_cd">Fondo de pantalla, %1$s</string>
+    <string name="details_show_details_action">Mostrar detalles</string>
+    <string name="details_caption">%1$s · %2$s</string>
+
+    <plurals name="details_views_count">
+        <item quantity="one">%1$s visita</item>
+        <item quantity="many">%1$s visitas</item>
+        <item quantity="other">%1$s visitas</item>
+    </plurals>
+    <plurals name="details_favourites_count">
+        <item quantity="one">%1$s favorito</item>
+        <item quantity="many">%1$s favoritos</item>
+        <item quantity="other">%1$s favoritos</item>
+    </plurals>
+    <string name="details_added_on">Añadido el %1$s</string>
+    <string name="details_uploaded_by">Subido por %1$s</string>
+    <string name="details_source">Origen</string>
+    <string name="details_colours">Colores</string>
+    <string name="details_swatch_cd">Color %1$s</string>
+    <string name="details_tags">Etiquetas</string>
+    <string name="details_tag_search">Buscar la etiqueta %1$s</string>
+    <string name="details_tag_search_action">Buscar etiqueta</string>
+    <string name="details_tag_hide_action">Ocultar etiqueta</string>
+    <string name="details_tag_options">Opciones de la etiqueta</string>
+    <string name="details_tag_search_menu">Buscar esta etiqueta</string>
+    <string name="details_tag_hide_menu">Ocultar esta etiqueta</string>
+    <string name="details_tag_hidden">Etiqueta “%1$s” oculta</string>
+    <string name="details_tag_already_hidden">“%1$s” ya está oculta</string>
+    <string name="details_tag_hide_failed">No se pudo ocultar la etiqueta. %1$s</string>
+    <string name="details_metadata_error">No se pudieron cargar más detalles.</string>
+    <string name="details_provider_id">Proveedor: %1$s · ID %2$s</string>
+
+    <string name="details_category_general">General</string>
+    <string name="details_category_anime">Anime</string>
+    <string name="details_category_people">Personas</string>
+    <string name="details_rating_safe">Seguro</string>
+    <string name="details_rating_sketchy">Dudoso</string>
+    <string name="details_rating_restricted">Restringido</string>
+
+    <string name="details_fit_title">Ajuste en esta pantalla</string>
+    <string name="details_fit_perfect">Ajuste perfecto</string>
+    <string name="details_fit_excellent">Ajuste excelente</string>
+    <string name="details_fit_compatible">Buen ajuste</string>
+    <string name="details_fit_flexible">Ajuste holgado</string>
+    <string name="details_fit_any">Ajuste pobre</string>
+    <string name="details_fit_no_crop">Llena tu pantalla sin recortes.</string>
+    <string name="details_fit_crop">Se recorta aproximadamente el %1$d%% de la imagen para llenar tu pantalla.</string>
+    <string name="details_fit_upscale">Es más pequeña que tu pantalla: se amplía y puede verse borrosa.</string>
+
+    <string name="details_original_loading">Cargando resolución completa</string>
+    <string name="details_original_failed">No se pudo cargar la imagen en resolución completa.</string>
+    <string name="details_colours_estimated">Colores dominantes (estimados)</string>
+    <string name="details_similar">Fondos similares</string>
+    <string name="details_duplicates_title">Quizá ya está en tu biblioteca</string>
+    <string name="details_duplicate_source">%1$s · %2$s</string>
+    <string name="details_duplicate_favourites">Favoritos</string>
+    <string name="details_duplicate_collection">Colección</string>
+    <string name="details_duplicate_downloads">Descargas</string>
+    <string name="details_duplicate_cd">Abrir el fondo guardado en %1$s de %2$s</string>
+    <string name="details_attribution_title">Atribución</string>
+    <string name="details_from_provider">De %1$s</string>
+    <string name="details_previous_wallpaper">Fondo anterior</string>
+    <string name="details_next_wallpaper">Fondo siguiente</string>
+    <string name="details_more_failed">No se pudieron cargar más fondos.</string>
+    <string name="details_more_retry">Reintentar</string>
+</resources>

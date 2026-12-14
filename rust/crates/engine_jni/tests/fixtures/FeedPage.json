@@ -1,0 +1,77 @@
+{
+  "end_reached": false,
+  "exclusions": {
+    "active": 3,
+    "lifted": [
+      "portrait"
+    ],
+    "mode": "LocalRefinement"
+  },
+  "generation": 5,
+  "items": [
+    {
+      "attribution": null,
+      "category": "Anime",
+      "colors": [
+        26316,
+        16777215
+      ],
+      "created_at": 1796899683000,
+      "download_availability": null,
+      "favorites": 6,
+      "file_size": 3821247,
+      "height": 2160,
+      "key": {
+        "external_id": "21jqpy",
+        "provider_id": "wallhaven"
+      },
+      "md5": null,
+      "mime": "image/jpeg",
+      "original_url": "https://w.wallhaven.cc/full/21/wallhaven-21jqpy.jpg",
+      "page_url": "https://wallhaven.cc/w/21jqpy",
+      "preview_url": "https://th.wallhaven.cc/orig/21/21jqpy.jpg",
+      "rating": "Sketchy",
+      "source_url": "https://example.org/art",
+      "tags": [],
+      "thumb_url": "https://th.wallhaven.cc/orig/21/21jqpy.jpg",
+      "tones": [],
+      "views": 267,
+      "width": 3840
+    },
+    {
+      "attribution": null,
+      "category": null,
+      "colors": [],
+      "created_at": null,
+      "download_availability": null,
+      "favorites": null,
+      "file_size": null,
+      "height": 1920,
+      "key": {
+        "external_id": "abc123",
+        "provider_id": "wallhaven"
+      },
+      "md5": null,
+      "mime": null,
+      "original_url": "https://o/abc123",
+      "page_url": "https://w/abc123",
+      "preview_url": "https://p/abc123",
+      "rating": "Safe",
+      "source_url": null,
+      "tags": [],
+      "thumb_url": "https://t/abc123",
+      "tones": [],
+      "views": null,
+      "width": 1080
+    }
+  ],
+  "last_page": 921,
+  "page": 2,
+  "page_cap_reached": false,
+  "refinement": {
+    "budget_exhausted": true,
+    "items_discarded": 40,
+    "pages_scanned": 3
+  },
+  "total": 22099
+}

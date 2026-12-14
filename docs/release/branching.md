@@ -22,7 +22,8 @@ Nobody pushes directly to `main` or `candidate`; neither can be deleted or force
 ```mermaid
 flowchart LR
   W[work branch] -- PR, squash --> C[candidate]
-  C -- push --> CI["ci.yml: mode, infra, checks,<br/>package + smoke (app mode)"]
+  W -. "PR run (heavy): checks, package, smoke" .-> C
+  C -- push --> CI["ci.yml light run: mode, gate<br/>(full battery only if the tree was not validated)"]
   CI --> G{Candidate gate}
   G -- green --> P["promote job (App token):<br/>create/reuse ONE PR candidate to main,<br/>enable auto-merge (merge commit)"]
   P --> PG{Promotion gate<br/>on exact head SHA}
@@ -34,17 +35,24 @@ flowchart LR
 
 ## What each stage verifies
 
-1. **PR into `candidate`**: `ci.yml` runs on the merge ref. No secrets. In app mode an unsigned
-   verification APK is built. Required: `Candidate gate`.
-2. **Push to `candidate`**: same checks, plus the signed package (environment `release-signing`)
-   and the emulator smoke in app mode. If the gate is green, `promote` opens (or reuses) the single
+Before any of these remote runs, the author proves the change locally with
+`scripts/ci/preflight.sh full` and keeps the PR a draft until it is READY
+([local-validation.md](local-validation.md)). Experimental pushes to test CI are prohibited.
+
+1. **PR into `candidate`** (Candidate run, heavy): `ci.yml` validates the PR head commit. No
+   secrets. In app mode an unsigned verification APK is built and smoke-tested. A draft PR runs only
+   a gate that fails. Required: `Candidate gate`.
+2. **Push to `candidate`** (light run): when the pushed tree equals the validated PR head tree with
+   a green gate, only mode, gate and `promote` run; otherwise the full battery plus the signed
+   package and smoke run (see [ci-cd.md](ci-cd.md#ciyml-jobs)). If the gate is green, `promote` opens (or reuses) the single
    promotion PR and enables auto-merge. `promote` re-checks that the candidate tip is still the SHA
    it was triggered for; a stale run exits without acting. If candidate is not ahead of `main` it
    exits (no loop).
 3. **Promotion PR**: `promotion.yml` runs `Promotion gate`: same repository, base `main`, head
    `candidate`, head SHA equals the current candidate tip, a `success` `Candidate gate` check-run on
    that SHA (skipped, neutral, missing or running do not pass; a running gate is awaited), candidate
-   ahead of `main`, plus the mode and infrastructure re-checks on the merge result.
+   ahead of `main`, plus the mode check and, only if the merge result tree differs from the
+   candidate head tree, the infrastructure re-checks (light run).
 4. **Push to `main`**: `release.yml` verifies the commit is a two-parent merge whose tree equals
    the promoted candidate head and whose `Candidate gate` was green, then decides whether a release
    is due ([release-process.md](release-process.md)).
@@ -72,4 +80,4 @@ For a bad published release, ship a new patch version; never touch the tag
 
 ## Related
 
-[ci-cd.md](ci-cd.md) · [github-setup.md](github-setup.md) · [versioning.md](versioning.md)
+[ci-cd.md](ci-cd.md) · [local-validation.md](local-validation.md) · [github-setup.md](github-setup.md) · [versioning.md](versioning.md)

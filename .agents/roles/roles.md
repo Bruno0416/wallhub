@@ -16,17 +16,18 @@ but the **orchestrator** role is always explicit in multi-agent work.
 
 ## Rust engineer
 
-- Writes `rust/` code: core services, providers, storage, downloads, colour engine, bridge API.
+- Writes `rust/` code: core services, providers, storage, downloads, colour engine, JNI bridge.
 - Must read: `rules/rust.md`, `rules/architecture.md`, `rules/providers.md`,
-  `rules/flutter-rust-bridge.md`, `rules/testing.md`.
+  `rules/jni-bridge.md`, `rules/testing.md`.
 - Delivers code + tests + updated architecture/data docs + command output.
 
-## Flutter engineer
+## Android engineer
 
-- Writes `app/` code: screens, state, navigation, theme integration, l10n, accessibility.
-- Must read: `rules/flutter.md`, `rules/design-system.md`, `rules/flutter-rust-bridge.md`,
+- Writes `android/` code: screens, ViewModels, navigation, theme integration, l10n, accessibility,
+  platform adapters.
+- Must read: `rules/android.md`, `rules/design-system.md`, `rules/jni-bridge.md`,
   `rules/testing.md`.
-- Delivers code + widget/golden tests + screenshots (light/dark, large text).
+- Delivers code + unit and Compose UI tests + screenshots (light/dark, large text).
 
 ## Product designer
 

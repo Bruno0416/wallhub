@@ -38,16 +38,19 @@ inputs:
   retention-days:
     description: Artifact retention
     default: "14"
+  lint:
+    description: '"true" to run Gradle lint after the build and verification (scripts/ci/run_checks.sh android-lint)'
+    default: "false"
   abis:
     description: Comma separated ABI list (ADR-0016)
     default: arm64-v8a,x86_64
 
 outputs:
   version:
-    description: Version (X.Y.Z[-pre]) read from app/pubspec.yaml
+    description: Version (X.Y.Z[-pre]) read from project.toml [android] version_name
     value: ${{ steps.info.outputs.version }}
   version-code:
-    description: versionCode read from app/pubspec.yaml
+    description: versionCode read from project.toml [android] version_code
     value: ${{ steps.info.outputs.version_code }}
 
 runs:
@@ -57,18 +60,21 @@ runs:
       id: toolchain
       uses: ./.github/actions/setup-toolchain
       with:
-        flutter: "true"
         java: "true"
         rust: "true"
         rust-targets: aarch64-linux-android,x86_64-linux-android
         android: "true"
+        gradle-cache: "true"
+
+    - name: Validate Gradle wrapper
+      uses: gradle/actions/wrapper-validation@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
 
     - name: Read version and application id
       id: info
       shell: bash
       run: |
         set -euo pipefail
-        python3 scripts/release/version.py read --pubspec app/pubspec.yaml >> "$GITHUB_OUTPUT"
+        python3 scripts/release/version.py read --project project.toml >> "$GITHUB_OUTPUT"
         echo "application_id=$(python3 scripts/ci/project_info.py android.application_id)" >> "$GITHUB_OUTPUT"
 
     - name: Verify the checked-out commit is the requested one
@@ -167,11 +173,11 @@ runs:
       run: |
         set -euo pipefail
         cert="$(python3 -c 'import json,os,sys; print(json.load(open(os.environ["OUT_DIR"] + "/verify-facts.json"))["certSha256"])')"
-        flutter_v="$(flutter --version --machine | python3 -c 'import json,sys; print(json.load(sys.stdin)["frameworkVersion"])')"
+        gradle_v="$(sed -n 's/^distributionUrl=.*gradle-\(.*\)-bin.zip/\1/p' android/gradle/wrapper/gradle-wrapper.properties)"
         python3 scripts/release/manifest.py generate --dir "$OUT_DIR" --version "$VERSION" --version-code "$VERSION_CODE" \
           --commit "$COMMIT" --application-id "$APP_ID" --artifact "wallhub-${VERSION}.apk" --abis "$ABIS" \
           --cert-sha256 "$cert" --run-url "$RUN_URL" \
-          --toolchain "flutter=$flutter_v" --toolchain "rust=$(rustc --version | cut -d' ' -f2)" \
+          --toolchain "gradle=$gradle_v" --toolchain "rust=$(rustc --version | cut -d' ' -f2)" \
           --toolchain "java=$(java -version 2>&1 | sed -n '1s/.*"\(.*\)".*/\1/p')" --toolchain "ndk=${ANDROID_NDK_HOME##*/}" \
           --toolchain "runner=${ImageOS:-unknown}"
         python3 scripts/release/manifest.py verify --dir "$OUT_DIR" --version "$VERSION" --commit "$COMMIT"
@@ -182,4 +188,12 @@ runs:
         name: ${{ inputs.artifact-name }}
         path: ${{ runner.temp }}/wallhub-out
         retention-days: ${{ inputs.retention-days }}
+        compression-level: 0   # an APK is already compressed; the bytes are checksummed, not the archive
         if-no-files-found: error
+
+    # After the build so lint reuses the compiled Gradle state instead of paying toolchain setup and a
+    # second configuration in a job of its own. Never part of a signed release build (lint: false there).
+    - name: Android lint (Gradle lint)
+      if: inputs.lint == 'true'
+      shell: bash
+      run: bash scripts/ci/run_checks.sh android-lint

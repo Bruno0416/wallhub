@@ -2,7 +2,7 @@
 
 This document holds the user stories of WallHub with their use-case detail (preconditions, main flow, alternatives, errors) and verifiable acceptance criteria in one place, each linked to functional requirements, a target version and planned tests. It merges what would otherwise be separate use-case and acceptance-criteria documents so that traceability stays in one file; the matrix view is in [traceability](traceability.md). All stories are planned; none is implemented.
 
-Actor in every story: the **user** (single owner-user of the device) unless stated. Test kinds: **RU** Rust unit, **RI** Rust integration with provider fixtures, **W** Flutter widget/golden, **E2E** emulator smoke/integration against the fixture server, **MD** manual check on a real device (evidence required). Acceptance criteria ids are `AC-<story>.<n>`.
+Actor in every story: the **user** (single owner-user of the device) unless stated. Test kinds: **RU** Rust unit, **RI** Rust integration with provider fixtures, **W** Android ViewModel / Compose UI / screenshot, **E2E** emulator smoke/integration against the fixture server, **MD** manual check on a real device (evidence required). Acceptance criteria ids are `AC-<story>.<n>`.
 
 Index: [Explore](#explore) - [Pagination](#pagination) - [Provider](#provider) - [Search](#search) - [Colour](#colour) - [Fit my screen](#fit-my-screen) - [Detail](#detail) - [Download](#download) - [Library](#library) - [Settings](#settings) - [Localization](#localization) - [Later versions](#later-versions)
 
@@ -216,7 +216,7 @@ Index: [Explore](#explore) - [Pagination](#pagination) - [Provider](#provider) -
 - **FR:** FR-SETTINGS-004, -005. **Target:** v0.1.0.
 - **Main flow:** Settings > Appearance: Light / Dark / System; grid density; applied immediately and persisted.
 - **Acceptance:** AC-SETTINGS-001.1 theme change applies without restart; AC-SETTINGS-001.2 System follows the OS; AC-SETTINGS-001.3 contrast meets NFR-ACCESSIBILITY-003 in both themes.
-- **Dependencies:** M8, Morph theming. **Tests:** W theme; golden light/dark; MD.
+- **Dependencies:** M8, Material 3 Expressive theming. **Tests:** W theme; screenshots light/dark; MD.
 
 ### US-SETTINGS-002 Default provider and content preferences
 - **FR:** FR-SETTINGS-001, -003. **Target:** v0.1.0.
@@ -232,8 +232,8 @@ Index: [Explore](#explore) - [Pagination](#pagination) - [Provider](#provider) -
 
 ### US-SETTINGS-004 About, licences and attributions
 - **FR:** FR-SETTINGS-009. **Target:** v0.1.0.
-- **Main flow:** Settings > About: version/build from `app/pubspec.yaml`, open-source licences list, provider credits (Wallhaven rules ask to attribute authors; per-provider text as specified in provider docs).
-- **Acceptance:** AC-SETTINGS-004.1 version equals `versionName`/`versionCode` of the APK; AC-SETTINGS-004.2 licence list includes Morph Expressive and Huegen-derived code attribution; AC-SETTINGS-004.3 each shipped provider has its credits entry.
+- **Main flow:** Settings > About: version/build from `project.toml` (`BuildConfig`), open-source licences list, provider credits (Wallhaven rules ask to attribute authors; per-provider text as specified in provider docs).
+- **Acceptance:** AC-SETTINGS-004.1 version equals `versionName`/`versionCode` of the APK; AC-SETTINGS-004.2 licence list includes every bundled third-party licence (Fluent System Icons, Google Sans Flex, Rust crates, AndroidX/Compose); AC-SETTINGS-004.3 each shipped provider has its credits entry.
 - **Dependencies:** M8, M9. **Tests:** W; release smoke compares version.
 
 ## Localization

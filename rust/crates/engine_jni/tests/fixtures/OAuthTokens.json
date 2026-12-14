@@ -1,0 +1,7 @@
+{
+  "access_token": "test-access-000",
+  "expires_at_ms": 1796951400000,
+  "refresh_token": "test-refresh-000",
+  "scope": "basic browse",
+  "username": "someone"
+}

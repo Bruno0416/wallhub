@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- About overview. Statements here follow the app's behaviour (docs/legal/privacy-policy.md). -->
+    <string name="about_tagline">Discover, search and save wallpapers from independent providers.</string>
+    <string name="about_developer">By %1$s</string>
+    <string name="about_group_privacy">Privacy &amp; data</string>
+    <string name="about_group_legal">Legal &amp; credits</string>
+    <string name="about_group_project">Project</string>
+    <string name="about_privacy_policy_title">Privacy policy</string>
+    <string name="about_privacy_policy_summary">What %1$s sends and keeps</string>
+    <string name="about_storage_title">Storage and cache</string>
+    <string name="about_storage_summary">What stays on this device</string>
+    <string name="about_permissions_title">App permissions</string>
+    <string name="about_permissions_summary">What %1$s uses and why</string>
+    <string name="about_providers_title">Wallpaper providers</string>
+    <string name="about_providers_summary">Sources, links and credits</string>
+    <string name="about_licences_title">Open-source licences</string>
+    <string name="about_licences_summary">Third-party components in %1$s</string>
+    <string name="about_credits_title">Credits</string>
+    <string name="about_credits_summary">People and projects behind %1$s</string>
+    <string name="about_developer_title">Developer profile</string>
+    <string name="about_developer_summary">%1$s on GitHub</string>
+    <string name="about_source_title">Source code</string>
+    <string name="about_source_summary">Repository on GitHub</string>
+    <string name="about_external_link_cd">Opens in your browser</string>
+    <string name="about_link_failed">No app can open this link</string>
+
+    <!-- Storage sheet -->
+    <string name="about_storage_library">Your favourites, collections, download history, saved searches, palettes, hidden tags and settings are kept in the app\'s private storage on this device. Nothing is synced to a cloud.</string>
+    <string name="about_storage_cache">Previews and the images you open are cached so they load faster and stay visible without a connection. The cache has a size limit and can be cleared at any time without touching your library.</string>
+    <string name="about_storage_downloads">Saved wallpapers are written to Pictures/%1$s through Android\'s media store. They stay there if you uninstall the app, and apps with access to your photos can see them.</string>
+    <string name="about_storage_backup">Android backup is turned off for %1$s: uninstalling the app or clearing its data deletes the library.</string>
+    <string name="about_storage_manage">Manage storage</string>
+
+    <!-- Permissions sheet -->
+    <string name="about_permissions_intro">%1$s asks for no permission while you use it. Android grants these two when the app is installed.</string>
+    <string name="about_permission_internet">Internet</string>
+    <string name="about_permission_internet_body">Loads wallpapers, previews and search results from the provider you choose.</string>
+    <string name="about_permission_network">Network state</string>
+    <string name="about_permission_network_body">Notices when you are offline, so the app can say so instead of failing.</string>
+    <string name="about_permission_granted">Granted at install</string>
+    <string name="about_permission_saving">Saving wallpapers</string>
+    <string name="about_permission_saving_body">No storage permission is needed: Android\'s media store lets the app add images to Pictures/%1$s.</string>
+    <string name="about_permission_none_needed">No permission needed</string>
+    <string name="about_permission_notifications">Notifications</string>
+    <string name="about_permission_notifications_body">%1$s sends no notifications.</string>
+    <string name="about_permission_not_used">Not used</string>
+    <string name="about_permissions_settings">Open app info</string>
+
+    <!-- Providers sheet -->
+    <string name="about_providers_intro">%1$s shows wallpapers from one provider at a time, through each provider\'s public API.</string>
+    <string name="about_providers_source">Every wallpaper keeps a link to its page at the provider. The name shown is the uploader the provider reports, who is not always the artist.</string>
+    <string name="about_providers_rights">Wallpapers belong to their creators. Check the source page before using one beyond personal use.</string>
+    <string name="about_providers_keys">Providers that need a key use your own. It is stored encrypted on this device and sent only to that provider.</string>
+
+    <!-- Credits sheet -->
+    <string name="about_credit_developer">Design and development</string>
+    <string name="about_credit_icons">Icons · Microsoft · MIT License</string>
+    <string name="about_credit_toolkit_name">Material Design 3 · Jetpack Compose</string>
+    <string name="about_credit_toolkit">Interface toolkit · Google · Apache License 2.0</string>
+    <string name="about_credit_font">Typeface · Google · SIL Open Font License 1.1</string>
+    <string name="about_credit_providers">Wallpapers and data, through their public APIs</string>
+    <string name="about_credit_libraries">%1$s\'s own libraries · %2$s</string>
+    <string name="about_credits_footer">Every notice and licence text is in Open-source licences.</string>
+
+    <!-- Privacy policy page -->
+    <string name="privacy_title">Privacy policy</string>
+    <string name="privacy_heading">%1$s Privacy Policy</string>
+    <string name="privacy_applies">Applies to %1$s %2$s. Last reviewed on 14 December 2026.</string>
+    <string name="privacy_overview_title">Overview</string>
+    <string name="privacy_overview">%1$s is a wallpaper browser for Android. It has no account, no server of its own, no advertising and no analytics. The developer does not receive your searches, your library or your settings.</string>
+    <string name="privacy_sent_title">What leaves your device</string>
+    <string name="privacy_sent_requests">Browsing and searching send requests to the provider you are exploring (Wallhaven or Alpha Coders). They contain your search terms and filters.</string>
+    <string name="privacy_sent_hidden_tags">Hidden tags are sent with your searches only to providers that exclude them on their side; for the others they are applied on this device.</string>
+    <string name="privacy_sent_images">Previews and full images are downloaded from the provider\'s image servers.</string>
+    <string name="privacy_sent_key">If you add your own API key, it is sent only to that provider, in a request header.</string>
+    <string name="privacy_sent_ip">As with any connection, providers and image servers can see your IP address, the time of the request and the app identifier and version. Their own privacy policies apply.</string>
+    <string name="privacy_sent_links">Opening a source page or a link starts your browser, which then talks to that site directly.</string>
+    <string name="privacy_kept_title">What stays on your device</string>
+    <string name="privacy_kept_library">Favourites, collections and the list of your downloads.</string>
+    <string name="privacy_kept_history">Search history, which you can turn off or clear in Settings, and saved searches and palettes.</string>
+    <string name="privacy_kept_tags">Hidden tags and every setting.</string>
+    <string name="privacy_kept_cache">An image cache with a size limit, which you can clear in Storage.</string>
+    <string name="privacy_keys_title">API keys</string>
+    <string name="privacy_keys">Keys are encrypted with a key held by the Android Keystore. They are never written to the app\'s database or to its logs.</string>
+    <string name="privacy_downloads_title">Saved wallpapers</string>
+    <string name="privacy_downloads">Wallpapers you save go to Pictures/%1$s through Android\'s media store. Other apps with access to your photos can read them, and they remain after you uninstall %1$s.</string>
+    <string name="privacy_backup_title">Backup and diagnostics</string>
+    <string name="privacy_backup">Android cloud backup and device-to-device transfer are turned off for %1$s. The app has no crash reporting and no analytics; messages it writes to the system log leave out keys and your library.</string>
+    <string name="privacy_control_title">Your choices</string>
+    <string name="privacy_control">You can clear the cache and the search history at any time. Uninstalling the app deletes everything it stores, except the wallpapers you saved to Pictures.</string>
+    <string name="privacy_contact_title">Contact</string>
+    <string name="privacy_contact">Questions about this policy can be sent to the developer, Bruno0416, through the developer profile in About.</string>
+
+    <!-- Open-source licences -->
+    <string name="licences_group_bundled">Fonts and icons</string>
+    <string name="licences_group_android">Android libraries</string>
+    <string name="licences_group_native">Native engine (Rust)</string>
+    <string name="licences_group_own">%1$s and its own libraries</string>
+    <string name="licences_row">%1$s · %2$s</string>
+    <string name="licences_count">%1$d components, all bundled for offline reading.</string>
+    <string name="licences_version">Version %1$s</string>
+    <string name="licences_licence">Licence: %1$s</string>
+    <string name="licences_includes">Includes %1$s</string>
+    <string name="licences_website">Project website</string>
+    <string name="licences_text_title">Licence text</string>
+    <string name="licences_notice_title">Notice</string>
+    <string name="licences_failed">The licence list could not be read.</string>
+</resources>

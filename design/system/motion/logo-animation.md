@@ -1,5 +1,9 @@
 # Logo animation
 
+> **Android splash:** superseded by the approved native launch fan (session 11.1), specified in
+> [`design/android/splash/splash.md`](../../android/splash/splash.md). This document keeps the original Flutter-era
+> choreography for reference; it is not used by the Android app.
+
 The only brand animation: the "Swatch Fan" symbol unfolds from its pivot. Used for the in-app launch/about moment and,
 optionally, the Android 12+ splash icon. Master geometry is never altered: every frame is the master shapes moved by a
 transform, and the last frame is the master pose.

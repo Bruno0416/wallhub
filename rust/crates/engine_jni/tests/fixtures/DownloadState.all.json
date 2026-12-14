@@ -1,0 +1,9 @@
+[
+  "Queued",
+  "Running",
+  "AwaitingCommit",
+  "Completed",
+  "Failed",
+  "Cancelled",
+  "Missing"
+]

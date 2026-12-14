@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Header and search surface -->
+    <string name="explore_menu_cd">Open menu</string>
+    <string name="explore_search_hint">Search %1$s</string>
+    <string name="explore_search_hint_generic">Search wallpapers</string>
+    <string name="explore_search_filters_cd">Search and filters</string>
+    <string name="explore_search_clear_cd">Clear search</string>
+    <string name="explore_search_filters_applied">Filters applied</string>
+    <string name="explore_period_cd">Top list period: %1$s</string>
+
+    <!-- Quick filters -->
+    <string name="explore_quick_filters_cd">Quick filters</string>
+    <string name="explore_sort_cd">Sort by: %1$s</string>
+    <string name="explore_sort_date_added">Date added</string>
+    <string name="explore_sort_relevance">Relevance</string>
+    <string name="explore_sort_random">Random</string>
+    <string name="explore_sort_views">Views</string>
+    <string name="explore_sort_favourites">Favourites</string>
+    <string name="explore_sort_highest_rated">Highest rated</string>
+    <string name="explore_sort_toplist">Top list</string>
+    <string name="explore_sort_downloads">Most downloaded</string>
+    <string name="explore_sort_oldest">Oldest first</string>
+    <string name="explore_category_general">General</string>
+    <string name="explore_category_anime">Anime</string>
+    <string name="explore_category_people">People</string>
+
+    <!-- Tiles -->
+    <string name="explore_tile_cd_with_category">%1$s, %2$s</string>
+
+    <!-- States -->
+    <string name="explore_empty_title">No wallpapers found</string>
+    <string name="explore_empty_body">Try fewer filters or a different search.</string>
+    <string name="explore_empty_action">Reset filters</string>
+    <string name="explore_error_title">Couldn’t load wallpapers</string>
+    <string name="explore_offline_title">You’re offline</string>
+    <string name="explore_offline_body">Check your connection and try again. Your library works without internet.</string>
+    <string name="explore_rate_limited_title">Too many requests</string>
+    <string name="explore_rate_limited_body">The provider asked us to slow down.</string>
+    <string name="explore_try_again">Try again</string>
+    <string name="explore_try_again_in">Try again in %1$d s</string>
+    <string name="explore_load_more_failed">Couldn’t load more wallpapers</string>
+    <string name="explore_end_reached">You’ve reached the end</string>
+    <string name="explore_refinement_paused">No matches yet</string>
+    <string name="explore_refinement_paused_body">None of the wallpapers checked so far match your filters. There are more to check.</string>
+    <string name="explore_scanning">Looking further for wallpapers that match your filters…</string>
+    <string name="explore_relax_fit">Show portrait instead</string>
+    <string name="explore_scan_more">Keep looking</string>
+    <string name="explore_favourite_failed">Couldn’t update your favourites. Try again.</string>
+
+    <!-- API key setup and credential errors -->
+    <string name="explore_key_required_title">API key required</string>
+    <string name="explore_key_required_body">%1$s needs your personal API key before it can show wallpapers.</string>
+    <string name="explore_setup_provider">Set up %1$s</string>
+    <string name="explore_account_required_title">Account required</string>
+    <string name="explore_account_required_body">Connect your %1$s account before it can show wallpapers.</string>
+    <string name="explore_open_provider_settings">Open provider settings</string>
+    <string name="explore_invalid_key_title">API key rejected</string>
+    <string name="explore_invalid_key_body">The provider did not accept your API key. Check it in the provider settings.</string>
+    <string name="explore_auth_required_body">This provider asked for your API key. Add it in the provider settings.</string>
+    <string name="explore_quota_title">Daily limit reached</string>
+
+    <!-- Feed footer -->
+    <string name="explore_page_cap_reached">Page limit of this provider plan reached</string>
+    <string name="explore_shuffle_again">Shuffle again</string>
+
+    <!-- Home filters without text -->
+    <string name="explore_orientation_portrait">Portrait</string>
+    <string name="explore_orientation_landscape">Landscape</string>
+    <string name="explore_orientation_square">Square</string>
+    <string name="explore_orientation_any">Any orientation</string>
+    <string name="explore_orientation_fit">Fits my screen</string>
+    <string name="explore_orientation_cd">Orientation: %1$s</string>
+    <string name="explore_resolution_cd">Minimum size</string>
+    <string name="explore_resolution_at_least">%1$s or larger</string>
+    <string name="explore_resolution_any">Any size</string>
+    <string name="explore_resolution_placeholder">Min. size</string>
+    <string name="explore_colour">Colour</string>
+    <string name="explore_colour_refines">Colour (loaded results)</string>
+    <string name="explore_colour_cd">Colour filter</string>
+    <string name="explore_colour_refines_cd">Colour filter. Refines the results already loaded, not the whole catalogue</string>
+    <string name="explore_colour_clear_cd">Clear colour</string>
+    <string name="explore_catalog_cd">Catalogue: %1$s</string>
+    <string name="explore_catalog_mobile">Mobile</string>
+    <string name="explore_catalog_desktop">Desktop</string>
+
+    <!-- Results -->
+    <string name="explore_results_empty_body">Nothing matches this yet.</string>
+    <string name="explore_results_refines_note">Refines loaded results only, not the whole catalogue</string>
+    <plurals name="explore_palette_chip">
+        <item quantity="one">Palette · %1$d colour</item>
+        <item quantity="other">Palette · %1$d colours</item>
+    </plurals>
+    <plurals name="explore_palette_chip_refines">
+        <item quantity="one">Palette · %1$d colour (loaded results)</item>
+        <item quantity="other">Palette · %1$d colours (loaded results)</item>
+    </plurals>
+    <plurals name="explore_palette_chip_cd">
+        <item quantity="one">Palette search with %1$d colour</item>
+        <item quantity="other">Palette search with %1$d colours</item>
+    </plurals>
+    <plurals name="explore_palette_chip_refines_cd">
+        <item quantity="one">Palette with %1$d colour. Refines the results already loaded, not the whole catalogue</item>
+        <item quantity="other">Palette with %1$d colours. Refines the results already loaded, not the whole catalogue</item>
+    </plurals>
+    <string name="explore_palette_clear_cd">Clear palette</string>
+
+    <!-- v0.4.0: single-item random feed -->
+    <string name="explore_shuffle_another">Another one</string>
+
+    <!-- v0.7.0: exact tag and results criteria -->
+    <string name="explore_tag_unnamed">Exact tag</string>
+    <string name="explore_results_tag_chip">Tag: %1$s</string>
+    <string name="explore_results_similar_chip">Similar wallpapers</string>
+    <string name="explore_results_criterion_remove_cd">%1$s. Remove it to browse with the same filters</string>
+
+    <!-- v0.7.0: hidden-tags notice of the feeds (Explore and Results) -->
+    <string name="hidden_tags_notice_lifted">You searched for a hidden tag: %1$s. It is shown here.</string>
+    <string name="hidden_tags_notice_not_applicable">Hidden tags cannot be applied to this search</string>
+    <string name="hidden_tags_notice_partial">Only some of your %1$d hidden tags apply here: this search cannot carry them all</string>
+    <string name="hidden_tags_notice_manage">Manage hidden tags</string>
+    <string name="hidden_tags_notice_dismiss_cd">Dismiss this note</string>
+</resources>

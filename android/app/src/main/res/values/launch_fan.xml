@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Launch fan length. API 29-30 have no platform splash animation: the still drawable is shown. -->
+    <integer name="launch_fan_duration">0</integer>
+</resources>

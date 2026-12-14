@@ -1,6 +1,6 @@
 # 0018. Image loading: Rust fetches into a bounded disk cache, Flutter renders files
 
-- **Status:** Accepted
+- **Status:** Accepted; amended by [ADR-0026](0026-native-android-frontend.md) (Coil 3 with an engine-backed fetcher renders the cached files instead of Flutter `Image.file`; Rust still owns fetching and the disk cache).
 - **Date:** 2026-12-10
 - **Deciders:** owner / orchestrator
 - **Related:** [cache](../cache.md), [networking](../networking.md), [color-engine](../color-engine.md), ADR-0002, ADR-0008, NFR-PERFORMANCE-005, NFR-PERFORMANCE-006, NFR-ENERGY-003, NFR-PRIVACY-002

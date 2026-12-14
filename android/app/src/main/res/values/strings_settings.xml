@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_title">Settings</string>
+    <string name="settings_save_failed">Couldn\'t save the change. Try again.</string>
+
+    <string name="settings_section_appearance">Appearance</string>
+    <string name="settings_section_search">Search &amp; discovery</string>
+    <string name="settings_section_providers">Providers</string>
+    <string name="settings_section_downloads">Downloads</string>
+    <string name="settings_section_storage">Storage &amp; privacy</string>
+    <string name="settings_section_about">About</string>
+
+    <!-- Theme -->
+    <string name="settings_theme_title">Theme</string>
+    <string name="settings_theme_system">System</string>
+    <string name="settings_theme_light">Light</string>
+    <string name="settings_theme_dark">Dark</string>
+    <string name="settings_theme_system_desc">Follows your phone</string>
+    <string name="settings_theme_light_desc">Always light</string>
+    <string name="settings_theme_dark_desc">Always dark</string>
+    <string name="settings_amoled_title">AMOLED</string>
+    <string name="settings_amoled_body">Pure black background when the theme is dark</string>
+    <string name="settings_device_colors_title">Use device colours</string>
+    <string name="settings_device_colors_body">Match colours with your device wallpaper</string>
+    <string name="settings_device_palette">Your device palette</string>
+    <string name="settings_theme_footer">System follows your phone\'s dark theme setting. Device colours need Android 12 or later. Applied instantly.</string>
+    <string name="settings_theme_footer_no_device_colors">System follows your phone\'s dark theme setting. Applied instantly.</string>
+
+    <!-- Grid size -->
+    <string name="settings_grid_title">Grid size</string>
+    <string name="settings_grid_compact">Compact</string>
+    <string name="settings_grid_comfortable">Comfortable</string>
+    <string name="settings_grid_large">Large</string>
+    <string name="settings_grid_compact_desc">3 columns · more at once</string>
+    <string name="settings_grid_comfortable_desc">2 columns · larger previews</string>
+    <string name="settings_grid_large_desc">1 column · full-width previews</string>
+
+    <!-- Language -->
+    <string name="settings_language_title">Language</string>
+    <string name="settings_language_system">System</string>
+    <string name="settings_language_system_desc">Uses phone language</string>
+    <string name="settings_language_chosen_desc">Chosen for this app</string>
+
+    <!-- Search history -->
+    <string name="settings_remember_title">Remember searches</string>
+    <string name="settings_remember_body">Shows recent searches in Search</string>
+    <string name="settings_clear_history_title">Clear search history</string>
+    <string name="settings_clear_history_body">Your recent searches are removed from this phone.</string>
+    <plurals name="settings_saved_searches">
+        <item quantity="one">%1$d saved search</item>
+        <item quantity="other">%1$d saved searches</item>
+    </plurals>
+
+    <!-- Providers -->
+    <string name="settings_provider_summary">%1$s · %2$s</string>
+    <string name="settings_provider_ratings">%1$s available</string>
+    <string name="settings_rating_safe">Safe</string>
+    <string name="settings_rating_sketchy">Sketchy</string>
+    <string name="settings_rating_mature">Mature</string>
+
+    <!-- Downloads -->
+    <string name="settings_duplicates_title">If already downloaded</string>
+    <string name="settings_duplicates_body">What to do when a wallpaper was saved before</string>
+    <string name="settings_duplicates_skip">Reuse it</string>
+    <string name="settings_duplicates_skip_desc">Open the download you already have</string>
+    <string name="settings_duplicates_keep_both">Keep both</string>
+    <string name="settings_duplicates_keep_both_desc">Save another copy with a new name</string>
+
+    <!-- Storage and about entries -->
+    <string name="settings_storage_title">Storage</string>
+    <string name="settings_storage_body">Image cache and search history</string>
+    <string name="settings_storage_cache">Cache %1$s</string>
+    <string name="settings_about_title">About %1$s</string>
+
+    <!-- Provider screen -->
+    <string name="provider_section_key">API key</string>
+    <string name="provider_section_content">Content</string>
+    <string name="provider_key_intro">Optional. Only needed for Mature content and your account settings. Stored encrypted in Android Keystore; never shown.</string>
+    <string name="provider_key_none_title">No API key</string>
+    <string name="provider_key_none_body">Safe and Sketchy wallpapers work without a key.</string>
+    <string name="provider_key_add">Add API key</string>
+    <string name="provider_key_label">API key</string>
+    <string name="provider_key_save">Check and save</string>
+    <string name="provider_key_checking">Checking…</string>
+    <string name="provider_key_invalid_body">The provider did not accept this key. Check it and try again.</string>
+    <string name="provider_key_connection_title">Couldn\'t check the key</string>
+    <string name="provider_key_connection_body">Couldn\'t reach %1$s. Check your connection and try again.</string>
+    <string name="provider_key_error_body">Something went wrong while checking the key. Try again.</string>
+    <string name="provider_key_valid_title">Key saved</string>
+    <string name="provider_key_valid_body">Mature content can now be enabled.</string>
+    <string name="provider_key_replace">Replace key</string>
+    <string name="provider_key_remove">Remove</string>
+    <string name="provider_key_remove_title">Remove API key?</string>
+    <string name="provider_key_remove_body">The key is deleted from this phone and Mature content turns off. You can add a key again at any time.</string>
+    <string name="provider_mature_needs_key">Mature content needs a valid API key.</string>
+    <string name="provider_rating_failed">Couldn\'t save the content setting. Try again.</string>
+
+    <!-- Storage screen -->
+    <string name="storage_title">Storage &amp; privacy</string>
+    <string name="storage_cache_used">%1$s of image cache</string>
+    <string name="storage_cache_detail">%1$s · limit %2$s</string>
+    <plurals name="storage_images">
+        <item quantity="one">%1$d image</item>
+        <item quantity="other">%1$d images</item>
+    </plurals>
+    <string name="storage_section_manage">Manage</string>
+    <string name="storage_clear_cache_title">Clear image cache</string>
+    <string name="storage_clear_cache_desc">Frees %1$s. Previews download again when needed.</string>
+    <string name="storage_clear_cache_body">Cached previews are deleted. Your favourites, collections and downloads are not touched.</string>
+    <string name="storage_cleared">Done</string>
+    <string name="storage_section_privacy">Privacy</string>
+    <string name="storage_privacy_title">Everything stays on this phone</string>
+    <string name="storage_privacy_body">No account, no cloud sync, no analytics. The API key is kept in Android Keystore.</string>
+
+    <!-- About screen -->
+    <string name="about_title">About %1$s</string>
+    <string name="about_version">Version %1$s</string>
+    <string name="about_provider_attribution">Wallpapers and metadata come from %2$s. This app is not affiliated with %1$s.</string>
+    <string name="about_logo_description">%1$s logo</string>
+    <string name="about_hidden_tags_title">Hidden tags</string>
+    <string name="about_hidden_tags_native">Stored only on this device. They are sent with your searches only to providers that exclude them on their side (%1$s).</string>
+    <string name="about_hidden_tags_local">Stored only on this device and never sent to any provider.</string>
+    <!-- v0.2.0: default orientation, privacy note, save explanation -->
+    <string name="settings_orientation_title">Default orientation</string>
+    <string name="settings_orientation_body">Used by Explore and Search until you change the filters</string>
+    <string name="settings_orientation_portrait">Portrait</string>
+    <string name="settings_orientation_landscape">Landscape</string>
+    <string name="settings_orientation_square">Square</string>
+    <string name="settings_orientation_any">Any</string>
+    <string name="settings_orientation_fit">Fit my screen</string>
+    <string name="settings_save_explain_title">Show the save explanation again</string>
+    <string name="settings_save_explain_body">Explains where saved wallpapers go the next time you download one</string>
+    <string name="settings_save_explain_done">It will appear the next time you save a wallpaper</string>
+    <string name="storage_internet_title">Where wallpapers come from</string>
+    <string name="storage_internet_body">Wallpapers are loaded from the provider you select. %1$s has no account and no server of its own.</string>
+    <string name="provider_key_required_intro">%1$s needs your personal API key. Get a free one from %2$s. It stays on this device.</string>
+    <string name="provider_key_required_none_title">Key needed</string>
+    <string name="provider_key_required_none_body">%1$s wallpapers are available once you add your key.</string>
+    <string name="provider_key_required_valid_body">Your key is saved on this device and is never shown again.</string>
+    <string name="provider_key_masked">Saved key: %1$s</string>
+    <string name="provider_quota_title">Usage</string>
+    <string name="provider_quota_unknown">Not checked yet</string>
+    <string name="provider_quota_day">Today: %1$d of %2$d requests left</string>
+    <string name="provider_quota_day_left">Today: %1$d requests left</string>
+    <string name="provider_quota_minute">This minute: %1$d of %2$d requests left</string>
+    <string name="provider_quota_minute_left">This minute: %1$d requests left</string>
+    <string name="provider_quota_limits">Limits: %1$d per minute</string>
+    <string name="provider_quota_limits_day">Limits: %1$d per minute, %2$d per day</string>
+    <string name="provider_quota_pages">Up to %1$d pages per search</string>
+    <string name="provider_quota_tier">Plan: %1$s</string>
+    <string name="provider_quota_check">Check usage</string>
+    <string name="provider_quota_checking">Checking…</string>
+    <string name="provider_quota_cost">Checking uses one request from your allowance.</string>
+    <string name="provider_quota_rejected">The provider rejected the saved key. Replace it to keep browsing.</string>
+    <string name="provider_quota_failed">Couldn\'t check usage. Try again later.</string>
+    <string name="provider_notice_title">About this content</string>
+    <!-- v0.4.0: provider status, key explanation driven by the descriptor, download authorization -->
+    <string name="provider_status_ready">Ready</string>
+    <string name="provider_status_key_optional">API key optional</string>
+    <string name="provider_status_setup_needed">API key required</string>
+    <string name="provider_section_status">Status</string>
+    <string name="provider_status_ready_body">Works without further setup</string>
+    <string name="provider_status_key_optional_body">Works without a key</string>
+    <string name="provider_status_setup_needed_body">Add your personal key to browse</string>
+    <string name="provider_download_title">Downloads</string>
+    <string name="provider_download_authorized">Allowed</string>
+    <string name="provider_download_display_only">Viewing only: the licence allows showing these wallpapers in apps, not saving them.</string>
+    <string name="provider_download_pending">Not enabled yet</string>
+    <string name="provider_download_per_item">Per wallpaper: only when the artist allows saving it</string>
+    <string name="provider_key_help">How to get a key</string>
+    <string name="provider_key_optional_intro">Optional. %1$s works without a key. You can add a free key from %2$s; it is stored encrypted on this phone and never shown.</string>
+    <string name="provider_key_optional_none_body">Everything works without a key.</string>
+    <!-- Provider account (OAuth) -->
+    <string name="provider_account_only_title">Sign-in test</string>
+    <string name="provider_account_only_body">This build can only test connecting your %1$s account. Browsing and downloads from %1$s are not available yet.</string>
+    <string name="settings_section_account_tests">Account sign-in tests</string>
+    <string name="settings_account_test_summary">Sign-in only · not offered for browsing</string>
+    <string name="account_section_title">%1$s account</string>
+    <string name="account_connected_as">Connected as %1$s</string>
+    <string name="account_connected">Connected</string>
+    <string name="account_connected_body">Wallpapers from %1$s load with your account. Your password is never seen by this app.</string>
+    <string name="account_pending">Waiting for authorization</string>
+    <string name="account_pending_body">Finish signing in through the browser, or cancel.</string>
+    <string name="account_reconnect">Connect again</string>
+    <string name="account_reconnect_body">%1$s no longer accepts the saved authorization. Connect again to keep browsing.</string>
+    <string name="account_disconnected">Not connected</string>
+    <string name="account_disconnected_body">%1$s needs your account to show wallpapers. You sign in on its own site, in your browser.</string>
+    <string name="account_connect">Connect</string>
+    <string name="account_open_again">Open browser again</string>
+    <string name="account_disconnect">Disconnect</string>
+    <string name="account_disconnect_title">Disconnect %1$s?</string>
+    <string name="account_disconnect_body">The authorization is revoked and removed from this device. Saved favourites and downloads stay.</string>
+    <string name="account_failure_no_browser">No browser is available to sign in.</string>
+    <string name="account_failure_refused">The authorization was not accepted. Try connecting again.</string>
+    <string name="account_failure_connection">Couldn’t reach the provider. Check the connection and try again.</string>
+    <string name="account_failure_storage">The authorization couldn’t be saved securely on this device, so it wasn’t kept. Try connecting again.</string>
+    <string name="account_failure_other">Something went wrong. Try again.</string>
+    <string name="settings_hidden_tags_title">Hidden tags</string>
+    <string name="settings_hidden_tags_body">Hide wallpapers with tags you don’t want to see</string>
+    <string name="settings_hidden_tags_off">Off · your list is kept</string>
+</resources>

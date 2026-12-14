@@ -5,6 +5,9 @@ name: Promotion
 #   same repository, base main, head candidate, head SHA == current candidate tip,
 #   "Candidate gate" check-run green on that exact SHA, candidate ahead of main.
 # While the Candidate gate on the head SHA is still running the policy job waits (bounded).
+#
+# Cheap by design: the candidate head already passed the Candidate gate (full battery, or a proven reuse of one),
+# so the infrastructure checks re-run here ONLY when the merge result is not tree-identical to that head.
 
 on:
   pull_request:
@@ -27,8 +30,9 @@ jobs:
     outputs:
       mode: ${{ steps.resolve.outputs.mode }}
       valid: ${{ steps.resolve.outputs.valid }}
+      tree_identical: ${{ steps.tree.outputs.tree_identical }}
     steps:
-      - name: Checkout
+      - name: Checkout (merge result, full history)
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
@@ -36,9 +40,16 @@ jobs:
       - name: Resolve project mode (no regression versus main)
         id: resolve
         run: python3 scripts/ci/resolve_mode.py --base-ref origin/main
+      - name: Tree provenance (merge result equals the candidate head?)
+        id: tree
+        env:
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: python3 scripts/ci/provenance.py promotion-tree --head "$HEAD_SHA"
 
   infra-checks:
     name: Promotion infrastructure checks
+    needs: [mode]
+    if: needs.mode.outputs.tree_identical != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:

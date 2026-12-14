@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""SemVer 2.0.0 parsing/comparison, pubspec version handling, versionCode policy."""
+"""SemVer 2.0.0 parsing/comparison, project.toml [android] version handling, versionCode policy."""
 from __future__ import annotations
 
 import argparse
 import re
 import sys
+import tomllib
 from dataclasses import dataclass
 from functools import total_ordering
 from pathlib import Path
@@ -12,7 +13,9 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from lib.common import SEMVER_RE, die  # noqa: E402
 
-PUBSPEC_RE = re.compile(r"^version:[ \t]*(\S+?)[ \t]*$", re.M)
+ANDROID_TABLE_RE = re.compile(r"(?ms)^(\[android\][^\n]*\n)(.*?)(?=^\[|\Z)")
+VERSION_NAME_RE = re.compile(r'(?m)^(version_name[ \t]*=[ \t]*)"[^"\n]*"')
+VERSION_CODE_RE = re.compile(r'(?m)^(version_code[ \t]*=[ \t]*)"?\d+"?')
 
 
 @total_ordering
@@ -78,30 +81,38 @@ def latest(versions: list) -> SemVer | None:
     return max(parsed) if parsed else None
 
 
-def parse_pubspec_text(text: str) -> tuple[SemVer, int]:
-    """Return (version, versionCode) from `version: X.Y.Z+BUILD`. BUILD is mandatory."""
-    m = PUBSPEC_RE.search(text)
-    if not m:
-        raise ValueError("pubspec.yaml has no top-level 'version:' line")
-    raw = m.group(1)
-    ver, plus, build = raw.partition("+")
-    if not plus or not build.isdigit() or int(build) < 1:
-        raise ValueError(f"pubspec version {raw!r} must be X.Y.Z+BUILD with BUILD a positive integer")
-    sv = SemVer.parse(ver)
+def parse_project_text(text: str) -> tuple[SemVer, int]:
+    """Return (version, versionCode) from project.toml `[android] version_name` / `version_code`."""
+    try:
+        android = tomllib.loads(text).get("android", {})
+    except tomllib.TOMLDecodeError as exc:
+        raise ValueError(f"project.toml is not valid TOML: {exc}") from None
+    name, code = android.get("version_name"), android.get("version_code")
+    if not isinstance(name, str):
+        raise ValueError("project.toml [android] has no string 'version_name'")
+    if not str(code).isdigit() or int(str(code)) < 1:
+        raise ValueError(f"project.toml [android] version_code {code!r} must be a positive integer")
+    sv = SemVer.parse(name)
     if sv.build:
-        raise ValueError("pubspec version must not carry SemVer build metadata besides +BUILD")
-    return sv, int(build)
+        raise ValueError("version_name must not carry SemVer build metadata")
+    return sv, int(str(code))
 
 
-def read_pubspec(path: Path) -> tuple[SemVer, int]:
-    return parse_pubspec_text(Path(path).read_text(encoding="utf-8"))
+def read_project_version(path: Path) -> tuple[SemVer, int]:
+    return parse_project_text(Path(path).read_text(encoding="utf-8"))
 
 
-def write_pubspec_version(text: str, version: SemVer, code: int) -> str:
-    new, n = PUBSPEC_RE.subn(f"version: {version.release_str()}+{code}", text, count=1)
-    if n != 1:
-        raise ValueError("pubspec.yaml has no 'version:' line to update")
-    return new
+def write_project_version(text: str, version: SemVer, code: int) -> str:
+    """Rewrite version_name/version_code inside the [android] table, leaving everything else byte-identical."""
+    m = ANDROID_TABLE_RE.search(text)
+    if not m:
+        raise ValueError("project.toml has no [android] table to update")
+    body = m.group(2)
+    body, n1 = VERSION_NAME_RE.subn(rf'\g<1>"{version.release_str()}"', body, count=1)
+    body, n2 = VERSION_CODE_RE.subn(rf'\g<1>"{code}"', body, count=1)
+    if n1 != 1 or n2 != 1:
+        raise ValueError("project.toml [android] must have version_name and version_code lines")
+    return text[:m.start(2)] + body + text[m.end(2):]
 
 
 def check_version_code(new_code: int, previous_codes: list) -> None:
@@ -129,24 +140,24 @@ def main(argv: list | None = None) -> int:
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
     p = sub.add_parser("read")
-    p.add_argument("--pubspec", required=True)
+    p.add_argument("--project", default="project.toml", help="project.toml holding [android] version_name/version_code")
     p = sub.add_parser("compare")
     p.add_argument("a")
     p.add_argument("b")
     p = sub.add_parser("check-bump")
-    p.add_argument("--pubspec", required=True)
+    p.add_argument("--project", default="project.toml")
     p.add_argument("--latest", help="latest released version (X.Y.Z or vX.Y.Z)")
     p.add_argument("--latest-code", type=int)
     ns = ap.parse_args(argv)
     try:
         if ns.cmd == "read":
-            v, code = read_pubspec(ns.pubspec)
+            v, code = read_project_version(ns.project)
             print(f"version={v.release_str()}\nversion_code={code}\ntag={tag_for(v)}")
         elif ns.cmd == "compare":
             a, b = SemVer.parse(ns.a.lstrip("v")), SemVer.parse(ns.b.lstrip("v"))
             print("lt" if a < b else "gt" if a > b else "eq")
         else:
-            v, code = read_pubspec(ns.pubspec)
+            v, code = read_project_version(ns.project)
             prev = SemVer.parse(ns.latest.lstrip("v")) if ns.latest else None
             check_bump(v, code, prev, ns.latest_code)
             print("ok")

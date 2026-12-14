@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Generated from tokens android.splash.*: window = brand.night, pivot (launch fan hub) = brand.spark. -->
     <color name="splash_background">#0E1A2B</color>
-    <color name="splash_icon_background">#0E1A2B</color>
+    <color name="splash_pivot">#FFFFFF</color>
 </resources>

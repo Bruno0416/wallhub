@@ -1,0 +1,6 @@
+{
+  "class": "Excellent",
+  "crop_fraction": 0.125,
+  "requires_upscaling": true,
+  "scale": 1.5
+}

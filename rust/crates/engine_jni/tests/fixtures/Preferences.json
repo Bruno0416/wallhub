@@ -1,0 +1,13 @@
+{
+  "active_provider": "alpha-coders",
+  "amoled": true,
+  "default_orientation": "FitScreen",
+  "density": "Large",
+  "download_explained": true,
+  "duplicate_policy": "KeepBoth",
+  "dynamic_color": true,
+  "hidden_tags_enabled": true,
+  "locale": "es-AR",
+  "search_history_enabled": false,
+  "theme": "Dark"
+}

@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Hidden tags screen (Settings → Hidden tags) -->
+    <string name="hidden_tags_title">Etiquetas ocultas</string>
+    <string name="hidden_tags_master_title">Ocultar fondos con estas etiquetas</string>
+    <string name="hidden_tags_master_on">Activo en Explorar, Buscar y otros resultados</string>
+    <string name="hidden_tags_master_off">En pausa. Tu lista se conserva.</string>
+    <string name="hidden_tags_list_title">Etiquetas (%1$d de %2$d)</string>
+    <string name="hidden_tags_rules_note">La coincidencia es exacta, no parcial. Favoritos, Colecciones y Descargas nunca se ocultan.</string>
+    <string name="hidden_tags_scope_all">Todos los proveedores</string>
+    <string name="hidden_tags_scope_paused">%1$s · En pausa</string>
+    <string name="hidden_tags_state_active">Activa</string>
+    <string name="hidden_tags_state_paused">En pausa</string>
+    <string name="hidden_tags_toggle_cd">Ocultar “%1$s”</string>
+    <string name="hidden_tags_delete_cd">Eliminar “%1$s”</string>
+    <string name="hidden_tags_edit_action">Editar</string>
+    <string name="hidden_tags_more">Más opciones</string>
+    <string name="hidden_tags_add">Añadir etiqueta</string>
+
+    <!-- Empty state -->
+    <string name="hidden_tags_empty_title">No hay etiquetas ocultas</string>
+    <string name="hidden_tags_empty_body">Añade etiquetas que no quieras ver, como “people”, “anime” o “text”. La coincidencia es exacta, no parcial: “model” oculta “Model” pero no “supermodel”. Favoritos, Colecciones y Descargas nunca se ocultan.</string>
+
+    <!-- Add / edit dialog -->
+    <string name="hidden_tags_add_title">Ocultar una etiqueta</string>
+    <string name="hidden_tags_edit_title">Editar etiqueta oculta</string>
+    <string name="hidden_tags_field_label">Etiqueta</string>
+    <string name="hidden_tags_field_hint">Coincidencia exacta, hasta %1$d caracteres</string>
+    <string name="hidden_tags_scope_field">Se aplica a</string>
+    <string name="hidden_tags_scope_all_hint">Todos los proveedores que explores</string>
+    <string name="hidden_tags_scope_one_hint">Solo este proveedor</string>
+    <string name="hidden_tags_match_preview">Oculta los fondos con la etiqueta exacta “%1$s”</string>
+    <string name="hidden_tags_save">Guardar</string>
+
+    <!-- Clear all -->
+    <string name="hidden_tags_clear_all">Borrar todo</string>
+    <string name="hidden_tags_clear_title">¿Borrar todas las etiquetas ocultas?</string>
+    <plurals name="hidden_tags_clear_body">
+        <item quantity="one">Se eliminará tu %1$d etiqueta oculta. Los fondos que la tengan volverán a mostrarse.</item>
+        <item quantity="many">Se eliminarán los %1$d de etiquetas ocultas. Los fondos que las tengan volverán a mostrarse.</item>
+        <item quantity="other">Se eliminarán las %1$d etiquetas ocultas. Los fondos que las tengan volverán a mostrarse.</item>
+    </plurals>
+    <plurals name="hidden_tags_cleared">
+        <item quantity="one">%1$d etiqueta oculta eliminada</item>
+        <item quantity="many">%1$d de etiquetas ocultas eliminadas</item>
+        <item quantity="other">%1$d etiquetas ocultas eliminadas</item>
+    </plurals>
+
+    <!-- Snackbars -->
+    <string name="hidden_tags_deleted">“%1$s” ya no está oculta</string>
+    <string name="hidden_tags_undo">Deshacer</string>
+
+    <!-- Errors -->
+    <string name="hidden_tags_error_empty">Escribe una etiqueta</string>
+    <string name="hidden_tags_error_too_long">Usa %1$d caracteres o menos</string>
+    <string name="hidden_tags_error_leading_operator">Una etiqueta no puede empezar por +, - o @</string>
+    <string name="hidden_tags_error_invalid">No se permiten comillas ni caracteres de control</string>
+    <string name="hidden_tags_error_duplicate">Ya está oculta</string>
+    <string name="hidden_tags_error_full">Puedes ocultar hasta %1$d etiquetas. Elimina una para añadir otra.</string>
+    <string name="hidden_tags_error_not_found">Esta etiqueta oculta ya no existe</string>
+    <string name="hidden_tags_error_failed">No se pudo guardar el cambio. Inténtalo de nuevo.</string>
+
+    <!-- Privacy -->
+    <string name="hidden_tags_privacy_title">Privacidad</string>
+    <string name="hidden_tags_privacy_device_title">Se guardan solo en este dispositivo</string>
+    <string name="hidden_tags_privacy_device_body">La aplicación nunca sube tu lista a ningún sitio. Al borrar los datos de la aplicación, se elimina.</string>
+    <string name="hidden_tags_privacy_native_title">Se envían a %1$s con tus búsquedas</string>
+    <string name="hidden_tags_privacy_native_body">%1$s excluye las etiquetas ocultas por su cuenta, así que forman parte de la búsqueda que se le envía.</string>
+    <string name="hidden_tags_privacy_local_title">Nunca se envían a %1$s</string>
+    <string name="hidden_tags_privacy_local_body">Los resultados de %1$s se filtran en este dispositivo.</string>
+</resources>

@@ -282,14 +282,18 @@ class TestConcurrency(PublishBase):
 
 
 class TestDecide(PublishBase):
-    PUBSPEC = "name: wallhub\nversion: 0.2.0+2\n"
+    PROJECT = '[project]\nname = "wallhub"\n[android]\nversion_name = "0.2.0"\nversion_code = "2"\n'
 
-    def decide(self, client=None, mode="app", pubspec=None, clog=None):
-        return pr.decide(client or self.client, mode=mode, pubspec_text=pubspec or self.PUBSPEC,
+    @staticmethod
+    def proj(name, code):
+        return f'[android]\nversion_name = "{name}"\nversion_code = "{code}"\n'
+
+    def decide(self, client=None, mode="app", project=None, clog=None):
+        return pr.decide(client or self.client, mode=mode, project_text=project or self.PROJECT,
                          changelog_text=clog or self.clog)
 
     def test_bootstrap_mode_never_releases(self):
-        d = self.decide(mode="bootstrap", pubspec="")
+        d = self.decide(mode="bootstrap", project="")
         self.assertFalse(d.release)
 
     def test_first_release(self):
@@ -306,30 +310,30 @@ class TestDecide(PublishBase):
     def test_version_lower_than_latest_fails(self):
         self.run_publish()
         with self.assertRaises(pr.PublishError) as cm:
-            self.decide(pubspec="version: 0.1.0+1\n")
+            self.decide(project=self.proj("0.1.0", 1))
         self.assertEqual(cm.exception.kind, "lower-version")
 
     def test_new_version_missing_changelog_fails(self):
         self.run_publish()
         with self.assertRaises(pr.PublishError) as cm:
-            self.decide(pubspec="version: 0.3.0+3\n", clog=self.clog)
+            self.decide(project=self.proj("0.3.0", 3), clog=self.clog)
         self.assertEqual(cm.exception.kind, "changelog")
 
     def test_version_code_must_increase(self):
         self.run_publish()
         clog = changelog_text("0.3.0", V, "0.1.0")
         with self.assertRaises(pr.PublishError) as cm:
-            self.decide(pubspec="version: 0.3.0+2\n", clog=clog)
+            self.decide(project=self.proj("0.3.0", 2), clog=clog)
         self.assertEqual(cm.exception.kind, "version-code")
-        self.assertTrue(self.decide(pubspec="version: 0.3.0+3\n", clog=clog).release)
+        self.assertTrue(self.decide(project=self.proj("0.3.0", 3), clog=clog).release)
 
     def test_draft_only_still_requires_release(self):
         self.client.seed_release(TAG, draft=True, tag_sha=SHA_A)
         self.assertTrue(self.decide().release)
 
-    def test_invalid_pubspec_version(self):
+    def test_invalid_project_version(self):
         with self.assertRaises(pr.PublishError):
-            self.decide(pubspec="version: 0.2.0\n")
+            self.decide(project='[android]\nversion_name = "0.2.0"\n')
 
 
 class TestAdoptDraft(PublishBase):

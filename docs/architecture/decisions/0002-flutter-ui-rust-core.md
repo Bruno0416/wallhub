@@ -1,9 +1,9 @@
 # 0002. Flutter UI with a Rust core connected by Flutter Rust Bridge
 
-- **Status:** Accepted
+- **Status:** Superseded by [ADR-0026](0026-native-android-frontend.md) (the Flutter UI and Flutter Rust Bridge parts; the embedded Rust core part stays in force). Kept as history.
 - **Date:** 2026-12-10
 - **Deciders:** owner / orchestrator
-- **Related:** [overview](../overview.md), [flutter-rust-bridge](../flutter-rust-bridge.md), NFR-MAINTAINABILITY-002, NFR-PERFORMANCE-007, ADR-0008, ADR-0016
+- **Related:** [overview](../overview.md), [rust-integration](../rust-integration.md), NFR-MAINTAINABILITY-002, NFR-PERFORMANCE-007, ADR-0008, ADR-0016
 
 ## Context
 
@@ -19,13 +19,13 @@ cargokit is its default Android integration; FRB has no built-in cancellation, s
 
 1. The UI (rendering, navigation, presentation state, platform glue) is Flutter/Dart.
 2. All business logic, HTTP, provider normalisation, pagination, caching, persistence, downloads
-   and colour processing live in a Rust core (`wallhub_core`) reached through a thin
-   `wallhub_bridge` crate and **Flutter Rust Bridge 2.13.0** (exact, same version for Dart package,
+   and colour processing live in a Rust core (`engine`) reached through a thin
+   `engine_bridge` crate and **Flutter Rust Bridge 2.13.0** (exact, same version for Dart package,
    Rust crates and codegen), cargokit backend, generated code committed and verified in CI.
 3. Contracts are defined once in Rust and generated for Dart; Dart never parses provider JSON and
    never opens SQLite.
 4. Cancellation is implemented by the core (own tokens); FRB's executor is not relied on for core
-   behaviour ([flutter-rust-bridge](../flutter-rust-bridge.md)).
+   behaviour ([rust-integration](../rust-integration.md)).
 
 ## Alternatives considered
 

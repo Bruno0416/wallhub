@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Launch theme: androidx core-splashscreen (platform SplashScreen API on 31+, compat view on 29-30).
+         Parent Theme.SplashScreen, never .IconBackground: the launch fan is drawn straight on the window with
+         no disc behind it. Animated on 31+ (drawable-v31/launch_fan.xml), still on 29-30 (drawable/launch_fan.xml).
+         Colours come from tokens android.splash.* (design/android/splash/res); night values in values-night. -->
+    <style name="Theme.App.Starting" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/splash_background</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/launch_fan</item>
+        <item name="windowSplashScreenAnimationDuration">@integer/launch_fan_duration</item>
+        <item name="postSplashScreenTheme">@style/Theme.App</item>
+    </style>
+
+    <!-- Window behind the Compose UI: same colour as the splash so the hand-over has no flash. -->
+    <style name="Theme.App" parent="@android:style/Theme.DeviceDefault.DayNight">
+        <item name="android:windowBackground">@color/splash_background</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowActionBar">false</item>
+    </style>
+</resources>

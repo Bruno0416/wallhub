@@ -34,15 +34,20 @@
 
 | Thing | Convention | Example |
 |---|---|---|
-| Dart files | `snake_case.dart` | `provider_drawer.dart` |
-| Dart types / members | `UpperCamelCase` / `lowerCamelCase` | `SearchState`, `loadNextPage()` |
-| Rust crates / modules | `snake_case` | `wallhub_core`, `pagination` |
+| Kotlin files | `UpperCamelCase.kt` (by main type) | `ExploreViewModel.kt` |
+| Kotlin types / members | `UpperCamelCase` / `lowerCamelCase` | `ExploreUiState`, `loadNextPage()` |
+| Rust crates / modules | `snake_case` | `engine`, `pagination` |
 | Rust types / fns | `UpperCamelCase` / `snake_case` | `ProviderId`, `next_page()` |
 | SQL tables / columns | `snake_case`, plural tables | `folder_items.wallpaper_id` |
 | Provider ids | lowercase kebab, stable forever | `wallhaven`, `alpha-coders` |
 | Requirement ids | `FR-<AREA>-NNN`, `NFR-<AREA>-NNN` | `FR-SEARCH-004` |
 | ADRs | `NNNN-kebab-title.md` | `0003-single-active-provider.md` |
 | Branches | `<type>/<kebab-summary>` | `feat/wallhaven-search` |
+
+Names state responsibility and never contain the product name (ADR-0023): `AppTheme`, not
+`WallhubTheme`; `AppColors`, not `WallhubColors`; crate `engine`, not `wallhub_core`.
+Visible identity comes from `BuildConfig.PRODUCT_NAME` / `@string/app_name` / `project.toml`
+`[product] name`.
 
 ## Errors and logging (cross-cutting)
 
@@ -62,7 +67,7 @@
   MPL-2.0 file-level OK; GPL/AGPL/LGPL-static not allowed without an ADR); reasonable size for
   an APK.
 - Record it in `docs/engineering/dependencies.md` (name, version, licence, purpose).
-- Pin via lockfiles (`pubspec.lock`, `Cargo.lock`), both committed.
+- Pin via lockfiles (`Cargo.lock`, the Gradle version catalog `android/gradle/libs.versions.toml`), committed.
 
 ## Evidence and completion
 
