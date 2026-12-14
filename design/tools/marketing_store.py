@@ -277,8 +277,13 @@ def backdrop(shape, side, fill):
     return f'<path d="{shape_path(shape, cx, BACKDROP_TOP + BACKDROP / 2, BACKDROP, BACKDROP_TURN)}" fill="{fill}"/>'
 
 
-def credit(text, fill):
-    return outlined(text, W / 2, H - 22, 22, fill, 450, tracking=0)
+def credit(lines, fill):
+    """One or two centred credit lines under the phone, each scaled down to fit the slide width."""
+    out = []
+    for n, line in enumerate(lines):
+        size = 18 * min(1.0, (W - 64) / text_path(line, 18, 450, 0)[1])
+        out.append(outlined(line, W / 2, H - 22 - 24 * (len(lines) - 1 - n), size, fill, 450, tracking=0))
+    return "\n".join(out)
 
 
 def document(body, defs=""):
@@ -287,35 +292,53 @@ def document(body, defs=""):
 
 
 # ---------------------------------------------------------------------------- slides
-# The captures show CC0 photographs (design/marketing/store/image-credits.json) served to the real
-# app by the QA fixture server, never provider content (no rights to publish it).
-CREDIT = "Sample CC0 photos from Wikimedia Commons, served by a test fixture"
+# The captures show openly licensed artworks (design/marketing/store/image-credits.json) served to
+# the real app by the QA fixture server, never provider content (no rights to publish it). Each slide
+# credits the works it shows as their licences ask (author, licence, changes; ESA/Webb's exact
+# credit line); the full list is in design/marketing/store/CREDITS.md.
+REVOY = "David Revoy, CC BY 4.0"
+WEBB_PILLARS = "NASA, ESA, CSA, STScI; J. DePasquale, A. Koekemoer, A. Pagan (STScI), CC BY 4.0"
+WEBB_CLIFFS = "NASA, ESA, CSA, and STScI, CC BY 4.0"
+FIXTURE = "Cropped; shown through a test server, not provider content · full credits in the source repository"
+CREDITS = {
+    "01-intro": [f"Art: {REVOY} · \u201cFold\u201d by Jakub Steiner / GNOME, CC BY-SA 3.0 · cropped · Webb image:",
+                 WEBB_PILLARS],
+    "02-discover": [f"Art: {REVOY}", FIXTURE],
+    "03-colour": [f"Art: {REVOY}", FIXTURE],
+    "04-viewer": ["Art: Sintel concept art \u201cIshtar dragons\u201d by David Revoy / Blender Foundation, CC BY 3.0",
+                  FIXTURE],
+    "05-save": ["Art: \u201cTalk To Me\u201d by Stephane Wootha Richard, CC BY-SA 4.0", FIXTURE],
+    "06-library": [f"Art: \u201cTalk To Me\u201d by Stephane Wootha Richard, CC BY-SA 4.0 · {REVOY} · cropped · "
+                   f"Webb: {WEBB_CLIFFS}", WEBB_PILLARS],
+    "07-appearance": ["Art: \u201cFold\u201d, \u201cProgressive Trout\u201d by Jakub Steiner / GNOME, CC BY-SA 3.0 · cropped",
+                      "\u201cAltai\u201d by Alesya Khoteeva, \u201cSub-Arctic\u201d by Krystian Zajdel / KDE, CC BY-SA 4.0"],
+}
 # (stem, theme, shape, side, icon, title lines, subtitle lines, screen, callout, credit)
 SLIDES = [
     ("01-intro", "light", "cookie9", "right", "compass_northwest",
      ["Find your next", "wallpaper."], ["Browse independent wallpaper sources."],
-     "01-explore-light", None, CREDIT),
+     "01-explore-light", None, CREDITS["01-intro"]),
     ("02-discover", "dark", "squircle", "left", "search",
      ["One source at a time."], ["Wallhaven or Alpha Coders,", "each with its own filters."],
-     "02-alpha-dark", None, CREDIT),
+     "02-alpha-dark", None, CREDITS["02-discover"]),
     ("03-colour", "light", "clover4", "right", "color",
      ["Search by colour."], ["Pick one colour, or up to five", "for a whole palette."],
-     "03-colour-light", ("03-colour-form-light", (0, 500, 1080, 330)), CREDIT),
+     "03-colour-light", ("03-colour-form-light", (0, 500, 1080, 330)), CREDITS["03-colour"]),
     ("04-viewer", "dark", "arch", "left", "image",
      ["Every detail, up close."], ["A full-screen viewer with size,", "source and colours."],
-     "04-viewer-dark", None, CREDIT),
+     "04-viewer-dark", None, CREDITS["04-viewer"]),
     ("05-save", "light", "sunny", "right", "arrow_download",
      ["Save the full", "resolution."], ["Straight to Pictures, with no", "storage permission."],
-     "05-save-light", None, CREDIT),
+     "05-save-light", None, CREDITS["05-save"]),
     ("06-library", "amoled", "pentagon", "left", "heart",
      ["Keep your favourites", "close."], ["Favourites, collections and", "downloads, on your device."],
-     "06-library-amoled", None, CREDIT),
+     "06-library-amoled", None, CREDITS["06-library"]),
 ]
 # The split slide: light left, dark with AMOLED right.
 SPLIT = ("07-appearance", "clover8", "weather_moon",
          (["Bright by day,"], ["A light theme while", "the sun is up."]),
          (["black at night."], ["Dark, or pure black", "on AMOLED screens."]),
-         ("07-explore-light", "07-explore-amoled"), CREDIT)
+         ("07-explore-light", "07-explore-amoled"), CREDITS["07-appearance"])
 
 
 def compose(slide, href):

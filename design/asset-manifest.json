@@ -1040,192 +1040,192 @@
       "path": "design/marketing/store/1080x1920/01-intro.png",
       "group": "marketing",
       "kind": "png",
-      "bytes": 793311,
-      "sha256": "750ad538912f6c7d4217435a0e03ac9af273fbe53f99d8a73abf769b0ca82e54",
+      "bytes": 739982,
+      "sha256": "cbf8ddca6e2ccc0c15cdab96a026c724143b44281bb6e64e260b34a99bcd9097",
       "generator": "design/tools/marketing_render.sh"
     },
     {
       "path": "design/marketing/store/1080x1920/02-discover.png",
       "group": "marketing",
       "kind": "png",
-      "bytes": 884010,
-      "sha256": "92f2716aeb29406f4117874c2a82ae7f451936c7a01db31636e7de6e823c4de4",
+      "bytes": 891208,
+      "sha256": "4359bd3a39fbebf3b63eb6d4c5746a514fffdf6d1963dce71d420938a32aa25c",
       "generator": "design/tools/marketing_render.sh"
     },
     {
       "path": "design/marketing/store/1080x1920/03-colour.png",
       "group": "marketing",
       "kind": "png",
-      "bytes": 589402,
-      "sha256": "29a4570635c6f1d41a2d3e6113a5241e5fbaca4a1e805957c11ff80c3c853b78",
+      "bytes": 664487,
+      "sha256": "ed4e358322d3d95ffbe4729fdb8877233a3e69dc925a9beec5cb47499f0f858e",
       "generator": "design/tools/marketing_render.sh"
     },
     {
       "path": "design/marketing/store/1080x1920/04-viewer.png",
       "group": "marketing",
       "kind": "png",
-      "bytes": 883408,
-      "sha256": "d648ceab2274c1afb758770230e4fa935a4476de2eaa44ba77e33674eea11d98",
+      "bytes": 861564,
+      "sha256": "5daa511c859de2d02a47a8ece5b07ff6972ab47047e8d8e1551907b0c6654f31",
       "generator": "design/tools/marketing_render.sh"
     },
     {
       "path": "design/marketing/store/1080x1920/05-save.png",
       "group": "marketing",
       "kind": "png",
-      "bytes": 634347,
-      "sha256": "66f446572e3c67d59371a57786355362a08bf0de9d591d42ac2d5dcf9790fa39",
+      "bytes": 1185640,
+      "sha256": "da692495272b1bb770bc0e4a22f8fc067559e00ffa5cb8770bb7fe0c75e46689",
       "generator": "design/tools/marketing_render.sh"
     },
     {
       "path": "design/marketing/store/1080x1920/06-library.png",
       "group": "marketing",
       "kind": "png",
-      "bytes": 701314,
-      "sha256": "26773cd11a3c36268b15f1c6604aca7e46e088510f44df43b9ea558b9586a6dd",
+      "bytes": 936279,
+      "sha256": "8a4467a8f7d39cbd0cbc7ec156d2924aff541150d5642a1e0b717faddc4d70e1",
       "generator": "design/tools/marketing_render.sh"
     },
     {
       "path": "design/marketing/store/1080x1920/07-appearance.png",
       "group": "marketing",
       "kind": "png",
-      "bytes": 897971,
-      "sha256": "3774e9fff91d1915b91d5f6646170916176ff6547029559f143b85ada15a3a2e",
+      "bytes": 532186,
+      "sha256": "6ae0177366ee2c130f5a8506de4632e8becee492a278cf0a4f103d515fccb143",
       "generator": "design/tools/marketing_render.sh"
     },
     {
       "path": "design/marketing/store/image-credits.json",
       "group": "marketing",
       "kind": "json",
-      "bytes": 11888,
-      "sha256": "134a6ac4598d45f02701fdc917bc3b61f7d2f9dd5a42a06bce8fe02b401aad22",
+      "bytes": 45967,
+      "sha256": "53c7e95fab950c80681f342a7f0cb0c4505ef0ae93f4188bddd1615078e7191f",
       "generator": "design/tools/marketing_render.sh"
     },
     {
       "path": "design/marketing/store/source/01-intro.svg",
       "group": "marketing",
       "kind": "svg",
-      "bytes": 69953,
-      "sha256": "cf70018e9f1414c2d895d3585028e02fe6a4349a2096c4a801f2b0f3e6bcd829",
+      "bytes": 99902,
+      "sha256": "464e053c302953b73d6aa953e071af406d39b1f3a43e3a0e3d12901dbe971132",
       "generator": "design/tools/marketing_render.sh"
     },
     {
       "path": "design/marketing/store/source/02-discover.svg",
       "group": "marketing",
       "kind": "svg",
-      "bytes": 71719,
-      "sha256": "9982348727a7fb04f4475f1abf41b0e2f642445c850a76531aece1352c448348",
+      "bytes": 87772,
+      "sha256": "4859389aec3d661367505e5fd9c7eec3c7ccb6c12d5ec06d7a9cf7604b19b096",
       "generator": "design/tools/marketing_render.sh"
     },
     {
       "path": "design/marketing/store/source/03-colour.svg",
       "group": "marketing",
       "kind": "svg",
-      "bytes": 70184,
-      "sha256": "0712b559236a15deb95c2f411a3def46ddf58795ee7481d8b954b5a86f70c212",
+      "bytes": 86237,
+      "sha256": "89c6f457a48eb992a9b2ef1d4021d30764c7667aa41abac007785b1303321b27",
       "generator": "design/tools/marketing_render.sh"
     },
     {
       "path": "design/marketing/store/source/04-viewer.svg",
       "group": "marketing",
       "kind": "svg",
-      "bytes": 86485,
-      "sha256": "6cc2f0e3516be9d4e6578b40d46271284d8186f09f36fe4d71f3c645c7b07284",
+      "bytes": 126084,
+      "sha256": "3da248ce3c95f3e892d36891756f77683e78cbc1527b168ffff71960dfcbc54d",
       "generator": "design/tools/marketing_render.sh"
     },
     {
       "path": "design/marketing/store/source/05-save.svg",
       "group": "marketing",
       "kind": "svg",
-      "bytes": 74158,
-      "sha256": "e2372e767013e1999fbbe2b77baaac615e0878b2b53b8d4614a4108a08f37349",
+      "bytes": 101872,
+      "sha256": "d989111e4288a9e116c26043253aa3f846665f87691e0a960fd746725566b6b1",
       "generator": "design/tools/marketing_render.sh"
     },
     {
       "path": "design/marketing/store/source/06-library.svg",
       "group": "marketing",
       "kind": "svg",
-      "bytes": 76803,
-      "sha256": "137a8e90ac6817dee625b5cb966ec9978ae15e687779cc676aeecff62c07bcc5",
+      "bytes": 118835,
+      "sha256": "993ed4e9fc3aa590771b618da1c9538c7a41de2cc70899d9146c432f054c8dd7",
       "generator": "design/tools/marketing_render.sh"
     },
     {
       "path": "design/marketing/store/source/07-appearance.svg",
       "group": "marketing",
       "kind": "svg",
-      "bytes": 115675,
-      "sha256": "df47b58f4a81bf589890c1afeb2798b0105f2893706c56321ed84bd2420a85f9",
+      "bytes": 163005,
+      "sha256": "f356f0b860a37cee7837368dee1467d371e5491b87e11b2030ea8089e225403d",
       "generator": "design/tools/marketing_render.sh"
     },
     {
       "path": "design/marketing/store/source/screens/01-explore-light.png",
       "group": "marketing",
       "kind": "png",
-      "bytes": 2548785,
-      "sha256": "a6e5ecc871ec627be20de8dd463dfb6bb4f833714f7c724ff84298956a0e4f15",
+      "bytes": 2248341,
+      "sha256": "fee5f2b3edfb55aca3d57860ab9696b2d40ce39f9a20dc658938a38cad7288b6",
       "generator": "design/tools/marketing_render.sh"
     },
     {
       "path": "design/marketing/store/source/screens/02-alpha-dark.png",
       "group": "marketing",
       "kind": "png",
-      "bytes": 2700679,
-      "sha256": "1d52b19aaf61dc35681e934444a19e5fa2ed333f305501954ee560f98f59acb7",
+      "bytes": 2771575,
+      "sha256": "6a5143261d3d347491233ba0ac8b0ced5e9aebae154f471d89d1ba66d60faf16",
       "generator": "design/tools/marketing_render.sh"
     },
     {
       "path": "design/marketing/store/source/screens/03-colour-form-light.png",
       "group": "marketing",
       "kind": "png",
-      "bytes": 207874,
-      "sha256": "f11ba9b560449c27f069db5b17cc8987346a4db9689383c6e5a637433e449b35",
+      "bytes": 208893,
+      "sha256": "4b9a1267ffba9963fd9e2f6b5b62fe7f482d127a81dc66cd7e792cdd0cf1dc6a",
       "generator": "design/tools/marketing_render.sh"
     },
     {
       "path": "design/marketing/store/source/screens/03-colour-light.png",
       "group": "marketing",
       "kind": "png",
-      "bytes": 2260959,
-      "sha256": "54f8edf1dc6258b3aa8b59c90a537cebc7c7f77becc6cc0b0ec71336729c0905",
+      "bytes": 2506647,
+      "sha256": "9f06a077f96926592f7e87407e7c860e09084899ab8b3068a6260f0e7428f298",
       "generator": "design/tools/marketing_render.sh"
     },
     {
       "path": "design/marketing/store/source/screens/04-viewer-dark.png",
       "group": "marketing",
       "kind": "png",
-      "bytes": 2613193,
-      "sha256": "b0fe72a8dbee15595d54c8553944e3ca53e5a79d0017ee01152abc1a2ff99648",
+      "bytes": 2525766,
+      "sha256": "c4f17d65d5532f95e2d1bf553d2a418deaa08b8774c2cc5e479976437cded6d6",
       "generator": "design/tools/marketing_render.sh"
     },
     {
       "path": "design/marketing/store/source/screens/05-save-light.png",
       "group": "marketing",
       "kind": "png",
-      "bytes": 1606838,
-      "sha256": "1839c18d34eaeb53de4594c72e23a4a0bd02078d24fbe61d7cbab3624799ed37",
+      "bytes": 4164141,
+      "sha256": "caa5556b848baa13e39e850ba5c9c976e418b449a3b527fb6811cf2a53b8edb5",
       "generator": "design/tools/marketing_render.sh"
     },
     {
       "path": "design/marketing/store/source/screens/06-library-amoled.png",
       "group": "marketing",
       "kind": "png",
-      "bytes": 2049125,
-      "sha256": "15b257524ceadc670e8af9093dd1a2d074c129c4832f8677b1eb4dd4977d723c",
+      "bytes": 3160661,
+      "sha256": "8e911c453a217c5ec95ce302f5b01a59c7bdc23a40303ce2e3ff8af231466f8e",
       "generator": "design/tools/marketing_render.sh"
     },
     {
       "path": "design/marketing/store/source/screens/07-explore-amoled.png",
       "group": "marketing",
       "kind": "png",
-      "bytes": 2711296,
-      "sha256": "e93b433921ca895262ba435f3d21514c8f18ef32c18610feb064d7601978ce2e",
+      "bytes": 1251797,
+      "sha256": "4ad397dfcad9b2f309c16ef8fb72044b8336b9560c2431f0477ab39d28b6910b",
       "generator": "design/tools/marketing_render.sh"
     },
     {
       "path": "design/marketing/store/source/screens/07-explore-light.png",
       "group": "marketing",
       "kind": "png",
-      "bytes": 2713081,
-      "sha256": "d486f2db0d01bdb1b10b61908b1df296098d27f5f57df58716f75914a41b2b4c",
+      "bytes": 1253595,
+      "sha256": "4b42afa8e1dac2675c8de88a2b5a600a253e364d0ef96a1ac762623bd5bc272a",
       "generator": "design/tools/marketing_render.sh"
     },
     {

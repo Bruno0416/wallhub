@@ -35,13 +35,14 @@ key: they do not update to this release, and both can stay installed side by sid
 
 | | | | |
 |---|---|---|---|
-| ![Find your next wallpaper: the Explore feed searching Wallhaven for mountains, light theme](design/marketing/store/1080x1920/01-intro.png) | ![One source at a time: the Alpha Coders feed for nature, dark theme](design/marketing/store/1080x1920/02-discover.png) | ![Search by colour: results for sunset filtered by orange, with the colour picker enlarged](design/marketing/store/1080x1920/03-colour.png) | ![Every detail, up close: the full-screen viewer](design/marketing/store/1080x1920/04-viewer.png) |
+| ![Find your next wallpaper: the Explore home feed, light theme](design/marketing/store/1080x1920/01-intro.png) | ![One source at a time: Alpha Coders results for forest, dark theme](design/marketing/store/1080x1920/02-discover.png) | ![Search by colour: results for fantasy filtered by cyan, with the colour picker enlarged](design/marketing/store/1080x1920/03-colour.png) | ![Every detail, up close: the full-screen viewer](design/marketing/store/1080x1920/04-viewer.png) |
 | ![Save the full resolution: the viewer after saving a wallpaper to the gallery](design/marketing/store/1080x1920/05-save.png) | ![Keep your favourites close: favourites in the library with the AMOLED theme, each labelled with its source](design/marketing/store/1080x1920/06-library.png) | ![Bright by day, black at night: the same Explore screen split between the light theme and pure black AMOLED](design/marketing/store/1080x1920/07-appearance.png) | |
 
-The app UI is real; the photographs are CC0 images from Wikimedia Commons, served to the app by a
-local test server for these screenshots
-([credits](design/marketing/store/image-credits.json)). In the app you browse each source's own
-catalogue, and every wallpaper belongs to its author.
+The app UI is real. The artworks are openly licensed (CC BY and CC BY-SA) paintings,
+illustrations, 3D wallpapers and space images by David Revoy, Blender Studio, GNOME and KDE artists,
+ESA/Webb and others, served to the app by a local test server for these screenshots; they are not
+provider content ([credits and licences](design/marketing/store/CREDITS.md)). In the app you browse
+each source's own catalogue, and every wallpaper belongs to its author.
 
 ## Features
 

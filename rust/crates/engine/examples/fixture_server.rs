@@ -28,7 +28,8 @@
 //! details of both providers are built from `<dir>/gallery.json` (images the project has the right
 //! to publish, each with its author, licence and source page) instead of the recorded items, and
 //! `GET /gallery/<size>/<file>` serves `<dir>/<size>/<file>` (`small`, `large`, `full`). A text
-//! query or a colour picks the matching theme (`mountain`, `nature`, `sunset`); the uploader shown
+//! query keeps the images with a tag named by one of its words, a colour those whose palette holds
+//! a saturated colour of a near hue; results are one page, so no image repeats. The uploader shown
 //! is the image's author. The recorded fixtures stay untouched for the smoke tests.
 
 use std::collections::HashMap;
@@ -96,46 +97,77 @@ fn gallery() -> Option<&'static Gallery> {
         .as_ref()
 }
 
-/// Theme for a hex colour: warm hues are sunsets, greens nature, the rest mountains.
-fn colour_theme(hex: &str) -> &'static str {
+fn rgb(hex: &str) -> (f32, f32, f32) {
     let v =
         u32::from_str_radix(hex.trim_start_matches('#').get(..6).unwrap_or("0"), 16).unwrap_or(0);
-    let (r, g, b) = ((v >> 16) & 0xff, (v >> 8) & 0xff, v & 0xff);
-    if r >= g && r > b {
-        "sunset"
-    } else if g > r && g >= b {
-        "nature"
-    } else {
-        "mountain"
-    }
+    let c = |shift: u32| ((v >> shift) & 0xff) as f32 / 255.0;
+    (c(16), c(8), c(0))
 }
 
-/// Indexes (into the gallery) matching a text query or a colour, else every image.
-fn gallery_pick(g: &Gallery, text: Option<&str>, colour: Option<&str>) -> Vec<usize> {
-    let text = text.unwrap_or("").to_lowercase();
-    let theme = if text.contains("mountain") {
-        Some("mountain")
-    } else if ["nature", "fern", "forest", "green", "leaf"]
-        .iter()
-        .any(|w| text.contains(w))
-    {
-        Some("nature")
-    } else if text.contains("sunset") || text.contains("orange") {
-        Some("sunset")
-    } else {
-        colour
-            .and_then(|c| c.split(',').next())
-            .filter(|c| !c.is_empty())
-            .map(colour_theme)
-    };
-    let all: Vec<usize> = (0..g.items.len()).collect();
-    match theme {
-        Some(t) => all
-            .into_iter()
-            .filter(|&i| g.items[i]["theme"].as_str() == Some(t))
-            .collect(),
-        None => all,
+/// Hue in degrees and saturation (HSV) of a hex colour.
+fn hue_sat(hex: &str) -> (f32, f32) {
+    let (r, g, b) = rgb(hex);
+    let max = r.max(g).max(b);
+    let d = max - r.min(g).min(b);
+    if d < 1e-6 {
+        return (0.0, 0.0);
     }
+    let h = if max == r {
+        60.0 * ((g - b) / d).rem_euclid(6.0)
+    } else if max == g {
+        60.0 * ((b - r) / d + 2.0)
+    } else {
+        60.0 * ((r - g) / d + 4.0)
+    };
+    (h, d / max)
+}
+
+/// Whether one of the image's three dominant colours is a saturated colour near the wanted hue.
+fn matches_colour(item: &Value, wanted: &str) -> bool {
+    let (wh, _) = hue_sat(wanted);
+    item["colors"]
+        .as_array()
+        .into_iter()
+        .flatten()
+        .take(3)
+        .filter_map(Value::as_str)
+        .any(|c| {
+            let (h, s) = hue_sat(c);
+            let diff = (h - wh).abs();
+            s >= 0.35 && diff.min(360.0 - diff) <= 28.0
+        })
+}
+
+/// Whether a query word names one of the image's tags (`fantasy`, `city`, `blue`...).
+fn matches_text(item: &Value, words: &[String]) -> bool {
+    item["tags"]
+        .as_array()
+        .into_iter()
+        .flatten()
+        .filter_map(Value::as_str)
+        .any(|t| {
+            words.iter().any(|w| {
+                t.eq_ignore_ascii_case(w) || t.eq_ignore_ascii_case(w.trim_end_matches('s'))
+            })
+        })
+}
+
+/// Indexes (into the gallery) matching a text query (any word naming a tag) and a colour, in
+/// gallery order; with neither, every image.
+fn gallery_pick(g: &Gallery, text: Option<&str>, colour: Option<&str>) -> Vec<usize> {
+    let words: Vec<String> = text
+        .unwrap_or("")
+        .split(|c: char| !c.is_alphanumeric())
+        .filter(|w| w.len() > 2)
+        .map(str::to_lowercase)
+        .collect();
+    let colour = colour
+        .and_then(|c| c.split(',').next())
+        .filter(|c| !c.is_empty());
+    (0..g.items.len())
+        .filter(|&i| words.is_empty() || matches_text(&g.items[i], &words))
+        .filter(|&i| colour.is_none_or(|c| matches_colour(&g.items[i], c)))
+        .collect()
 }
 
 fn gallery_urls(origin: &str, item: &Value) -> (String, String, String) {
@@ -153,11 +185,18 @@ fn gallery_size(g: &Gallery, item: &Value) -> u64 {
     std::fs::metadata(g.dir.join("full").join(file)).map_or(0, |m| m.len())
 }
 
-fn theme_tag(item: &Value, id: u64) -> Value {
-    let theme = item["theme"].as_str().unwrap_or("nature");
-    let name = format!("{}{}", theme[..1].to_uppercase(), &theme[1..]);
-    json!({"id": id, "name": name, "alias": "", "category_id": 1, "category": "Nature",
-           "purity": "sfw", "created_at": "2026-12-14 00:00:00"})
+/// The image's tags, in Wallhaven's tag shape (ids stable per image and position).
+fn gallery_tags(item: &Value, index: usize) -> Vec<Value> {
+    let tags = item["tags"].as_array().cloned().unwrap_or_default();
+    tags.iter()
+        .filter_map(Value::as_str)
+        .enumerate()
+        .map(|(n, t)| {
+            let name = format!("{}{}", t[..1].to_uppercase(), &t[1..]);
+            json!({"id": 9000 + index * 16 + n, "name": name, "alias": "", "category_id": 1,
+                   "category": "Art", "purity": "sfw", "created_at": "2026-12-14 00:00:00"})
+        })
+        .collect()
 }
 
 /// A Wallhaven item for gallery image `index`, built on the recorded item's shape.
@@ -238,7 +277,10 @@ async fn search(headers: HeaderMap, Query(q): Query<HashMap<String, String>>) ->
     } else {
         String::new()
     };
-    let empty = q.get("q").map(String::as_str) == Some("empty") || page > LAST_PAGE;
+    // The gallery is one page: later pages would repeat its images.
+    let empty = q.get("q").map(String::as_str) == Some("empty")
+        || page > LAST_PAGE
+        || (gallery().is_some() && page > 1);
     if let Some(g) = gallery() {
         let template = doc["data"][0].clone();
         let picked = if empty {
@@ -265,8 +307,14 @@ async fn search(headers: HeaderMap, Query(q): Query<HashMap<String, String>>) ->
         }
     }
     doc["meta"]["current_page"] = json!(page);
-    doc["meta"]["last_page"] = json!(LAST_PAGE);
-    doc["meta"]["total"] = json!(if empty { 0 } else { LAST_PAGE * 24 });
+    let shown = doc["data"].as_array().map_or(0, Vec::len);
+    let (last, total) = if gallery().is_some() {
+        (1, shown as u64)
+    } else {
+        (LAST_PAGE, if empty { 0 } else { LAST_PAGE * 24 })
+    };
+    doc["meta"]["last_page"] = json!(last);
+    doc["meta"]["total"] = json!(total);
     axum::Json(doc).into_response()
 }
 
@@ -285,7 +333,7 @@ async fn detail(headers: HeaderMap, Path(id): Path<String>) -> Response {
             "group": "User",
             "avatar": {"200px": small, "128px": small, "32px": small, "20px": small},
         });
-        data["tags"] = json!([theme_tag(item, 9000 + index as u64)]);
+        data["tags"] = json!(gallery_tags(item, index));
         doc["data"] = data;
         return axum::Json(doc).into_response();
     }
@@ -358,8 +406,12 @@ fn alpha_gallery_item(
     out["name"] = item["title"].clone();
     out["alt_text"] = item["title"].clone();
     out["submitted_by"] = json!({"id": 1, "name": item["author"], "url": item["source_page"]});
-    let tag = theme_tag(item, 9000 + index as u64);
-    out["tags"] = json!([{"id": tag["id"], "name": tag["name"], "slug": item["theme"]}]);
+    let tags: Vec<Value> = gallery_tags(item, index)
+        .iter()
+        .zip(item["tags"].as_array().cloned().unwrap_or_default())
+        .map(|(t, slug)| json!({"id": t["id"], "name": t["name"], "slug": slug}))
+        .collect();
+    out["tags"] = json!(tags);
     out["view_count"] = json!(1200 + index * 37);
     out["favorite_count"] = json!(40 + index * 3);
     out
@@ -374,6 +426,9 @@ fn alpha_items(q: &HashMap<String, String>, origin: &str, page: u64) -> Vec<Valu
     };
     let doc: Value = serde_json::from_str(source).unwrap_or(Value::Null);
     if let Some(g) = gallery() {
+        if page > 1 {
+            return Vec::new();
+        }
         let Some(template) = doc["contents"].as_array().and_then(|a| a.first()).cloned() else {
             return Vec::new();
         };
