@@ -4,24 +4,22 @@ Real state of the repository. Updated at the end of every phase. Statuses: **PAS
 by real execution), **FAIL**, **BLOCKED** (needs a specific external element), **NOT APPLICABLE**
 (not relevant at this stage), **IN PROGRESS**, **NOT STARTED**.
 
-- **Stage:** v0.7.0 implemented locally as the first public release candidate (session 11:
-  twelve UX refinements, hidden tags, exact tag search, filters on every result, expressive menus
-  and motion roles, validation and unsigned production variants), not released; v0.6.0 to v0.1.0
-  were never published either. The Flutter app of session 02 is being replaced; its directories are
-  deleted after parity QA ([flutter-removal-plan](flutter-removal-plan.md)). Project mode: `app`
-  ([`project.toml`](../../project.toml)).
+- **Stage:** v0.7.0 released on 14 December 2026, the first public release (tag `v0.7.0` on
+  `main` `72ae1bf`, GitHub release marked Latest; earlier versions were never published). Project
+  mode: `app` ([`project.toml`](../../project.toml)).
 - **Application code:** Rust `engine` + `engine_jni` crates (`rust/`) and the native Android app
   (`android/`: `:app`; the Fluent Icons and motion libraries are pinned submodules under
   `external/` since v0.6.0, [ADR-0028](../architecture/decisions/0028-extracted-kotlin-libraries.md))
   ([ADR-0026](../architecture/decisions/0026-native-android-frontend.md),
   [ADR-0024](../architecture/decisions/0024-kotlin-rust-jni-bridge.md)). Until the removal, `app/`
   and `engine_bridge` (Flutter + FRB) still exist in the working tree as history.
-- **Releases:** none. No tags. The validation APK is a local, uncommitted deliverable for the owner
-  (`-Preview=true`: package suffix `.review`, debug-key signed, never distributable); the
-  production APK is built unsigned until the owner creates the production key (D-1101). The README
-  states "In development — Android preview" and links no download.
+- **Releases:** [v0.7.0](https://github.com/Bruno0416/wallhub/releases/tag/v0.7.0): APK signed
+  with the production key (certificate SHA-256 `906C28AF…0AEF`, see the README), source tarball
+  with both libraries, `release-manifest.json`, `SHA256SUMS`, banner. Built, signed, verified and
+  published by hand with GitHub Actions disabled (0 workflow runs); the repository and both
+  libraries are public (GPL-3.0-only; libraries Apache-2.0).
 - **Brand identity:** final ([brand](../design/brand.md)); design foundations in [`design/`](../../design/README.md).
-- **Last updated:** branch `fix/v0.7.0-release-candidate` (local, no push, no PR; session 13).
+- **Last updated:** session 14 (first public release), branch `chore/post-release-v0.7.0` (local).
 
 ## Session 13 (v0.7.0 product polish)
 

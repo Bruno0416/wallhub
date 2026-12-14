@@ -1,7 +1,21 @@
 # Next session handoff
 
 Purpose: let the next session continue without prior conversation context.
-Updated at the end of session 13 (v0.7.0 product polish).
+Updated at the end of session 14 (first public release, v0.7.0).
+
+## Session 14 summary
+
+- WallHub 0.7.0 is public: repository public, tag `v0.7.0` on `main` `72ae1bf` (squash PR #13 into
+  `candidate`, promotion PR #14, both merged with a temporary admin bypass that was removed right
+  after), GitHub release Latest with the production-signed APK. GitHub Actions stays disabled.
+- Store screenshots now show 38 openly licensed artworks (CC BY / CC BY-SA) through the fixture
+  server's gallery mode; credits in `design/marketing/store/CREDITS.md`.
+- Owner reports (Spanish) in `build/deliverables/v0.7.0/public-release/reports/`.
+- Next:
+  1. Open a PR from `chore/post-release-v0.7.0` (verify_apk v3.1 regex fix + these docs) when the
+     owner decides how to validate PRs while Actions stays off.
+  2. Optional: send the Alpha Coders clarification email (draft in the licensing report).
+  3. Store listings (Orion Store, F-Droid, IzzyOnDroid) need the owner's own accounts.
 
 ## Session 13 summary
 

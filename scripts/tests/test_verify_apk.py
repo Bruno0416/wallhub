@@ -68,6 +68,20 @@ class TestParsers(unittest.TestCase):
         self.assertEqual((d["signers"], d["v1"], d["v2"], d["v3"]), (1, False, True, True))
         self.assertEqual(d["certs"], ["ab" * 32])
 
+    def test_v3_only_signature_is_not_hidden_by_v3_1_lines(self):
+        # apksigner 37 prints v3.1/v3.2 lines after v3; a v3-only APK (minSdk 29) must stay v3-verified.
+        out = "\n".join([
+            "Verified using v1 scheme (JAR signing): false",
+            "Verified using v2 scheme (APK Signature Scheme v2): false",
+            "Verified using v3 scheme (APK Signature Scheme v3): true",
+            "Verified using v3.1 scheme (APK Signature Scheme v3.1): false",
+            "Verified using v3.2 scheme (APK Signature Scheme v3.2): false",
+            "Verified using v4 scheme (APK Signature Scheme v4): false",
+            "Number of signers: 1",
+        ])
+        d = va.parse_signer_output(out)
+        self.assertEqual((d["v2"], d["v3"]), (False, True))
+
     def test_debug_detection(self):
         self.assertTrue(va.is_debug_cert("C=US, O=Android, CN=Android Debug"))
         self.assertFalse(va.is_debug_cert("CN=WallHub Release"))
