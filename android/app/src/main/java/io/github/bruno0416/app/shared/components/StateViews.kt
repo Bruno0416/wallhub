@@ -110,8 +110,8 @@ fun StateArtwork(icon: IconPair, art: StateArt, modifier: Modifier = Modifier) {
 
 /**
  * Centered empty state: [StateArtwork], title, body and an optional action. [scrollable] lets the
- * content scroll when it does not fit (small screens, large text); pass false only inside a
- * vertically scrolling parent such as a lazy list item.
+ * content scroll when it does not fit (small screens, large text); pass false inside a vertically
+ * scrolling parent (a lazy list item) or where vertical drags belong to the parent (the viewer).
  */
 @Composable
 fun EmptyState(
@@ -159,7 +159,8 @@ fun EmptyState(
 /**
  * Error with the default copy for its [kind]. [onRetry] shows the Retry button (pass null when
  * retrying cannot help, for example [ErrorUiKind.AuthRequired]); [action] adds a different
- * action below, such as "Open provider settings". [title] and [message] override the defaults.
+ * action below, such as "Open provider settings". [title] and [message] override the defaults;
+ * [scrollable] as in [EmptyState].
  */
 @Composable
 fun ErrorState(
@@ -168,6 +169,7 @@ fun ErrorState(
     onRetry: (() -> Unit)? = null,
     title: String? = null,
     message: String? = null,
+    scrollable: Boolean = true,
     action: (@Composable () -> Unit)? = null,
 ) {
     EmptyState(
@@ -176,6 +178,7 @@ fun ErrorState(
         title = title ?: stringResource(kind.titleRes),
         body = message ?: stringResource(kind.bodyRes),
         modifier = modifier,
+        scrollable = scrollable,
         action = if (onRetry == null && action == null) {
             null
         } else {

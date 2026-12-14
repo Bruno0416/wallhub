@@ -26,6 +26,9 @@ publication in session 14).
   description and only one heading.
 - Emulator (API 37, debug build, isolated data): light, dark, AMOLED and Material You; font scale
   2.0 at 1080x2400 and at 720x1280 @320; the Downloads, Collections and "Reset filters" actions.
+- Instrumented suite (API 37): 140 cases, 139 PASS and 1 SKIPPED (the opt-in live download E2E).
+  The first run caught a regression: the scrolling `ErrorState` inside the viewer's failure card
+  took the pager's swipe (`WallpaperPagerTest`); the viewer now passes `scrollable = false`.
 - The OnePlus 15 was not connected: no physical-device check.
 
 Release build, signing, update test and publication evidence: the owner report in the deliverables
