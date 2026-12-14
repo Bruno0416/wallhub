@@ -9,6 +9,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -36,6 +38,9 @@ import io.github.bruno0416.app.features.explore.presentation.state.toUiKind
 import io.github.bruno0416.app.shared.components.AppLoadingIndicator
 import io.github.bruno0416.app.shared.components.EmptyState
 import io.github.bruno0416.app.shared.components.ErrorUiKind
+import io.github.bruno0416.app.shared.components.StateArt
+import io.github.bruno0416.app.shared.components.StateArtwork
+import io.github.bruno0416.fluent.icons.IconPair
 import kotlinx.coroutines.delay
 
 /** Seconds left of a provider rate-limit hint, counting down once a second. 0 = may retry. */
@@ -55,7 +60,9 @@ fun rememberRetryCountdown(retryAfterMs: Long?): Int {
 
 /**
  * Full-height message of Explore (offline, error, rate limited, empty): headline, body and one
- * tonal action. Matches the Figma offline frame (no illustration).
+ * tonal action. Errors match the Figma offline frame (no illustration); an empty result passes
+ * [icon] to show it on its expressive shape ([StateArtwork]), like the other empty states.
+ * Scrolls when it does not fit (small screens, large text).
  */
 @Composable
 fun ExploreMessage(
@@ -65,13 +72,22 @@ fun ExploreMessage(
     onAction: () -> Unit,
     modifier: Modifier = Modifier,
     actionEnabled: Boolean = true,
+    icon: IconPair? = null,
+    art: StateArt = StateArt.NoResults,
 ) {
     Box(modifier = modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
         Column(
-            modifier = Modifier.fillMaxWidth().padding(horizontal = Dimens.space40),
+            modifier = Modifier
+                .fillMaxWidth()
+                .verticalScroll(rememberScrollState())
+                .padding(horizontal = Dimens.space40, vertical = Dimens.space24),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center,
         ) {
+            if (icon != null) {
+                StateArtwork(icon = icon, art = art)
+                Spacer(Modifier.height(Dimens.space24))
+            }
             Text(
                 text = title,
                 style = MaterialTheme.typography.headlineSmall,
@@ -163,7 +179,7 @@ fun ApiKeySetupState(
 ) {
     Box(modifier = modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
         EmptyState(
-            icon = AppIcons.ApiKey.regular,
+            icon = AppIcons.ApiKey,
             title = stringResource(if (account) R.string.explore_account_required_title else R.string.explore_key_required_title),
             body = stringResource(
                 if (account) R.string.explore_account_required_body else R.string.explore_key_required_body,

@@ -26,8 +26,10 @@ Reference: [`docs/design/android-design-system.md`](../../docs/design/android-de
   and equivalent list items drawn inside a tonal circle use `.filled`, so the glyph weight matches
   its container. The navigation drawer is filled-first too (owner decision, v0.6.0): its library
   and application rows and the provider settings button draw `.filled`, applied by the drawer's
-  shared row (`DrawerRow` takes an `IconPair`). Elsewhere icons are line (`regular`): app-bar and navigation actions, chevrons,
-  inline text actions and empty states. State toggles and selected destinations keep
+  shared row (`DrawerRow` takes an `IconPair`). Empty and error states are filled-first too (owner
+  decision, v0.7.0): `StateArtwork` draws the `.filled` glyph on a Material 3 Expressive shape
+  (`MaterialShapes`, one `StateArt` variant per context). Elsewhere icons are line (`regular`):
+  app-bar and navigation actions, chevrons and inline text actions. State toggles and selected destinations keep
   `resolve(selected)` (filled when on or selected).
 - **Motion:** only through the motion library (`io.github.bruno0416:motion`, submodule
   `external/expressive-motion-compose`) (`pressFeedback`, `heroElement`, `popOnChange`,

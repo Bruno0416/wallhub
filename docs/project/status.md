@@ -19,7 +19,20 @@ by real execution), **FAIL**, **BLOCKED** (needs a specific external element), *
   published by hand with GitHub Actions disabled (0 workflow runs); the repository and both
   libraries are public (GPL-3.0-only; libraries Apache-2.0).
 - **Brand identity:** final ([brand](../design/brand.md)); design foundations in [`design/`](../../design/README.md).
-- **Last updated:** session 14 (first public release), branch `chore/post-release-v0.7.0` (local).
+- **Last updated:** session 15 (empty states rebuilt into v0.7.0, `version_code` 9), branch
+  `fix/empty-state-shapes` merged into `main`; the tag `v0.7.0` and the release were moved to that
+  merge by owner decision.
+
+## Session 15 (v0.7.0 empty states, same release)
+
+Record: [session-15-v0.7.0-empty-states.md](session-15-v0.7.0-empty-states.md). Version `0.7.0`,
+`version_code` 9.
+
+| Area | Status | Evidence |
+|---|---|---|
+| Expressive empty and error states | PASS (emulator, tests) | `EmptyStateTest`; screenshots in `build/deliverables/v0.7.0/empty-states-rebuild/screenshots/` |
+| Light, dark, AMOLED, Material You, font scale 2.0, 720x1280 | PASS (emulator) | Same folder |
+| OnePlus 15 | NOT VERIFIED | Not connected |
 
 ## Session 13 (v0.7.0 product polish)
 

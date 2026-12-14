@@ -50,6 +50,7 @@ import io.github.bruno0416.app.features.collections.presentation.widgets.DeleteC
 import io.github.bruno0416.app.shared.components.AppLoadingIndicator
 import io.github.bruno0416.app.shared.components.AppModalBottomSheet
 import io.github.bruno0416.app.shared.components.EmptyState
+import io.github.bruno0416.app.shared.components.StateArt
 import io.github.bruno0416.app.shared.components.ErrorState
 import io.github.bruno0416.app.shared.components.ExpressiveListSection
 import io.github.bruno0416.app.shared.components.HeroKeys
@@ -207,10 +208,11 @@ fun CollectionDetailContent(
             state.loading -> AppLoadingIndicator(modifier = Modifier.align(Alignment.Center))
             state.error != null -> ErrorState(kind = state.error.toErrorUiKind(), onRetry = onRetry, modifier = Modifier.align(Alignment.Center))
             state.items.isEmpty() -> EmptyState(
-                icon = AppIcons.Folder.regular,
+                icon = AppIcons.Folder,
+                art = StateArt.Collections,
                 title = stringResource(R.string.collections_detail_empty_title),
                 body = stringResource(R.string.collections_detail_empty_body),
-                modifier = Modifier.align(Alignment.Center),
+                modifier = Modifier.align(Alignment.Center).padding(bottomPadding),
             )
             else -> LibraryWallpaperGrid(
                 items = state.items,

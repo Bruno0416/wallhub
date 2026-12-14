@@ -35,8 +35,11 @@ object Dimens {
     /** Folder/collection glyph standing in for a missing cover in a card. */
     val iconFolderCard: Dp = 40.dp
 
-    /** Glyph inside the tonal circle of an empty/error state. */
-    val iconState: Dp = 28.dp
+    /** Expressive shape behind the glyph of an empty/error state (`StateArtwork`). */
+    val stateArt: Dp = 112.dp
+
+    /** Glyph on the expressive shape of an empty/error state; leaves room for the shape's lobes. */
+    val iconState: Dp = 48.dp
 
     /** Backdrop blur radius of controls floating over images. */
     val overlayBlur: Dp = 16.dp

@@ -1,7 +1,17 @@
 # Next session handoff
 
 Purpose: let the next session continue without prior conversation context.
-Updated at the end of session 14 (first public release, v0.7.0).
+Updated at the end of session 15 (v0.7.0 empty states, same release).
+
+## Session 15 summary
+
+- Empty and error states now show their filled glyph on a Material 3 Expressive shape
+  ([record](session-15-v0.7.0-empty-states.md)). Rebuilt into the same v0.7.0 release
+  (`version_code` 9, title `v0.7.0`), merged into `main` by PR with a temporary admin bypass that
+  was removed afterwards; the tag `v0.7.0` was moved to that merge by owner decision.
+- `candidate` no longer exists on GitHub: `delete_branch_on_merge` deleted it when PR #14 merged.
+  Recreate it from `main` (needs the owner, the ruleset blocks a direct push) or turn that
+  repository setting off before the next promotion.
 
 ## Session 14 summary
 

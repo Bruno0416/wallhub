@@ -40,6 +40,7 @@ import io.github.bruno0416.app.shared.errors.toErrorUiKind
 import io.github.bruno0416.app.shared.components.LibraryWallpaperGrid
 import io.github.bruno0416.app.shared.components.AppLoadingIndicator
 import io.github.bruno0416.app.shared.components.EmptyState
+import io.github.bruno0416.app.shared.components.StateArt
 import io.github.bruno0416.app.shared.components.ErrorState
 
 /** Favourites section of the Library: newest-first grid, unfavourite with Undo. */
@@ -112,10 +113,11 @@ fun FavoritesContent(
                 modifier = Modifier.align(Alignment.Center),
             )
             state.items.isEmpty() -> EmptyState(
-                icon = AppIcons.Favourite.regular,
+                icon = AppIcons.Favourite,
+                art = StateArt.Favourites,
                 title = stringResource(R.string.library_empty_title),
                 body = stringResource(R.string.library_empty_body),
-                modifier = Modifier.align(Alignment.Center),
+                modifier = Modifier.align(Alignment.Center).padding(contentPadding),
             )
             else -> LibraryWallpaperGrid(
                 items = state.items,

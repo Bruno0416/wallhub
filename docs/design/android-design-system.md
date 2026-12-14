@@ -103,14 +103,23 @@ owner decision "filled-first" for tonal containers):
    when off or unselected, filled when on or selected (bottom navigation, the selected drawer
    destination, the favourite heart, selected chips or segments with an icon, toggle buttons).
 3. **Actions and navigation** stay line (`regular`): back, overflow, search, download, info,
-   add, delete, chevrons, inline text buttons, status cards, the check mark of a selected chip,
-   empty and error states.
+   add, delete, chevrons, inline text buttons, status cards, the check mark of a selected chip.
+4. **Empty and error states** are filled-first (owner decision, v0.7.0): `StateArtwork`
+   (`shared/components/StateViews.kt`) draws the `.filled` glyph on a decorative Material 3
+   Expressive shape from `MaterialShapes`, rendered as vector geometry in a theme container colour
+   with its matching "on" colour. `StateArt` picks the shape and tone per context: Favourites
+   `Cookie9Sided` (primary), Collections `Clover4Leaf` (tertiary), Downloads `Cookie7Sided`,
+   no results `SoftBurst`, other empties `Cookie6Sided`, errors `Cookie12Sided` (secondary). The
+   artwork adds no semantics; the title (a heading), body and action carry the state. Explore and
+   search results use it through `ExploreMessage(icon = …)` for the empty result only; their error
+   frames keep the approved illustration-free layout.
 
 Never pick `.filled` ad hoc in a screen: case 1 goes through the shared list component.
 
 Folder/collection glyph sizes are tokens: `Dimens.iconFolderRow` (24 dp, list rows and
 thumbnails), `Dimens.iconFolderCard` (40 dp, card cover placeholder and "new collection" tile),
-`Dimens.iconState` (28 dp inside the tonal circle of `EmptyState`/`ErrorState`).
+`Dimens.stateArt` (112 dp expressive shape) and `Dimens.iconState` (48 dp glyph on it) for
+`EmptyState`/`ErrorState`.
 
 Controls that float over images (tile favourite button and provider badge, detail back/overflow)
 use `Modifier.frostedGlass(hazeState, shape)` (Haze, `Dimens.overlayBlur` 16 dp, dark tint, white

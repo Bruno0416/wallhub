@@ -243,7 +243,7 @@ fun SearchSetupState(
     account: Boolean = false,
 ) {
     EmptyState(
-        icon = AppIcons.ApiKey.regular,
+        icon = AppIcons.ApiKey,
         title = stringResource(if (account) R.string.search_account_required_title else R.string.search_key_required_title),
         body = stringResource(
             if (account) R.string.search_account_required_body else R.string.search_key_required_body,
