@@ -1,0 +1,56 @@
+{
+  "content_enabled": false,
+  "descriptor": {
+    "auth": "OAuthAccount",
+    "capabilities": {
+      "catalogs": [
+        "Mobile",
+        "Desktop"
+      ],
+      "categories": [],
+      "color_filter": "Unsupported",
+      "color_palette": [],
+      "default_catalog": "Mobile",
+      "default_categories": [],
+      "default_sort": "DateAdded",
+      "default_time_range": null,
+      "download": "PerItem",
+      "exact_resolutions": false,
+      "file_types": [],
+      "fit_screen": "LocalRefinement",
+      "max_page": 2084,
+      "min_resolution": false,
+      "orientation": "LocalRefinement",
+      "page_size": 24,
+      "pagination": "Offset",
+      "palette_search": "Unsupported",
+      "random_single_batch": false,
+      "ratings": [
+        {
+          "rating": "Safe",
+          "requires_auth": false
+        }
+      ],
+      "ratios": false,
+      "seeded_random": false,
+      "similar": false,
+      "sort_order": false,
+      "sorts": [
+        "DateAdded"
+      ],
+      "tag_exclusion": "Unsupported",
+      "tag_filters": false,
+      "tag_id_filter": false,
+      "tag_suggestions": true,
+      "text_search": true,
+      "time_ranges": [],
+      "uploader_filter": false
+    },
+    "content_notice": "Every deviation remains the copyright of its artist. Saving is offered only where the artist allows downloads.",
+    "display_name": "DeviantArt",
+    "id": "deviantart",
+    "key_help_url": null,
+    "quota": null,
+    "website_url": "https://www.deviantart.com"
+  }
+}

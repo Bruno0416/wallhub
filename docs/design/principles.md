@@ -1,7 +1,7 @@
 # Design principles
 
-The product and visual principles that decide design questions in WallHub. Visual identity (logo, palette, type) is
-**pending** and tracked in [brand.md](brand.md); these principles hold regardless of the final brand.
+The product and visual principles that decide design questions in WallHub. The visual identity (logo, palette, type) is
+final and described in [brand.md](brand.md); these principles decide how it is applied.
 
 1. **Wallpapers are the protagonists.** UI colour, chrome and motion never compete with content. Surfaces are quiet;
    imagery fills the screen. Brand colour is not derived from wallpapers and wallpaper colours never restyle the UI
@@ -11,7 +11,7 @@ The product and visual principles that decide design questions in WallHub. Visua
    Library items always show their provider of origin.
 3. **Honest controls.** Only controls the active provider can honour are shown. A refinement that only filters loaded
    results says so in its label and section. Disabled-because-key-missing controls explain how to enable them.
-4. **Expressive, not noisy.** Use Material 3 Expressive through Morph for shape, spring motion and colour roles, with
+4. **Expressive, not noisy.** Use Material 3 Expressive for shape, spring motion and colour roles, with
    restraint: no cards around everything, no heavy borders, no glass over scrolling grids, no decorative gradients.
 5. **Every state is designed.** Loading, ready, empty, error, offline, auth-required and rate-limited exist for every
    data screen ([screen-inventory](screen-inventory.md)). Errors keep what the user already has on screen.
@@ -23,7 +23,10 @@ The product and visual principles that decide design questions in WallHub. Visua
    ([accessibility](accessibility.md)).
 9. **Local and respectful.** No account, no tracking, no dark patterns; attribution and source links are first-class
    (providers ask for credit). Sensitive content is off by default.
-10. **Two languages from day one.** English and Spanish; layouts tolerate 40% longer strings
+10. **Brand in the frame, not in the picture.** The full-strength brand palette lives in the symbol, the launcher icon,
+    the splash and promotional graphics. Inside the app, brand colour appears only as tonal roles on actions and
+    selection (about 70% surfaces, 20% neutral text and outlines, 10% accent).
+11. **Two languages from day one.** English and Spanish; layouts tolerate 40% longer strings
     ([localization](localization.md)).
 
 ## What this rules out

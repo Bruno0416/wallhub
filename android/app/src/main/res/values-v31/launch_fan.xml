@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The approved launch fan plays once over 710 ms (drawable-v31/launch_fan.xml). -->
+    <integer name="launch_fan_duration">710</integer>
+</resources>

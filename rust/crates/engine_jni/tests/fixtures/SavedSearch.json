@@ -1,0 +1,64 @@
+{
+  "created_at": 1796954695975,
+  "id": 3,
+  "name": "Misty forests",
+  "provider_id": "wallhaven",
+  "query": {
+    "catalog": "Mobile",
+    "categories": [
+      "General",
+      "Anime"
+    ],
+    "color": 3368601,
+    "exact_resolutions": [
+      {
+        "height": 2400,
+        "width": 1080
+      }
+    ],
+    "excluded_tags": [
+      "people"
+    ],
+    "file_type": "Png",
+    "fit": {
+      "allow_upscaling": true,
+      "max_class": "Flexible",
+      "max_upscale_percent": 50,
+      "screen": {
+        "height_px": 2400,
+        "width_px": 1080
+      }
+    },
+    "min_resolution": {
+      "height": 1080,
+      "width": 1920
+    },
+    "order": "Ascending",
+    "orientation": "Portrait",
+    "palette": [
+      3368601,
+      16763904
+    ],
+    "palette_match": "All",
+    "ratings": [
+      "Safe",
+      "Sketchy"
+    ],
+    "ratios": [
+      {
+        "height": 20,
+        "width": 9
+      }
+    ],
+    "required_tags": [
+      "mist"
+    ],
+    "seed": "a1b2c3",
+    "similar_to": "21jqpy",
+    "sort": "Toplist",
+    "tag_id": "42",
+    "text": "forest",
+    "time_range": "ThreeMonths",
+    "uploader": "jrmnt"
+  }
+}

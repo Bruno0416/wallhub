@@ -3,13 +3,13 @@
 # Prints a PASS/FAIL/BLOCKED/NOT APPLICABLE table; exits non-zero on any FAIL.
 # BLOCKED = could not run (missing tool); it is never counted as PASS.
 #
-# Env: WALLHUB_PYTHON (python used for scripts/tests; default: .tools/venv/bin/python if present, else python3)
+# Env: INFRA_PYTHON (python used for scripts/tests; default: .tools/venv/bin/python if present, else python3)
 set -uo pipefail
 
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 cd "$root" || exit 2
 
-py="${WALLHUB_PYTHON:-}"
+py="${INFRA_PYTHON:-}"
 if [ -z "$py" ]; then
   if [ -x "$root/.tools/venv/bin/python" ]; then py="$root/.tools/venv/bin/python"; else py="python3"; fi
 fi
@@ -67,6 +67,7 @@ run_check "agent files" "$py" scripts/validation/check_agents.py
 run_check "roadmap consistency" "$py" scripts/validation/check_roadmap.py
 run_check "design assets" "$py" scripts/validation/check_design_assets.py
 run_check "secret scan" "$py" scripts/validation/check_secrets.py
+run_check "architecture (naming, layers)" "$py" scripts/validation/check_architecture.py
 
 # --- unit tests ------------------------------------------------------------------------------
 tests_out="$("$py" -m unittest discover -s scripts/tests -p 'test_*.py' 2>&1)"; rc=$?

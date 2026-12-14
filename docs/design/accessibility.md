@@ -1,25 +1,24 @@
 # Accessibility
 
-Design requirements; implementation and tests follow [`.agents/rules/flutter.md`](../../.agents/rules/flutter.md)
-(Accessibility) and NFR-ACCESSIBILITY in [`docs/product/requirements.md`](../product/requirements.md). Morph Expressive
-provides semantics for its components but states that screens must still be tested with a screen reader, keyboard and large
-text (its `doc/ACCESSIBILITY.md`).
+Design requirements; implementation and tests follow [`.agents/rules/android.md`](../../.agents/rules/android.md)
+(Accessibility) and NFR-ACCESSIBILITY in [`docs/product/requirements.md`](../product/requirements.md). Material 3 components
+provide semantics, but screens must still be tested with TalkBack, a keyboard and large text.
 
 ## Targets
 
 - Every interactive element at least **48x48 dp**, including heart/overflow on tiles (use padded hit area, not a visible
   larger icon) and colour swatches. Spacing between adjacent targets at least 8 dp.
-- Visible focus indication for keyboard/d-pad (Morph provides a focus ring).
+- Visible focus indication for keyboard/d-pad (Material components provide a focus indication).
 
 ## Semantics
 
-- Every icon-only control has a label (`MorphIconButton` takes `semanticLabel`/`tooltip`).
+- Every icon-only control has a label (`contentDescription` on the icon, tooltip on icon buttons).
 - **Tile**: one semantics node, label built from provider metadata: "<title or first tags>, <resolution>, <provider>,
   favourite / not favourite". Custom actions on the node (favourite, add to folder, download) so TalkBack users do not
   need the long-press menu. Tiles with no metadata read "Wallpaper from <provider>, <resolution>".
 - Image descriptions come from tags/title where available; never from file names or URLs.
 - Chips announce selected state and the filter name ("Sort: most views, selected").
-- Loading states announce through `MorphSkeletonGroup.semanticLabel` / progress `semanticsLabel`; list end and error
+- Loading states announce through semantics on the skeleton/progress element; list end and error
   footers use live regions so new content and failures are announced once.
 - Reading order follows visual order; the grid is a single scroll container announced as "list, N items loaded".
 - Page titles: each screen sets a semantic header.
@@ -32,14 +31,18 @@ the provider name remains reachable; chips wrap; dialogs scroll. Fixed-height co
 ## Contrast
 
 WCAG 2.2 AA: 4.5:1 body text, 3:1 large text and essential icons on **app surfaces**. Text/icons over wallpapers always sit
-on a scrim (gradient or solid) tuned to meet 4.5:1 against the worst-case image; no dense text over images. Morph colour roles
-are the source for UI colours; final palette checked after brand approval ([brand.md](brand.md)). Do not rely on colour alone:
+on a scrim (gradient or solid) tuned to meet 4.5:1 against the worst-case image; no dense text over images. Material colour roles
+(`MaterialTheme.colorScheme`, `AppTheme.colors`) are the source for UI colours. The final light, dark and AMOLED roles pass every required pair (71 PASS, 0 FAIL,
+6 documented exemptions for disabled/decorative elements per theme) in the generated
+[contrast report](../../design/system/accessibility/contrast-report.md); the image-scrim opacities in the tokens
+(`opacity.imageScrim*`) were sized for white text over a bright image. The logo's mint and lavender are below 3:1 on
+white, so the symbol on light backgrounds follows [logo-usage.md](../../design/brand/guidelines/logo-usage.md). Do not rely on colour alone:
 selected chips and swatches use check marks, favourited state uses a filled icon plus label.
 
 ## Reduced motion
 
-Morph resolves decorative transitions and automatic waves to their final state when the system requests
-`disableAnimations` or `reduceMotion`; custom animations in `shared/ui` must read `MediaQuery.disableAnimations`. Under
+The motion library ([motion](../libraries/motion.md)) resolves transitions to short or final states when the system animator duration scale is 0
+(`LocalReducedMotion`); custom animations must use the motion library. Under
 reduced motion: no container transform (instant cut), no shimmer (static placeholder), no auto-hiding chrome in the viewer
 (chrome stays until toggled), no parallax.
 

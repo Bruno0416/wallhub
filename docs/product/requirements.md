@@ -186,13 +186,13 @@ Mechanics: [downloads](../architecture/downloads.md).
 
 ## FR-COLOR
 
-Engine mechanics: [color-engine](../architecture/color-engine.md) (vendored Huegen slice, ADR-0014). Exactness legend: **Exact** = deterministic, fully specified; **Heuristic** = deterministic but dependent on tunable thresholds or extraction algorithm; **Provider** = depends on the provider's own colour data.
+Engine mechanics: [color-engine](../architecture/color-engine.md) (written in WallHub, ADR-0021). Exactness legend: **Exact** = deterministic, fully specified; **Heuristic** = deterministic but dependent on tunable thresholds or extraction algorithm; **Provider** = depends on the provider's own colour data.
 
 | ID | Requirement | Exactness | Pri | Target |
 |---|---|---|---|---|
 | FR-COLOR-001 | Enter a colour as HEX (`#RRGGBB`, `RRGGBB`, with validation). | Exact | M | v0.1.0 |
 | FR-COLOR-002 | Enter a colour as RGB (three 0-255 fields). | Exact | M | v0.1.0 |
-| FR-COLOR-003 | Visual picker: swatch grid plus hue/lightness control (Morph has no colour picker; built in-app). | - | M | v0.1.0 |
+| FR-COLOR-003 | Visual picker: swatch row plus a colour wheel (hue ring, saturation/value square, brightness slider; built in-app). | - | M | v0.1.0 |
 | FR-COLOR-004 | Recent colours (last 12, local). | Exact | M | v0.1.0 |
 | FR-COLOR-005 | Saved palettes (named lists of colours), local. | - | S | v0.3.0 |
 | FR-COLOR-006 | Dominant-colour extraction from cached thumbnails/previews, in Rust, off the UI isolate. | Heuristic | S | v0.2.0 |
@@ -236,6 +236,7 @@ The wallpaper is assumed shown as a static, centre-cropped "cover" fit (the usua
 4. Upscale need: `s > 1` means the image must be enlarged by `s`; `s <= 1` means it is downscaled (sharp).
 5. Effective pixels shown: `Wd*Hd / s^2` of the source pixels (the source resolution actually used).
 6. Quality note from `s` (hypothesis): `s <= 1.00` sharp; `1.00 < s <= 1.25` very slight softening; `1.25 < s <= 2.00` visibly soft; `s > 2.00` poor.
+7a. Exact arithmetic: compute `c` with exact integer/rational arithmetic (cross-multiplication of `Wi*Hd` against `Hi*Wd`), never with floating-point equality. Class boundaries are inclusive at exactly 3%, 10%, 25% and 40% (the lower class wins).
 7. Class from `c` (hypothesis): Perfect `c <= 3%`; Excellent `3% < c <= 10%`; Compatible `10% < c <= 25%`; Flexible `25% < c <= 40%`; Any `c > 40%`.
 8. Ranking inside "Fits my screen": by class, then by quality note, then by provider order. Upscale never changes the class, only the quality note (an `s > 2` item in class Perfect is shown as Perfect with a "low resolution" warning).
 
@@ -263,13 +264,24 @@ Derivation for 1440x2560: `s = max(1080/1440, 2400/2560) = max(0.75, 0.9375) = 0
 
 (Boundary: exactly 10.0% is Excellent because the upper bound is inclusive.)
 
+Planned boundary tests (group `T-RU-FIT-TABLE`, [traceability](traceability.md)); each uses exact rational arithmetic:
+
+| Image | Device | Exact c | Expected class |
+|---|---|---|---|
+| 9:18 | 9:20 | 1/10 | Excellent |
+| 970x1000 | 1000x1000 | 3/100 | Perfect |
+| 3:4 | 9:16 | 1/4 | Compatible |
+| 1:1 | 3:5 | 2/5 | Flexible |
+| 1080x2160 | 1080x2400 | 1/10 | Excellent (same class at any scale) |
+| 901x1800 | 900x2000 | 1 - 810/901 = 91/901 (just above 1/10) | Compatible |
+
 Open points: whether to expose thresholds as user setting (default no); whether to consider the Android launcher's parallax/scrolling mode; how foldables report display metrics. Tracked in [open questions](../project/open-questions.md).
 
 ## FR-L10N
 
 | ID | Requirement | Pri | Target |
 |---|---|---|---|
-| FR-L10N-001 | UI strings are localized through Flutter gen-l10n with English (template) and Spanish; no hard-coded user-visible strings. | M | v0.1.0 |
+| FR-L10N-001 | UI strings are localized through Android string resources with English (default) and Spanish; no hard-coded user-visible strings. | M | v0.1.0 |
 | FR-L10N-002 | The app detects the system language at start and uses it when supported; otherwise English. | M | v0.1.0 |
 | FR-L10N-003 | Manual selector: System default / English / Espanol; the choice persists and applies immediately without restart. | M | v0.1.0 |
 | FR-L10N-004 | Numbers, dates, byte sizes and plurals follow the selected locale. | M | v0.1.0 |

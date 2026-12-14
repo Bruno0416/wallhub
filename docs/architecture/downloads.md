@@ -11,32 +11,30 @@ feature (ADR-0003 context, Wallhaven FAQ asks not to mass download).
 | Part | Owns |
 |---|---|
 | Rust `downloads` | Queue, state machine, streaming to a temp file, size/type/hash validation, duplicate policy, persistence of `downloads` rows, events |
-| Android storage adapter (Kotlin, called through a Dart callback) | Writing the finished temp file into MediaStore or a SAF folder, free-space query, existence check of saved files |
-| Dart | Start/cancel/retry intents, progress UI, choosing the SAF folder (Kotlin picker), forwarding adapter calls |
+| Android platform adapter (Kotlin `MediaStorePublisher` driven by `DownloadCommitter`) | Publishing the verified temp file into MediaStore, existence check of saved files |
+| Kotlin app | Start/cancel/retry intents, progress UI, answering `ReadyToCommit` events and acknowledging them to the engine |
 
-Rust does not use JNI. The adapter is registered at init as `StorageCommitter`, a Dart closure
-passed through FRB (`DartFnFuture`); Dart implements it with a `MethodChannel` to Kotlin. If the
-FRB callback proves unsuitable in the v0.1.0 spike, the fallback is an explicit event handshake
-(`DownloadEvent::ReadyToCommit` then `downloads_commit_result`) with the same semantics.
+Rust does not call Android APIs. The commit is an explicit event handshake over the JNI bridge
+([ADR-0024](decisions/0024-kotlin-rust-jni-bridge.md), [rust-integration](rust-integration.md)):
 
-```rust
-// conceptual
-pub trait StorageCommitter {
-    async fn free_bytes(&self, target: Destination) -> Result<u64, CommitError>;
-    async fn commit(&self, req: CommitRequest) -> Result<Committed, CommitError>;   // temp file -> final location
-    async fn exists(&self, uri: &str) -> Result<bool, CommitError>;
-    async fn is_metered(&self) -> Result<bool, CommitError>;
-}
-pub struct CommitRequest { pub temp_path: String, pub display_name: String, pub mime: String, pub destination: Destination }
-pub enum Destination { MediaStorePictures { folder: String } /* Pictures/<folder>, default WallHub */, Saf { tree_uri: String } }
-pub struct Committed { pub content_uri: String, pub final_name: String, pub bytes: u64 }
-```
+1. After validation the engine moves the row to `AwaitingCommit` and queues a
+   `ReadyToCommit` event carrying a `CommitRequest { download_id, temp_path, display_name, mime }`.
+2. Kotlin reads the event (`nativeNextEvent`), publishes the file with `MediaStorePublisher`, and
+   calls `download_commit_done(download_id, content_uri)` or
+   `download_commit_failed(download_id, kind)`.
+3. `downloads_pending_commits` returns the requests still waiting, so an interrupted run is
+   recovered at the next start; `download_mark_missing` records a completed download whose
+   published file no longer exists.
+
+The pre-flight free-space check described in section 5 is a design rule that the v0.1.0 engine
+does not implement (no `free_bytes` call exists on the bridge); at publish time the platform adapter
+maps `ENOSPC` to `InsufficientSpace`.
 
 ## 2. Destinations
 
 | Android | Default | Optional |
 |---|---|---|
-| API 29+ (all supported devices; minSdk 29) | MediaStore `Images` with `RELATIVE_PATH = Pictures/<folder>` (default `WallHub`), `IS_PENDING=1` while writing, then `0`; no storage permission needed for files the app owns | User-chosen folder through the Storage Access Framework (`ACTION_OPEN_DOCUMENT_TREE`, persisted URI permission); stored in `app_preferences` |
+| API 29+ (all supported devices; minSdk 29) | MediaStore `Images` with `RELATIVE_PATH = Pictures/<folder>` (the product folder name, injected as `BuildConfig.PRODUCT_NAME`), `IS_PENDING=1` while writing, then `0`; no storage permission needed for files the app owns | A user-chosen Storage Access Framework folder is not implemented in the native app (not in the v0.1.0 scope) |
 
 Source: Android Developers, "Access media files from shared storage"
 (<https://developer.android.com/training/data-storage/shared/media>, accessed 2026-12-10): on
@@ -66,37 +64,49 @@ stateDiagram-v2
 ```
 
 `downloads.status` values: `queued, running, committing, succeeded, failed, cancelled`
-([schema](../data/schema.md)). `Validating` is transient and not persisted.
+([schema](../data/schema.md)); in the bridge model `Committing` is `AwaitingCommit` and
+`Succeeded` is `Completed`, and `Missing` marks a completed download whose published file is gone.
+`Validating` is transient and not persisted.
 
 ## 4. Flow
 
 ```mermaid
 sequenceDiagram
-    participant D as Dart
+    participant K as Kotlin (repository, committer)
     participant M as DownloadManager
     participant N as net
-    participant A as StorageCommitter (Dart -> Kotlin)
-    D->>M: download_start(provider, id)
+    participant A as MediaStorePublisher
+    K->>M: download_start(summary)
     M->>M: duplicate check (provider,id) then queue
-    M->>A: free_bytes(destination), temp dir free space
     M->>N: GET original (no credentials on CDN host)
     N-->>M: stream chunks
     M->>M: write .part, sha256 incremental, emit progress (max 4/s)
     M->>M: validate magic bytes, size, hash dedup
-    M->>A: commit(temp_path, name, mime, destination)
-    A-->>M: content_uri
-    M->>M: delete temp, row = succeeded, emit Succeeded
-    M-->>D: DownloadEvent stream
+    M-->>K: event ReadyToCommit(download_id, temp_path, name, mime)
+    K->>A: publish(temp_path, name, mime)
+    A-->>K: content_uri
+    K->>M: download_commit_done(download_id, content_uri)
+    M->>M: delete temp, row = completed
+    M-->>K: event Changed (nativeNextEvent)
 ```
 
 ## 5. Rules
+
+- **Authorisation (v0.4.0)**: a download starts only when the provider declares
+  `capabilities.download == Authorized` (Wallhaven and Alpha Coders since v0.5.0).
+  `PendingPermission` and `DisplayOnly` (used by Wallpapers.com, ArtPexels and NexWall until their
+  retirement in v0.5.0, and kept for future providers) are refused with `DownloadNotAuthorized` at `start`, `retry` and before the
+  transfer, before any request; the app hides the action and offers "Open on <provider>". The
+  status per provider comes from the [licence audit](../providers/license-audit.md). Items of a
+  retired provider (CalyxOS; NASA SVS, Wallpapers.com, ArtPexels, NexWall since v0.5.0) cannot be
+  downloaded again (only "Remove from list" is offered); existing files and records are kept.
 
 - **Source**: `Provider::download_source` returns the original URL, expected size/MIME if known and
   whether the item is downloadable. Items with `PerItem` licence restrictions that forbid download
   are refused with `Unsupported`.
 - **Temp file**: `<cache_dir>/tmp/downloads/<job>.part` on the same internal volume as the cache;
   deleted on success, failure, cancel and at startup if orphaned.
-- **Free space**: needed = `2 x expected_size + 16 MiB` (temp copy plus final copy) using the
+- **Free space** (design rule, not implemented in v0.1.0): needed = `2 x expected_size + 16 MiB` (temp copy plus final copy) using the
   provider-reported size or `Content-Length`; checked for the temp volume and the destination via
   the adapter. Failure: `InsufficientSpace` before any bytes are fetched.
 - **Validation** (all must pass): HTTP 200; `Content-Type` in `image/jpeg|png|webp`; magic bytes
@@ -112,10 +122,10 @@ sequenceDiagram
   used in v0.1.0 because CDN support is undocumented; images are small. One automatic retry for
   transient transport errors (same policy as [networking](networking.md#retry-and-backoff)).
 - **Concurrency** (FR-DOWNLOAD-013): one download at a time; user taps queue up (cap 10 waiting
-  items); there is no "download all/folder/page" action. **Wi-Fi only** (FR-DOWNLOAD-014): Dart
-  passes the preference and the adapter's `is_metered()` answer at `download_start`; Rust refuses to
-  start a metered download when the toggle is on and leaves the item `queued` with reason
-  `waiting_for_unmetered` (re-evaluated on the next user action or app resume, no polling).
+  items); there is no "download all/folder/page" action. **Wi-Fi only** (FR-DOWNLOAD-014): not
+  implemented in the v0.1.0 native app: `Preferences` has no such toggle and `ConnectivityMonitor`
+  only exposes the metered state ([android-platform](android-platform.md#connectivitymonitor)).
+  Tracked in the [parity matrix](../project/parity-matrix.md).
 - **Duplicates**: by identity (FR-DOWNLOAD-005, FR-LIBRARY-011): a `succeeded` row for
   `(provider, external_id)` whose file still exists (`exists(uri)`) returns `AlreadyDownloaded` and the
   UI lets the user cancel or download again. By content (FR-LIBRARY-012, v0.2.0): after validation the
@@ -142,8 +152,8 @@ sequenceDiagram
 ## 6. Tests
 
 State machine unit tests; fixture-server tests for truncation, wrong MIME, oversize, 404, slow
-stalls and cancellation at each state; a fake `StorageCommitter` for success, space and failure;
-Android instrumented/emulator test for the real MediaStore and SAF paths
+stalls and cancellation at each state; a fake `MediaStorePublisher` for success, space and failure (`DownloadCommitter` tests);
+Android instrumented/emulator test for the real MediaStore path (`MediaStorePublisherTest`)
 ([testing strategy](../engineering/testing-strategy.md)).
 
 ## Related

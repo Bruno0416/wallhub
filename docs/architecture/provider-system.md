@@ -8,7 +8,7 @@ live in `docs/providers/<id>.md`. Planned for v0.1.0 (Wallhaven); later provider
 
 ## 1. Contract
 
-Each provider is a Rust module under `wallhub_core::providers::<id>/` that exposes a static
+Each provider is a Rust module under `engine::data::providers::<id>/` that exposes a static
 `ProviderDescriptor` and implements the `Provider` trait. Registration is a static list in
 `ProviderRegistry` (no plugin loading).
 
@@ -147,16 +147,16 @@ recorded live fixture confirms that page 1 accepts it (verify at implementation,
 
 ## 3. State ownership
 
-| State | Rust | Dart | Persisted |
+| State | Rust | Kotlin | Persisted |
 |---|---|---|---|
 | Descriptor, capabilities | static | rendered from DTO | no |
-| Credential | in-memory `CredentialStore` (set per session) | `flutter_secure_storage` | Keystore only |
+| Credential | in-memory `CredentialStore` (set per session) | `KeystoreSecretStore` | Keystore only |
 | Feed per `(provider, query_key)`: items, seen ids, cursor, seed, generation, load state | `FeedSession` | view copy | no (cache only) |
-| Draft filters, scroll, selected provider | - | Riverpod family by provider id | last query in `provider_preferences` |
+| Draft filters, scroll, selected provider | - | ViewModel state (per-provider retention is a v0.2.0 task) | last query in `provider_preferences` |
 | Rate limiter, 429 `blocked_until`, daily quota counters | `RateLimiter` per provider | shown as status | counters in `provider_preferences` |
 | Preferences (default filters, thumbnail size) | read on demand | edited | `provider_preferences` |
 
-Providers never share a feed, cache key, limiter or seed. Switching provider swaps which feed Dart
+Providers never share a feed, cache key, limiter or seed. Switching provider swaps which feed Kotlin
 displays; the previous provider's session stays alive in the background (bounded) so returning is
 instant ([pagination](pagination.md), case "return to explored provider").
 
@@ -169,7 +169,7 @@ Product expectations: FR-PROVIDER-008/009 in [requirements](../product/requireme
   summaries** (about 21 Wallhaven pages) plus its dedup set. Beyond 500 items the **oldest loaded
   pages are dropped from memory** and re-served from the query cache or network on scroll-back
   (product hypothesis); the cursor, seed and query are always kept. Under memory pressure (signal
-  from Dart `didHaveMemoryPressure`) all loaded pages are dropped first, queries are kept.
+  from Android `onTrimMemory`) all loaded pages are dropped first, queries are kept.
 - Sessions live for the app session; they are not released by an idle timer. A session older than
   **30 minutes** carries `updated_at` so the UI shows "updated N min ago"; it is refreshed on the
   user's pull-to-refresh and never silently replaced. Cached page rows older than the page TTL

@@ -1,0 +1,6 @@
+{
+  "err": {
+    "kind": "RateLimited",
+    "retry_after_ms": 5000
+  }
+}

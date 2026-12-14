@@ -1,6 +1,6 @@
 # 0011. Version source of truth: `app/pubspec.yaml` `version: X.Y.Z+BUILD`
 
-- **Status:** Accepted
+- **Status:** Superseded by [ADR-0026](0026-native-android-frontend.md) (the version source is `project.toml` `[android] version_name` / `version_code`, read by Gradle and `scripts/release/version.py`; see [versioning](../../release/versioning.md)). Kept as history.
 - **Date:** 2026-12-10
 - **Deciders:** owner / orchestrator
 - **Related:** [ADR-0010](0010-branching-and-promotion.md), [ADR-0013](0013-project-mode-bootstrap.md), [`versioning.md`](../../release/versioning.md)

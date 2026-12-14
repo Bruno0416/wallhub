@@ -1,9 +1,9 @@
 # 0015. Consume Morph Expressive from pub.dev as a normal dependency
 
-- **Status:** Accepted
+- **Status:** Superseded by [ADR-0026](0026-native-android-frontend.md) (Material 3 Expressive in Jetpack Compose replaces Morph Expressive). Kept as history.
 - **Date:** 2026-12-10
 - **Deciders:** owner / orchestrator
-- **Related:** [design-system.md](../../design/design-system.md), [flutter-application.md](../flutter-application.md), [.agents/rules/design-system.md](../../../.agents/rules/design-system.md)
+- **Related:** [design-system.md](../../design/design-system.md), [android-app.md](../android-app.md), [.agents/rules/design-system.md](../../../.agents/rules/design-system.md)
 
 ## Context
 

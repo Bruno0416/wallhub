@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="colors_title">Color</string>
+    <string name="colors_hint">Arrastra el anillo para el tono y el cuadro para la intensidad</string>
+    <string name="colors_brightness">Brillo</string>
+    <string name="colors_your_colour">Tu color</string>
+    <string name="colors_search_uses">La búsqueda usa</string>
+    <string name="colors_no_value">—</string>
+    <string name="colors_hex_label">HEX (avanzado)</string>
+    <string name="colors_hex_error">Introduce 6 dígitos hexadecimales, como #EC679C</string>
+    <string name="colors_reset">Restablecer</string>
+    <string name="colors_cancel">Cancelar</string>
+    <string name="colors_apply">Aplicar color</string>
+
+    <!-- Accesibilidad -->
+    <string name="colors_cd_ring">Anillo de tono</string>
+    <string name="colors_cd_square">Cuadro de saturación y brillo</string>
+    <string name="colors_state_hue">%1$s, tono %2$d grados</string>
+    <string name="colors_state_square">Saturación %1$d por ciento, brillo %2$d por ciento</string>
+    <string name="colors_state_brightness">%1$d por ciento</string>
+    <string name="colors_action_hue_up">Aumentar tono</string>
+    <string name="colors_action_hue_down">Reducir tono</string>
+    <string name="colors_action_saturation_up">Aumentar saturación</string>
+    <string name="colors_action_saturation_down">Reducir saturación</string>
+
+    <!-- Familias de color -->
+    <string name="colors_family_red">Rojo</string>
+    <string name="colors_family_orange">Naranja</string>
+    <string name="colors_family_yellow">Amarillo</string>
+    <string name="colors_family_green">Verde</string>
+    <string name="colors_family_cyan">Cian</string>
+    <string name="colors_family_blue">Azul</string>
+    <string name="colors_family_purple">Morado</string>
+    <string name="colors_family_pink">Rosa</string>
+    <string name="colors_family_white">Blanco</string>
+    <string name="colors_family_grey">Gris</string>
+    <string name="colors_family_black">Negro</string>
+</resources>

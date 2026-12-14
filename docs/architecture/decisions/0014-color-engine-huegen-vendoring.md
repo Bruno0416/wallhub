@@ -1,6 +1,6 @@
 # 0014. Colour engine: vendor a minimal slice of Huegen
 
-- **Status:** Accepted
+- **Status:** Superseded by [ADR-0021](0021-independent-colour-engine.md) (owner, 2026-12-10: WallHub and Huegen are independent; nothing is vendored)
 - **Date:** 2026-12-10
 - **Deciders:** owner / orchestrator
 - **Related:** [color-engine](../color-engine.md), [dependency strategy](../dependency-strategy.md), FR-COLOR-006..017, FR-COLOR-007
@@ -18,7 +18,7 @@ exists on `origin/feature/huegen-v1-rust-engine` (release candidate, still movin
 
 ## Decision
 
-Copy a **minimal slice** into `wallhub_core/src/colors/vendored/` at the pinned commit
+Copy a **minimal slice** into `engine/src/colors/vendored/` at the pinned commit
 `6911b80` and adapt it: `color`, `quant`, `scoring` (subset), `theme_mode`, and the `RgbColor` /
 `ColorCluster` types. Adaptations: replace the `palette` crate by in-file OKLab conversions,
 remove `rayon`, quantise a 5-bit weighted histogram instead of every pixel, fix the WCAG sRGB

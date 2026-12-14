@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="about_tagline">Descubre, busca y guarda fondos de pantalla de proveedores independientes.</string>
+    <string name="about_developer">Por %1$s</string>
+    <string name="about_group_privacy">Privacidad y datos</string>
+    <string name="about_group_legal">Legal y créditos</string>
+    <string name="about_group_project">Proyecto</string>
+    <string name="about_privacy_policy_title">Política de privacidad</string>
+    <string name="about_privacy_policy_summary">Qué envía y qué guarda %1$s</string>
+    <string name="about_storage_title">Almacenamiento y caché</string>
+    <string name="about_storage_summary">Lo que se queda en este dispositivo</string>
+    <string name="about_permissions_title">Permisos de la app</string>
+    <string name="about_permissions_summary">Qué usa %1$s y para qué</string>
+    <string name="about_providers_title">Proveedores de fondos</string>
+    <string name="about_providers_summary">Orígenes, enlaces y créditos</string>
+    <string name="about_licences_title">Licencias de código abierto</string>
+    <string name="about_licences_summary">Componentes de terceros en %1$s</string>
+    <string name="about_credits_title">Créditos</string>
+    <string name="about_credits_summary">Personas y proyectos detrás de %1$s</string>
+    <string name="about_developer_title">Perfil del desarrollador</string>
+    <string name="about_developer_summary">%1$s en GitHub</string>
+    <string name="about_source_title">Código fuente</string>
+    <string name="about_source_summary">Repositorio en GitHub</string>
+    <string name="about_external_link_cd">Se abre en el navegador</string>
+    <string name="about_link_failed">Ninguna app puede abrir este enlace</string>
+
+    <string name="about_storage_library">Tus favoritos, colecciones, historial de descargas, búsquedas y paletas guardadas, etiquetas ocultas y ajustes se guardan en el almacenamiento privado de la app en este dispositivo. Nada se sincroniza con una nube.</string>
+    <string name="about_storage_cache">Las vistas previas y las imágenes que abres se guardan en caché para que carguen más rápido y se vean sin conexión. La caché tiene un límite de tamaño y puedes vaciarla cuando quieras sin tocar tu biblioteca.</string>
+    <string name="about_storage_downloads">Los fondos guardados se escriben en Imágenes/%1$s mediante el almacén multimedia de Android. Siguen ahí si desinstalas la app y las apps con acceso a tus fotos pueden verlos.</string>
+    <string name="about_storage_backup">La copia de seguridad de Android está desactivada para %1$s: desinstalar la app o borrar sus datos elimina la biblioteca.</string>
+    <string name="about_storage_manage">Gestionar almacenamiento</string>
+
+    <string name="about_permissions_intro">%1$s no pide ningún permiso mientras la usas. Android concede estos dos al instalar la app.</string>
+    <string name="about_permission_internet">Internet</string>
+    <string name="about_permission_internet_body">Carga fondos, vistas previas y resultados de búsqueda del proveedor que elijas.</string>
+    <string name="about_permission_network">Estado de la red</string>
+    <string name="about_permission_network_body">Detecta cuándo no hay conexión, para avisarte en lugar de fallar.</string>
+    <string name="about_permission_granted">Concedido al instalar</string>
+    <string name="about_permission_saving">Guardar fondos</string>
+    <string name="about_permission_saving_body">No hace falta permiso de almacenamiento: el almacén multimedia de Android permite añadir imágenes a Imágenes/%1$s.</string>
+    <string name="about_permission_none_needed">Sin permiso necesario</string>
+    <string name="about_permission_notifications">Notificaciones</string>
+    <string name="about_permission_notifications_body">%1$s no envía notificaciones.</string>
+    <string name="about_permission_not_used">No se usa</string>
+    <string name="about_permissions_settings">Abrir información de la app</string>
+
+    <string name="about_providers_intro">%1$s muestra fondos de un proveedor a la vez, mediante la API pública de cada proveedor.</string>
+    <string name="about_providers_source">Cada fondo conserva un enlace a su página en el proveedor. El nombre que se muestra es el de quien lo subió según el proveedor, que no siempre es el artista.</string>
+    <string name="about_providers_rights">Los fondos pertenecen a sus creadores. Revisa la página de origen antes de usar uno más allá del uso personal.</string>
+    <string name="about_providers_keys">Los proveedores que necesitan una clave usan la tuya. Se guarda cifrada en este dispositivo y solo se envía a ese proveedor.</string>
+
+    <string name="about_credit_developer">Diseño y desarrollo</string>
+    <string name="about_credit_icons">Iconos · Microsoft · Licencia MIT</string>
+    <string name="about_credit_toolkit_name">Material Design 3 · Jetpack Compose</string>
+    <string name="about_credit_toolkit">Kit de interfaz · Google · Licencia Apache 2.0</string>
+    <string name="about_credit_font">Tipografía · Google · SIL Open Font License 1.1</string>
+    <string name="about_credit_providers">Fondos y datos, mediante sus API públicas</string>
+    <string name="about_credit_libraries">Librerías propias de %1$s · %2$s</string>
+    <string name="about_credits_footer">Todos los avisos y textos de licencia están en Licencias de código abierto.</string>
+
+    <string name="privacy_title">Política de privacidad</string>
+    <string name="privacy_heading">Política de privacidad de %1$s</string>
+    <string name="privacy_applies">Se aplica a %1$s %2$s. Revisada el 14 de diciembre de 2026.</string>
+    <string name="privacy_overview_title">Resumen</string>
+    <string name="privacy_overview">%1$s es un explorador de fondos de pantalla para Android. No tiene cuenta, ni servidor propio, ni publicidad, ni analítica. El desarrollador no recibe tus búsquedas, tu biblioteca ni tus ajustes.</string>
+    <string name="privacy_sent_title">Qué sale de tu dispositivo</string>
+    <string name="privacy_sent_requests">Explorar y buscar envía peticiones al proveedor que estás explorando (Wallhaven o Alpha Coders). Incluyen tus términos de búsqueda y filtros.</string>
+    <string name="privacy_sent_hidden_tags">Las etiquetas ocultas solo se envían con tus búsquedas a los proveedores que las excluyen por su cuenta; con los demás se aplican en este dispositivo.</string>
+    <string name="privacy_sent_images">Las vistas previas y las imágenes completas se descargan de los servidores de imágenes del proveedor.</string>
+    <string name="privacy_sent_key">Si añades tu propia clave de API, solo se envía a ese proveedor, en una cabecera de la petición.</string>
+    <string name="privacy_sent_ip">Como en cualquier conexión, los proveedores y servidores de imágenes pueden ver tu dirección IP, la hora de la petición y el identificador y la versión de la app. Se aplican sus propias políticas de privacidad.</string>
+    <string name="privacy_sent_links">Abrir una página de origen o un enlace inicia tu navegador, que se comunica directamente con ese sitio.</string>
+    <string name="privacy_kept_title">Qué se queda en tu dispositivo</string>
+    <string name="privacy_kept_library">Favoritos, colecciones y la lista de tus descargas.</string>
+    <string name="privacy_kept_history">El historial de búsqueda, que puedes desactivar o borrar en Ajustes, y las búsquedas y paletas guardadas.</string>
+    <string name="privacy_kept_tags">Las etiquetas ocultas y todos los ajustes.</string>
+    <string name="privacy_kept_cache">Una caché de imágenes con límite de tamaño, que puedes vaciar en Almacenamiento.</string>
+    <string name="privacy_keys_title">Claves de API</string>
+    <string name="privacy_keys">Las claves se cifran con una clave guardada en el Android Keystore. Nunca se escriben en la base de datos de la app ni en sus registros.</string>
+    <string name="privacy_downloads_title">Fondos guardados</string>
+    <string name="privacy_downloads">Los fondos que guardas van a Imágenes/%1$s mediante el almacén multimedia de Android. Otras apps con acceso a tus fotos pueden leerlos y siguen ahí después de desinstalar %1$s.</string>
+    <string name="privacy_backup_title">Copias de seguridad y diagnóstico</string>
+    <string name="privacy_backup">La copia de seguridad en la nube y la transferencia entre dispositivos de Android están desactivadas para %1$s. La app no tiene informes de errores ni analítica; los mensajes que escribe en el registro del sistema omiten las claves y tu biblioteca.</string>
+    <string name="privacy_control_title">Tus opciones</string>
+    <string name="privacy_control">Puedes vaciar la caché y el historial de búsqueda cuando quieras. Desinstalar la app borra todo lo que guarda, salvo los fondos que guardaste en Imágenes.</string>
+    <string name="privacy_contact_title">Contacto</string>
+    <string name="privacy_contact">Las preguntas sobre esta política pueden enviarse al desarrollador, Bruno0416, desde el perfil del desarrollador en Acerca de.</string>
+
+    <string name="licences_group_bundled">Tipografía e iconos</string>
+    <string name="licences_group_android">Librerías de Android</string>
+    <string name="licences_group_native">Motor nativo (Rust)</string>
+    <string name="licences_group_own">%1$s y sus bibliotecas propias</string>
+    <string name="licences_row">%1$s · %2$s</string>
+    <string name="licences_count">%1$d componentes, todos incluidos para leer sin conexión.</string>
+    <string name="licences_version">Versión %1$s</string>
+    <string name="licences_licence">Licencia: %1$s</string>
+    <string name="licences_includes">Incluye %1$s</string>
+    <string name="licences_website">Sitio del proyecto</string>
+    <string name="licences_text_title">Texto de la licencia</string>
+    <string name="licences_notice_title">Aviso</string>
+    <string name="licences_failed">No se pudo leer la lista de licencias.</string>
+</resources>

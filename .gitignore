@@ -17,19 +17,9 @@ key.properties
 local.properties
 google-services.json
 
-# Flutter / Dart
-.dart_tool/
-.flutter-plugins
-.flutter-plugins-dependencies
-.packages
+# Build outputs
 build/
 coverage/
-app/android/.gradle/
-app/android/app/.cxx/
-app/android/captures/
-app/android/app/debug/
-app/android/app/profile/
-app/android/app/release/
 
 # Rust
 target/
@@ -49,3 +39,8 @@ out/
 
 # Claude Code local settings
 .claude/settings.local.json
+
+# Native Android (Gradle)
+.gradle/
+.kotlin/
+android/app/src/main/jniLibs/

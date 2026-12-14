@@ -2,6 +2,8 @@
 # Emulator smoke test: install the APK, launch it, require a live process and a crash-free logcat.
 # Runs INSIDE the emulator-runner script step. Uses only a local fixture server (never a real provider).
 # Usage: smoke_run.sh <apk> <application-id> <report-dir>
+# Optional env: ANDROID_SERIAL (adb target), SMOKE_SETTLE_SECONDS (default 20), SMOKE_LAUNCH_WAIT_SECONDS (default 25);
+# scripts/ci/preflight.sh sets them for a local, already-booted emulator.
 # Failure kinds are explicit: boot-timeout | install-failed | launch-failed | process-died | crash-in-logcat.
 set -euo pipefail
 
@@ -18,7 +20,7 @@ for _ in $(seq 1 120); do
   sleep 2
 done
 [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = "1" ] || fail boot-timeout "emulator did not finish booting"
-sleep 20
+sleep "${SMOKE_SETTLE_SECONDS:-20}"
 adb shell settings put global window_animation_scale 0
 adb shell settings put global transition_animation_scale 0
 adb shell settings put global animator_duration_scale 0
@@ -33,7 +35,7 @@ trap 'kill "$server_pid" 2>/dev/null || true' EXIT
 adb install -r "$apk" > "$report/install.txt" 2>&1 || fail install-failed "$(tail -n 3 "$report/install.txt")"
 adb shell monkey -p "$app_id" -c android.intent.category.LAUNCHER 1 > "$report/launch.txt" 2>&1 \
   || fail launch-failed "monkey could not start $app_id"
-sleep 25
+sleep "${SMOKE_LAUNCH_WAIT_SECONDS:-25}"
 
 # 4. liveness + crash scan
 adb shell pidof "$app_id" > /dev/null 2>&1 || fail process-died "no process for $app_id after launch"

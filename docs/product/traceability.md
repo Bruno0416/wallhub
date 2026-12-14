@@ -2,7 +2,7 @@
 
 This matrix links every requirement id to the user stories that specify it, the version in which it is planned and the planned test groups that will verify it, so that no requirement exists without a story, a version and a test, and no story exists without a requirement. It is a planning artefact: all tests are planned, none exist. Update it in the same change as any requirement, story or test change; rows are grouped by contiguous id ranges that share the same story, version and tests.
 
-Test groups (names are stable handles used by [testing strategy](../engineering/testing-strategy.md)): **T-RU-*** Rust unit, **T-RI-*** Rust integration with fixtures, **T-W-*** Flutter widget/golden, **T-E2E-*** emulator integration/smoke against the fixture server, **T-MD-*** manual device evidence, **T-CI-*** CI static checks.
+Test groups (names are stable handles used by [testing strategy](../engineering/testing-strategy.md)): **T-RU-*** Rust unit, **T-RI-*** Rust integration with fixtures, **T-W-*** Android ViewModel, Compose UI and screenshot, **T-E2E-*** emulator integration/smoke against the fixture server, **T-MD-*** manual device evidence, **T-CI-*** CI static checks.
 
 ## Functional requirements
 
@@ -84,7 +84,7 @@ Test groups (names are stable handles used by [testing strategy](../engineering/
 | NFR-RELIABILITY-001..-006 | v0.1.0 (M3 onward) | T-RI-MALFORMED-PAYLOAD, T-RU-MIGRATIONS, T-E2E-AIRPLANE |
 | NFR-RELIABILITY-007 | v0.1.0 (M9) | T-E2E-RELEASE-SMOKE |
 | NFR-MAINTAINABILITY-001 | v0.2.0 (validated) | review gate + second provider |
-| NFR-MAINTAINABILITY-002..-005 | v0.1.0 (M0 onward) | T-CI-FRB-DIFF, T-CI-LINT, docs checks |
+| NFR-MAINTAINABILITY-002..-005 | v0.1.0 (M0 onward) | T-CI-FIXTURE-DIFF, T-CI-LINT, docs checks |
 | NFR-COMPLIANCE-001..-006 | v0.1.0 (M3) and each provider | provider compliance checklist, T-RU-RATELIMIT |
 | NFR-COMPLIANCE-007 | v0.4.0 / v0.5.0 gates | [risks](../roadmap/risks.md) |
 

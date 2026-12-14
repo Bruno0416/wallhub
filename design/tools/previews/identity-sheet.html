@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>WallHub identity sheet</title>
+<link rel="stylesheet" href="sheet.css">
+<style>
+  .hero { display: grid; grid-template-columns: 520px 1fr; gap: 24px; }
+  .hero .master { background: var(--night); height: 520px; border-radius: 40px; }
+  .hero .master img { width: 420px; }
+  .variants { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .variants .tile { height: 156px; }
+  .variants .tile img { height: 116px; }
+  .lockups { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .lockups .tile { height: 220px; }
+  .lockups .tile img.h { height: 92px; }
+  .lockups .tile img.v { height: 170px; }
+  .type { display: grid; grid-template-columns: 1.2fr 1fr; gap: 24px; }
+  .type .aa { font-size: 168px; font-weight: 700; line-height: 1; letter-spacing: -0.02em; }
+  .type .lines p { margin-bottom: 10px; }
+  .sizes { display: flex; gap: 28px; align-items: flex-end; }
+  .sizes div { text-align: center; }
+</style>
+</head>
+<body>
+<header>
+  <img src="../../brand/logos/lockup-horizontal-dark.svg" alt="">
+  <div class="meta"><b>Brand identity</b><br>Swatch Fan · final · session 01<br>Master: design/brand/logos/symbol.svg</div>
+</header>
+<main>
+  <section class="hero">
+    <div class="tile master"><img src="../../brand/logos/symbol.svg" alt=""></div>
+    <div>
+      <h2>Symbol variants</h2>
+      <div class="variants">
+        <div><div class="tile" style="background:var(--night)"><img src="../../brand/logos/symbol-transparent.svg" alt=""></div><div class="cap">Transparent, on dark</div></div>
+        <div><div class="tile" style="background:#FFFFFF"><img src="../../brand/logos/symbol-light.svg" alt=""></div><div class="cap">Light (hub in Night)</div></div>
+        <div><div class="tile" style="background:var(--paper-2)"><img src="../../brand/logos/symbol-grayscale.svg" alt=""></div><div class="cap">Greyscale</div></div>
+        <div><div class="tile" style="background:#FFFFFF"><img src="../../brand/logos/symbol-mono-black.svg" alt=""></div><div class="cap">One colour, black</div></div>
+        <div><div class="tile" style="background:var(--violet)"><img src="../../brand/logos/symbol-mono-white.svg" alt=""></div><div class="cap">One colour, reversed</div></div>
+        <div><div class="tile" style="background:#FFFFFF">
+          <div class="sizes">
+            <div><img src="../../brand/exports/wallhub-symbol-light-64.png" style="width:64px;height:64px" alt=""></div>
+            <div><img src="../../brand/exports/wallhub-symbol-light-32.png" style="width:32px;height:32px" alt=""></div>
+            <div><img src="../../brand/exports/wallhub-symbol-light-24.png" style="width:24px;height:24px" alt=""></div>
+            <div><img src="../../brand/exports/web/favicon-16.png" style="width:16px;height:16px" alt=""></div>
+          </div></div><div class="cap">64 · 32 · 24 px · 16 px favicon</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Lockups</h2>
+    <div class="lockups">
+      <div class="tile" style="background:#FFFFFF"><img class="h" src="../../brand/logos/lockup-horizontal-light.svg" alt=""></div>
+      <div class="tile" style="background:var(--night)"><img class="h" src="../../brand/logos/lockup-horizontal-dark.svg" alt=""></div>
+      <div class="tile" style="background:var(--paper-2)"><img class="v" src="../../brand/logos/lockup-vertical-light.svg" alt=""></div>
+      <div class="tile" style="background:var(--dark-2)"><img class="v" src="../../brand/logos/lockup-vertical-dark.svg" alt=""></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Brand palette (exact, from the master)</h2>
+    <div class="row">
+      <div class="swatch grow" style="background:var(--night);color:#fff"><b>Night</b><span class="mono">#0E1A2B</span></div>
+      <div class="swatch grow" style="background:var(--mint);color:var(--night)"><b>Mint</b><span class="mono">#3DDBB5 · tertiary</span></div>
+      <div class="swatch grow" style="background:var(--azure);color:var(--night)"><b>Azure</b><span class="mono">#4F8BF0 · secondary</span></div>
+      <div class="swatch grow" style="background:var(--violet);color:#fff"><b>Violet</b><span class="mono">#6F4DD1 · primary</span></div>
+      <div class="swatch grow" style="background:var(--lavender);color:var(--night)"><b>Lavender</b><span class="mono">#B8A1FF · primary (dark)</span></div>
+      <div class="swatch grow" style="background:#fff;color:var(--night);box-shadow:inset 0 0 0 1px #D8DBE5"><b>Spark</b><span class="mono">#FFFFFF · hub</span></div>
+    </div>
+  </section>
+
+  <section class="type">
+    <div class="card">
+      <h2>Typography</h2>
+      <div class="aa">Aa</div>
+      <p style="font-size:22px;font-weight:700;margin-top:16px">Plus Jakarta Sans</p>
+      <p style="font-size:16px;color:var(--ink-2);margin-top:6px">Variable wght 200–800 · SIL OFL 1.1 · single family for UI and brand</p>
+    </div>
+    <div class="card lines">
+      <h2>In use</h2>
+      <p style="font-size:34px;font-weight:400">Fondos de pantalla</p>
+      <p style="font-size:22px;font-weight:500">Wallhaven · 3840 × 2160</p>
+      <p style="font-size:16px">Guarda tus favoritos en carpetas y descárgalos cuando quieras.</p>
+      <p style="font-size:14px;font-weight:500;color:var(--ink-2)">Find your next favorite wallpaper.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Graphic language</h2>
+    <div class="row" style="align-items:flex-start">
+      <div style="flex:0 0 560px"><img class="fit" src="../../brand/graphics/shapes/shapes-overview.png" alt=""><div class="cap">Shapes derived from the swatch</div>
+        <div class="row" style="margin-top:24px;gap:16px">
+          <img class="fit grow" style="height:150px;object-fit:cover" src="../../brand/graphics/patterns/subtle-light.png" alt="">
+          <img class="fit grow" style="height:150px;object-fit:cover" src="../../brand/graphics/patterns/expressive-dark.png" alt="">
+        </div><div class="cap">Patterns</div></div>
+      <div class="grow"><img class="fit" src="../../brand/graphics/wallpapers/wallpapers-overview.png" alt=""><div class="cap">Original wallpapers (9:20, QHD+ renders in build/)</div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>README banner</h2>
+    <img class="fit" src="../../marketing/github/banner-dark.png" alt="">
+  </section>
+</main>
+<footer>Rendered by design/tools/previews_build.sh from the files in design/. Not a source of truth: see design/README.md.</footer>
+</body>
+</html>

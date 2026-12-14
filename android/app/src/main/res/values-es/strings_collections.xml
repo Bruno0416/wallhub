@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="collections_new_action">Nueva colección</string>
+    <string name="collections_new_title">Nueva colección</string>
+    <string name="collections_rename_title">Renombrar colección</string>
+    <string name="collections_rename_action">Renombrar</string>
+    <string name="collections_rename_confirm">Renombrar</string>
+    <string name="collections_create_confirm">Crear</string>
+    <string name="collections_name_label">Nombre</string>
+    <string name="collections_name_hint">Hasta 40 caracteres</string>
+    <string name="collections_name_invalid">Escribe un nombre de hasta 40 caracteres.</string>
+    <string name="collections_name_exists">Ya existe una colección con este nombre.</string>
+    <string name="collections_name_failed">No se pudo guardar el nombre. Inténtalo de nuevo.</string>
+    <string name="collections_card_actions">Acciones de la colección</string>
+    <string name="collections_more">Más opciones</string>
+
+    <string name="collections_empty_title">Aún no hay colecciones</string>
+    <string name="collections_empty_body">Agrupa fondos en colecciones como Pantalla de bloqueo o Montañas.</string>
+    <string name="collections_detail_empty_title">Esta colección está vacía</string>
+    <string name="collections_detail_empty_body">Añade fondos desde su pantalla de detalles.</string>
+    <string name="collections_summary_one_provider">%1$s · todos de %2$s</string>
+    <string name="collections_summary_many_providers">%1$s · de %2$d proveedores</string>
+
+    <string name="collections_delete_title">¿Eliminar «%1$s»?</string>
+    <plurals name="collections_delete_body">
+        <item quantity="one">Se elimina la colección. Su %1$d fondo sigue en Favoritos y Descargas.</item>
+        <item quantity="many">Se elimina la colección. Sus %1$d de fondos siguen en Favoritos y Descargas.</item>
+        <item quantity="other">Se elimina la colección. Sus %1$d fondos siguen en Favoritos y Descargas.</item>
+    </plurals>
+    <string name="collections_delete_body_unknown">Se elimina la colección. Sus fondos siguen en Favoritos y Descargas.</string>
+    <string name="collections_remove_item">Quitar de esta colección</string>
+    <string name="collections_item_removed">Quitado de la colección</string>
+    <string name="collections_action_failed">No se pudo actualizar la colección. Inténtalo de nuevo.</string>
+    <string name="collections_add_title">Añadir a una colección</string>
+</resources>

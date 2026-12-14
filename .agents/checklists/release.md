@@ -4,6 +4,8 @@ Automation enforces most items; this list is what the owner/orchestrator confirm
 a release and what reviewers check afterwards.
 
 Before preparing:
+- [ ] Full preflight READY on the exact SHA to push
+      ([local-validation.md](../../docs/release/local-validation.md)); owner summary sent.
 - [ ] Version scope exit criteria met (`docs/roadmap/vX.Y.Z.md`), verified on a real device.
 - [ ] No open blocker issues for the version.
 - [ ] `release-signing` environment configured; `ANDROID_SIGNING_CERT_SHA256` variable set.

@@ -8,7 +8,10 @@ State machine (see docs/release/release-process.md and release-recovery.md):
   tag exists on another SHA .......... FAIL (tags are never moved)
   tag without release ................ create draft (tag untouched)
   draft (complete or partial) ........ reuse; upload ONLY missing assets; verify every checksum
-  asset with different checksum ...... FAIL closed (never overwritten, never deleted when complete)
+  complete consistent draft for SHA .. ADOPT: publish the draft's own (re-verified) bytes, no rebuild
+  asset with different checksum ...... FAIL closed (never overwritten, never deleted when complete);
+                                       on a draft the message tells the owner to decide (APK builds are
+                                       not reproducible)
   incomplete (non-uploaded) asset .... deleted and re-uploaded (it never held valid data)
   lower version than latest published  FAIL (stale run)
   CHANGELOG section missing/invalid .. FAIL
@@ -133,7 +136,7 @@ class GhReleaseClient:
         req = urllib.request.Request(
             f"https://api.github.com/repos/{self.repo}/releases/assets/{asset['id']}",
             headers={"Accept": "application/octet-stream", "Authorization": f"Bearer {self.token}",
-                     "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "wallhub-release"})
+                     "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "release-publisher"})
         try:
             with urllib.request.build_opener(_StripAuth).open(req, timeout=300) as resp, open(dest, "wb") as out:
                 while chunk := resp.read(1 << 20):
@@ -175,12 +178,12 @@ def published_versions(releases: list) -> list:
     return out
 
 
-def decide(client, *, mode: str, pubspec_text: str, changelog_text: str, repo_url: Optional[str] = None) -> Decision:
+def decide(client, *, mode: str, project_text: str, changelog_text: str, repo_url: Optional[str] = None) -> Decision:
     """Decide whether this main SHA must produce a release. Raises PublishError when it must fail."""
     if mode != "app":
         return Decision(False, f"project mode is '{mode}': release impossible by construction (no version)")
     try:
-        v, code = ver.parse_pubspec_text(pubspec_text)
+        v, code = ver.parse_project_text(project_text)
     except ValueError as exc:
         raise PublishError("bad-version", str(exc)) from exc
     rel = v.release_str()
@@ -190,7 +193,7 @@ def decide(client, *, mode: str, pubspec_text: str, changelog_text: str, repo_ur
         return Decision(False, f"{tag} is already published; nothing to release", rel, tag, code)
     latest = max(pubs, key=lambda t: t[0]) if pubs else None
     if latest and v < latest[0]:
-        raise PublishError("lower-version", f"pubspec version {rel} is lower than latest published {latest[0]}")
+        raise PublishError("lower-version", f"project.toml version {rel} is lower than latest published {latest[0]}")
     problems = changelog_mod.validate(changelog_text, rel, repo_url)
     if problems:
         raise PublishError("changelog", "; ".join(problems))
@@ -255,6 +258,14 @@ def _check_remote_assets(client, release: dict, local: dict, tmp: Path, *, allow
         dest = tmp / f"dl-{name}"
         client.download_asset(a, dest)
         if sha256_file(dest) != sha256_file(path):
+            if release.get("draft"):
+                raise PublishError(
+                    "asset-mismatch",
+                    f"draft asset {name} differs from the freshly built one (APK builds are not bit-for-bit "
+                    "reproducible, so a partial draft from an earlier build cannot be completed with a rebuild). "
+                    "Nothing was overwritten or published. The owner decides: delete the DRAFT in the GitHub UI "
+                    "and re-run the release workflow (the tag stays), or complete the draft by hand. "
+                    "See docs/release/release-recovery.md")
             raise PublishError("asset-mismatch", f"asset {name} exists with a different checksum; refusing to overwrite")
     if missing and not allow_missing:
         raise PublishError("published-incomplete", f"published release is missing assets: {missing}")
@@ -380,6 +391,86 @@ def publish(client, *, version: str, sha: str, assets_dir: Path, changelog_text:
 
 
 # ---------------------------------------------------------------------------------------------
+# adopt a verified draft (recovery without rebuilding)
+# ---------------------------------------------------------------------------------------------
+
+def fetch_draft(client, *, version: str, sha: str, dest: Path) -> dict:
+    """Download the COMPLETE draft of `version` into `dest` and verify it is a consistent release set for
+    `sha` (manifest commit == sha, SHA256SUMS and manifest checksums match the bytes, no foreign assets).
+    Raises PublishError("not-adoptable", reason) when the draft cannot be adopted as-is."""
+    sv = ver.SemVer.parse(version)
+    version = sv.release_str()
+    tag = ver.tag_for(sv)
+
+    def no(reason: str):
+        raise PublishError("not-adoptable", reason)
+
+    tag_sha = client.get_tag_commit(tag)
+    if tag_sha is not None and tag_sha != sha:
+        no(f"tag {tag} points to {tag_sha[:12]}, not {sha[:12]}")
+    release = _find_release(client, tag)
+    if release is None:
+        no(f"no release for {tag}")
+    if not release["draft"]:
+        no(f"{tag} is already published")
+    assets = {a["name"]: a for a in release.get("assets", [])}
+    for required in (manifest_mod.artifact_name(version), manifest_mod.MANIFEST_NAME, manifest_mod.SUMS_NAME):
+        if required not in assets:
+            no(f"draft lacks {required}")
+    dest = Path(dest)
+    dest.mkdir(parents=True, exist_ok=True)
+    for name, a in assets.items():
+        if a.get("state") != "uploaded":
+            no(f"draft asset {name} is incomplete")
+        client.download_asset(a, dest / name)
+    try:
+        problems = manifest_mod.verify_manifest(dest, expect_version=version, expect_commit=sha)
+    except (ValueError, KeyError, OSError) as exc:  # json.JSONDecodeError is a ValueError
+        problems = [f"manifest unreadable: {exc}"]
+    if not problems:
+        sums = manifest_mod.parse_sums((dest / manifest_mod.SUMS_NAME).read_text(encoding="utf-8"))
+        extra = set(assets) - set(sums) - {manifest_mod.SUMS_NAME}
+        if extra:
+            problems.append(f"draft has assets outside SHA256SUMS: {sorted(extra)}")
+        missing = (set(sums) | {manifest_mod.SUMS_NAME}) - set(assets)
+        if missing:
+            problems.append(f"draft lacks assets listed in SHA256SUMS: {sorted(missing)}")
+    if problems:
+        no("; ".join(problems))
+    return release
+
+
+def adopt_verified_draft(client, *, version: str, sha: str, dest: Path,
+                         verifier: Optional[Callable[[Path, dict], list]] = None) -> dict:
+    """fetch_draft + independent APK verification. The caller then publishes the SAME bytes with publish()."""
+    fetch_draft(client, version=version, sha=sha, dest=dest)
+    manifest = json.loads((Path(dest) / manifest_mod.MANIFEST_NAME).read_text(encoding="utf-8"))
+    if verifier is not None:
+        problems = verifier(Path(dest), manifest)
+        if problems:
+            raise PublishError("adopt-verify", "draft APK failed verification: " + "; ".join(problems))
+    return manifest
+
+
+def apk_verifier(build_tools: Optional[str], cert_pin: str) -> Callable[[Path, dict], list]:
+    """Verifier backed by verify_apk.py (apksigner/aapt2/zipalign). Fails closed if tools are missing."""
+    def run(directory: Path, m: dict) -> list:
+        import verify_apk
+        apk = Path(directory) / manifest_mod.artifact_name(m["version"])
+        try:
+            facts, problems = verify_apk.verify(
+                apk, expected_package=m["applicationId"], expected_version=m["version"],
+                expected_code=int(m["versionCode"]), expected_abis=list(m["abis"]), expected_cert=cert_pin,
+                build_tools=build_tools)
+        except FileNotFoundError as exc:
+            return [f"BLOCKED: cannot verify APK, {exc}"]
+        if facts.get("certSha256") != m["signingCertSha256"]:
+            problems.append("APK signer differs from manifest signingCertSha256")
+        return problems
+    return run
+
+
+# ---------------------------------------------------------------------------------------------
 # CLI
 # ---------------------------------------------------------------------------------------------
 
@@ -389,13 +480,18 @@ def main(argv: Optional[list] = None) -> int:
     sub = ap.add_subparsers(dest="cmd", required=True)
     s = sub.add_parser("status", help="decide whether this main SHA releases (read-only)")
     s.add_argument("--mode", required=True)
-    s.add_argument("--pubspec", default="app/pubspec.yaml")
+    s.add_argument("--project", default="project.toml")
     s.add_argument("--changelog", default="CHANGELOG.md")
+    s.add_argument("--sha", help="target main SHA; enables the adoptable-draft check (output `adopt`)")
     p = sub.add_parser("publish")
     p.add_argument("--version", required=True)
     p.add_argument("--sha", required=True)
     p.add_argument("--assets-dir", required=True)
     p.add_argument("--changelog", default="CHANGELOG.md")
+    p.add_argument("--adopt", action="store_true",
+                   help="download the complete verified draft into --assets-dir and publish those exact bytes")
+    p.add_argument("--build-tools", help="Android build-tools dir (with --adopt)")
+    p.add_argument("--cert-sha256", default="", help="pinned signer certificate SHA-256 (required with --adopt)")
     ns = ap.parse_args(argv)
     if not ns.repo:
         die("--repo or GITHUB_REPOSITORY required")
@@ -403,18 +499,36 @@ def main(argv: Optional[list] = None) -> int:
     repo_url = f"https://github.com/{ns.repo}"
     try:
         if ns.cmd == "status":
-            pub = Path(ns.pubspec)
+            pub = Path(ns.project)
             d = decide(client, mode=ns.mode,
-                       pubspec_text=pub.read_text(encoding="utf-8") if pub.is_file() else "",
+                       project_text=pub.read_text(encoding="utf-8") if pub.is_file() else "",
                        changelog_text=Path(ns.changelog).read_text(encoding="utf-8"),
-                       repo_url=repo_url if os.environ.get("WALLHUB_REQUIRE_COMPARE_LINKS") else None)
+                       repo_url=repo_url if os.environ.get("REQUIRE_COMPARE_LINKS") else None)
+            adopt, adopt_reason = False, "not checked"
+            if d.release and ns.sha:
+                with tempfile.TemporaryDirectory() as td:
+                    try:
+                        fetch_draft(client, version=d.version, sha=ns.sha, dest=Path(td) / "draft")
+                        adopt, adopt_reason = True, "complete, consistent draft for this SHA (will be re-verified and published as is)"
+                    except PublishError as exc:
+                        if exc.kind != "not-adoptable":
+                            raise
+                        adopt_reason = str(exc)
             set_output("release", "true" if d.release else "false")
+            set_output("adopt", "true" if adopt else "false")
             set_output("version", d.version)
             set_output("tag", d.tag)
             set_output("version_code", str(d.version_code))
-            write_summary(f"### Release decision\n\n- release: `{d.release}`\n- reason: {d.reason}\n")
-            print(f"release={d.release} reason={d.reason}")
+            write_summary(f"### Release decision\n\n- release: `{d.release}`\n- reason: {d.reason}\n"
+                          f"- adopt existing draft: `{adopt}` ({adopt_reason})\n")
+            print(f"release={d.release} adopt={adopt} reason={d.reason}")
             return 0
+        if ns.adopt:
+            if not ns.cert_sha256:
+                raise PublishError("adopt-verify", "--cert-sha256 (ANDROID_SIGNING_CERT_SHA256 pin) is required to adopt a draft")
+            adopt_verified_draft(client, version=ns.version, sha=ns.sha, dest=Path(ns.assets_dir),
+                                 verifier=apk_verifier(ns.build_tools, ns.cert_sha256))
+            print(f"adopted verified draft for {ns.version}; publishing the draft's own bytes")
         res = publish(client, version=ns.version, sha=ns.sha, assets_dir=Path(ns.assets_dir),
                       changelog_text=Path(ns.changelog).read_text(encoding="utf-8"))
         for line in res.log:

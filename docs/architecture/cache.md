@@ -21,10 +21,10 @@ The disk cap follows NFR-PERFORMANCE-006: default **512 MiB** in total (thumbnai
 
 ## 2. Thumbnail and preview cache
 
-- Rust fetches ([networking](networking.md)), validates, stores and returns a local path; Flutter
-  renders with `Image.file` + `ResizeImage`.
+- Rust fetches ([networking](networking.md)), validates, stores and returns a local path; Coil
+  decodes the file at display size (`core/image`).
 - **Validation**: magic bytes must be JPEG, PNG or WebP, size within limit, `Content-Type` consistent.
-  No decode in the cache; if Flutter reports a decode failure the UI calls `image_failed(key)`,
+  No decode in the cache; if the image loader reports a decode failure the UI calls `image_failed(key)`,
   which deletes the entry once and refetches once.
 - **Atomic writes**: write to `<name>.tmp`, `fsync`, rename. A leftover `.tmp` is deleted at startup.
 - **Single-flight** per key: concurrent requests share one fetch. **Concurrency** cap 6 (thumbs),
@@ -67,9 +67,9 @@ The disk cap follows NFR-PERFORMANCE-006: default **512 MiB** in total (thumbnai
 | Disk pressure (free space under 200 MiB at startup or on download failure) | Shrink previews then thumbnails to 50 % |
 | Provider `since`/descriptor change affecting query semantics | Purge that provider's rows |
 
-## 5. Memory (Dart side)
+## 5. Memory (Kotlin side)
 
-Flutter's `ImageCache` is capped at bootstrap (about 80 MiB, NFR-PERFORMANCE-005; every grid tile uses `ResizeImage` with `cacheWidth`) so decoded thumbnails stay
+Coil's memory cache is capped in the app `ImageLoader` (about 80 MiB target, NFR-PERFORMANCE-005; every grid tile decodes at its display size) so decoded thumbnails stay
 bounded; the disk cache is the source of truth ([performance](performance.md)).
 
 ## Related

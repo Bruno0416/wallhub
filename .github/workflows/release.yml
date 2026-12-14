@@ -6,7 +6,12 @@ name: Release
 #
 # Recovery: re-run this workflow, or run it manually (workflow_dispatch on main) with the main SHA to
 # release. Every step is idempotent and fail-closed; see docs/release/release-recovery.md.
+# A complete, consistent draft for the SHA is ADOPTED (published as is after re-verification; no rebuild),
+# because APK builds are not bit-for-bit reproducible.
 
+# Triggers are branch pushes only: the tag and the release that `publish` creates with GITHUB_TOKEN (which does not
+# start workflow runs anyway) can never re-trigger this or any other workflow; no workflow listens to tags, `release`
+# or `create` events (asserted by scripts/tests/test_workflow_wiring.py).
 on:
   push:
     branches: [main]
@@ -36,6 +41,7 @@ jobs:
       sha: ${{ steps.target.outputs.sha }}
       mode: ${{ steps.mode.outputs.mode }}
       release: ${{ steps.status.outputs.release }}
+      adopt: ${{ steps.status.outputs.adopt }}
       version: ${{ steps.status.outputs.version }}
       tag: ${{ steps.status.outputs.tag }}
     steps:
@@ -66,7 +72,11 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GITHUB_REPOSITORY: ${{ github.repository }}
           TARGET_SHA: ${{ steps.target.outputs.sha }}
-        run: python3 scripts/release/verify_main.py --sha "$TARGET_SHA" --allow-root --check-gate
+        run: |
+          # Only the one bootstrap root commit is accepted as parentless (never "any root"); the promoted
+          # candidate head must still be reachable from origin/candidate.
+          python3 scripts/release/verify_main.py --sha "$TARGET_SHA" --check-gate \
+            --allow-root-sha ef2b744d80b5d2e1c2062fe27631ef38074697fc --candidate-ref origin/candidate
       - name: Resolve project mode
         id: mode
         run: python3 scripts/ci/resolve_mode.py
@@ -76,16 +86,18 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GITHUB_REPOSITORY: ${{ github.repository }}
           MODE: ${{ steps.mode.outputs.mode }}
-        run: python3 scripts/release/publish_release.py status --mode "$MODE"
+          TARGET_SHA: ${{ steps.target.outputs.sha }}
+        run: python3 scripts/release/publish_release.py status --mode "$MODE" --sha "$TARGET_SHA"
 
   package:
     name: Release package
     needs: [decide]
-    if: needs.decide.outputs.release == 'true' && needs.decide.outputs.mode == 'app'
+    # skipped when an adoptable complete draft exists (recovery publishes the draft's own bytes)
+    if: needs.decide.outputs.release == 'true' && needs.decide.outputs.mode == 'app' && needs.decide.outputs.adopt != 'true'
     uses: ./.github/workflows/android-package.yml
     permissions:
       contents: read
-    secrets: inherit
+    # no `secrets: inherit`: the signed job declares environment `release-signing` itself and reads its own secrets
     with:
       ref: ${{ needs.decide.outputs.sha }}
       signing: true
@@ -95,6 +107,7 @@ jobs:
   smoke:
     name: Release smoke
     needs: [decide, package]
+    if: always() && needs.package.result == 'success'
     uses: ./.github/workflows/android-smoke.yml
     permissions:
       contents: read
@@ -105,6 +118,12 @@ jobs:
   publish:
     name: Publish release
     needs: [decide, package, smoke]
+    # always(): package/smoke are legitimately skipped when adopting a draft or when no release is due.
+    if: >-
+      always() && needs.decide.result == 'success' && needs.decide.outputs.release == 'true' &&
+      needs.decide.outputs.mode == 'app' &&
+      (needs.decide.outputs.adopt == 'true' ||
+      (needs.package.result == 'success' && needs.smoke.result == 'success'))
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
@@ -115,7 +134,15 @@ jobs:
         with:
           ref: ${{ needs.decide.outputs.sha }}
           persist-credentials: false
+      - name: Set up Android build-tools (verify the adopted draft APK)
+        id: toolchain
+        if: needs.decide.outputs.adopt == 'true'
+        uses: ./.github/actions/setup-toolchain
+        with:
+          android: "true"
+          install-ndk: "false"
       - name: Download release artifact
+        if: needs.decide.outputs.adopt != 'true'
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: wallhub-release-${{ needs.decide.outputs.sha }}
@@ -127,7 +154,17 @@ jobs:
           VERSION: ${{ needs.decide.outputs.version }}
           TARGET_SHA: ${{ needs.decide.outputs.sha }}
           ASSETS_DIR: ${{ runner.temp }}/release-assets
+          ADOPT: ${{ needs.decide.outputs.adopt }}
+          ADOPT_DIR: ${{ runner.temp }}/adopted-draft
+          BUILD_TOOLS: ${{ steps.toolchain.outputs.build-tools-dir }}
+          CERT_PIN: ${{ vars.ANDROID_SIGNING_CERT_SHA256 }}
         run: |
           set -euo pipefail
-          rm -f "$ASSETS_DIR/verify-facts.json"   # internal verification output, not a release asset
-          python3 scripts/release/publish_release.py publish --version "$VERSION" --sha "$TARGET_SHA" --assets-dir "$ASSETS_DIR"
+          if [ "$ADOPT" = "true" ]; then
+            # Recovery: publish the verified draft's own bytes (re-verified here with apksigner/aapt2/zipalign).
+            python3 scripts/release/publish_release.py publish --adopt --version "$VERSION" --sha "$TARGET_SHA" \
+              --assets-dir "$ADOPT_DIR" --build-tools "$BUILD_TOOLS" --cert-sha256 "$CERT_PIN"
+          else
+            rm -f "$ASSETS_DIR/verify-facts.json"   # internal verification output, not a release asset
+            python3 scripts/release/publish_release.py publish --version "$VERSION" --sha "$TARGET_SHA" --assets-dir "$ASSETS_DIR"
+          fi

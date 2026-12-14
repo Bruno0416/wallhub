@@ -1,9 +1,9 @@
 # Colour engine
 
-Design of colour discovery in Rust: what is reused from Huegen, the maths, the classifications
+Design of colour discovery in Rust: the maths, the classifications
 (with formulas, thresholds and limits), and how colour search maps onto each provider. Rules:
 [`.agents/rules/rust.md`](../../.agents/rules/rust.md) §Colour engine. Decision:
-[ADR-0014](decisions/0014-color-engine-huegen-vendoring.md). Requirement area FR-COLOR
+[ADR-0021](decisions/0021-independent-colour-engine.md) (supersedes ADR-0014). Requirement area FR-COLOR
 ([requirements](../product/requirements.md#fr-color)). Planned; scope per version in section 9.
 
 ## 1. Principles
@@ -19,7 +19,12 @@ Design of colour discovery in Rust: what is reused from Huegen, the maths, the c
   `LocalRefinement` over loaded results and labelled so
   ([provider-system](provider-system.md#capability-support-levels)).
 
-## 2. Huegen reuse analysis
+## 2. Huegen reuse analysis (historical, superseded)
+
+> **Superseded by [ADR-0021](decisions/0021-independent-colour-engine.md).** WallHub and Huegen are
+> independent projects: nothing below is vendored or used. v0.1.0 implements only HEX parsing,
+> sRGB→OKLab, OKLab distance, nearest palette colour and palette distance in
+> `engine::domain::colors`, written in WallHub. The table is kept only as a record of the earlier plan.
 
 Source: `Bruno0416/huegen` (private, MIT, copyright 2026 Bruno0416), `origin/main` at commit
 `6911b80ceaf7bbaf91ce5d3b1d605033ebad4560` (v0.6.0, 2026-11-15). Read-only audit on 2026-12-10;
@@ -34,11 +39,11 @@ line counts are from that commit.
 | `types.rs` | 455 | **Subset** | `RgbColor`, `ColorCluster` only; no UI/syntax/terminal palette types |
 | `image/mod.rs` | 209 | **Adapt** | Pattern "decode, downscale with a fast filter, extract" kept; reimplemented on `image::DynamicImage::thumbnail` with `Limits`, taking bytes/paths from the cache |
 | `error.rs` | small | **Rewrite** | `ColorError` (thiserror) |
-| `engine.rs`, `generation.rs`, `palette/*`, `scheme/*`, `theme/*`, `compat.rs`, `optimize/*` | - | **Not used** | UI scheme generation: Flutter/Morph handle UI colours; only a seed colour might be derived |
+| `engine.rs`, `generation.rs`, `palette/*`, `scheme/*`, `theme/*`, `compat.rs`, `optimize/*` | - | **Not used** | UI scheme generation: Material 3 handles UI colours; only a seed colour might be derived |
 | `media/*` (ffmpeg subprocess, Wallpaper Engine packages) | - | **Never** | Unusable on Android and unwanted |
 | Crates `theme-export`, `huegen` CLI | - | **Not used** | Editor/terminal exporters |
 
-Total vendored: about 1,200-1,400 lines after trimming, into `wallhub_core/src/colors/vendored/`
+Total vendored: about 1,200-1,400 lines after trimming, into `engine/src/colors/vendored/`
 with a header per file (`Adapted from huegen@6911b80, MIT, (c) 2026 Bruno0416`) and the licence
 text in `THIRD_PARTY.md`. No git dependency (private repository, CI access, ffmpeg baggage). Newer
 design lives on `origin/feature/huegen-v1-rust-engine` (rc, in flux); it is not used. The only
@@ -79,7 +84,7 @@ Reference values (computed with the formulas above, for unit tests): white `L = 
 `L = 0`; sRGB grey `#0c0c0c` has `L ~ 0.154`; `#666666` `L ~ 0.510`; `#c0c0c0` `L ~ 0.808`.
 
 Input formats: `#RRGGBB`, `RRGGBB`, `#RGB` (expanded), `rgb(r,g,b)` and three integers 0-255.
-The picker (Dart UI, HSV wheel/sliders) produces sRGB u8; Rust normalises it to canonical
+The picker (Kotlin UI, HSV wheel/sliders) produces sRGB u8; Rust normalises it to canonical
 lowercase `rrggbb`. Alpha is ignored.
 
 ### Distance constants (working values, to be validated)
@@ -92,8 +97,10 @@ lowercase `rrggbb`. Alpha is ignored.
 | `APPROX` | <= 0.20 | worst accepted when mapping to a provider's fixed colour set; beyond this the UI warns |
 
 These are engineering constants chosen from the spacing of Wallhaven's 29 colours (nearest-neighbour
-distances 0.04-0.17 in the computation below) and ordinary perceptual-difference intuition; they are
-calibrated with a labelled sample before v0.1.0 ships and recorded in tests.
+distances 0.04-0.35 in OKLab, recomputed 2026-12-10 from the computation below) and ordinary perceptual-difference intuition; they are
+calibrated with a labelled sample before v0.1.0 ships and recorded in tests. Some gaps between Wallhaven's palette
+colours exceed `APPROX` (0.20), so a colour falling in such a gap cannot be mapped within the accepted distance:
+mapping quality labels must be calibrated against the real palette ([OQ-012](../project/open-questions.md)).
 
 ## 4. Extraction pipeline
 
@@ -120,29 +127,45 @@ flowchart LR
 
 ## 5. Classifications
 
-Features over the downscaled pixels (`L, C, h` per pixel): `meanL`; percentiles `L5`, `L95`;
-`stdL`; chromatic fraction `fc` = share of pixels with `C >= 0.04` (neutral fraction `fn = 1 - fc`);
-mean chroma of chromatic pixels `Cc`; chroma-weighted hue resultant `R = |sum C_i e^{i h_i}| / sum C_i`
-over chromatic pixels with mean direction `mu`; near-black share `fb` = pixels whose maximum sRGB
-channel is <= 12.
+**Retired in v0.5.0 (D-0501).** Implemented in v0.3.0 as `tones-v1`, classes were computed at
+catalogue build time from each item's thumbnail and stored in the curated index (`tones`); they
+were never computed for remote providers. With the last curated catalogue (NASA SVS) the
+classifier (`domain/tones.rs`), the `tone_classes` capability and the `SearchQuery.tones` filter
+were removed. `ToneClass` and `WallpaperSummary.tones` remain only so saved items of the retired
+catalogues keep showing their classes from the library snapshot (`wallpapers.tones_json`). The
+rules below are kept as the record of what those saved classes mean.
 
-| Tag | Rule (all must hold) | Kind | Limitations |
-|---|---|---|---|
-| `amoled` | `fb >= 0.50` and `meanL < 0.25` | Feature exact, threshold heuristic | JPEG noise can lift pure blacks above 12; dark gradients not "true black" are rejected on purpose |
-| `dark` | `meanL < 0.40` | Heuristic | Whole-image mean ignores subject placement; `theme_mode` edge weighting is used as tie-breaker when `0.35 <= meanL <= 0.45` |
-| `light` | `meanL > 0.72` | Heuristic | Snow/sky photos can be "light" yet contain dark subjects |
-| `vibrant` | `fc >= 0.60` and `Cc >= 0.12` and `0.25 <= meanL <= 0.85` | Heuristic | Chroma depends on gamut mapping of JPEG encoding |
-| `pastel` | `meanL >= 0.75` and `fc >= 0.50` and `0.03 <= Cc <= 0.09` | Heuristic | Border with "washed out" photos is subjective |
-| `monochrome` | `fn >= 0.92` (greyscale) **or** (`fc >= 0.30` and `R >= 0.92`: one hue) | Heuristic | Duotone with two hues is not monochrome |
-| `warm` | `fc >= 0.25` and `R >= 0.45` and `mu` in `[350, 360) U [0, 120]` degrees | Heuristic | Hue boundaries are cultural conventions; greens and purples are neither |
-| `cool` | `fc >= 0.25` and `R >= 0.45` and `mu` in `[170, 290]` degrees | Heuristic | Same |
-| `high_contrast` | `L95 - L5 >= 0.70` and `stdL >= 0.22` | Heuristic | Thumbnails after JPEG compression soften extremes |
-| `similar(to X)` | palette distance `<= SIMILAR`, section 6 | Heuristic | Based on 5 clusters, ignores layout |
+Features over every opaque pixel (alpha >= 128) of the decoded thumbnail sample, in OKLab
+(`L, C, h`): `meanL`, `stdL`; linearly interpolated percentiles `L05`, `L50`, `L95`; near-black
+share `fb` = pixels with `L < 0.10`; chromatic share `fc` = pixels with `C >= 0.04` (neutral share
+`1 - fc`); `Cc` = mean chroma of chromatic pixels; chroma-weighted hue resultant `R` (0..1, 1 means
+a single hue) over chromatic pixels; warm balance and cool balance = chroma-weighted share of
+chromatic pixels whose hue is warm (`[350, 360) U [0, 120]` degrees) or cool (`[170, 290]`).
 
-Tags are not mutually exclusive (a wallpaper can be `dark` and `cool` and `high_contrast`) and are
-stored as a bitmask. Every tag carries no probability in v0.1.0; the UI says "estimated". Before a
-tag ships it needs a hand-labelled sample (at least 60 thumbnails, balanced) with the achieved
-precision recorded in the test suite; thresholds change only through `algo_version` bumps.
+| Class | Rule (all must hold) | Limitations |
+|---|---|---|
+| `Amoled` | `fb >= 0.50` and `L50 < 0.10` | JPEG noise lifts pure blacks; mostly-black images with a bright subject still qualify on purpose |
+| `Dark` | `L50 < 0.35` and `meanL < 0.40` | Whole-image statistics ignore where the subject sits |
+| `Light` | `L50 > 0.75` and `meanL > 0.72` | Snow or sky photos with dark subjects can still be light |
+| `Vibrant` | `fc >= 0.50` and `Cc >= 0.12` | Chroma depends on JPEG encoding and the sRGB gamut |
+| `Pastel` | `meanL >= 0.75` and `fc >= 0.50` and `Cc <= 0.10` | Border with washed-out photos is subjective |
+| `Monochrome` | `1 - fc >= 0.97` (greyscale) **or** (`fc >= 0.30` and `R >= 0.97`: one hue) | Muted landscapes with a dominant blue/grey cast qualify (96 of 207 CalyxOS items); duotones do not |
+| `Warm` | `fc >= 0.25` and warm balance `>= 0.65` | Hue boundaries are conventions; greens and purples are neither |
+| `Cool` | `fc >= 0.25` and cool balance `>= 0.65` (only when not warm) | Same |
+| `HighContrast` | `L95 - L05 >= 0.70` and `stdL >= 0.22` | Thumbnails soften extremes |
+
+Classes are not exclusive. The thresholds are engineering values checked against synthetic test
+images (solid colours, gradients, mixes; 11 unit tests) and a visual review of the two bundled
+catalogues, **not** a hand-labelled sample with measured precision: the UI presents them as
+estimates. Any threshold change bumps `TONES_ALGORITHM`, which makes the next catalogue refresh
+re-analyse every item instead of reusing it (historical: no catalogue is refreshed since v0.5.0).
+
+Distribution in the bundled snapshots (2026-12-11):
+
+| Catalogue | Amoled | Dark | Light | Vibrant | Pastel | Monochrome | Warm | Cool | HighContrast |
+|---|---|---|---|---|---|---|---|---|---|
+| CalyxOS (207) | 5 | 48 | 20 | 26 | 3 | 96 | 58 | 39 | 24 |
+| NASA SVS (60) | 9 | 38 | 0 | 7 | 0 | 16 | 13 | 13 | 5 |
 
 ## 6. Palette similarity
 
@@ -155,6 +178,34 @@ dist(A, B) = 0.5 * sum_i w_i * min_j dE(c_i, d_j) + 0.5 * sum_j v_j * min_i dE(d
 A symmetric nearest-colour distance (cheap EMD approximation). `similar` when `dist <= 0.06`;
 ranking uses the raw distance. Colour-to-palette match for a user colour `q`:
 `match(q, P) = min_i dE(q, c_i)` counting only clusters with `w_i >= 0.08`.
+
+### Palette search (v0.3.0, `palette-v1`)
+
+A palette query has 2 to 5 target colours and a mode, `Any` or `All`
+(`domain::colors::palette_score`). For an item palette `P = {(c_j, w_j)}` (weights summing to 1;
+equal weights when only colours are known):
+
+```
+coverage(t, P) = sum over j with dE(t, c_j) <= CLOSE of w_j * (1 - dE(t, c_j) / CLOSE)
+Any: matches when at least one target has a colour within CLOSE; score = mean coverage over targets
+All: matches when every target has a colour within CLOSE;       score = mean coverage over targets
+```
+
+`CLOSE` is 0.10 (section 3), the same bound as single-colour refinement. Ties are broken by the
+best distance (Any) or the worst per-target distance (All). A single colour (`color`) is the
+one-target case of `Any`. Query validation (`domain::query::validate_color_query`): `palette`
+must have 2..=5 colours in `0x000000..=0xFFFFFF` and cannot be combined with `color`
+(`InvalidQuery`); a provider must declare `palette_search`, and every requested tone must be among
+its declared support (`UnsupportedCapability`).
+
+- Curated catalogues (until v0.4.x, retired): `Indexed`, scored over the precomputed weighted
+  palette of every item, relevance-sorted by score.
+- Wallhaven and Alpha Coders: `LocalRefinement` over loaded pages, using the provider colours or
+  extracted thumbnail colours with equal weights, with the same look-ahead budget and
+  "refining loaded results" status as single-colour refinement.
+
+Catalogue palettes were extracted by the builder (removed in v0.5.0) from the thumbnail (same `palette-v1` k-means as
+section 4) and stored as `["rrggbb", weight in thousandths]`, at most 5 entries.
 
 ## 7. Colour search per provider
 
@@ -187,8 +238,9 @@ like Wallhaven.
 
 ## 8. Library integration
 
-- Recent colours (max 12) and saved palettes (named, up to 12 colours) live in SQLite
-  ([schema](../data/schema.md)). A colour from a wallpaper's dominant palette can be sent to the
+- Recent colours (max 12) and saved palettes live in SQLite ([schema](../data/schema.md)). A
+  saved palette (v0.3.0, `saved_palettes`) has a name of 1 to 80 characters after trimming,
+  unique case-insensitively (`AlreadyExists`), and 1 to 5 colours (`InvalidInput` otherwise). A colour from a wallpaper's dominant palette can be sent to the
   picker or saved.
 - A wallpaper's dominant colours are stored with its row so favorites/library can filter by colour
   and tag offline.
@@ -202,8 +254,8 @@ Targets follow [`requirements.md`](../product/requirements.md); the roadmap owns
 | v0.1.0 | HEX and RGB input, picker, recent colours (12), perceptual metric, Wallhaven nearest-colour native filter, local refinement via provider `colors[]`, provider colour chips on the detail screen | FR-COLOR-001..004, 007, 008, 009; FR-DETAIL-009 |
 | v0.2.0 | Dominant-colour extraction from cached thumbnails (own clusters stored with `source='thumb'`, colour worker, `wallpaper_colors`) | FR-COLOR-006 |
 | v0.3.0 | Classification tags with filters over loaded results and the library (`amoled`, `dark`, `light`, `vibrant`, `pastel`, `monochrome`, `warm`, `cool`, `high_contrast`), saved palettes, "similar colours", precomputed palettes for static catalogues | FR-COLOR-005, 010..017 |
-| Later | Contrast hints for lock/home screen text; Morph theme seed from the dominant colour (`ColorScheme.fromSeed`); calibration with user feedback | none yet |
+| Later | Contrast hints for lock/home screen text; theme seed from the dominant colour; calibration with user feedback | none yet |
 
 ## Related
 
-[provider-system](provider-system.md) · [performance](performance.md) · [`docs/data/schema.md`](../data/schema.md) · [dependency-strategy](dependency-strategy.md)
+[catalogs](catalogs.md) · [provider-system](provider-system.md) · [performance](performance.md) · [`docs/data/schema.md`](../data/schema.md) · [dependency-strategy](dependency-strategy.md)

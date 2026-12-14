@@ -1,22 +1,26 @@
 # User flows and navigation
 
-This document describes the main user journeys and the navigation model of WallHub as product behaviour, with Mermaid diagrams, so that design, Flutter and Rust work from the same flows. Screen-level layout is owned by [information architecture](../design/information-architecture.md), [screen inventory](../design/screen-inventory.md) and [interactions](../design/interactions.md); where they differ from this document, the design documents win for layout and this document wins for behaviour. All flows are planned for [v0.1.0](../roadmap/v0.1.0.md) unless stated.
+This document describes the main user journeys and the navigation model of WallHub as product behaviour, with Mermaid diagrams, so that design, Android and Rust work from the same flows. Screen-level layout is owned by [information architecture](../design/information-architecture.md), [screen inventory](../design/screen-inventory.md) and [interactions](../design/interactions.md); where they differ from this document, the design documents win for layout and this document wins for behaviour. All flows are planned for [v0.1.0](../roadmap/v0.1.0.md) unless stated.
 
 ## Navigation model
 
-- One navigation drawer (Morph navigation drawer) is the global switch. Sections: **Providers** (one entry per released provider; exactly one selected), then **Library** and **Settings**. There is no "All providers" entry ([ADR-0003](../architecture/decisions/0003-single-active-provider.md)).
-- Selecting a provider shows its **Explore** screen (feed + search + filters). Selecting Library or Settings leaves the exploration context but does not clear any provider's preserved state.
+- Top-level navigation is a bottom navigation bar with two destinations, **Explore** and **Library** (colour search is a colour wheel sheet of the search form), see [information architecture](../design/information-architecture.md) and [android-app](../architecture/android-app.md#5-navigation). A navigation rail for medium and wider windows is not implemented in v0.1.0.
+- The **provider drawer** (modal navigation drawer) is opened only from Explore (menu button or edge swipe) and switches the one active provider; there is no "All providers" entry ([ADR-0003](../architecture/decisions/0003-single-active-provider.md)). **Settings** (and About / licences) is reached from the drawer footer as a pushed route.
+- Switching between Explore and Library does not clear any provider's preserved state.
 - Detail, fullscreen, filter sheet, folder sheet and colour picker are pushed routes or sheets above the current destination; back returns to the exact scroll position.
-- Routes (go_router, [ADR-0006](../architecture/decisions/0006-navigation-go-router.md)): `/explore/:providerId`, `/explore/:providerId/wallpaper/:externalId`, `/library` (+ `/library/folder/:id`, `/library/downloads`), `/settings` (+ `/settings/provider/:providerId`). Final route table lives in the design docs.
+- Routes (Navigation 3 keys in `app/navigation/Routes.kt`): `Explore` and `Library(section)` as tab roots, `Search`, `WallpaperDetail(summary)`, `CollectionDetail`, `Settings`, `ProviderSettings(providerId)`, `Storage`, `About`; the colour wheel is a sheet of the search form. The active provider is state, not a route. See [android-app](../architecture/android-app.md#5-navigation).
 
 ```mermaid
 flowchart LR
-  Drawer[Navigation drawer] --> P1[Provider: Wallhaven Explore]
-  Drawer --> P2[Provider: other released]
-  Drawer --> Lib[Library]
-  Drawer --> Set[Settings]
-  P1 --> Search[Search and filters]
-  P1 --> Detail[Detail]
+  Nav[Bottom bar or rail] --> Exp[Explore]
+  Nav --> Lib[Library]
+  Exp -->|menu button| Drawer[Provider drawer]
+  Drawer -->|select provider| Exp
+  Drawer -->|footer| Set[Settings]
+  Drawer -->|row settings action| Prov
+  Exp --> Search[Search and filters]
+  Exp --> Detail[Detail]
+  Search --> Col[Colour wheel sheet]
   Detail --> Full[Fullscreen and zoom]
   Detail --> Folder[Folder sheet]
   Detail --> Rel[Related results]
@@ -54,10 +58,10 @@ Notes: no permission dialogs and no key prompts on this path. Language and theme
 ```mermaid
 sequenceDiagram
   actor U as User
-  participant D as Drawer
+  participant D as Provider drawer (from Explore)
   participant S as State store (per provider)
   participant R as Rust core
-  U->>D: open drawer
+  U->>D: open drawer from Explore
   D-->>U: providers with selected, configured, auth-needed marks
   U->>D: select provider B
   D->>S: save snapshot of A (query, filters, sort, seed, cursor, scroll, results, load state)
@@ -138,7 +142,7 @@ flowchart TD
 
 ```mermaid
 flowchart TD
-  A[Drawer entry settings or Settings > Providers] --> B[Provider settings]
+  A[Drawer row settings action or Settings > Providers] --> B[Provider settings]
   B --> C{Credential state}
   C -- none --> D[Enter key]
   C -- present --> E[Masked, replace or remove]

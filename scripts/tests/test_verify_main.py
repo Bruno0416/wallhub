@@ -63,14 +63,25 @@ class TestVerifyMain(unittest.TestCase):
     def test_root_commit_only_when_allowed(self):
         root = self.g("rev-list", "--max-parents=0", "HEAD")
         self.assertFalse(vm.verify(self.r, root)[0])
-        self.assertTrue(vm.verify(self.r, root, allow_root=True)[0])
+        self.assertTrue(vm.verify(self.r, root, allow_root_sha=root)[0])
+        self.assertFalse(vm.verify(self.r, root, allow_root_sha="f" * 40)[0])  # any other root SHA is refused
+
+    def test_promoted_head_must_be_ancestor_of_candidate(self):
+        m, cand = self.promote()
+        self.assertTrue(vm.verify(self.r, m, candidate_ref="candidate")[0])
+        # candidate rewound/force-pushed away from the promoted head
+        self.g("branch", "-f", "candidate", self.g("rev-parse", f"{cand}~1"))
+        ok, reason, _ = vm.verify(self.r, m, candidate_ref="candidate")
+        self.assertFalse(ok)
+        self.assertIn("not an ancestor", reason)
 
     def test_gate_check_with_client(self):
         m, cand = self.promote()
 
         class C:
             def __init__(s, conclusion): s.c = conclusion
-            def check_runs(s, sha): return [{"name": "Candidate gate", "status": "completed", "conclusion": s.c, "completed_at": "1"}]
+            def check_runs(s, sha): return [{"name": "Candidate gate", "status": "completed", "conclusion": s.c, "completed_at": "1",
+                                                      "app": {"slug": "github-actions"}}]
 
         self.assertTrue(vm.verify(self.r, m, client=C("success"))[0])
         self.assertFalse(vm.verify(self.r, m, client=C("failure"))[0])

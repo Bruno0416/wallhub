@@ -48,7 +48,7 @@ erDiagram
 
 | Entity | Meaning | Kind | Notes |
 |---|---|---|---|
-| `providers` | Registry of known providers (ids from code descriptors) | reference | Rows inserted at startup for descriptors; never deleted while referenced |
+| `providers` | Registry of known providers (ids from code descriptors) | reference | Rows inserted at startup for descriptors; never deleted: a provider removed from the code is marked `status = 'retired'` so foreign keys from `wallpapers.provider_id` stay valid |
 | `wallpapers` | Normalised metadata of any wallpaper the app has seen | shared (cache + library) | Identity unique; thumbnails/original are URLs, not bytes |
 | `favorites` | Wallpapers the user starred | personal | 0..1 per wallpaper |
 | `folders`, `folder_items` | User collections and membership with order | personal | A wallpaper can be in many folders |

@@ -1,9 +1,9 @@
 # 0009. Credential storage: Keystore-backed secure storage in Dart, memory-only in Rust
 
-- **Status:** Accepted
+- **Status:** Accepted; amended by [ADR-0026](0026-native-android-frontend.md) (the Dart-side `flutter_secure_storage` is replaced by the native Kotlin `KeystoreSecretStore`; Rust still keeps credentials in memory only); point 6 extended by [ADR-0027](0027-oauth-account-tokens.md) (OAuth accounts).
 - **Date:** 2026-12-10
 - **Deciders:** owner / orchestrator
-- **Related:** [security](../security.md), [flutter-rust-bridge](../flutter-rust-bridge.md), NFR-SECURITY-001, NFR-SECURITY-002, NFR-COMPLIANCE-005, FR-SETTINGS-002
+- **Related:** [security](../security.md), [rust-integration](../rust-integration.md), NFR-SECURITY-001, NFR-SECURITY-002, NFR-COMPLIANCE-005, FR-SETTINGS-002
 
 ## Context
 

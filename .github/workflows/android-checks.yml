@@ -1,9 +1,13 @@
 name: Android checks
 
 # Reusable quality checks, one scope per caller job (separate scopes = separate, readable jobs):
-#   flutter      format, gen-l10n drift, analyze, widget/unit tests
-#   rust         cargo fmt/clippy/test --locked + FRB codegen drift check
-#   android-lint Gradle lintRelease
+#   kotlin       library submodule pins, Gradle unit tests of :app and of the extracted libraries
+#                (JVM, native build skipped)
+# The libraries are private git submodules (ADR-0028): before this runs again, checkout needs
+# `submodules: recursive` and a read-only credential for them (docs/architecture/library-integration.md).
+#   rust         cargo fmt/clippy/test --locked (includes the JNI contract fixtures drift check)
+# Android lint (Gradle lint) is not a scope of its own: it runs inside the package job
+# (android-package.yml, `lint: true`) on the Gradle state the APK build already produced.
 # Callers run these ONLY in app mode (mode resolver outputs). Not required checks themselves:
 # only the aggregator `Candidate gate` is.
 
@@ -11,7 +15,7 @@ on:
   workflow_call:
     inputs:
       scope:
-        description: flutter | rust | android-lint
+        description: kotlin | rust
         type: string
         required: true
       ref:
@@ -35,18 +39,13 @@ jobs:
           ref: ${{ inputs.ref }}
           persist-credentials: false
 
-      - name: Validate Gradle wrapper
-        if: inputs.scope == 'android-lint'
-        uses: gradle/actions/wrapper-validation@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
-
       - name: Set up toolchains
         uses: ./.github/actions/setup-toolchain
         with:
-          flutter: "true"
           java: "true"
-          rust: ${{ inputs.scope != 'flutter' && 'true' || 'false' }}
-          android: ${{ inputs.scope == 'android-lint' && 'true' || 'false' }}
-          rust-targets: ${{ inputs.scope == 'android-lint' && 'aarch64-linux-android' || '' }}
+          android: ${{ inputs.scope == 'kotlin' && 'true' || 'false' }}
+          gradle-cache: ${{ inputs.scope == 'kotlin' && 'true' || 'false' }}
+          rust: ${{ inputs.scope == 'rust' && 'true' || 'false' }}
 
       - name: Run checks
         env:

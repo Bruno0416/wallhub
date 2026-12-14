@@ -2,7 +2,7 @@ name: Release prepare
 
 # The only manual release decision. Dispatch it on `main` (GitHub only dispatches workflows that exist on the
 # default branch); the job itself works on `candidate`. Creates branch release/prepare-vX.Y.Z from candidate containing the
-# version bump (app/pubspec.yaml) and the generated CHANGELOG section, and opens a PR into candidate.
+# version bump (project.toml) and the generated CHANGELOG section, and opens a PR into candidate.
 # Refuses in bootstrap mode. Uses the automation GitHub App token (so the PR gets CI checks).
 
 on:
@@ -30,7 +30,6 @@ jobs:
       contents: read
     env:
       APP_CLIENT_ID: ${{ vars.WALLHUB_APP_CLIENT_ID || secrets.WALLHUB_APP_CLIENT_ID }}
-      APP_PRIVATE_KEY: ${{ secrets.WALLHUB_APP_PRIVATE_KEY }}
       INPUT_VERSION: ${{ inputs.version }}
     steps:
       - name: Validate version input
@@ -59,9 +58,11 @@ jobs:
             exit 1
           fi
       - name: Preflight (automation GitHub App configured?)
+        env:
+          HAS_APP_KEY: ${{ secrets.WALLHUB_APP_PRIVATE_KEY != '' }}   # boolean only; the key itself is never in this env
         run: |
           set -euo pipefail
-          if [ -z "$APP_CLIENT_ID" ] || [ -z "$APP_PRIVATE_KEY" ]; then
+          if [ -z "$APP_CLIENT_ID" ] || [ "$HAS_APP_KEY" != "true" ]; then
             echo "::error title=BLOCKED::automation app not configured (see docs/release/github-setup.md)"; exit 1
           fi
       - name: Create automation token
@@ -69,7 +70,7 @@ jobs:
         uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         with:
           client-id: ${{ env.APP_CLIENT_ID }}
-          private-key: ${{ env.APP_PRIVATE_KEY }}
+          private-key: ${{ secrets.WALLHUB_APP_PRIVATE_KEY }}
           permission-contents: write
           permission-pull-requests: write
       - name: Bump version and generate changelog
@@ -84,7 +85,7 @@ jobs:
           git config user.name "wallhub-automation[bot]"
           git config user.email "wallhub-automation[bot]@users.noreply.github.com"
           git checkout -b "$branch"
-          git add app/pubspec.yaml CHANGELOG.md
+          git add project.toml CHANGELOG.md
           git commit -m "chore(release): prepare v${INPUT_VERSION}"
           auth="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
           git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic ${auth}" push origin "$branch"

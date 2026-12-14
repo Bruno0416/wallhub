@@ -1,18 +1,18 @@
 # Rust core
 
-Internal design of `wallhub_core`: how it is initialised, structured and shut down. Rules are in
+Internal design of `engine`: how it is initialised, structured and shut down. Rules are in
 [`.agents/rules/rust.md`](../../.agents/rules/rust.md); module ownership in
 [module-boundaries](module-boundaries.md). Planned for v0.1.0.
 
 ## Core object
 
 One `Core` value is created by `init_core(CoreConfig)` and shared as `Arc<Core>`; it owns every
-service. There are no `static` singletons except the `tracing` subscriber and the FRB handler.
+service. There are no `static` singletons except the `tracing` subscriber and the JNI registry.
 
 ```rust
 // conceptual
 pub struct CoreConfig {
-    pub data_dir: PathBuf,      // from Dart path_provider (app support dir): wallhub.db
+    pub data_dir: PathBuf,      // from the Kotlin app (`context.filesDir`): library.db
     pub cache_dir: PathBuf,     // app cache dir: thumbs/, previews/, tmp/downloads/
     pub app_version: String,
     pub locale: String,         // BCP 47, for provider Accept-Language only if documented
@@ -52,8 +52,8 @@ the process without calling it; correctness never depends on it ([integrity](../
 
 ```mermaid
 sequenceDiagram
-    participant D as Dart notifier
-    participant B as wallhub_bridge
+    participant D as Kotlin ViewModel
+    participant B as engine_jni
     participant F as FeedManager
     participant P as Provider (wallhaven)
     participant N as net (limiter + client)
@@ -75,17 +75,17 @@ sequenceDiagram
   receives commands over an `mpsc` channel. Each `FeedSession` is such a task, which serialises
   its own state transitions without locks ([concurrency](concurrency.md)).
 - **Errors**: `thiserror` enum per module; conversions in `error`; mapping to the bridge error in
-  `wallhub_bridge` ([error-handling](error-handling.md)).
+  `engine_jni` ([error-handling](error-handling.md)).
 - **Time**: injected `Clock` trait (system clock in prod, manual in tests) for TTLs, backoff and
   rate limiter; `tokio::time::pause` for async tests. Persisted times are Unix epoch milliseconds
   (`INTEGER`), UTC.
 - **Ids**: local row ids are SQLite `INTEGER PRIMARY KEY`; `JobId`/`FeedId` are process-local
   monotonic `u64` (no `uuid` dependency).
 - **No global mutable caches**: caches are fields of services with bounds ([cache](cache.md)).
-- **Panics**: `panic = "unwind"` in release so FRB converts panics to a Dart exception; the core
+- **Panics**: `panic = "unwind"` in release so `engine_jni` catches them (`catch_unwind`) and returns an `Unexpected` envelope; the core
   treats any caught panic as `internal` error, logs it, and keeps running. Poisoned mutexes are
   recovered (`into_inner`) because state is rebuildable.
-- **`#![forbid(unsafe_code)]`** in both crates; FRB-generated code is the only exception
+- **`#![forbid(unsafe_code)]`** in `engine`; `engine_jni` denies it except in `jni_shim.rs`
   ([rust rules](../../.agents/rules/rust.md)).
 
 ## Testing hooks
@@ -96,4 +96,4 @@ network ([testing strategy](../engineering/testing-strategy.md)).
 
 ## Related
 
-[concurrency](concurrency.md) · [networking](networking.md) · [flutter-rust-bridge](flutter-rust-bridge.md)
+[concurrency](concurrency.md) · [networking](networking.md) · [rust-integration](rust-integration.md)

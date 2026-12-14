@@ -1,0 +1,50 @@
+{
+  "bytes_done": 2048,
+  "bytes_total": null,
+  "commit": null,
+  "download_id": 7,
+  "kind": "Changed",
+  "record": {
+    "bytes_done": 1024,
+    "bytes_total": 2048,
+    "content_uri": "content://media/external/images/media/1",
+    "created_at": 1796954695975,
+    "display_name": "wallhaven-21jqpy.jpg",
+    "error": null,
+    "id": 7,
+    "mime": "image/jpeg",
+    "retryable": false,
+    "sha256": "abababababababababababababababababababababababababababababababab",
+    "state": "Running",
+    "summary": {
+      "attribution": null,
+      "category": "Anime",
+      "colors": [
+        26316,
+        16777215
+      ],
+      "created_at": 1796899683000,
+      "download_availability": null,
+      "favorites": 6,
+      "file_size": 3821247,
+      "height": 2160,
+      "key": {
+        "external_id": "21jqpy",
+        "provider_id": "wallhaven"
+      },
+      "md5": null,
+      "mime": "image/jpeg",
+      "original_url": "https://w.wallhaven.cc/full/21/wallhaven-21jqpy.jpg",
+      "page_url": "https://wallhaven.cc/w/21jqpy",
+      "preview_url": "https://th.wallhaven.cc/orig/21/21jqpy.jpg",
+      "rating": "Sketchy",
+      "source_url": "https://example.org/art",
+      "tags": [],
+      "thumb_url": "https://th.wallhaven.cc/orig/21/21jqpy.jpg",
+      "tones": [],
+      "views": 267,
+      "width": 3840
+    },
+    "updated_at": 1796954696975
+  }
+}

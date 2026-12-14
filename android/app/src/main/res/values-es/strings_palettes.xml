@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Colour picker (shared) -->
+    <string name="colors_description">%1$s, %2$s</string>
+    <string name="colors_remove_cd">Quitar %1$s</string>
+    <string name="colors_add">Añadir color</string>
+
+    <!-- Search: colour coverage and palette search -->
+    <string name="search_palette_optional">Opcional. Elige un color, o hasta %1$d para buscar una paleta</string>
+    <string name="search_palette_count">%1$d de %2$d colores elegidos</string>
+    <string name="search_palette_mode_cd">Cómo se comparan los colores</string>
+    <string name="search_palette_mode_any">Cualquier color</string>
+    <string name="search_palette_mode_all">Paleta completa</string>
+    <string name="search_palette_mode_any_explanation">Muestra fondos con al menos uno de estos colores</string>
+    <string name="search_palette_mode_all_explanation">Muestra fondos que contienen todos estos colores</string>
+    <string name="search_saved_palettes_supporting">Usa o guarda conjuntos de colores</string>
+
+    <!-- Saved palettes -->
+    <string name="palettes_title">Paletas guardadas</string>
+    <string name="palettes_save_current">Guardar colores actuales</string>
+    <string name="palettes_empty">Aún no hay paletas guardadas. Elige colores en Buscar y guárdalos aquí.</string>
+    <string name="palettes_empty_can_save">Aún no hay paletas guardadas. Guarda los colores elegidos para usarlos más tarde.</string>
+    <string name="palettes_save_hint">Elige colores en Buscar para guardarlos como una paleta nueva.</string>
+    <string name="palettes_first_colour_only">Este proveedor busca un solo color: se usa el primero</string>
+    <plurals name="palettes_colour_count">
+        <item quantity="one">%1$d color</item>
+        <item quantity="many">%1$d colores</item>
+        <item quantity="other">%1$d colores</item>
+    </plurals>
+    <string name="palettes_edit_cd">Editar %1$s</string>
+    <string name="palettes_delete_cd">Eliminar %1$s</string>
+    <string name="palettes_load_failed">No se pudieron cargar las paletas guardadas.</string>
+    <string name="palettes_new_title">Guardar paleta</string>
+    <string name="palettes_edit_title">Editar paleta</string>
+    <string name="palettes_name_label">Nombre</string>
+    <string name="palettes_name_hint">Hasta %1$d caracteres</string>
+    <string name="palettes_colours_label">Colores (de 1 a %1$d)</string>
+    <string name="palettes_save">Guardar</string>
+    <string name="palettes_delete_title">¿Eliminar «%1$s»?</string>
+    <string name="palettes_delete_body">La paleta se elimina de este dispositivo. Las búsquedas no cambian.</string>
+
+    <!-- Saved palettes: errors -->
+    <string name="palettes_error_empty_name">Escribe un nombre.</string>
+    <string name="palettes_error_name_too_long">El nombre es demasiado largo.</string>
+    <string name="palettes_error_no_colours">Añade al menos un color.</string>
+    <string name="palettes_error_too_many_colours">Una paleta tiene como máximo 5 colores.</string>
+    <string name="palettes_error_invalid">No se puede guardar esta paleta. Revisa el nombre y los colores.</string>
+    <string name="palettes_error_duplicate">Ya tienes una paleta con este nombre.</string>
+    <string name="palettes_error_not_found">Esta paleta ya no existe.</string>
+    <string name="palettes_error_failed">No se pudo guardar o eliminar la paleta. Inténtalo de nuevo.</string>
+</resources>

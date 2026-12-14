@@ -1,6 +1,6 @@
 # 0016. Android targets and toolchain
 
-- **Status:** Accepted
+- **Status:** Accepted; amended by [ADR-0026](0026-native-android-frontend.md) (the toolchain is no longer pinned by the Flutter SDK: `compileSdk` 37, `targetSdk` 36, NDK 28.2.13676358 and AGP are pinned in `android/`; `minSdk` 29 and the ABIs are unchanged).
 - **Date:** 2026-12-10
 - **Deciders:** owner / orchestrator
 - **Related:** [android-integration](../android-integration.md), [dependency strategy](../dependency-strategy.md), ADR-0002, NFR-COMPLIANCE-004
@@ -30,7 +30,7 @@ targets.
 | `compileSdk` / `targetSdk` | 36 / 36 |
 | `minSdk` | **29** (template default is 24) |
 | ABIs (v0.1.0) | `arm64-v8a` and `x86_64`; `armeabi-v7a` excluded initially |
-| Page size | 16 KB alignment required and verified in CI (`llvm-readelf`, `zipalign -P 16`, 16 KB emulator image) |
+| Page size | 16 KB alignment required and verified statically in CI (`zipalign -c -P 16 4` and `PT_LOAD` alignment >= `0x4000` of every `lib/*/*.so`, the fact `llvm-readelf -l` shows); a 16 KB emulator image is a possible future addition, not a CI gate. Smoke runs on an x86_64 emulator |
 | FRB backend | cargokit |
 | Panic strategy | `unwind` |
 

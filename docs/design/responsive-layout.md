@@ -7,9 +7,9 @@ classes (width in dp, not device type).
 
 | Class | Width | Navigation | Explore grid | Detail |
 |---|---|---|---|---|
-| Compact | < 600 | Bottom `MorphNavigationBar`; modal drawer | 2 columns (default), 1-3 selectable | Full screen |
-| Medium | 600-839 | `MorphNavigationRail`; modal drawer | 3 columns | Full screen; actions in a side column in landscape |
-| Expanded | >= 840 | Rail + permanent provider drawer (`MorphNavigationDrawerType`) | 4-5 columns | Optional list-detail: grid left, detail pane right (v0.1.0 may ship full-screen only) |
+| Compact | < 600 | Bottom navigation bar; modal drawer | 2 columns (default), 1-3 selectable | Full screen |
+| Medium | 600-839 | Navigation rail; modal drawer | 3 columns | Full screen; actions in a side column in landscape |
+| Expanded | >= 840 | Rail + permanent provider drawer | 4-5 columns | Optional list-detail: grid left, detail pane right (v0.1.0 may ship full-screen only) |
 
 Layout is chosen from `MediaQuery`/`LayoutBuilder` width of the app window, so split-screen and foldable unfolded
 states switch classes live without losing state (state is per provider, not per layout:
@@ -28,7 +28,7 @@ Setting "Grid density" (also in the Explore overflow menu), persisted:
 Columns scale up by size class (add one per class step). Tile aspect: uses the wallpaper's own aspect ratio when the DTO
 carries it (staggered columns) or a fixed 9:16 portrait tile crop otherwise; the setting "Tile shape" (original ratio /
 uniform) is a candidate and not committed. Decision on staggered vs uniform is validated in v0.1.0 against 120 Hz
-profiling ([flutter-application](../architecture/flutter-application.md#performance-rules-target-6090120-hz)).
+profiling ([android-app](../architecture/android-app.md)).
 
 ## Orientation
 
@@ -51,7 +51,7 @@ bar and FAB-like actions respect gesture-navigation insets; viewer uses immersiv
 ## Text scale and density
 
 Layouts must hold at 200% text scale ([accessibility](accessibility.md)); chips wrap to a second row (chips row switches
-from scroll to `Wrap` above 150% scale). Morph's density (`compact|standard|comfortable`) is fixed to `standard` for
+from scroll to `Wrap` above 150% scale). Component density is fixed to the standard size for
 touch and follows the 48 dp target rule; not exposed as a user setting in v0.1.0.
 
 ## Related

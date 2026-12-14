@@ -170,6 +170,47 @@ class TestWorkflows(unittest.TestCase):
         bad = GOOD_CI.replace("      - run: echo ok\n", "      - uses: actions/github-script@" + "a" * 40 + " # v7.0.0\n        with:\n          script: |\n            core.info('${{ github.event.pull_request.title }}')\n")
         self.assertTrue(any("untrusted" in e for e in self.errors(bad)))
 
+    def test_secrets_inherit_forbidden(self):
+        bad = GOOD_CI + ("  call:\n    uses: ./.github/workflows/x.yml\n    secrets: inherit\n")
+        self.assertTrue(any("secrets: inherit" in e for e in self.errors(bad)))
+
+    def test_secret_in_job_or_workflow_env_forbidden(self):
+        job_env = GOOD_CI.replace("    permissions:\n      contents: read\n",
+                                  "    permissions:\n      contents: read\n    env:\n      K: ${{ secrets.ANDROID_KEY_PASSWORD }}\n", 1)
+        self.assertTrue(any("secrets.ANDROID_KEY_PASSWORD" in e for e in self.errors(job_env)))
+        wf_env = GOOD_CI.replace("permissions: {}\n", "permissions: {}\nenv:\n  K: ${{ secrets.X_TOKEN }}\n", 1)
+        self.assertTrue(any("secrets.X_TOKEN" in e for e in self.errors(wf_env)))
+
+    def test_secret_in_step_env_and_client_id_allowed(self):
+        ok = GOOD_CI.replace("          TITLE: ${{ github.event.pull_request.title }}\n",
+                             "          TITLE: ${{ github.event.pull_request.title }}\n          K: ${{ secrets.ANDROID_KEY_PASSWORD }}\n")
+        self.assertEqual(self.errors(ok), [])
+        cid = GOOD_CI.replace("    permissions:\n      contents: read\n",
+                              "    permissions:\n      contents: read\n    env:\n      ID: ${{ vars.A || secrets.WALLHUB_APP_CLIENT_ID }}\n", 1)
+        self.assertEqual(self.errors(cid), [])
+
+    def test_github_sha_forbidden_in_reusable_workflow_and_composite_action(self):
+        reusable = GOOD_CI.replace("push:\n    branches: [candidate]", "workflow_call:").replace(
+            "echo \"$TITLE\"", "echo ${{ github.sha }}")
+        self.assertTrue(any("github.sha" in e for e in self.errors(reusable)))
+        root = wf_root()
+        write(root, ".github/actions/a/action.yml", """
+            name: a
+            description: d
+            runs:
+              using: composite
+              steps:
+                - shell: bash
+                  run: echo hi
+                  env:
+                    COMMIT: ${{ github.sha }}
+            """)
+        errs = run(check_workflows, root).errors
+        self.assertTrue(any("composite action reads github.sha" in e for e in errs), errs)
+
+    def test_github_sha_allowed_in_caller_workflows(self):
+        self.assertEqual(self.errors(GOOD_CI.replace('echo "$TITLE"', 'echo ${{ github.sha }}')), [])
+
     def test_real_repo_workflows(self):
         root = Path(__file__).resolve().parents[2]
         if not (root / ".github/workflows").is_dir():
@@ -410,6 +451,21 @@ class TestDesignAssets(unittest.TestCase):
         self.assertTrue(any("external" in e for e in self.errs({"design/a.svg": f"<svg {ns}><use href='file:///etc/x'/></svg>"})[0]))
         self.assertTrue(any("script" in e for e in self.errs({"design/a.svg": f"<svg {ns}><script>1</script></svg>"})[0]))
 
+    def test_store_compositions_may_link_only_their_own_screens(self):
+        ns = 'xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"'
+        base = "design/marketing/store/source/"
+        ok = {base + "01-a.svg": f"<svg {ns}><image href='screens/a.png'/></svg>"}
+        self.assertEqual(self.errs(ok, {base + "screens/a.png": png_bytes()})[0], [])
+        missing = self.errs(ok)[0]
+        self.assertTrue(any("<image>" in e for e in missing))
+        for href in ("../x.png", "screens/../../a.png", "https://x.invalid/a.png", "screens/a.jpg"):
+            errs = self.errs({base + "01-a.svg": f"<svg {ns}><image href='{href}'/></svg>"},
+                             {base + "screens/a.png": png_bytes()})[0]
+            self.assertTrue(errs, href)
+        elsewhere = self.errs({"design/marketing/github/b.svg": f"<svg {ns}><image href='screens/a.png'/></svg>"},
+                              {"design/marketing/github/screens/a.png": png_bytes()})[0]
+        self.assertTrue(any("<image>" in e for e in elsewhere))
+
     def test_text_in_symbol_file_only(self):
         txt = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 9 9"><text>W</text></svg>'
         self.assertTrue(any("<text>" in e for e in self.errs({"design/wallhub-symbol.svg": txt})[0]))
@@ -418,6 +474,100 @@ class TestDesignAssets(unittest.TestCase):
 
     def test_bad_png(self):
         self.assertTrue(self.errs({}, {"design/a.png": b"not a png at all, definitely"})[0])
+
+    def test_exploration_folders_rejected(self):
+        for d in ("rounds", "round-03", "candidates", "archive"):
+            errs = self.errs({f"design/brand/{d}/a.svg": self.SVG})[0]
+            self.assertTrue(any("exploration folder" in e for e in errs), d)
+
+    def test_absolute_local_path_rejected(self):
+        errs = self.errs({"design/tools/x.py": "SRC = '/home/someone/logo.svg'\n"})[0]
+        self.assertTrue(any("absolute local path" in e for e in errs))
+        self.assertEqual(self.errs({"design/tools/x.py": "SRC = 'design/brand/logos/symbol.svg'\n"})[0], [])
+
+    def manifest(self, entries):
+        import json
+        return json.dumps({"version": 1, "assets": entries})
+
+    def test_manifest_valid_and_complete(self):
+        import hashlib
+        digest = hashlib.sha256(self.SVG.encode()).hexdigest()
+        files = {"design/brand/logos/symbol.svg": self.SVG,
+                 "design/tools/tool.py": "print(1)\n",
+                 "design/README.md": "# x\n",
+                 "design/asset-manifest.json": self.manifest(
+                     [{"path": "design/brand/logos/symbol.svg", "sha256": digest}])}
+        self.assertEqual(self.errs(files)[0], [])
+
+    def test_manifest_detects_missing_mismatch_unlisted_and_absolute(self):
+        files = {"design/brand/logos/symbol.svg": self.SVG,
+                 "design/brand/logos/other.svg": self.SVG,
+                 "design/asset-manifest.json": self.manifest([
+                     {"path": "design/brand/logos/symbol.svg", "sha256": "0" * 64},
+                     {"path": "design/brand/logos/gone.svg", "sha256": "0" * 64},
+                     {"path": "/abs/design/x.svg", "sha256": "0" * 64}])}
+        errs = self.errs(files)[0]
+        self.assertTrue(any("sha256 mismatch" in e for e in errs))
+        self.assertTrue(any("does not exist" in e for e in errs))
+        self.assertTrue(any("not listed: design/brand/logos/other.svg" in e for e in errs))
+        self.assertTrue(any("repository-relative" in e for e in errs))
+
+    def test_manifest_invalid_json(self):
+        errs = self.errs({"design/asset-manifest.json": "{nope"})[0]
+        self.assertTrue(any("invalid manifest" in e for e in errs))
+
+
+class TestLaunchFan(unittest.TestCase):
+    NS = 'xmlns:android="http://schemas.android.com/apk/res/android"'
+    FILLS = ["#3DDBB5", "#4F8BF0", "#6F4DD1", "#B8A1FF", "@color/splash_pivot"]
+    TOKENS = ('{"brand": {"mint": {"$value": "#3DDBB5"}, "azure": {"$value": "#4F8BF0"},'
+              ' "violet": {"$value": "#6F4DD1"}, "lavender": {"$value": "#B8A1FF"}}}')
+
+    def paths(self, fills):
+        return "".join(f'<path android:fillColor="{c}" android:pathData="M{i} 0h1v1z"/>' for i, c in enumerate(fills))
+
+    def files(self, still_fills=None, value_to="0", start="40", duration="710", extra_theme=""):
+        still = f'<vector {self.NS}>{self.paths(still_fills or self.FILLS)}</vector>'
+        animated = (f'<animated-vector {self.NS}><vector><group android:name="mint" android:rotation="{start}">'
+                    f'{self.paths(self.FILLS)}</group></vector><target android:name="mint"><objectAnimator'
+                    f' android:propertyName="rotation" android:valueFrom="40" android:valueTo="{value_to}"'
+                    ' android:duration="700" android:startOffset="10"/></target></animated-vector>')
+        res = "android/app/src/main/res"
+        return {f"{res}/drawable/launch_fan.xml": still,
+                f"{res}/drawable-v31/launch_fan.xml": animated,
+                f"{res}/values-v31/launch_fan.xml":
+                    f'<resources><integer name="launch_fan_duration">{duration}</integer></resources>',
+                f"{res}/values/themes.xml": f'<resources><style name="S" parent="Theme.SplashScreen">{extra_theme}'
+                                            '</style></resources>',
+                "design/system/tokens/wallhub.tokens.json": self.TOKENS}
+
+    def errs(self, files):
+        root = tmp()
+        for rel, text in files.items():
+            write(root, rel, text)
+        f = Findings("d")
+        check_design_assets.check(root, f)
+        return f.errors
+
+    def test_absent_is_not_applicable_and_valid_passes(self):
+        self.assertEqual(self.errs({}), [])
+        self.assertEqual(self.errs(self.files()), [])
+
+    def test_still_and_animated_must_match_and_keep_brand_colours(self):
+        errs = self.errs(self.files(still_fills=["#000000", *self.FILLS[1:]]))
+        self.assertTrue(any("differ" in e for e in errs))
+        self.assertTrue(any("brand colours" in e for e in errs))
+
+    def test_animation_rests_on_the_still_pose_from_its_start_value(self):
+        self.assertTrue(any("does not end" in e for e in self.errs(self.files(value_to="3"))))
+        self.assertTrue(any("does not start" in e for e in self.errs(self.files(start="12"))))
+
+    def test_duration_resource_matches_the_animation(self):
+        self.assertTrue(any("launch_fan_duration" in e for e in self.errs(self.files(duration="500"))))
+
+    def test_no_icon_background(self):
+        item = '<item name="windowSplashScreenIconBackgroundColor">#000000</item>'
+        self.assertTrue(any("icon background" in e for e in self.errs(self.files(extra_theme=item))))
 
 
 if __name__ == "__main__":

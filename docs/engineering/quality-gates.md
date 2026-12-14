@@ -6,11 +6,13 @@ Which checks run in which project mode and what each result means. Mechanism:
 every job summary): **PASS**, **FAIL**, **BLOCKED** (could not run: missing tool/secret, never counts as
 PASS), **NOT APPLICABLE** (declared by the mode resolver, never inferred).
 
+Local reproduction of these gates: `scripts/ci/preflight.sh` (quick) and `scripts/ci/preflight.sh full` (before pushing a candidate); see [local-validation.md](../release/local-validation.md).
+
 ## Required checks
 
 | Check name | Branch | Defined in | Passes when |
 |---|---|---|---|
-| `Candidate gate` | `candidate` (PRs and pushes) | `ci.yml` | every dependency `success`, or `skipped` and declared NOT APPLICABLE by the resolver (smoke additionally on PR events) |
+| `Candidate gate` | `candidate` (PRs; pushes reuse the validated PR result) | `ci.yml` | every dependency `success`, or `skipped` and declared NOT APPLICABLE by the resolver (smoke additionally on PR events) |
 | `Promotion gate` | `main` (promotion PR) | `promotion.yml` | `Promotion policy`, `Promotion project mode`, `Promotion infrastructure checks` all `success` |
 
 Leaf jobs are never required checks.
@@ -30,23 +32,24 @@ Leaf jobs are never required checks.
 | Design assets (SVG/PNG) | NOT APPLICABLE when `design/` has none | same | `check_design_assets.py` |
 | Secret scan | PASS/FAIL | same | `check_secrets.py` |
 | CI/release script unit tests | PASS/FAIL | same | `scripts/tests` |
-| Flutter format, gen-l10n drift, analyze, test | NOT APPLICABLE | **required** | `run_checks.sh flutter` |
-| Rust fmt, clippy `-D warnings`, test `--locked`, FRB codegen drift | NOT APPLICABLE | **required** | `run_checks.sh rust` |
-| Android lint | NOT APPLICABLE | **required** | `run_checks.sh android-lint` |
-| Package: build, `apksigner`, pin, debug-cert reject, versions, ABIs, 16 KB | NOT APPLICABLE | **required** (unsigned on PRs, signed on push) | `build-apk`, `verify_apk.py` |
-| Emulator smoke | NOT APPLICABLE | **required on push**; NOT APPLICABLE on PRs | `smoke_run.sh` |
+| Kotlin: library submodule pins, Gradle unit tests (app + the two included libraries) | NOT APPLICABLE | **required** | `run_checks.sh kotlin` |
+| Libraries: submodule pins, Fluent icon generator drift from the pinned submodule | NOT APPLICABLE | **required** | `run_checks.sh libraries` |
+| Rust fmt, clippy `-D warnings`, test `--locked` (JNI contract fixtures drift is a test) | NOT APPLICABLE | **required** | `run_checks.sh rust` |
+| Android lint (Gradle `:app:lintRelease`; libraries are linted in their own repositories) | NOT APPLICABLE | **required** | `run_checks.sh android-lint` |
+| Package: build, `apksigner`, pin, debug-cert reject, versions, ABIs (`arm64-v8a`, `x86_64`), 16 KB (static: `zipalign -P 16` + ELF `PT_LOAD` alignment) | NOT APPLICABLE | **required** (unsigned on PRs, signed on push) | `build-apk`, `verify_apk.py` |
+| Emulator smoke (x86_64 image, API 35) | NOT APPLICABLE | **required on push**; NOT APPLICABLE on PRs | `smoke_run.sh` |
 | Promotion policy | n/a | n/a | `promotion.py verify` (promotion PR only) |
 | Release decision/publication | "no release" (success) | when version newer + changelog | `publish_release.py` |
 
-In `app` mode a skipped Flutter/Rust/Android job **fails** the gate; this is what stops a deleted
-`app/pubspec.yaml` from turning checks silently off (it makes the resolver fail instead).
+In `app` mode a skipped Kotlin/Rust/Android job **fails** the gate; this is what stops a deleted
+`android/` Gradle project or the `project.toml` version from turning checks silently off (it makes the resolver fail instead).
 
 ## Current state (this repository, bootstrap mode)
 
 | Item | State |
 |---|---|
 | Infra checks (actionlint, ShellCheck, validators, tests) | runnable and enforced |
-| Flutter / Rust / Android checks, package, smoke, signed release | scaffolded, reachable only in app mode: **BLOCKED until v0.1.0** (no app yet; not claimed as tested) |
+| Kotlin / Rust / Android checks, package, smoke, signed release | scaffolded, reachable only in app mode: **BLOCKED until v0.1.0** (no app yet; not claimed as tested) |
 | `publish_release.py` / `promotion.py` real GitHub client | unit-tested against fakes only; first live run is the rehearsal in [release-recovery.md](../release/release-recovery.md#rehearsal) |
 | Mermaid rendering | NOT APPLICABLE locally (no `mmdc`) |
 | Required-check wiring in rulesets | applied after the first `Candidate gate`/`Promotion gate` run ([github-setup.md](../release/github-setup.md#3-rulesets-api)) |

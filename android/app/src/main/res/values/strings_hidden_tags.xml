@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Hidden tags screen (Settings → Hidden tags) -->
+    <string name="hidden_tags_title">Hidden tags</string>
+    <string name="hidden_tags_master_title">Hide wallpapers with these tags</string>
+    <string name="hidden_tags_master_on">On in Explore, Search and other results</string>
+    <string name="hidden_tags_master_off">Paused. Your list is kept.</string>
+    <string name="hidden_tags_list_title">Tags (%1$d of %2$d)</string>
+    <string name="hidden_tags_rules_note">Matching is exact, not partial. Favourites, Collections and Downloads are never hidden.</string>
+    <string name="hidden_tags_scope_all">All providers</string>
+    <string name="hidden_tags_scope_paused">%1$s · Paused</string>
+    <string name="hidden_tags_state_active">Active</string>
+    <string name="hidden_tags_state_paused">Paused</string>
+    <string name="hidden_tags_toggle_cd">Hide “%1$s”</string>
+    <string name="hidden_tags_delete_cd">Delete “%1$s”</string>
+    <string name="hidden_tags_edit_action">Edit</string>
+    <string name="hidden_tags_more">More options</string>
+    <string name="hidden_tags_add">Add tag</string>
+
+    <!-- Empty state -->
+    <string name="hidden_tags_empty_title">No hidden tags</string>
+    <string name="hidden_tags_empty_body">Add tags you do not want to see, such as “people”, “anime” or “text”. Matching is exact, not partial: “model” hides “Model” but not “supermodel”. Favourites, Collections and Downloads are never hidden.</string>
+
+    <!-- Add / edit dialog -->
+    <string name="hidden_tags_add_title">Hide a tag</string>
+    <string name="hidden_tags_edit_title">Edit hidden tag</string>
+    <string name="hidden_tags_field_label">Tag</string>
+    <string name="hidden_tags_field_hint">Exact match, up to %1$d characters</string>
+    <string name="hidden_tags_scope_field">Applies to</string>
+    <string name="hidden_tags_scope_all_hint">Every provider you explore</string>
+    <string name="hidden_tags_scope_one_hint">Only this provider</string>
+    <string name="hidden_tags_match_preview">Hides wallpapers tagged exactly “%1$s”</string>
+    <string name="hidden_tags_save">Save</string>
+
+    <!-- Clear all -->
+    <string name="hidden_tags_clear_all">Clear all</string>
+    <string name="hidden_tags_clear_title">Clear all hidden tags?</string>
+    <plurals name="hidden_tags_clear_body">
+        <item quantity="one">Your %1$d hidden tag will be removed. Wallpapers with it will show again.</item>
+        <item quantity="other">All %1$d hidden tags will be removed. Wallpapers with them will show again.</item>
+    </plurals>
+    <plurals name="hidden_tags_cleared">
+        <item quantity="one">%1$d hidden tag removed</item>
+        <item quantity="other">%1$d hidden tags removed</item>
+    </plurals>
+
+    <!-- Snackbars -->
+    <string name="hidden_tags_deleted">“%1$s” is no longer hidden</string>
+    <string name="hidden_tags_undo">Undo</string>
+
+    <!-- Errors -->
+    <string name="hidden_tags_error_empty">Enter a tag</string>
+    <string name="hidden_tags_error_too_long">Use %1$d characters or fewer</string>
+    <string name="hidden_tags_error_leading_operator">A tag cannot start with +, - or @</string>
+    <string name="hidden_tags_error_invalid">Quotation marks and control characters are not allowed</string>
+    <string name="hidden_tags_error_duplicate">Already hidden</string>
+    <string name="hidden_tags_error_full">You can hide up to %1$d tags. Delete one to add another.</string>
+    <string name="hidden_tags_error_not_found">This hidden tag no longer exists</string>
+    <string name="hidden_tags_error_failed">Could not save the change. Try again.</string>
+
+    <!-- Privacy -->
+    <string name="hidden_tags_privacy_title">Privacy</string>
+    <string name="hidden_tags_privacy_device_title">Stored only on this device</string>
+    <string name="hidden_tags_privacy_device_body">The app never uploads your list anywhere. Clearing the app data removes it.</string>
+    <string name="hidden_tags_privacy_native_title">Sent to %1$s with your searches</string>
+    <string name="hidden_tags_privacy_native_body">%1$s excludes hidden tags itself, so they are part of the search sent to it.</string>
+    <string name="hidden_tags_privacy_local_title">Never sent to %1$s</string>
+    <string name="hidden_tags_privacy_local_body">Results from %1$s are filtered on this device.</string>
+</resources>

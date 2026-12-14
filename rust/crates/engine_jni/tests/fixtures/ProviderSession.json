@@ -1,0 +1,29 @@
+{
+  "anchor_external_id": "21jqpy",
+  "provider_id": "wallhaven",
+  "query": {
+    "catalog": null,
+    "categories": [],
+    "color": null,
+    "exact_resolutions": [],
+    "excluded_tags": [],
+    "file_type": null,
+    "fit": null,
+    "min_resolution": null,
+    "order": "Descending",
+    "orientation": "Any",
+    "palette": [],
+    "palette_match": "Any",
+    "ratings": [],
+    "ratios": [],
+    "required_tags": [],
+    "seed": null,
+    "similar_to": null,
+    "sort": "DateAdded",
+    "tag_id": null,
+    "text": "",
+    "time_range": null,
+    "uploader": null
+  },
+  "updated_at": 1796954695975
+}

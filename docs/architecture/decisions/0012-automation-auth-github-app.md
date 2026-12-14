@@ -31,7 +31,8 @@ events start workflows. Verified (docs.github.com, accessed 2026-12-10):
   (branches `candidate`/`main`). No Administration permission, no webhook.
 - Credentials live only in the environment `automation`: `WALLHUB_APP_CLIENT_ID` (variable or
   secret) and `WALLHUB_APP_PRIVATE_KEY` (secret). Jobs request a down-scoped token per use
-  (`permission-*` inputs).
+  (`permission-*` inputs). The private key is referenced only in the `with:` of the
+  `create-github-app-token` step (never in job env); the preflight sees a boolean presence test only.
 - Only two jobs use the App: `promote` (push to candidate) and *Release prepare*.
 - Publishing a release uses the repository `GITHUB_TOKEN` with `contents: write` in the publish
   job only: nothing downstream needs triggering.

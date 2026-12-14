@@ -7,6 +7,8 @@
 *.jpg  binary
 *.jpeg binary
 *.webp binary
+*.ico  binary
+*.gif  binary
 *.ttf  binary
 *.otf  binary
 *.jar  binary
@@ -15,7 +17,4 @@
 *.aab  binary
 
 # Generated code: collapsed in diffs
-app/lib/src/rust/**  linguist-generated=true
-rust/crates/wallhub_bridge/src/frb_generated.rs linguist-generated=true
-pubspec.lock   linguist-generated=true
 Cargo.lock     linguist-generated=true

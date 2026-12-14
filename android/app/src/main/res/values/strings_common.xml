@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Shared actions -->
+    <string name="common_retry">Retry</string>
+    <string name="common_cancel">Cancel</string>
+    <string name="common_apply">Apply</string>
+    <string name="common_reset">Reset</string>
+    <string name="common_clear">Clear</string>
+    <string name="common_done">Done</string>
+    <string name="common_close">Close</string>
+    <string name="common_delete">Delete</string>
+    <string name="common_back">Back</string>
+
+    <!-- Generic states -->
+    <string name="common_empty_title">Nothing here yet</string>
+    <string name="common_empty_body">Items will show up here.</string>
+    <string name="common_error_generic_title">Something went wrong</string>
+    <string name="common_error_generic_body">Try again in a moment.</string>
+    <string name="common_error_offline_title">You are offline</string>
+    <string name="common_error_offline_body">Check your connection and try again.</string>
+    <string name="common_error_rate_limited_title">Too many requests</string>
+    <string name="common_error_rate_limited_body">The provider asked us to slow down. Try again in a minute.</string>
+    <string name="common_error_auth_required_title">Sign-in needed</string>
+    <string name="common_error_auth_required_body">This needs an API key. Add it in the provider settings.</string>
+    <string name="common_error_not_found_title">Not found</string>
+    <string name="common_error_not_found_body">This item is no longer available.</string>
+
+    <!-- Content descriptions -->
+    <string name="common_cd_favourite">Favourite</string>
+    <string name="common_cd_loading">Loading</string>
+    <string name="common_cd_drag_handle">Drag handle</string>
+    <string name="common_cd_wallpaper">Wallpaper, %1$s</string>
+    <string name="common_cd_wallpaper_no_description">Wallpaper</string>
+    <string name="common_cd_selected">Selected</string>
+
+    <!-- Formatting templates -->
+    <string name="common_added_on">Added %1$s</string>
+</resources>

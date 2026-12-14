@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="menu_more_options">Más opciones</string>
+    <string name="menu_sheet_cd">Opciones del fondo</string>
+    <string name="menu_from_provider">De %1$s</string>
+    <string name="menu_open">Abrir</string>
+    <string name="menu_favourite_add">Añadir a favoritos</string>
+    <string name="menu_favourite_remove">Quitar de favoritos</string>
+    <string name="menu_add_to_collection">Añadir a una colección</string>
+    <string name="menu_save">Guardar en el dispositivo</string>
+    <string name="menu_share">Compartir enlace</string>
+    <string name="menu_copy_link">Copiar enlace</string>
+    <string name="menu_open_site">Abrir en %1$s</string>
+    <string name="menu_save_started">Descarga iniciada</string>
+    <string name="menu_link_copied">Enlace copiado</string>
+    <string name="menu_open_failed">No se pudo abrir la página.</string>
+    <string name="menu_share_title">Compartir enlace</string>
+
+    <string name="save_explain_title">Antes de tu primer guardado</string>
+    <string name="save_explain_location">La imagen se guarda en la colección Imágenes de tu dispositivo a través del almacén multimedia del sistema, así que aparece en tu galería.</string>
+    <string name="save_explain_permission">No hace falta permiso de almacenamiento en Android 10 o posterior, y la app no pide ninguno.</string>
+    <string name="save_explain_attribution">El archivo original viene de %1$s. El fondo pertenece a su autor y al proveedor; mantén el crédito al compartirlo.</string>
+    <string name="save_explain_confirm">Guardar</string>
+    <string name="save_explain_dismiss">Ahora no</string>
+</resources>

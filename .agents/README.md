@@ -16,15 +16,18 @@ Loading model:
 | You are about to… | Read |
 |---|---|
 | Do anything | [rules/general.md](rules/general.md), [rules/git.md](rules/git.md) |
+| Start or finish a task (feature or bug fix) | [workflows/feature-development.md](workflows/feature-development.md), [checklists/definition-of-ready.md](checklists/definition-of-ready.md), [checklists/definition-of-done.md](checklists/definition-of-done.md) |
+| Open or review a pull request | [workflows/code-review.md](workflows/code-review.md), [checklists/pull-request.md](checklists/pull-request.md) |
+| Change architecture or a structural decision | [workflows/architecture-change.md](workflows/architecture-change.md) |
 | Touch module boundaries, add a module/crate/feature folder | [rules/architecture.md](rules/architecture.md) |
 | Write Rust | [rules/rust.md](rules/rust.md), [rules/testing.md](rules/testing.md) |
-| Change the Dart↔Rust API | [rules/flutter-rust-bridge.md](rules/flutter-rust-bridge.md) |
-| Write Flutter/Dart UI | [rules/flutter.md](rules/flutter.md), [rules/design-system.md](rules/design-system.md) |
+| Change the Kotlin↔Rust API | [rules/jni-bridge.md](rules/jni-bridge.md), [rules/testing.md](rules/testing.md) |
+| Write Kotlin/Compose UI | [rules/android.md](rules/android.md), [rules/design-system.md](rules/design-system.md), [rules/testing.md](rules/testing.md) |
 | Touch SQLite schema or queries | [rules/rust.md](rules/rust.md) §SQLite, [workflows/database-migration.md](workflows/database-migration.md) |
 | Add or change a provider, pagination, filters | [rules/providers.md](rules/providers.md), [workflows/provider-integration.md](workflows/provider-integration.md), [checklists/provider-compliance.md](checklists/provider-compliance.md) |
 | Networking, cache, downloads, colour engine | [rules/rust.md](rules/rust.md) §Networking/§Downloads/§Colour |
 | Handle credentials, logs, permissions, dependencies | [rules/security.md](rules/security.md) |
-| Edit workflows, scripts, versioning, releases | [rules/ci-cd.md](rules/ci-cd.md), [workflows/release.md](workflows/release.md) |
+| Before pushing a candidate, handle a CI failure, edit workflows, scripts, versioning, releases | [rules/ci-cd.md](rules/ci-cd.md) (local-first policy), [workflows/release.md](workflows/release.md) |
 | Write or move documentation | [rules/documentation.md](rules/documentation.md) |
 | Produce visual/brand assets | [workflows/visual-design.md](workflows/visual-design.md), [checklists/visual-review.md](checklists/visual-review.md) |
 | End a session | [workflows/session-handoff.md](workflows/session-handoff.md) |
@@ -38,14 +41,14 @@ Loading model:
 | [general.md](rules/general.md) | Working method, scope control, evidence, error recovery, naming, dependency policy, licence review, communication |
 | [architecture.md](rules/architecture.md) | Layers, dependency direction, module boundaries, anti-patterns |
 | [rust.md](rules/rust.md) | Rust style, errors, logging, concurrency, SQLite, networking, cache, downloads, colour engine |
-| [flutter-rust-bridge.md](rules/flutter-rust-bridge.md) | Bridge contracts, DTOs, async/streams, cancellation, codegen verification |
-| [flutter.md](rules/flutter.md) | Flutter structure, state, navigation, performance, accessibility, localization |
-| [design-system.md](rules/design-system.md) | Morph Expressive usage, tokens, visual validation |
+| [jni-bridge.md](rules/jni-bridge.md) | JNI bridge contracts, golden fixtures, cancellation by request id, event queue |
+| [android.md](rules/android.md) | Kotlin/Compose structure, state, navigation, performance, accessibility, localization, tests |
+| [design-system.md](rules/design-system.md) | Material 3 Expressive, tokens, Fluent icons, motion library, visual validation |
 | [providers.md](rules/providers.md) | Provider contract, capabilities, pagination, compliance, single-provider rule |
 | [testing.md](rules/testing.md) | Required tests, determinism, fixtures, evidence |
 | [security.md](rules/security.md) | Secrets, credentials, redaction, permissions, supply chain |
 | [git.md](rules/git.md) | Branches, commits, PRs, review, merge policy |
-| [ci-cd.md](rules/ci-cd.md) | Workflow rules, gates, release automation, signing |
+| [ci-cd.md](rules/ci-cd.md) | Local-first development and release policy, CI failure recovery, workflow rules, gates, release automation, signing |
 | [documentation.md](rules/documentation.md) | Doc placement, ADRs, Mermaid, updating docs with code |
 
 ### Procedures (`workflows/`)
@@ -61,7 +64,7 @@ Loading model:
 
 ### Roles and checklists
 
-[roles/roles.md](roles/roles.md) — orchestrator, Rust engineer, Flutter engineer, product designer,
+[roles/roles.md](roles/roles.md) — orchestrator, Rust engineer, Android engineer, product designer,
 DevOps engineer, QA engineer, security reviewer.
 
 Checklists: [definition-of-ready.md](checklists/definition-of-ready.md) ·

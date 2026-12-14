@@ -9,9 +9,12 @@ For logos/icons:
       rounded square, squircle and themed (monochrome) icon.
 - [ ] Optical balance, margins, consistent stroke/corner logic, clean curves (no stray nodes).
 - [ ] Original: not derived from existing logos or icon libraries.
+- [ ] Derived assets: the master `design/brand/logos/symbol.svg` is untouched (geometry, HEX, background).
+- [ ] Colours, type and radii come from `design/system/tokens/wallhub.tokens.json`.
+- [ ] `design/asset-manifest.json` regenerated; `check_design_assets.py` passes.
 
 For UI:
-- [ ] Uses Morph Expressive components/tokens; no hard-coded styles.
+- [ ] Uses Material 3 Expressive components and design tokens; no hard-coded styles.
 - [ ] Light, dark, 200% text scale screenshots; contrast AA on surfaces.
 - [ ] Touch targets ≥ 48 dp; semantics labels; reduced motion respected.
 - [ ] Content (wallpapers) remains the protagonist; no visual clutter.

@@ -1,0 +1,37 @@
+/* Shared styles for the preview sheets rendered by design/tools/previews_build.sh.
+   Colours mirror design/system/tokens/wallhub.tokens.json (brand.* and dark/light surfaces). */
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("../../system/typography/fonts/PlusJakartaSans[wght].ttf") format("truetype");
+  font-weight: 200 800;
+}
+:root {
+  --night: #0E1A2B; --mint: #3DDBB5; --azure: #4F8BF0; --violet: #6F4DD1;
+  --lavender: #B8A1FF; --spark: #FFFFFF;
+  --paper: #F9F9FF; --paper-2: #EBEEF7; --ink: #181C22; --ink-2: #444851;
+  --dark-surface: #10131A; --dark-2: #1C2026; --dark-ink: #E0E2EC;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1600px; background: var(--paper); color: var(--ink);
+  font-family: "Plus Jakarta Sans", sans-serif; -webkit-font-smoothing: antialiased; }
+header { background: var(--night); color: var(--spark); padding: 56px 72px 48px;
+  display: flex; align-items: center; justify-content: space-between; }
+header img { height: 84px; }
+header .meta { text-align: right; color: #C9CEDC; font-size: 17px; line-height: 1.6; }
+header .meta b { color: var(--spark); font-weight: 700; font-size: 20px; }
+main { padding: 48px 72px 64px; display: grid; gap: 40px; }
+h2 { font-size: 15px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--ink-2); margin-bottom: 18px; }
+.card { background: #FFFFFF; border-radius: 28px; padding: 32px; }
+.dark { background: var(--dark-surface); color: var(--dark-ink); }
+.row { display: flex; gap: 24px; align-items: stretch; }
+.grow { flex: 1; }
+.tile { border-radius: 24px; display: flex; align-items: center; justify-content: center; }
+.cap { font-size: 14px; color: var(--ink-2); margin-top: 10px; text-align: center; }
+.dark .cap { color: #A9AEBB; }
+.swatch { border-radius: 22px; padding: 20px; height: 150px; display: flex; flex-direction: column;
+  justify-content: space-between; font-size: 15px; }
+.swatch b { font-size: 21px; font-weight: 700; }
+.mono { font-variant-numeric: tabular-nums; letter-spacing: 0.02em; }
+img.fit { width: 100%; display: block; border-radius: 20px; }
+footer { padding: 0 72px 48px; font-size: 13px; color: var(--ink-2); }

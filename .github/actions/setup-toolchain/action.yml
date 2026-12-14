@@ -10,12 +10,6 @@ inputs:
   install-pyyaml:
     description: Install pinned PyYAML (needed by check_workflows.py)
     default: "false"
-  flutter:
-    description: Install Flutter ("true"/"false")
-    default: "false"
-  flutter-version:
-    description: Flutter SDK version (exact)
-    default: "3.50.2"
   java:
     description: Install JDK ("true"/"false")
     default: "false"
@@ -34,15 +28,23 @@ inputs:
   rust-components:
     description: Comma separated rustup components
     default: "rustfmt,clippy"
+  gradle-cache:
+    description: >
+      Restore/save the Gradle user home with gradle/actions/setup-gradle ("true"/"false"). Only the default
+      branch (main, i.e. the release run) writes the cache; pull requests and candidate pushes read it.
+    default: "false"
   android:
     description: Install Android SDK packages/NDK ("true"/"false")
     default: "false"
+  install-ndk:
+    description: Install the NDK with the Android packages ("false" for jobs that only need build-tools)
+    default: "true"
   ndk-version:
     description: Android NDK version
     default: "28.2.13676358"
   build-tools-version:
     description: Android build-tools version (must contain apksigner/aapt2/zipalign)
-    default: "36.0.0"
+    default: "37.0.0"
 
 outputs:
   build-tools-dir:
@@ -69,14 +71,6 @@ runs:
         distribution: temurin
         java-version: ${{ inputs.java-version }}
 
-    - name: Set up Flutter
-      if: inputs.flutter == 'true'
-      uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
-      with:
-        flutter-version: ${{ inputs.flutter-version }}
-        channel: stable
-        cache: true
-
     - name: Set up Rust
       if: inputs.rust == 'true'
       shell: bash
@@ -96,11 +90,27 @@ runs:
         rustc --version
         cargo --version
 
+    - name: Cache Cargo registry
+      if: inputs.rust == 'true'
+      uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: |
+          ~/.cargo/registry/index
+          ~/.cargo/registry/cache
+          ~/.cargo/git/db
+        key: cargo-registry-${{ runner.os }}-${{ hashFiles('rust/Cargo.lock') }}
+        restore-keys: cargo-registry-${{ runner.os }}-
+
+    - name: Set up Gradle (user home cache)
+      if: inputs.gradle-cache == 'true'
+      uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+
     - name: Set up Android SDK packages
       id: android
       if: inputs.android == 'true'
       shell: bash
       env:
+        INSTALL_NDK: ${{ inputs.install-ndk }}
         NDK_VERSION: ${{ inputs.ndk-version }}
         BUILD_TOOLS_VERSION: ${{ inputs.build-tools-version }}
       run: |
@@ -113,6 +123,11 @@ runs:
         set +o pipefail
         "$mgr" --licenses < <(yes) > /dev/null || true
         set -o pipefail
+        if [ "$INSTALL_NDK" != "true" ]; then
+          "$mgr" "build-tools;${BUILD_TOOLS_VERSION}" > /dev/null
+          echo "build-tools-dir=$sdk/build-tools/${BUILD_TOOLS_VERSION}" >> "$GITHUB_OUTPUT"
+          exit 0
+        fi
         "$mgr" "build-tools;${BUILD_TOOLS_VERSION}" "ndk;${NDK_VERSION}" > /dev/null
         props="$sdk/ndk/${NDK_VERSION}/source.properties"
         grep -q "Pkg.Revision = ${NDK_VERSION}" "$props" || { echo "::error::NDK ${NDK_VERSION} not installed correctly"; exit 1; }

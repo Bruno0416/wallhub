@@ -1,0 +1,6 @@
+This library bundles icon geometry derived from the Fluent UI System Icons
+(https://github.com/microsoft/fluentui-system-icons), Copyright (c) 2020 Microsoft Corporation,
+licensed under the MIT License (see FluentUISystemIcons-MIT.txt). Pinned revision: e4d15eae757a9b04c9b22186c0b1806f7a7134cc.
+This icon data is not relicensed: it stays under the MIT License, while the rest of the project is
+licensed under Apache-2.0 (see ../LICENSE and ../NOTICE).
+Applications that ship this library must reproduce the licence text in their open-source notices.

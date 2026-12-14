@@ -1,0 +1,6 @@
+{
+  "account_testing": true,
+  "client_id": "",
+  "licence_gate_open": false,
+  "redirect_uri": "io.github.bruno0416.wallhub:/oauth/deviantart"
+}

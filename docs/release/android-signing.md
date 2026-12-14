@@ -79,7 +79,7 @@ require it, so set it right after the first candidate package.
 4. `signing.py cleanup` (`if: always()`): overwrites with zeros and deletes the file.
 5. `verify_apk.py` must pass: `apksigner verify --print-certs` single signer, v2/v3,
    certificate equals the pin, no `CN=Android Debug`, package/version/versionCode, exact ABI set
-   (`arm64-v8a`), `.so` present for each ABI, `zipalign -c -P 16 4` (16 KB pages).
+   (`arm64-v8a` and `x86_64`), `.so` present for each ABI, `zipalign -c -P 16 4` plus every `PT_LOAD` segment of every `.so` aligned to >= `0x4000` (16 KB pages, checked statically).
 
 Alias or password errors are reported by name (`ANDROID_KEY_ALIAS not found`, `ANDROID_KEY_PASSWORD
 is wrong`), never by value.

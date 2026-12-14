@@ -282,14 +282,18 @@ class TestConcurrency(PublishBase):
 
 
 class TestDecide(PublishBase):
-    PUBSPEC = "name: wallhub\nversion: 0.2.0+2\n"
+    PROJECT = '[project]\nname = "wallhub"\n[android]\nversion_name = "0.2.0"\nversion_code = "2"\n'
 
-    def decide(self, client=None, mode="app", pubspec=None, clog=None):
-        return pr.decide(client or self.client, mode=mode, pubspec_text=pubspec or self.PUBSPEC,
+    @staticmethod
+    def proj(name, code):
+        return f'[android]\nversion_name = "{name}"\nversion_code = "{code}"\n'
+
+    def decide(self, client=None, mode="app", project=None, clog=None):
+        return pr.decide(client or self.client, mode=mode, project_text=project or self.PROJECT,
                          changelog_text=clog or self.clog)
 
     def test_bootstrap_mode_never_releases(self):
-        d = self.decide(mode="bootstrap", pubspec="")
+        d = self.decide(mode="bootstrap", project="")
         self.assertFalse(d.release)
 
     def test_first_release(self):
@@ -306,30 +310,132 @@ class TestDecide(PublishBase):
     def test_version_lower_than_latest_fails(self):
         self.run_publish()
         with self.assertRaises(pr.PublishError) as cm:
-            self.decide(pubspec="version: 0.1.0+1\n")
+            self.decide(project=self.proj("0.1.0", 1))
         self.assertEqual(cm.exception.kind, "lower-version")
 
     def test_new_version_missing_changelog_fails(self):
         self.run_publish()
         with self.assertRaises(pr.PublishError) as cm:
-            self.decide(pubspec="version: 0.3.0+3\n", clog=self.clog)
+            self.decide(project=self.proj("0.3.0", 3), clog=self.clog)
         self.assertEqual(cm.exception.kind, "changelog")
 
     def test_version_code_must_increase(self):
         self.run_publish()
         clog = changelog_text("0.3.0", V, "0.1.0")
         with self.assertRaises(pr.PublishError) as cm:
-            self.decide(pubspec="version: 0.3.0+2\n", clog=clog)
+            self.decide(project=self.proj("0.3.0", 2), clog=clog)
         self.assertEqual(cm.exception.kind, "version-code")
-        self.assertTrue(self.decide(pubspec="version: 0.3.0+3\n", clog=clog).release)
+        self.assertTrue(self.decide(project=self.proj("0.3.0", 3), clog=clog).release)
 
     def test_draft_only_still_requires_release(self):
         self.client.seed_release(TAG, draft=True, tag_sha=SHA_A)
         self.assertTrue(self.decide().release)
 
-    def test_invalid_pubspec_version(self):
+    def test_invalid_project_version(self):
         with self.assertRaises(pr.PublishError):
-            self.decide(pubspec="version: 0.2.0\n")
+            self.decide(project='[android]\nversion_name = "0.2.0"\n')
+
+
+class TestAdoptDraft(PublishBase):
+    """Recovery without rebuilding: a complete, consistent draft is published as is."""
+
+    def seed_complete_draft(self, sha=SHA_A, **over):
+        # the draft comes from an EARLIER (non bit-identical) build of the same commit
+        other = Path(self._td.name) / "other"
+        build_assets(other, V, sha, code=2, apk_bytes=b"EARLIER-BUILD")
+        blobs = {n: (other / n).read_bytes() for n in ALL}
+        blobs.update(over)
+        self.client.seed_release(TAG, draft=True, tag_sha=SHA_A, assets=blobs)
+        return blobs
+
+    def adopt(self, verifier=None, sha=SHA_A):
+        dest = Path(self._td.name) / "adopted"
+        pr.adopt_verified_draft(self.client, version=V, sha=sha, dest=dest, verifier=verifier)
+        return dest
+
+    def test_adopt_publishes_the_drafts_bytes_not_the_rebuild(self):
+        blobs = self.seed_complete_draft()
+        dest = self.adopt(verifier=lambda d, m: [])
+        res = pr.publish(self.client, version=V, sha=SHA_A, assets_dir=dest, changelog_text=self.clog, sleep=noop_sleep)
+        self.assertEqual(res.action, "published")
+        rel = self.client.releases_for(TAG)[0]
+        self.assertFalse(rel["draft"])
+        for a in rel["assets"]:
+            self.assertEqual(self.client.blobs[a["id"]], blobs[a["name"]])
+        self.assertEqual([c for c in self.client.calls if c.startswith(("upload", "delete_asset"))], [])
+
+    def test_fetch_draft_reports_adoptable(self):
+        self.seed_complete_draft()
+        pr.fetch_draft(self.client, version=V, sha=SHA_A, dest=Path(self._td.name) / "d")
+
+    def test_draft_for_other_commit_is_not_adoptable(self):
+        self.seed_complete_draft(sha=SHA_B)
+        with self.assertRaises(pr.PublishError) as cm:
+            self.adopt()
+        self.assertEqual(cm.exception.kind, "not-adoptable")
+        self.assertIn("commit", str(cm.exception))
+
+    def test_draft_with_inconsistent_sums_is_not_adoptable(self):
+        bad = ("0" * 64 + "  " + APK + "\n").encode()
+        self.seed_complete_draft(SHA256SUMS=bad)
+        with self.assertRaises(pr.PublishError) as cm:
+            self.adopt()
+        self.assertEqual(cm.exception.kind, "not-adoptable")
+
+    def test_partial_draft_without_sums_is_not_adoptable(self):
+        blobs = self.seed_complete_draft()
+        for rel in self.client.releases.values():
+            rel["assets"] = [a for a in rel["assets"] if a["name"] != "SHA256SUMS"]
+        with self.assertRaises(pr.PublishError) as cm:
+            self.adopt()
+        self.assertEqual(cm.exception.kind, "not-adoptable")
+        self.assertIn("SHA256SUMS", str(cm.exception))
+        self.assertTrue(blobs)
+
+    def test_incomplete_starter_asset_is_not_adoptable(self):
+        self.client.seed_release(TAG, draft=True, tag_sha=SHA_A, assets={APK: b"x"}, partial=("release-manifest.json", "SHA256SUMS"))
+        with self.assertRaises(pr.PublishError) as cm:
+            self.adopt()
+        self.assertEqual(cm.exception.kind, "not-adoptable")
+
+    def test_published_release_is_not_adoptable(self):
+        self.client.seed_release(TAG, draft=False, tag_sha=SHA_A, assets=self.local_blobs())
+        with self.assertRaises(pr.PublishError) as cm:
+            self.adopt()
+        self.assertEqual(cm.exception.kind, "not-adoptable")
+
+    def test_tag_on_other_sha_is_not_adoptable(self):
+        self.seed_complete_draft()
+        self.client.tags[TAG] = SHA_B
+        with self.assertRaises(pr.PublishError) as cm:
+            self.adopt()
+        self.assertEqual(cm.exception.kind, "not-adoptable")
+
+    def test_verifier_failure_blocks_adoption(self):
+        self.seed_complete_draft()
+        with self.assertRaises(pr.PublishError) as cm:
+            self.adopt(verifier=lambda d, m: ["signer mismatch"])
+        self.assertEqual(cm.exception.kind, "adopt-verify")
+        self.assertTrue(self.client.releases_for(TAG)[0]["draft"])
+
+    def test_foreign_asset_in_draft_is_not_adoptable(self):
+        self.seed_complete_draft(**{"evil.apk": b"x"})
+        with self.assertRaises(pr.PublishError) as cm:
+            self.adopt()
+        self.assertEqual(cm.exception.kind, "not-adoptable")
+
+    def test_partial_draft_with_different_apk_fails_closed_with_owner_message(self):
+        self.client.seed_release(TAG, draft=True, tag_sha=SHA_A, assets={APK: b"EARLIER-BUILD"})
+        with self.assertRaises(pr.PublishError) as cm:
+            self.run_publish()
+        self.assertEqual(cm.exception.kind, "asset-mismatch")
+        self.assertIn("owner decides", str(cm.exception))
+        self.assertTrue(self.client.releases_for(TAG)[0]["draft"])
+
+    def test_draft_without_apk_uploads_the_rebuilt_set(self):
+        self.client.seed_release(TAG, draft=True, tag_sha=SHA_A)
+        self.run_publish()
+        self.assert_published_ok()
 
 
 if __name__ == "__main__":
