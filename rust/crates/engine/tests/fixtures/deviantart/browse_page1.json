@@ -1,0 +1,118 @@
+{
+  "has_more": true,
+  "next_offset": 24,
+  "estimated_total": 1200,
+  "results": [
+    {
+      "deviationid": "8F1C2C3E-1111-4A5B-9C0D-0123456789AB",
+      "printid": null,
+      "url": "https://www.deviantart.com/someone/art/Night-Sky-1001",
+      "title": "Night Sky",
+      "is_favourited": false,
+      "is_deleted": false,
+      "is_published": true,
+      "is_blocked": false,
+      "author": {
+        "userid": "11111111-2222-3333-4444-555555555555",
+        "username": "someone",
+        "usericon": "https://a.deviantart.net/avatars/s/o/someone.png",
+        "type": "regular"
+      },
+      "stats": { "comments": 3, "favourites": 42 },
+      "published_time": "1796899683",
+      "allows_comments": true,
+      "preview": {
+        "src": "https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/a/night-pre.jpg?token=preview-token-000",
+        "height": 1067,
+        "width": 480,
+        "transparency": false
+      },
+      "content": {
+        "src": "https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/a/night-full.jpg?token=content-token-000",
+        "height": 2400,
+        "width": 1080,
+        "transparency": false,
+        "filesize": 912345
+      },
+      "thumbs": [
+        { "src": "https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/a/night-150.jpg", "height": 150, "width": 68, "transparency": false },
+        { "src": "https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/a/night-300w.jpg", "height": 667, "width": 300, "transparency": false }
+      ],
+      "is_mature": false,
+      "is_downloadable": true,
+      "download_filesize": 2481152
+    },
+    {
+      "deviationid": "22222222-AAAA-4BBB-8CCC-DDDDDDDDDDDD",
+      "url": "https://www.deviantart.com/painter/art/Dunes-1002",
+      "title": "Dunes",
+      "is_deleted": false,
+      "is_blocked": false,
+      "author": { "user": { "userid": "u2", "username": "painter" } },
+      "stats": { "comments": 0, "favourites": 7 },
+      "published_time": "1796800000",
+      "preview": { "src": "https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/b/dunes-pre.jpg", "height": 450, "width": 800, "transparency": false },
+      "content": { "src": "https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/b/dunes.jpg", "height": 1080, "width": 1920, "transparency": false, "filesize": 600000 },
+      "thumbs": [
+        { "src": "https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/b/dunes-300w.jpg", "height": 169, "width": 300, "transparency": false }
+      ],
+      "is_mature": false,
+      "is_downloadable": false
+    },
+    {
+      "deviationid": "33333333-AAAA-4BBB-8CCC-DDDDDDDDDDDD",
+      "url": "https://www.deviantart.com/someone/art/Mature-1003",
+      "title": "Mature piece",
+      "author": { "username": "someone" },
+      "preview": { "src": "https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/c/m-pre.jpg", "height": 800, "width": 600 },
+      "content": { "src": "https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/c/m.jpg", "height": 1600, "width": 1200 },
+      "thumbs": [],
+      "is_mature": true,
+      "is_downloadable": true
+    },
+    {
+      "deviationid": "44444444-AAAA-4BBB-8CCC-DDDDDDDDDDDD",
+      "url": "https://www.deviantart.com/writer/art/A-Poem-1004",
+      "title": "A Poem",
+      "author": { "username": "writer" },
+      "thumbs": [
+        { "src": "https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/d/poem-300w.jpg", "height": 300, "width": 300 }
+      ],
+      "text_content": { "excerpt": "Words", "body": { "type": "draft", "markup": "{}" } },
+      "is_mature": false,
+      "is_downloadable": false
+    },
+    {
+      "deviationid": "55555555-AAAA-4BBB-8CCC-DDDDDDDDDDDD",
+      "url": "https://www.deviantart.com/painter/art/Premium-1005",
+      "title": "Exclusive set",
+      "author": { "username": "painter" },
+      "preview": { "src": "https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/e/p-pre.jpg", "height": 800, "width": 450 },
+      "content": { "src": "https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/e/p.jpg", "height": 2400, "width": 1350 },
+      "thumbs": [],
+      "premium_folder_data": { "type": "paid", "has_access": false, "gallery_id": "g1", "points_price": 100, "dollar_price": 1.25, "num_subscribers": 3, "subproductid": 9 },
+      "is_mature": false,
+      "is_downloadable": true
+    },
+    {
+      "deviationid": "66666666-AAAA-4BBB-8CCC-DDDDDDDDDDDD",
+      "url": "https://www.deviantart.com/linker/art/Elsewhere-1006",
+      "title": "Hosted elsewhere",
+      "author": { "username": "linker" },
+      "preview": { "src": "https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/f/x-pre.jpg", "height": 800, "width": 450 },
+      "content": { "src": "https://cdn.example.org/full/x.jpg", "height": 2400, "width": 1350 },
+      "thumbs": [],
+      "is_mature": false,
+      "is_downloadable": true
+    },
+    {
+      "deviationid": "77777777-AAAA-4BBB-8CCC-DDDDDDDDDDDD",
+      "url": "https://www.deviantart.com/gone/art/Removed-1007",
+      "title": "Removed",
+      "is_deleted": true,
+      "thumbs": [],
+      "is_mature": false,
+      "is_downloadable": false
+    }
+  ]
+}

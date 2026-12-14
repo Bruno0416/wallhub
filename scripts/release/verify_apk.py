@@ -2,7 +2,7 @@
 """Verify a release APK with the Android build-tools (apksigner, aapt2, zipalign).
 
 Checks: signature (v2/v3, exactly one signer), signer cert SHA-256 == expected, Android debug
-certificate rejected, applicationId/versionName/versionCode, exact ABI set, native .so present
+certificate rejected, applicationId/versionName/versionCode, minSdk/targetSdk (optional), exact ABI set, native .so present
 for every ABI, 16 KB compatibility checked statically (no 16 KB emulator needed): zipalign -c -P 16 4
 for the APK layout AND every PT_LOAD segment of every lib/*/*.so aligned to >= 0x4000 (the same fact
 `llvm-readelf -l lib.so` prints in its LOAD "Align" column; parsed here in pure Python so the check runs
@@ -63,8 +63,12 @@ def parse_signer_output(out: str) -> dict:
 
 
 def parse_badging(out: str) -> dict:
-    d = {"package": None, "version_code": None, "version_name": None, "abis": []}
+    d = {"package": None, "version_code": None, "version_name": None, "abis": [], "min_sdk": None, "target_sdk": None}
     for line in out.splitlines():
+        if m := re.match(r"minSdkVersion:'(\d+)'", line):
+            d["min_sdk"] = m.group(1)
+        elif m := re.match(r"targetSdkVersion:'(\d+)'", line):
+            d["target_sdk"] = m.group(1)
         if line.startswith("package:"):
             for key, field in (("name", "package"), ("versionCode", "version_code"), ("versionName", "version_name")):
                 m = re.search(rf"\b{key}='([^']*)'", line)
@@ -143,7 +147,8 @@ def is_debug_cert(dn: str) -> bool:
 def verify(apk: Path, *, expected_package: str | None, expected_version: str | None,
            expected_code: int | None, expected_abis: list | None, expected_cert: str | None,
            build_tools: str | None, require_16k: bool = True, min_libs: int = 1,
-           allow_debug_cert: bool = False) -> tuple[dict, list]:
+           allow_debug_cert: bool = False, expected_min_sdk: int | None = None,
+           expected_target_sdk: int | None = None) -> tuple[dict, list]:
     problems: list = []
     facts: dict = {}
     sign = subprocess.run([find_tool("apksigner", build_tools), "verify", "--verbose", "--print-certs", str(apk)],
@@ -166,10 +171,15 @@ def verify(apk: Path, *, expected_package: str | None, expected_version: str | N
                              capture_output=True, text=True)
     if badging.returncode != 0:
         problems.append(f"aapt2 dump badging failed: {badging.stderr.strip()[:200]}")
-        b = {"package": None, "version_code": None, "version_name": None, "abis": []}
+        b = {"package": None, "version_code": None, "version_name": None, "abis": [], "min_sdk": None, "target_sdk": None}
     else:
         b = parse_badging(badging.stdout)
-    facts.update(applicationId=b["package"], versionName=b["version_name"], versionCode=b["version_code"])
+    facts.update(applicationId=b["package"], versionName=b["version_name"], versionCode=b["version_code"],
+                 minSdk=b["min_sdk"], targetSdk=b["target_sdk"])
+    if expected_min_sdk is not None and str(b["min_sdk"]) != str(expected_min_sdk):
+        problems.append(f"minSdkVersion {b['min_sdk']!r} != expected {expected_min_sdk}")
+    if expected_target_sdk is not None and str(b["target_sdk"]) != str(expected_target_sdk):
+        problems.append(f"targetSdkVersion {b['target_sdk']!r} != expected {expected_target_sdk}")
     if expected_package and b["package"] != expected_package:
         problems.append(f"package {b['package']!r} != expected {expected_package!r}")
     if expected_version and b["version_name"] != expected_version:
@@ -206,6 +216,8 @@ def main(argv: list | None = None) -> int:
     ap.add_argument("--package")
     ap.add_argument("--version-name")
     ap.add_argument("--version-code", type=int)
+    ap.add_argument("--min-sdk", type=int, help="expected minSdkVersion")
+    ap.add_argument("--target-sdk", type=int, help="expected targetSdkVersion")
     ap.add_argument("--abis", help="comma separated exact ABI set")
     ap.add_argument("--cert-sha256", help="expected signer certificate SHA-256")
     ap.add_argument("--no-16k", action="store_true")
@@ -217,7 +229,8 @@ def main(argv: list | None = None) -> int:
         facts, problems = verify(Path(ns.apk), expected_package=ns.package, expected_version=ns.version_name,
                                  expected_code=ns.version_code, expected_abis=ns.abis.split(",") if ns.abis else None,
                                  expected_cert=ns.cert_sha256, build_tools=ns.build_tools, require_16k=not ns.no_16k,
-                                 allow_debug_cert=ns.allow_debug_cert)
+                                 allow_debug_cert=ns.allow_debug_cert, expected_min_sdk=ns.min_sdk,
+                                 expected_target_sdk=ns.target_sdk)
     except FileNotFoundError as exc:
         die(f"BLOCKED: {exc}", 2)
     for p in problems:

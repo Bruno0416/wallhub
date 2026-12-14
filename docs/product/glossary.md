@@ -12,7 +12,7 @@ This glossary fixes the meaning of the terms used across WallHub documentation, 
 | Capability | A feature a provider may offer (text search, exact resolution, colour filter...) declared with a support level. The UI renders controls from capabilities only. |
 | Support level | `Native` (provider honours it server-side), `LocalRefinement` (applied by WallHub to already-loaded results only), `RequiresAuth` (available only with credentials), `PerItem` (depends on each item, e.g. licence or downloadability), `Unsupported`. |
 | Local refinement | Filtering or re-ranking of results already fetched. Always labelled as refining loaded results; never presented as a whole-catalogue search. |
-| Chip | A Morph Expressive filter/assist chip representing one active filter or option. |
+| Chip | A Material 3 filter/assist chip representing one active filter or option. |
 | Query | The normalized combination of text, filters and sort for one provider. |
 | Query generation | An id assigned by Rust to each (provider, normalized query) start; responses from older generations are discarded. |
 | Pagination model | One of page, offset, cursor, seeded, static, none ([pagination](../architecture/pagination.md), ADR-0017). |
@@ -34,8 +34,8 @@ This glossary fixes the meaning of the terms used across WallHub documentation, 
 | Sensitive content | Provider-defined mature categories (Wallhaven purity sketchy/NSFW). Off by default. |
 | Credential | A user-supplied API key or token for a provider; stored in Android Keystore-backed secure storage. |
 | BYO key | "Bring your own key": the user obtains a personal key from the provider (Alpha Coders). WallHub ships no shared key. |
-| Morph Expressive | The Flutter design system (`morph_expressive`) used for all UI. |
-| FRB | Flutter Rust Bridge, generating the Dart API from Rust ([architecture overview](../architecture/overview.md)). |
+| Material 3 Expressive | The Material design language, implemented in Jetpack Compose (`androidx.compose.material3`), used for all UI ([android-design-system](../design/android-design-system.md)). |
+| JNI bridge | The Kotlin to Rust bridge: four JNI functions exchanging JSON envelopes ([rust-integration](../architecture/rust-integration.md)). |
 | MVP functional | The state in which every v0.1.0 exit criterion is met with evidence ([v0.1.0](../roadmap/v0.1.0.md#what-mvp-functional-means)). |
 | Foundation | Session 01: governance, documentation and CI skeleton before any app code ([session 01](../roadmap/session-01-foundation.md)). |
 | Bootstrap mode / app mode | Project stage in `project.toml`: no app code yet (bootstrap) vs app present (app). |

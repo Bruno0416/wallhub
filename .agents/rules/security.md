@@ -8,7 +8,7 @@ Reference: [`docs/architecture/security.md`](../../docs/architecture/security.md
 - No secret ever in: source, Git history, docs, logs, SQLite, SharedPreferences, crash output,
   artifacts, release manifests or test reports.
 - User provider credentials (API keys, OAuth tokens) are stored with Android Keystore-backed
-  secure storage (`flutter_secure_storage`, per ADR) and passed to Rust per call or held in
+  secure storage (`KeystoreSecretStore`, AES-256-GCM, ADR-0009) and passed to Rust per call or held in
   memory only. Rust never persists them.
 - No shared/developer API key embedded in the APK. Providers that require a key get the user's
   own key.
@@ -21,7 +21,7 @@ Reference: [`docs/architecture/security.md`](../../docs/architecture/security.md
 
 ## Redaction
 
-- Wrap secrets in a redacting type (Rust `Redacted<T>`, Dart class with `toString()` → `***`).
+- Wrap secrets in a redacting type (Rust `Redacted<T>`, Kotlin class with a redacted `toString()`).
 - HTTP logging strips `Authorization`, `X-API-Key`, cookies, and query params named
   `apikey|api_key|key|token|access_token|code`.
 
@@ -39,7 +39,7 @@ Reference: [`docs/architecture/security.md`](../../docs/architecture/security.md
 
 - Lockfiles committed. New dependencies reviewed (licence, maintenance, size) per `general.md`.
 - GitHub Actions pinned by full commit SHA (with a `# vX.Y.Z` comment).
-- Run available audits (`cargo audit`/`cargo deny` when adopted, `dart pub outdated`) before a
+- Run available audits (`cargo audit`/`cargo deny` when adopted, dependency-update and OSV review for Gradle dependencies) before a
   release; findings are triaged, not ignored.
 
 ## Reviews

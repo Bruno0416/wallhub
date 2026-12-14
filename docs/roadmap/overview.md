@@ -8,10 +8,12 @@ This document is the entry point to the WallHub roadmap: the sequence of version
 |---|---|---|---|
 | [Foundation (session 01)](session-01-foundation.md) | Governance, documentation, CI/CD skeleton in bootstrap mode; no app | none | In progress |
 | [v0.1.0](v0.1.0.md) | MVP: explore, search, colour, fit-my-screen, detail, download, library, settings, en+es, signed APK | Wallhaven | Planned |
-| [v0.2.0](v0.2.0.md) | Second provider validates the capability system; personal-key management; navigation restore | + Alpha Coders | Planned |
-| [v0.3.0](v0.3.0.md) | Static catalogues, local indexing, precomputed palettes, colour classifications, per-item attribution | + CalyxOS, NASA SVS | Planned (SVS re-verification required) |
-| [v0.4.0](v0.4.0.md) | Conditional: discovery-style provider | + Wallpapers.com | Conditional on terms clarification |
-| [v0.5.0](v0.5.0.md) | Conditional: OAuth provider | + DeviantArt | Conditional on permission and licence |
+| [v0.2.0](v0.2.0.md) | Second provider validates the capability system; personal-key management; navigation restore | + Alpha Coders | Implemented (review build, not released) |
+| [v0.3.0](v0.3.0.md) | Static catalogues, local indexing, precomputed palettes, colour classifications, per-item attribution | + CalyxOS, NASA SVS | Implemented (review build, not released); SVS re-verification after 2026-12-16 |
+| [v0.4.0](v0.4.0.md) | Provider expansion with a licence gate, CalyxOS retirement, download authorisation, filled-first icons | + Wallpapers.com, ArtPexels, NexWall; − CalyxOS | Implemented (review build, not released) |
+| [v0.5.0](v0.5.0.md) | Provider consolidation (Wallhaven, Alpha Coders) and expressive UX polish; DeviantArt evaluated | − NASA SVS, Wallpapers.com, ArtPexels, NexWall; DeviantArt gated | Implemented (review build, not released); DeviantArt blocked pending permission |
+| [v0.6.0](v0.6.0.md) | Explore autoload with "Fits my screen", filled-first drawer, DeviantArt prepared behind its gate, Fluent Icons and Motion extracted into their own repositories | Wallhaven, Alpha Coders; DeviantArt implemented, disabled | Implemented (review build, not released) |
+| [v0.7.0](v0.7.0.md) | First public release candidate: twelve UX refinements, hidden tags, exact tag search, filters on every result, validation and unsigned production variants, open-source readiness audit | Wallhaven, Alpha Coders; DeviantArt paused | Implemented locally (session 11), not released |
 | [Future](future.md) | Non-committal ideas | - | Unscheduled |
 
 ```mermaid
@@ -19,13 +21,14 @@ flowchart LR
   F[Foundation] --> V1[v0.1.0 MVP Wallhaven]
   V1 --> V2[v0.2.0 Alpha Coders]
   V2 --> V3[v0.3.0 CalyxOS and NASA SVS]
-  V3 --> V4{{v0.4.0 Wallpapers.com conditional}}
-  V3 --> V5{{v0.5.0 DeviantArt conditional}}
-  V4 -.-> Fu[Future]
-  V5 -.-> Fu
+  V3 --> V4[v0.4.0 Wallpapers.com, ArtPexels, NexWall]
+  V4 --> V5[v0.5.0 consolidation and UX polish]
+  V5 --> V6[v0.6.0 discovery fixes, DeviantArt readiness, libraries]
+  V6 --> V7{{v0.7.0 first public release candidate}}
+  V7 -.-> Fu[Future]
 ```
 
-v0.4.0 and v0.5.0 are independent of each other; either may ship first, or be dropped, without affecting v0.3.0.
+v0.5.0 narrows the catalogue to Wallhaven and Alpha Coders and polishes the existing experience; v0.6.0 fixes discovery with "Fits my screen", prepares DeviantArt (the third and last provider) behind its gate and extracts the two reusable Kotlin libraries. DeviantArt joins only when its licence and the owner's app registration allow it.
 
 ## Rules
 

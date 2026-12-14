@@ -1,0 +1,6 @@
+[
+  "Disconnected",
+  "Pending",
+  "Connected",
+  "ReconnectRequired"
+]

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Prepare a release: bump app/pubspec.yaml (version + versionCode) and move changelog entries
+"""Prepare a release: bump project.toml [android] (version_name + version_code) and move changelog entries
 into `## [X.Y.Z] - date`. Refuses in bootstrap mode. Does not commit or push (the workflow does)."""
 from __future__ import annotations
 
@@ -24,12 +24,12 @@ def prepare(root: Path, new_version: str, date: str, commits: list, latest_relea
     new = ver.SemVer.parse(new_version)
     if new.build:
         raise ValueError("release version must not contain build metadata")
-    pubspec = root / cfg.get("paths", {}).get("pubspec", "app/pubspec.yaml")
-    cur, cur_code = ver.read_pubspec(pubspec)
+    project_file = root / "project.toml"
+    cur, cur_code = ver.read_project_version(project_file)
     prev = ver.SemVer.parse(latest_released.lstrip("v")) if latest_released else None
     floor = max([v for v in (prev, cur) if v is not None], default=None)
     if floor is not None and not new > floor:
-        raise ValueError(f"version {new} must be greater than {floor} (latest released / current pubspec)")
+        raise ValueError(f"version {new} must be greater than {floor} (latest released / current project.toml)")
     new_code = cur_code + 1
     ver.check_version_code(new_code, [cur_code])
     clog = root / cfg.get("paths", {}).get("changelog", "CHANGELOG.md")
@@ -37,7 +37,7 @@ def prepare(root: Path, new_version: str, date: str, commits: list, latest_relea
     problems = changelog.validate(new_text, new.release_str())
     if problems:
         raise ValueError("generated changelog is invalid: " + "; ".join(problems))
-    pubspec.write_text(ver.write_pubspec_version(pubspec.read_text(encoding="utf-8"), new, new_code), encoding="utf-8")
+    project_file.write_text(ver.write_project_version(project_file.read_text(encoding="utf-8"), new, new_code), encoding="utf-8")
     clog.write_text(new_text, encoding="utf-8")
     return {"version": new.release_str(), "version_code": new_code, "tag": ver.tag_for(new)}
 

@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Explore: empty state -->
+    <string name="catalog_empty_show_all_orientations">Mostrar todas las orientaciones</string>
+
+    <!-- Results -->
+    <plurals name="catalog_results_palette_title">
+        <item quantity="one">Paleta de %1$d color</item>
+        <item quantity="many">Paleta de %1$d de colores</item>
+        <item quantity="other">Paleta de %1$d colores</item>
+    </plurals>
+
+    <!-- Detail: credits and licence -->
+    <string name="catalog_credits_title">Créditos y licencia</string>
+    <string name="catalog_credit_author">Por %1$s</string>
+    <string name="catalog_credit_author_unstated">El origen no indica el autor</string>
+    <string name="catalog_credit_line">Crédito: %1$s</string>
+    <string name="catalog_credit_licence">Licencia: %1$s</string>
+    <string name="catalog_credit_licence_link">Ver licencia</string>
+    <string name="catalog_credit_licence_link_cd">Ver la licencia %1$s</string>
+    <string name="catalog_credit_link">Página del crédito</string>
+    <string name="catalog_credit_link_cd">%1$s. Abre la página del crédito</string>
+    <string name="catalog_credit_licence_unknown">Licencia desconocida</string>
+    <string name="catalog_credit_licence_unknown_body">La fuente no declara una licencia para este fondo. Revisa la página de origen antes de reutilizarlo.</string>
+    <string name="catalog_credit_modifications">Cambios del catálogo: %1$s</string>
+    <string name="catalog_licence_public_domain">Dominio público</string>
+    <string name="catalog_licence_cc_by">Creative Commons Atribución</string>
+    <string name="catalog_licence_cc_by_sa">Creative Commons Atribución-CompartirIgual</string>
+    <string name="catalog_licence_gfdl">Licencia de Documentación Libre de GNU</string>
+    <string name="catalog_licence_free_art">Licencia Arte Libre</string>
+    <string name="catalog_licence_provider_terms">Licencia del proveedor: %1$s</string>
+    <string name="catalog_licence_provider_terms_unnamed">Licencia del proveedor</string>
+
+    <!-- Detail: tones -->
+    <string name="catalog_tones_title">Tonos</string>
+    <string name="catalog_tone_amoled">Negro AMOLED</string>
+    <string name="catalog_tone_dark">Oscuro</string>
+    <string name="catalog_tone_light">Claro</string>
+    <string name="catalog_tone_vibrant">Vibrante</string>
+    <string name="catalog_tone_pastel">Pastel</string>
+    <string name="catalog_tone_monochrome">Monocromo</string>
+    <string name="catalog_tone_warm">Cálido</string>
+    <string name="catalog_tone_cool">Frío</string>
+    <string name="catalog_tone_high_contrast">Alto contraste</string>
+
+    <!-- Detail: palette -->
+    <string name="catalog_palette_hint_single">Selecciona un color para buscar fondos con él.</string>
+    <plurals name="catalog_palette_hint_multi">
+        <item quantity="one">Selecciona hasta %1$d color para buscar fondos con él.</item>
+        <item quantity="many">Selecciona hasta %1$d de colores para buscar fondos con todos ellos.</item>
+        <item quantity="other">Selecciona hasta %1$d colores para buscar fondos con todos ellos.</item>
+    </plurals>
+    <string name="catalog_palette_find">Buscar colores similares</string>
+    <string name="catalog_palette_swatch_cd">Color %1$s</string>
+
+</resources>

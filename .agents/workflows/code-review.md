@@ -4,7 +4,7 @@ Reviewer reads the PR description, the diff and the linked requirements, then ch
 
 1. **Correctness** — does it meet the acceptance criteria? Edge cases: cancellation, stale
    generations, empty/last page, offline, 401/429, low storage, rotation, process death.
-2. **Invariants** — `AGENTS.md` §4: single active provider, logic in Rust, no Dart SQL/HTTP to
+2. **Invariants** — `AGENTS.md` §4: single active provider, logic in Rust, no Kotlin SQL/HTTP to
    providers, no duplicated contracts, no secrets, no UI-thread heavy work.
 3. **Architecture** — boundaries and dependency direction (`rules/architecture.md`); no premature
    abstraction; files cohesive.

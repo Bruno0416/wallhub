@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Expressive dropdown -->
+    <string name="component_dropdown_placeholder">Selecciona una opción</string>
+    <!-- Expressive menu anchor state (TalkBack) -->
+    <string name="component_menu_expanded">Expandido</string>
+    <string name="component_menu_collapsed">Contraído</string>
+</resources>

@@ -15,7 +15,7 @@ logging, [`.agents/rules/security.md`](../../.agents/rules/security.md) §Redact
 - A **span per bridge call** (`bridge.feed_open`, `bridge.download_start`, ...) and per provider
   request, carrying `provider`, `generation`, `feed_id`, `job_id`, `endpoint_class`
   (`search|detail|thumb|original|autocomplete`), `status`, `elapsed_ms`, `bytes`, `error_kind`.
-- Naming: targets by module (`wallhub_core::net`, `::pagination`, ...); event messages are static
+- Naming: targets by module (`engine::infrastructure::net`, `::pagination`, ...); event messages are static
   strings, variable data are fields.
 
 ## Redaction
@@ -34,12 +34,13 @@ response bodies, user-entered query text beyond a hash, titles or tags of librar
 containing user names. Tests: `T-RU-REDACTION` asserts a fake key (`test-api-key-000`) is absent from
 captured logs, errors, DTOs and the database ([testing strategy](testing-strategy.md)).
 
-## Dart side
+## Kotlin side
 
-A thin `AppLogger` forwards Dart logs (levels, tag, message) to Rust through the bridge so there is
-one ordered, redacted buffer. Dart `print`/`debugPrint` is not used in app code (lint). Flutter and
-platform errors (`FlutterError.onError`, `PlatformDispatcher.onError`) are logged with stack traces
-and never shown raw to the user ([error handling](../architecture/error-handling.md)).
+Kotlin code logs through `android.util.Log` with short, code-only messages (error kinds, never
+paths, URIs, secrets or response bodies), as `DownloadCommitter` does. Messages are never built
+from user input. Uncaught errors are mapped to typed `ErrorKind`s at the bridge and platform
+boundaries and are never shown raw to the user ([error handling](../architecture/error-handling.md)).
+Forwarding Kotlin logs into the Rust ring buffer is not implemented in v0.1.0.
 
 ## Debug log export
 

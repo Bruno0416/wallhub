@@ -1,0 +1,6 @@
+[submodule "external/fluent-icons-compose"]
+	path = external/fluent-icons-compose
+	url = https://github.com/Bruno0416/fluent-icons-compose.git
+[submodule "external/expressive-motion-compose"]
+	path = external/expressive-motion-compose
+	url = https://github.com/Bruno0416/expressive-motion-compose.git

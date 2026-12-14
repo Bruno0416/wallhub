@@ -9,10 +9,11 @@ Strategy: [`docs/engineering/testing-strategy.md`](../../docs/engineering/testin
 | Rust domain/service logic | Unit tests for normal, edge and error paths |
 | Provider module | Fixture normalization tests, query-builder tests per capability, pagination edge cases, mock-server integration test |
 | SQLite migration | Upgrade test from previous schema with fixture data; integrity check (`PRAGMA foreign_key_check`, `integrity_check`) |
-| Bridge API | Rust mapping/contract test + Dart test through generated API |
-| Riverpod notifier | Unit test with a fake bridge (stale generation, cancellation, error keeps results) |
-| Widget/screen | Widget tests for each state (loading, ready, empty, error, offline, auth) |
-| Visual component | Golden test when reproducible, plus rendered screenshot in PR |
+| Bridge API | Rust dispatch test + regenerated golden fixtures + Kotlin contract test (`ContractFixturesTest`) |
+| ViewModel | Unit test with `FakeEngineClient` (stale generation, cancellation, error keeps results) |
+| Screen | Compose UI tests for each state (loading, ready, empty, error, offline, auth) |
+| Platform adapter | Instrumented test on an emulator (MediaStore, Keystore) plus JVM tests for the pure logic |
+| Visual component | Previews/screenshots (light, dark, large text) in the PR |
 | CI/release script | Unit tests in `scripts/tests/` with fixtures and mocked `gh`/network |
 | Bug fix | A regression test that fails before the fix |
 

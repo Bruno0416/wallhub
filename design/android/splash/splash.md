@@ -1,64 +1,80 @@
-# Splash screen (Android 12+ SplashScreen API)
+# Splash screen: the launch fan
 
-Specification for v0.1.0. Reference resources: [`res/`](res/). Previews: [`preview-light.png`](preview-light.png),
-[`preview-dark.png`](preview-dark.png), [`splash_icon_keylines.png`](splash_icon_keylines.png).
+Specification for v0.7.0 (session 11.1), replacing the static v0.1.0 splash. Colour resources: [`res/`](res/).
+Previews: [`preview-light.png`](preview-light.png), [`preview-dark.png`](preview-dark.png),
+[`splash_icon_keylines.png`](splash_icon_keylines.png).
 
-Sources relied on (checked 2026-12-10): developer.android.com/develop/ui/views/launch/splash-screen (dimensions, animation
-requirements, theme attributes, `androidx.core:core-splashscreen:1.2.0`) and
-developer.android.com/develop/ui/views/launch/icon_design_adaptive (108 dp canvas, 66 dp safe zone).
+Sources relied on: developer.android.com/develop/ui/views/launch/splash-screen (sizes, animated icon limits, theme
+attributes, exit listener) and the `androidx.core:core-splashscreen:1.2.0` styles (checked in the AAR: the plain
+`Theme.SplashScreen` sets no icon background on any API level; only `Theme.SplashScreen.IconBackground` does).
 
 ## Decision
 
 | Item | Value |
 |---|---|
-| Icon drawable | `@drawable/ic_launcher_foreground` (the adaptive foreground VectorDrawable, 108 dp viewport, transparent). One drawable for launcher and splash: no copy to drift. |
-| Icon mode | **With icon background** (240 x 240 dp canvas, visible area a 160 dp circle) |
-| `windowSplashScreenIconBackgroundColor` | token `android.splash.iconBackground` = `brand.night` **#0E1A2B**, light and dark. Keeps the approved Night look and the white hub/mint swatch readable on a light window. |
-| `windowSplashScreenBackground`, light | **#F8F1FF** = token `android.splash.background.light` = `palette.primary.96` (the lavender-tinted tone of the primary palette). Calm, lavender-tinted near-white. |
-| `windowSplashScreenBackground`, dark | **#0E1A2B** = token `android.splash.background.dark` = `brand.night`: same as the icon tile, so the disc dissolves into the window and only the symbol is seen. |
-| Animation | **None** in v0.1.0 (static icon, system into-app motion and exit fade). Optional AVD later, see below. |
-| Branding image | None (the design guidelines recommend against it). |
+| Motion | The approved **launch fan**: the four swatches open around the hub and settle on the official symbol. Owner-approved native AnimatedVectorDrawable (session 11.1), not redesigned here. |
+| Animated icon, API 31+ | `android/app/src/main/res/drawable-v31/launch_fan.xml`: 6 groups, 8 `objectAnimator`s, custom cubic `pathInterpolator`s, 710 ms envelope |
+| Still icon, API 29-30 | `android/app/src/main/res/drawable/launch_fan.xml`: the final pose of the same five paths |
+| `windowSplashScreenAnimationDuration` | `@integer/launch_fan_duration`: 710 (`values-v31`), 0 (`values`) |
+| Icon background | **None**. Parent `Theme.SplashScreen`, no `windowSplashScreenIconBackgroundColor`; the mark is drawn straight on the window |
+| `windowSplashScreenBackground` | `splash_background`: light **#F8F1FF** = `android.splash.background.light` = `palette.primary.96`; dark **#0E1A2B** = `android.splash.background.dark` = `brand.night` |
+| Hub (pivot) colour | `splash_pivot`: light **#0E1A2B** = `android.splash.pivot.light` = `brand.night`; dark **#FFFFFF** = `android.splash.pivot.dark` = `brand.spark` |
+| Swatch colours | Brand constants, never themed: mint #3DDBB5, azure #4F8BF0, violet #6F4DD1, lavender #B8A1FF. Dynamic colour (Material You) never applies to the splash |
+| Exit | App-driven, 200 ms (see below) |
+| Branding image | None |
 
-The three values are read from the `android.splash.*` tokens by `design/tools/android_build.py` and `android_render.sh` (single source: `design/system/tokens/wallhub.tokens.json`). Light/dark come from `res/values/` and `res/values-night/` colours (`splash_colors.xml`), theme attributes in
-`res/values-v31/splash_theme.xml`. The window background must be a single opaque colour, as the API requires.
+`design/tools/android_build.py` writes `res/values{,-night}/splash_colors.xml` from the `android.splash.*` tokens
+(single source: `design/system/tokens/wallhub.tokens.json`); the app copies them to
+`android/app/src/main/res/values{,-night}/`. `Theme.App` (after the splash) uses the same `splash_background` as its
+window background, so the hand-over never shows another colour.
 
-## Icon fit (computed)
+## Relation to the master symbol
 
-The platform masks the icon to a circle with diameter two thirds of the icon canvas.
+The launch fan drawables are the only Android copies of the symbol geometry besides the adaptive icon layers. They
+come from the product's Figma file as cubic Bézier paths, where `design/brand/logos/symbol.svg` uses arcs; the
+geometry is the same. Checked in session 11.1: rendered at 1080 px on the Night tile, the still drawable and the
+master differ in 1 pixel (fuzz 2 %, RMSE 0.0004, anti-aliasing only). The only change made to the delivered XML is
+the hub colour reference (`@color/splash_pivot`, a generated token, instead of a package-local colour).
 
-- With icon background: canvas 240 dp, circle **160 dp**. The foreground is a 108 dp layer scaled by 240 / 108 = 2.222.
-  Safe circle (66 dp) becomes 146.7 dp, below 160. The symbol's measured maximum radius is 31.9 dp, i.e. 70.9 dp, a
-  diameter of **141.8 dp**, leaving **9 dp** to the 160 dp edge on each side. Passes (see `splash_icon_keylines.png`:
-  cyan dashed = 160 dp circle, magenta = symbol extent).
-- Without icon background (not used): canvas 288 dp, circle 192 dp; the symbol would be 170 dp wide. It also fits, but the
-  white hub would vanish on the light window, hence the Night tile.
+`scripts/validation/check_design_assets.py` (run by preflight) guards the pair: same five paths and fills in the still
+and animated drawables, swatches equal to the `brand.*` tokens, hub on `@color/splash_pivot`, every animator ending
+on the still pose and starting from its group's value, the longest animator equal to `launch_fan_duration`, and no
+splash icon background anywhere in the app resources.
 
-## Behaviour on transition
+## Icon fit
 
-1. The system draws the window colour and the icon during process start (cold or warm start only; never on hot start).
-2. When the first Flutter frame is ready the splash is dismissed with the system exit animation (icon and window fade).
-   Do not install a custom exit animation in v0.1.0. If a custom one is added, at most 200 ms, fade only, and it must hand
-   over to a first Flutter frame that already has the same background colour.
-3. Never keep the splash on screen to show the logo or for "branding time" (`setKeepOnScreenCondition` only while real
-   startup work, such as opening the database and loading the first state, is outstanding, with a time limit).
+Without an icon background the platform draws the icon on a 288 dp canvas and masks it to a 192 dp circle. The
+108-unit viewport maps to 288 dp, so the mask is a 36-unit radius around the centre. The symbol at rest reaches 31.9
+units; the emblem's peak scale of 1.125 takes it to 35.9 units, inside the mask (`splash_icon_keylines.png`: cyan =
+mask, magenta = rest, orange = peak). Measured on a 420 dpi emulator: symbol 386 px wide at rest, as computed.
 
-Optional later: an `AnimatedVectorDrawable` of the logo animation
-([`design/system/motion/logo-animation.md`](../../system/motion/logo-animation.md)): icon area 432 dp (4 x 108), inner 288 dp visible,
-duration at most 1,000 ms (the logo animation is 710 ms), delayed start at most 166 ms. Not part of v0.1.0.
+## Behaviour
 
-## Devices below Android 12 (minSdk 29 means Android 10 and 11)
+1. Cold start, and warm start without a task snapshot: the system shows the window colour and plays the fan once.
+   The system's own window entry (the launcher icon expanding, or a fade) covers roughly the first 150 ms of the fan,
+   so the visible part starts from a slightly open pose. Hot start and returns from the background never show it.
+2. The splash stays only while the stored settings are read (`setKeepOnScreenCondition`), never to finish the
+   animation: a fast start dismisses it mid-movement. There is no network wait and no added delay.
+3. Exit (`SplashExit`, set with `setOnExitAnimationListener`): starts on the next frame, so the first screen has
+   drawn below it, then over 200 ms (`PathInterpolator(0.3, 0, 1, 1)`) the splash window fades out while the mark
+   fades over the first 75 % and grows by 4 %. The content underneath is revealed, not replaced.
+4. Animations removed (all system scales 0, which is what "Remove animations" sets): the platform shows the still
+   final pose, and the `ValueAnimator` of the exit ends at once.
+5. API 29-30: `core-splashscreen` shows the still drawable on the same window colour (288 dp, no icon background).
 
-The platform API does not exist there. Use the `androidx.core:core-splashscreen` compat library (`Theme.SplashScreen`,
-`windowSplashScreenBackground`, `windowSplashScreenAnimatedIcon`, `postSplashScreenTheme`) so API 29-30 show the same icon on the
-same colour, or fall back to a `windowBackground` layer-list with the colour and the centred foreground drawable. Whichever is
-chosen in v0.1.0, verify against the Flutter embedding (a FlutterActivity has its own launch-theme handling) on an API 29/30
-and an API 34+ device or emulator before calling it done; this document is a design specification, not evidence of that.
+### Exit comparison (session 11.1, emulator API 37)
 
-## What NOT to do
+| Option | Observed |
+|---|---|
+| System default (no listener) | Mark and window fade together in about 100 ms. With animations removed, one bare-window frame (#F8F1FF or #0E1A2B, the splash colour, no mark, no content) appeared before the first screen in 3 of 3 launches. |
+| App exit without the frame deferral | Gradual reveal, no jump. With animations removed, the same bare frame in 2 of 3 launches. |
+| App exit, deferred one frame (kept) | Gradual reveal, no jump, no flash; with animations removed, no bare frame in 5 of 5 launches. |
 
-- No full-screen artwork, no wordmark or text, no taglines, no progress bars or spinners on the splash.
-- No gradient or image window background; no transparency in the window colour.
-- No second drawable that redraws the symbol; no baked mask, no rounded-square tile inside the drawable (the system masks it).
-- No icon larger than the 160 dp circle (anything outside is cut), no animated icon over 1,000 ms.
-- No different brand colours in dark mode (the symbol colours never change), no dynamic colour on the splash.
-- No branding image at the bottom, no custom splash `Activity`, no artificial delay.
+## What not to do
+
+- No full-screen artwork, wordmark, text, tagline, progress indicator or branding image on the splash.
+- No gradient, image or transparent window background; no disc, plate, tile or border behind the mark.
+- No second drawable redrawing the symbol beyond the still and animated pair above; no baked mask.
+- No animated icon over 1,000 ms; no change to the approved timings, pivots or curves.
+- No dynamic colour on the splash; the swatch colours never change between modes.
+- No custom splash `Activity`, no Compose splash, no artificial delay, no waiting for the network.

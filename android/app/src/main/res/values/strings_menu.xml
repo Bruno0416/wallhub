@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="menu_more_options">More options</string>
+    <string name="menu_sheet_cd">Wallpaper options</string>
+    <string name="menu_from_provider">From %1$s</string>
+    <string name="menu_open">Open</string>
+    <string name="menu_favourite_add">Add to favourites</string>
+    <string name="menu_favourite_remove">Remove from favourites</string>
+    <string name="menu_add_to_collection">Add to collection</string>
+    <string name="menu_save">Save to device</string>
+    <string name="menu_share">Share link</string>
+    <string name="menu_copy_link">Copy link</string>
+    <string name="menu_open_site">Open on %1$s</string>
+    <string name="menu_save_started">Download started</string>
+    <string name="menu_link_copied">Link copied</string>
+    <string name="menu_open_failed">Couldn\'t open the page.</string>
+    <string name="menu_share_title">Share link</string>
+
+    <string name="save_explain_title">Before your first save</string>
+    <string name="save_explain_location">The image is saved to your device\'s Pictures collection through the system media store, so it shows up in your gallery.</string>
+    <string name="save_explain_permission">No storage permission is needed on Android 10 and later, and the app asks for none.</string>
+    <string name="save_explain_attribution">The original file comes from %1$s. The wallpaper belongs to its author and the provider; keep the credit when you share it.</string>
+    <string name="save_explain_confirm">Save</string>
+    <string name="save_explain_dismiss">Not now</string>
+</resources>

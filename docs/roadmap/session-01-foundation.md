@@ -20,13 +20,13 @@ This document defines the scope, deliverables and exit criteria of the foundatio
 | Roadmap | `docs/roadmap/*` | product engineering and documentation |
 | Providers | `docs/providers/*`, ADR-0003 | product engineering and documentation |
 | Architecture | `docs/architecture/*`, ADRs 0002, 0004, 0007-0009, 0014, 0016-0018 | Rust/architecture |
-| Design and UI | `docs/design/*`, ADRs 0005, 0006, 0015 | Flutter/design |
+| Design and UI | `docs/design/*`, ADRs 0005, 0006, 0015 (Flutter era, superseded by [ADR-0026](../architecture/decisions/0026-native-android-frontend.md)) | Flutter/design (historical) |
 | CI/CD and release | `.github/workflows/*`, `scripts/*`, `docs/release/*`, ADRs 0010-0013, 0020 | DevOps |
 | Status and handoff | `docs/project/*`, `docs/README.md` | orchestrator |
 
 ## Excluded
 
-- Any Flutter project (`app/`), Rust workspace (`rust/`) or generated code: created in [v0.1.0 M0/M1](v0.1.0.md).
+- Any application project (planned then as Flutter `app/`, since replaced by the native `android/` app), Rust workspace (`rust/`) or generated code: created in [v0.1.0 M0/M1](v0.1.0.md).
 - Provider implementations and live API calls (research used anonymous public documentation only).
 - Creation of the GitHub App, signing keystore and release environments (owner actions, see below).
 

@@ -38,7 +38,7 @@ class TestWiring(unittest.TestCase):
 
     def test_callers_build_the_sha_they_decided_on(self):
         ci = load(WF / "ci.yml")["jobs"]["android-package"]["with"]
-        self.assertEqual(ci["ref"], "${{ github.sha }}")
+        self.assertEqual(ci["ref"], "${{ needs.mode.outputs.sha }}")
         rel = load(WF / "release.yml")["jobs"]["package"]["with"]
         self.assertEqual(rel["ref"], "${{ needs.decide.outputs.sha }}")
 
@@ -75,8 +75,6 @@ class TestWiring(unittest.TestCase):
         self.assertEqual(action["inputs"]["abis"]["default"], "arm64-v8a,x86_64")
         toolchain = next(s for s in action["runs"]["steps"] if s.get("id") == "toolchain")
         self.assertEqual(toolchain["with"]["rust-targets"], "aarch64-linux-android,x86_64-linux-android")
-        checks = (WF / "android-checks.yml").read_text(encoding="utf-8")
-        self.assertIn("aarch64-linux-android,x86_64-linux-android", checks)
 
     def test_smoke_report_name_includes_run_attempt(self):
         text = (WF / "android-smoke.yml").read_text(encoding="utf-8")
@@ -95,11 +93,105 @@ class TestWiring(unittest.TestCase):
         self.assertIn("adopt == 'true'", doc["publish"]["if"])
         self.assertIn("needs.smoke.result == 'success'", doc["publish"]["if"])
 
-    def test_frb_codegen_binary_is_cached_by_version(self):
+    def test_kotlin_scope_sets_up_java_android_and_gradle_cache(self):
         doc = load(WF / "android-checks.yml")
-        cache = next(s for s in doc["jobs"]["checks"]["steps"] if str(s.get("uses", "")).startswith("actions/cache@"))
-        self.assertIn("steps.frb.outputs.version", cache["with"]["key"])
-        self.assertTrue(re.match(r"^actions/cache@[0-9a-f]{40}$", cache["uses"]))
+        step = next(s for s in doc["jobs"]["checks"]["steps"] if str(s.get("uses", "")).endswith("setup-toolchain"))
+        self.assertEqual(step["with"]["java"], "true")
+        self.assertIn("inputs.scope == 'kotlin'", step["with"]["android"])
+        self.assertIn("inputs.scope == 'kotlin'", step["with"]["gradle-cache"])
+
+    # -- local-first CI (docs/release/ci-cost-audit.md) ----------------------------------------------------------
+    def test_ci_runs_the_battery_once_per_change_and_never_on_drafts(self):
+        doc = load(WF / "ci.yml")
+        trig = doc.get("on", doc.get(True))
+        self.assertEqual(trig["push"]["branches"], ["candidate"])
+        self.assertEqual(trig["pull_request"]["branches"], ["candidate"])
+        self.assertEqual(trig["pull_request"]["types"], ["opened", "synchronize", "reopened", "ready_for_review"])
+        self.assertIn("draft", doc["jobs"]["mode"]["if"])
+        self.assertEqual(doc["concurrency"]["cancel-in-progress"], "${{ github.event_name == 'pull_request' }}")
+        gate = doc["jobs"]["gate"]
+        self.assertEqual(gate["name"], "Candidate gate")
+        self.assertEqual(gate["if"], "always()")
+        self.assertEqual(gate["env"] if "env" in gate else gate["steps"][-1]["env"]["DRAFT"],
+                         "${{ github.event.pull_request.draft }}")
+
+    def test_every_heavy_job_is_skippable_only_through_the_provenance_outputs(self):
+        jobs = load(WF / "ci.yml")["jobs"]
+        for job in ("infra-checks", "kotlin-checks", "rust-checks", "android-package", "android-smoke"):
+            self.assertIn("needs.mode.outputs.reuse != 'true'", jobs[job]["if"], job)
+        for job in ("kotlin-checks", "rust-checks", "android-package", "android-smoke"):
+            self.assertIn("needs.mode.outputs.scope != 'docs'", jobs[job]["if"], job)
+        self.assertNotIn("needs.mode.outputs.scope", jobs["infra-checks"]["if"])  # infra runs for docs-only changes
+        needs = set(jobs["gate"]["needs"])
+        self.assertEqual(needs, {"mode", "infra-checks", "kotlin-checks", "rust-checks", "android-package", "android-smoke"})
+
+    def test_pull_requests_are_validated_at_their_head_commit(self):
+        jobs = load(WF / "ci.yml")["jobs"]
+        co = next(s for s in jobs["mode"]["steps"] if str(s.get("uses", "")).startswith("actions/checkout"))
+        self.assertEqual(co["with"]["ref"], "${{ github.event.pull_request.head.sha || github.sha }}")
+        for job in ("infra-checks",):
+            co = next(s for s in jobs[job]["steps"] if str(s.get("uses", "")).startswith("actions/checkout"))
+            self.assertEqual(co["with"]["ref"], "${{ needs.mode.outputs.sha }}")
+        for job in ("kotlin-checks", "rust-checks", "android-package", "android-smoke"):
+            self.assertEqual(jobs[job]["with"]["ref"], "${{ needs.mode.outputs.sha }}")
+
+    def test_signed_candidate_build_only_on_the_push_safety_net_and_smoke_shares_the_artifact(self):
+        jobs = load(WF / "ci.yml")["jobs"]
+        self.assertEqual(jobs["android-package"]["with"]["signing"], "${{ github.event_name == 'push' }}")
+        self.assertEqual(jobs["android-package"]["with"]["artifact-name"], jobs["android-smoke"]["with"]["artifact-name"])
+        self.assertIn("android-package", jobs["android-smoke"]["needs"])
+        self.assertTrue(jobs["android-package"]["with"]["lint"])
+        self.assertNotIn("android-lint", jobs)
+
+    def test_promotion_reruns_infra_only_when_the_tree_differs(self):
+        jobs = load(WF / "promotion.yml")["jobs"]
+        self.assertEqual(jobs["infra-checks"]["if"], "needs.mode.outputs.tree_identical != 'true'")
+        self.assertEqual(jobs["gate"]["name"], "Promotion gate")
+        self.assertEqual(set(jobs["gate"]["needs"]), {"mode", "infra-checks", "policy"})
+
+    def test_no_workflow_listens_to_tags_releases_or_creation(self):
+        for p in WF.glob("*.yml"):
+            doc = load(p)
+            trig = doc.get("on", doc.get(True))
+            events = set(trig) if isinstance(trig, dict) else set(trig if isinstance(trig, list) else [trig])
+            self.assertFalse(events & {"create", "release", "push_tags", "registry_package"}, p.name)
+            push = trig.get("push") if isinstance(trig, dict) else None
+            if isinstance(push, dict):
+                self.assertNotIn("tags", push, p.name)
+                self.assertNotIn("tags-ignore", push, p.name)
+
+    def test_one_workflow_per_event_and_branch(self):
+        """A given push/PR never starts two workflows that do the same work for the same commit."""
+        seen: dict = {}
+        for p in WF.glob("*.yml"):
+            doc = load(p)
+            trig = doc.get("on", doc.get(True))
+            if not isinstance(trig, dict):
+                continue
+            for event in ("push", "pull_request"):
+                for branch in (trig.get(event) or {}).get("branches", []):
+                    key = (event, branch)
+                    self.assertNotIn(key, seen, f"{p.name} and {seen.get(key)} both run on {key}")
+                    seen[key] = p.name
+        self.assertEqual(seen, {("push", "candidate"): "ci.yml", ("pull_request", "candidate"): "ci.yml",
+                                ("pull_request", "main"): "promotion.yml", ("push", "main"): "release.yml"})
+
+    def test_build_action_validates_the_wrapper_lints_on_request_and_never_signs_with_lint(self):
+        action = load(ACT / "build-apk" / "action.yml")
+        names = [s.get("name", "") for s in action["runs"]["steps"]]
+        self.assertIn("Validate Gradle wrapper", names)
+        lint = next(s for s in action["runs"]["steps"] if s.get("name", "").startswith("Android lint"))
+        self.assertEqual(lint["if"], "inputs.lint == 'true'")
+        self.assertEqual(action["inputs"]["lint"]["default"], "false")
+        release = load(WF / "release.yml")["jobs"]["package"]["with"]
+        self.assertNotIn("lint", release)
+
+    def test_actions_caches_are_pinned_and_gradle_cache_is_opt_in(self):
+        action = load(ACT / "setup-toolchain" / "action.yml")
+        self.assertEqual(action["inputs"]["gradle-cache"]["default"], "false")
+        for step in action["runs"]["steps"]:
+            if "cache" in step.get("name", "").lower() or "gradle" in step.get("name", "").lower():
+                self.assertRegex(step["uses"], r"@[0-9a-f]{40}$")
 
 
 if __name__ == "__main__":

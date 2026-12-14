@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="collections_new_action">New collection</string>
+    <string name="collections_new_title">New collection</string>
+    <string name="collections_rename_title">Rename collection</string>
+    <string name="collections_rename_action">Rename</string>
+    <string name="collections_rename_confirm">Rename</string>
+    <string name="collections_create_confirm">Create</string>
+    <string name="collections_name_label">Name</string>
+    <string name="collections_name_hint">Up to 40 characters</string>
+    <string name="collections_name_invalid">Enter a name of up to 40 characters.</string>
+    <string name="collections_name_exists">A collection with this name already exists.</string>
+    <string name="collections_name_failed">Couldn\'t save the name. Try again.</string>
+    <string name="collections_card_actions">Collection actions</string>
+    <string name="collections_more">More options</string>
+
+    <string name="collections_empty_title">No collections yet</string>
+    <string name="collections_empty_body">Group wallpapers into collections such as Lock screen or Mountains.</string>
+    <string name="collections_detail_empty_title">This collection is empty</string>
+    <string name="collections_detail_empty_body">Add wallpapers from their details screen.</string>
+    <string name="collections_summary_one_provider">%1$s · all from %2$s</string>
+    <string name="collections_summary_many_providers">%1$s · from %2$d providers</string>
+
+    <string name="collections_delete_title">Delete \"%1$s\"?</string>
+    <plurals name="collections_delete_body">
+        <item quantity="one">The collection is removed. Its %1$d wallpaper stays in Favourites and Downloads.</item>
+        <item quantity="other">The collection is removed. Its %1$d wallpapers stay in Favourites and Downloads.</item>
+    </plurals>
+    <string name="collections_delete_body_unknown">The collection is removed. Its wallpapers stay in Favourites and Downloads.</string>
+    <string name="collections_remove_item">Remove from this collection</string>
+    <string name="collections_item_removed">Removed from collection</string>
+    <string name="collections_action_failed">Couldn\'t update the collection. Try again.</string>
+    <string name="collections_add_title">Add to collection</string>
+</resources>

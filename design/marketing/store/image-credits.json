@@ -1,0 +1,1215 @@
+{
+ "note": "Artworks served to the real app by the QA fixture server (FIXTURE_GALLERY) for the store screenshots. They are not provider content and are not part of the app. Each keeps its own licence; the WallHub code licence (GPL-3.0-only) does not apply to them. Checked 2026-12-14.",
+ "screenshots_licence": "The store compositions and captures in design/marketing/store are licensed CC BY-SA 4.0 (they adapt CC BY-SA works); the artworks keep their own licences.",
+ "items": [
+  {
+   "id": "a01",
+   "title": "Vertical cover remake",
+   "author": "David Revoy",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "source_page": "https://www.peppercarrot.com/en/viewer/artworks__2016-02-24_vertical-cover_remake_by-David-Revoy.html",
+   "file_url": "https://www.peppercarrot.com/0_sources/0ther/artworks/hi-res/2016-02-24_vertical-cover_remake_by-David-Revoy.jpg",
+   "evidence": "\"Vertical cover remake\" by David Revoy − CC-BY 4.0 − AI derivation prohibited (\"source and license\" panel on the viewer page)",
+   "checked": "2026-12-14",
+   "attribution_required": "\"Vertical cover remake\" by David Revoy, www.peppercarrot.com, CC BY 4.0 (+ licence link, note changes)",
+   "provider_match": null,
+   "original_size": [
+    3200,
+    4624
+   ],
+   "crop": [
+    2601,
+    4624,
+    300,
+    0
+   ],
+   "modification": "cropped to 9:16 (2601x4624 at 300,0 of 3200x4624) and resized to 1080x1920; shown inside app screenshots, scaled",
+   "used_in": [
+    "01-intro",
+    "03-colour"
+   ],
+   "attribution_location": "credit line under the phone on each slide listed in used_in, and design/marketing/store/CREDITS.md",
+   "tags": [
+    "fantasy",
+    "illustration",
+    "sky"
+   ]
+  },
+  {
+   "id": "a02",
+   "title": "Fold (glass-chip, dark variant)",
+   "author": "Jakub Steiner",
+   "licence": "CC BY-SA 3.0 US",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/us/",
+   "source_page": "https://gitlab.gnome.org/GNOME/gnome-backgrounds/-/tree/main/backgrounds",
+   "file_url": "https://gitlab.gnome.org/GNOME/gnome-backgrounds/-/raw/main/backgrounds/glass-chip-d.jxl",
+   "evidence": "gnome-backgrounds COPYING (main @ 40571d36): \"This work is licenced under the Creative Commons Attribution-Share Alike 3.0 United States License. To view a copy of this licence, visit http://creativecommons.org/licenses/by-sa/3.0/\". XMP embedded in glass-chip-d.jxl: <cc:license rdf:resource='https://creativecommons.org/licenses/by-sa/3.0/'/>, <dc:creator><rdf:li>Jakub Steiner</rdf:li>, dc:rights '2024 Jakub Steiner'. AUTHORS: \"individual author credits are now embedded directly in the images.\"",
+   "checked": "2026-12-14",
+   "attribution_required": "\"Fold\" (glass-chip) by Jakub Steiner / GNOME, CC BY-SA 3.0",
+   "provider_match": null,
+   "original_size": [
+    4096,
+    4096
+   ],
+   "crop": [
+    2304,
+    4096,
+    896,
+    0
+   ],
+   "modification": "cropped to 9:16 (2304x4096 at 896,0 of 4096x4096) and resized to 1080x1920; shown inside app screenshots, scaled",
+   "used_in": [
+    "01-intro",
+    "07-appearance"
+   ],
+   "attribution_location": "credit line under the phone on each slide listed in used_in, and design/marketing/store/CREDITS.md",
+   "tags": [
+    "abstract",
+    "3d"
+   ]
+  },
+  {
+   "id": "a03",
+   "title": "Electron donor",
+   "author": "David Revoy",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "source_page": "https://www.peppercarrot.com/en/viewer/misc__2010-08-19-electron-donor_by-David-Revoy.html",
+   "file_url": "https://www.peppercarrot.com/0_sources/0ther/misc/hi-res/2010-08-19-electron-donor_by-David-Revoy.jpg",
+   "evidence": "\"Electron donor\" by David Revoy − CC-BY 4.0 − AI derivation prohibited (\"source and license\" panel on the viewer page, misc gallery)",
+   "checked": "2026-12-14",
+   "attribution_required": "\"Electron donor\" by David Revoy, CC BY 4.0 (+ licence link, note changes)",
+   "provider_match": null,
+   "original_size": [
+    2385,
+    3200
+   ],
+   "crop": [
+    1800,
+    3200,
+    292,
+    0
+   ],
+   "modification": "cropped to 9:16 (1800x3200 at 292,0 of 2385x3200) and resized to 1080x1920; shown inside app screenshots, scaled",
+   "used_in": [
+    "01-intro"
+   ],
+   "attribution_location": "credit line under the phone on each slide listed in used_in, and design/marketing/store/CREDITS.md",
+   "tags": [
+    "scifi",
+    "cyberpunk",
+    "city",
+    "illustration"
+   ]
+  },
+  {
+   "id": "a04",
+   "title": "Webb Takes a Stunning, Star-Filled Portrait of the Pillars of Creation (Full View)",
+   "author": "NASA, ESA, CSA, STScI; J. DePasquale, A. Koekemoer, A. Pagan (STScI)",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "source_page": "https://esawebb.org/images/weic2216b/",
+   "file_url": "https://cdn.esawebb.org/archives/images/large/weic2216b.jpg",
+   "evidence": "Image page weic2216b: \"Credit: NASA, ESA, CSA, STScI; J. DePasquale, A. Koekemoer, A. Pagan (STScI).\" esawebb.org/copyright/: \"ESA/Webb images, videos and web texts are released under the Creative Commons Attribution 4.0 International license and may on a non-exclusive basis be reproduced without fee provided they are clearly and visibly credited.\"",
+   "checked": "2026-12-14",
+   "attribution_required": "NASA, ESA, CSA, STScI; J. DePasquale, A. Koekemoer, A. Pagan (STScI)",
+   "provider_match": "https://wallhaven.cc/w/d65kwm",
+   "original_size": [
+    8423,
+    14589
+   ],
+   "crop": [
+    8206,
+    14589,
+    108,
+    0
+   ],
+   "modification": "cropped to 9:16 (8206x14589 at 108,0 of 8423x14589) and resized to 1080x1920; shown inside app screenshots, scaled",
+   "used_in": [
+    "01-intro",
+    "06-library"
+   ],
+   "attribution_location": "credit line under the phone on each slide listed in used_in, and design/marketing/store/CREDITS.md",
+   "tags": [
+    "space",
+    "nebula"
+   ]
+  },
+  {
+   "id": "a05",
+   "title": "Landscape study",
+   "author": "David Revoy",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "source_page": "https://www.peppercarrot.com/en/viewer/misc__2022-06-27_Landscape-study_by-David-Revoy.html",
+   "file_url": "https://www.peppercarrot.com/0_sources/0ther/misc/hi-res/2022-06-27_Landscape-study_by-David-Revoy.jpg",
+   "evidence": "\"Landscape study\" by David Revoy − CC-BY 4.0 − AI derivation prohibited (\"source and license\" panel on the viewer page, misc gallery)",
+   "checked": "2026-12-14",
+   "attribution_required": "\"Landscape study\" by David Revoy, CC BY 4.0 (+ licence link, note changes)",
+   "provider_match": null,
+   "original_size": [
+    4096,
+    2304
+   ],
+   "crop": [
+    1296,
+    2304,
+    1400,
+    0
+   ],
+   "modification": "cropped to 9:16 (1296x2304 at 1400,0 of 4096x2304) and resized to 1080x1920; shown inside app screenshots, scaled",
+   "used_in": [
+    "03-colour"
+   ],
+   "attribution_location": "credit line under the phone on each slide listed in used_in, and design/marketing/store/CREDITS.md",
+   "tags": [
+    "fantasy",
+    "landscape",
+    "castle"
+   ]
+  },
+  {
+   "id": "a06",
+   "title": "Progressive Trout (dark variant)",
+   "author": "Jakub Steiner",
+   "licence": "CC BY-SA 3.0 US",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/us/",
+   "source_page": "https://gitlab.gnome.org/GNOME/gnome-backgrounds/-/tree/main/backgrounds",
+   "file_url": "https://gitlab.gnome.org/GNOME/gnome-backgrounds/-/raw/main/backgrounds/progressive-trout-d.jxl",
+   "evidence": "COPYING as for oc-12. No XMP author block found in this file. Every GitLab commit touching backgrounds/progressive-trout-d.jxl (2026-11-16 'Progresive trout: colorful design replacement', 2026-11-17 'Progressive trout: iterations') is by Jakub Steiner.",
+   "checked": "2026-12-14",
+   "attribution_required": "\"Progressive Trout\" by Jakub Steiner / GNOME, CC BY-SA 3.0",
+   "provider_match": null,
+   "original_size": [
+    4096,
+    4096
+   ],
+   "crop": [
+    2304,
+    4096,
+    896,
+    0
+   ],
+   "modification": "cropped to 9:16 (2304x4096 at 896,0 of 4096x4096) and resized to 1080x1920; shown inside app screenshots, scaled",
+   "used_in": [
+    "07-appearance"
+   ],
+   "attribution_location": "credit line under the phone on each slide listed in used_in, and design/marketing/store/CREDITS.md",
+   "tags": [
+    "abstract",
+    "3d"
+   ]
+  },
+  {
+   "id": "a07",
+   "title": "It s decorating time",
+   "author": "David Revoy",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "source_page": "https://www.peppercarrot.com/en/viewer/artworks__2022-12-07_it-s-decorating-time_by-David-Revoy.html",
+   "file_url": "https://www.peppercarrot.com/0_sources/0ther/artworks/hi-res/2022-12-07_it-s-decorating-time_by-David-Revoy.jpg",
+   "evidence": "\"It s decorating time\" by David Revoy − CC-BY 4.0 − AI derivation prohibited (\"source and license\" panel on the viewer page)",
+   "checked": "2026-12-14",
+   "attribution_required": "\"It s decorating time\" by David Revoy, www.peppercarrot.com, CC BY 4.0 (+ licence link, note changes)",
+   "provider_match": "https://wallhaven.cc/w/wezq2q",
+   "original_size": [
+    3596,
+    5065
+   ],
+   "crop": [
+    2849,
+    5065,
+    374,
+    0
+   ],
+   "modification": "cropped to 9:16 (2849x5065 at 374,0 of 3596x5065) and resized to 1080x1920; shown inside app screenshots, scaled",
+   "used_in": [
+    "03-colour"
+   ],
+   "attribution_location": "credit line under the phone on each slide listed in used_in, and design/marketing/store/CREDITS.md",
+   "tags": [
+    "fantasy",
+    "dragon",
+    "night",
+    "illustration"
+   ]
+  },
+  {
+   "id": "a08",
+   "title": "Scarlet Tree (dark variant)",
+   "author": "axo1otl",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "source_page": "https://invent.kde.org/plasma/plasma-workspace-wallpapers/-/tree/master/ScarletTree",
+   "file_url": "https://invent.kde.org/plasma/plasma-workspace-wallpapers/-/raw/master/ScarletTree/contents/images_dark/5120x2880.jxl",
+   "evidence": "ScarletTree/metadata.json: \"License\": \"CC-BY-SA-4.0\", \"Authors\": [{\"Name\": \"axo1otl\"}] (plasma-workspace-wallpapers master @ 830306b5)",
+   "checked": "2026-12-14",
+   "attribution_required": "\"Scarlet Tree\" by axo1otl, CC BY-SA 4.0 (KDE Plasma wallpapers)",
+   "provider_match": null,
+   "original_size": [
+    5120,
+    2880
+   ],
+   "crop": [
+    1620,
+    2880,
+    1750,
+    0
+   ],
+   "modification": "cropped to 9:16 (1620x2880 at 1750,0 of 5120x2880) and resized to 1080x1920; shown inside app screenshots, scaled",
+   "used_in": [],
+   "attribution_location": "not shown in published images (QA gallery only)",
+   "tags": [
+    "landscape",
+    "illustration",
+    "night"
+   ]
+  },
+  {
+   "id": "a09",
+   "title": "Just Found You",
+   "author": "David Revoy",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "source_page": "https://www.peppercarrot.com/en/viewer/misc__2023-09-03_Just-Found-You_by-David-Revoy.html",
+   "file_url": "https://www.peppercarrot.com/0_sources/0ther/misc/hi-res/2023-09-03_Just-Found-You_by-David-Revoy.jpg",
+   "evidence": "\"Just Found You\" by David Revoy − CC-BY 4.0 − AI derivation prohibited (\"source and license\" panel on the viewer page, misc gallery)",
+   "checked": "2026-12-14",
+   "attribution_required": "\"Just Found You\" by David Revoy, CC BY 4.0 (+ licence link, note changes)",
+   "provider_match": null,
+   "original_size": [
+    2451,
+    3297
+   ],
+   "crop": [
+    1855,
+    3297,
+    298,
+    0
+   ],
+   "modification": "cropped to 9:16 (1855x3297 at 298,0 of 2451x3297) and resized to 1080x1920; shown inside app screenshots, scaled",
+   "used_in": [],
+   "attribution_location": "not shown in published images (QA gallery only)",
+   "tags": [
+    "illustration",
+    "anime",
+    "rain"
+   ]
+  },
+  {
+   "id": "a10",
+   "title": "NIRCam Image of the “Cosmic Cliffs” in Carina",
+   "author": "NASA, ESA, CSA, and STScI",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "source_page": "https://esawebb.org/images/weic2205a/",
+   "file_url": "https://cdn.esawebb.org/archives/images/large/weic2205a.jpg",
+   "evidence": "Image page weic2205a: \"Credit: NASA, ESA, CSA, and STScI\". esawebb.org/copyright/ CC BY 4.0 statement as quoted for oc-21.",
+   "checked": "2026-12-14",
+   "attribution_required": "NASA, ESA, CSA, and STScI",
+   "provider_match": "https://wallhaven.cc/w/dpl57g",
+   "original_size": [
+    14575,
+    8441
+   ],
+   "crop": [
+    4748,
+    8441,
+    4914,
+    0
+   ],
+   "modification": "cropped to 9:16 (4748x8441 at 4914,0 of 14575x8441) and resized to 1080x1920; shown inside app screenshots, scaled",
+   "used_in": [
+    "06-library"
+   ],
+   "attribution_location": "credit line under the phone on each slide listed in used_in, and design/marketing/store/CREDITS.md",
+   "tags": [
+    "space",
+    "nebula",
+    "landscape"
+   ]
+  },
+  {
+   "id": "a11",
+   "title": "Environments-15-Ishtar-dragons (Sintel concept art)",
+   "author": "David Revoy / Blender Foundation",
+   "licence": "CC BY 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by/3.0",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Environments-15-Ishtar-dragons.png",
+   "file_url": "https://upload.wikimedia.org/wikipedia/commons/4/40/Environments-15-Ishtar-dragons.png",
+   "evidence": "\"This file is licensed under the Creative Commons Attribution 3.0 Unported license.\" (Licensing section of the Commons file page; Author field: \"David Revoy / Blender Foundation\"; description: \"Concept-art done for Sintel, 3rd open-movie of the Blender Foundation. Artwork : David Revoy.\")",
+   "checked": "2026-12-14",
+   "attribution_required": "David Revoy / Blender Foundation, CC BY 3.0 (Commons metadata AttributionRequired=true). Suggested: \"Sintel concept art by David Revoy / Blender Foundation (durian.blender.org), CC BY 3.0\"",
+   "provider_match": null,
+   "original_size": [
+    2000,
+    2849
+   ],
+   "crop": [
+    1603,
+    2849,
+    198,
+    0
+   ],
+   "modification": "cropped to 9:16 (1603x2849 at 198,0 of 2000x2849) and resized to 1080x1920; shown inside app screenshots, scaled",
+   "used_in": [
+    "04-viewer"
+   ],
+   "attribution_location": "credit line under the phone on each slide listed in used_in, and design/marketing/store/CREDITS.md",
+   "tags": [
+    "fantasy",
+    "dragon"
+   ]
+  },
+  {
+   "id": "a12",
+   "title": "Sub-Arctic",
+   "author": "Krystian Zajdel",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "source_page": "https://invent.kde.org/plasma/plasma-workspace-wallpapers/-/tree/master/Sub-Arctic",
+   "file_url": "https://invent.kde.org/plasma/plasma-workspace-wallpapers/-/raw/master/Sub-Arctic/contents/images/5120x2880.jxl",
+   "evidence": "Sub-Arctic/metadata.json: \"License\": \"CC-BY-SA-4.0\", Authors Name \"Krystian Zajdel\" (master @ 830306b5)",
+   "checked": "2026-12-14",
+   "attribution_required": "\"Sub-Arctic\" by Krystian Zajdel, CC BY-SA 4.0 (KDE Plasma wallpapers)",
+   "provider_match": null,
+   "original_size": [
+    5120,
+    2880
+   ],
+   "crop": [
+    1620,
+    2880,
+    1750,
+    0
+   ],
+   "modification": "cropped to 9:16 (1620x2880 at 1750,0 of 5120x2880) and resized to 1080x1920; shown inside app screenshots, scaled",
+   "used_in": [
+    "07-appearance"
+   ],
+   "attribution_location": "credit line under the phone on each slide listed in used_in, and design/marketing/store/CREDITS.md",
+   "tags": [
+    "abstract",
+    "3d"
+   ]
+  },
+  {
+   "id": "a13",
+   "title": "The after rain smell",
+   "author": "David Revoy",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "source_page": "https://www.peppercarrot.com/en/viewer/artworks__2023-01-09_The-after-rain-smell_by-David-Revoy.html",
+   "file_url": "https://www.peppercarrot.com/0_sources/0ther/artworks/hi-res/2023-01-09_The-after-rain-smell_by-David-Revoy.jpg",
+   "evidence": "\"The after rain smell\" by David Revoy − CC-BY 4.0 − AI derivation prohibited (\"source and license\" panel on the viewer page)",
+   "checked": "2026-12-14",
+   "attribution_required": "\"The after rain smell\" by David Revoy, www.peppercarrot.com, CC BY 4.0 (+ licence link, note changes)",
+   "provider_match": null,
+   "original_size": [
+    3840,
+    2047
+   ],
+   "crop": [
+    1151,
+    2047,
+    1037,
+    0
+   ],
+   "modification": "cropped to 9:16 (1151x2047 at 1037,0 of 3840x2047) and resized to 1080x1920; shown inside app screenshots, scaled",
+   "used_in": [],
+   "attribution_location": "not shown in published images (QA gallery only)",
+   "tags": [
+    "fantasy",
+    "city",
+    "rain",
+    "illustration"
+   ]
+  },
+  {
+   "id": "a14",
+   "title": "Altai",
+   "author": "Alesya Khoteeva",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "source_page": "https://invent.kde.org/plasma/plasma-workspace-wallpapers/-/tree/master/Altai",
+   "file_url": "https://invent.kde.org/plasma/plasma-workspace-wallpapers/-/raw/master/Altai/contents/images/5120x2880.jxl",
+   "evidence": "Altai/metadata.json: \"License\": \"CC-BY-SA-4.0\", Authors Name \"Alesya Khoteeva\" (master @ 830306b5)",
+   "checked": "2026-12-14",
+   "attribution_required": "\"Altai\" by Alesya Khoteeva, CC BY-SA 4.0 (KDE Plasma wallpapers)",
+   "provider_match": null,
+   "original_size": [
+    5120,
+    2880
+   ],
+   "crop": [
+    1620,
+    2880,
+    1750,
+    0
+   ],
+   "modification": "cropped to 9:16 (1620x2880 at 1750,0 of 5120x2880) and resized to 1080x1920; shown inside app screenshots, scaled",
+   "used_in": [
+    "07-appearance"
+   ],
+   "attribution_location": "credit line under the phone on each slide listed in used_in, and design/marketing/store/CREDITS.md",
+   "tags": [
+    "landscape",
+    "mountain",
+    "abstract"
+   ]
+  },
+  {
+   "id": "a15",
+   "title": "Vertical cover book four",
+   "author": "David Revoy",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "source_page": "https://www.peppercarrot.com/en/viewer/artworks__2021-01-25_vertical-cover-book-four_by-David-Revoy.html",
+   "file_url": "https://www.peppercarrot.com/0_sources/0ther/artworks/hi-res/2021-01-25_vertical-cover-book-four_by-David-Revoy.jpg",
+   "evidence": "\"Vertical cover book four\" by David Revoy − CC-BY 4.0 − AI derivation prohibited (\"source and license\" panel on the viewer page)",
+   "checked": "2026-12-14",
+   "attribution_required": "\"Vertical cover book four\" by David Revoy, www.peppercarrot.com, CC BY 4.0 (+ licence link, note changes)",
+   "provider_match": null,
+   "original_size": [
+    3093,
+    4200
+   ],
+   "crop": [
+    2362,
+    4200,
+    366,
+    0
+   ],
+   "modification": "cropped to 9:16 (2362x4200 at 366,0 of 3093x4200) and resized to 1080x1920; shown inside app screenshots, scaled",
+   "used_in": [
+    "03-colour"
+   ],
+   "attribution_location": "credit line under the phone on each slide listed in used_in, and design/marketing/store/CREDITS.md",
+   "tags": [
+    "fantasy",
+    "dragon",
+    "illustration"
+   ]
+  },
+  {
+   "id": "a16",
+   "title": "Blendpills (dark variant)",
+   "author": "Jakub Steiner",
+   "licence": "CC BY-SA 3.0 US",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/us/",
+   "source_page": "https://gitlab.gnome.org/GNOME/gnome-backgrounds/-/tree/main/backgrounds",
+   "file_url": "https://gitlab.gnome.org/GNOME/gnome-backgrounds/-/raw/main/backgrounds/blendpills-d.jxl",
+   "evidence": "COPYING as for oc-12. XMP embedded in blendpills-d.jxl: cc:license by-sa/3.0, dc:creator 'Jakub Steiner'.",
+   "checked": "2026-12-14",
+   "attribution_required": "\"Blendpills\" by Jakub Steiner / GNOME, CC BY-SA 3.0",
+   "provider_match": null,
+   "original_size": [
+    4096,
+    4096
+   ],
+   "crop": [
+    2304,
+    4096,
+    896,
+    0
+   ],
+   "modification": "cropped to 9:16 (2304x4096 at 896,0 of 4096x4096) and resized to 1080x1920; shown inside app screenshots, scaled",
+   "used_in": [],
+   "attribution_location": "not shown in published images (QA gallery only)",
+   "tags": [
+    "abstract",
+    "3d"
+   ]
+  },
+  {
+   "id": "a17",
+   "title": "Fantasy Landscape",
+   "author": "David Revoy",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "source_page": "https://www.peppercarrot.com/en/viewer/misc__2007-01-30_Fantasy-Landscape_by-David-Revoy.html",
+   "file_url": "https://www.peppercarrot.com/0_sources/0ther/misc/hi-res/2007-01-30_Fantasy-Landscape_by-David-Revoy.jpg",
+   "evidence": "\"Fantasy Landscape\" by David Revoy − CC-BY 4.0 − AI derivation prohibited (\"source and license\" panel on the viewer page, misc gallery)",
+   "checked": "2026-12-14",
+   "attribution_required": "\"Fantasy Landscape\" by David Revoy, CC BY 4.0 (+ licence link, note changes)",
+   "provider_match": null,
+   "original_size": [
+    3948,
+    2000
+   ],
+   "crop": [
+    1125,
+    2000,
+    1412,
+    0
+   ],
+   "modification": "cropped to 9:16 (1125x2000 at 1412,0 of 3948x2000) and resized to 1080x1920; shown inside app screenshots, scaled",
+   "used_in": [],
+   "attribution_location": "not shown in published images (QA gallery only)",
+   "tags": [
+    "fantasy",
+    "scifi",
+    "landscape"
+   ]
+  },
+  {
+   "id": "a18",
+   "title": "Rho Ophiuchi cloud complex",
+   "author": "NASA, ESA, CSA, STScI, K. Pontoppidan (STScI), A. Pagan (STScI)",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "source_page": "https://esawebb.org/images/weic2316a/",
+   "file_url": "https://cdn.esawebb.org/archives/images/large/weic2316a.jpg",
+   "evidence": "Image page weic2316a: \"Credit: NASA, ESA, CSA, STScI, K. Pontoppidan (STScI), A. Pagan (STScI)\". esawebb.org/copyright/ CC BY 4.0 statement as quoted for oc-21.",
+   "checked": "2026-12-14",
+   "attribution_required": "NASA, ESA, CSA, STScI, K. Pontoppidan (STScI), A. Pagan (STScI)",
+   "provider_match": null,
+   "original_size": [
+    12778,
+    11968
+   ],
+   "crop": [
+    6732,
+    11968,
+    3023,
+    0
+   ],
+   "modification": "cropped to 9:16 (6732x11968 at 3023,0 of 12778x11968) and resized to 1080x1920; shown inside app screenshots, scaled",
+   "used_in": [],
+   "attribution_location": "not shown in published images (QA gallery only)",
+   "tags": [
+    "space",
+    "nebula"
+   ]
+  },
+  {
+   "id": "a19",
+   "title": "A Dreamer s Lake",
+   "author": "David Revoy",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "source_page": "https://www.peppercarrot.com/en/viewer/artworks__2025-03-21_A-Dreamer-s-Lake_by-David-Revoy.html",
+   "file_url": "https://www.peppercarrot.com/0_sources/0ther/artworks/hi-res/2025-03-21_A-Dreamer-s-Lake_by-David-Revoy.jpg",
+   "evidence": "\"A Dreamer s Lake\" by David Revoy − CC-BY 4.0 − AI derivation prohibited (\"source and license\" panel under the image on the viewer page); site-wide: \"Pepper&Carrot webcomics, translations and artworks are licensed under a Creative Commons Attribution 4.0 International license unless otherwise noted (eg. fan-arts)\" (peppercarrot.com/en/about/index.html#license)",
+   "checked": "2026-12-14",
+   "attribution_required": "\"A Dreamer s Lake\" by David Revoy, www.peppercarrot.com, CC BY 4.0, with a licence link and a note of any changes (e.g. cropped). Documented credit line: \"Copyright © David Revoy <year>, www.peppercarrot.com\"",
+   "provider_match": null,
+   "original_size": [
+    2800,
+    3472
+   ],
+   "crop": [
+    1953,
+    3472,
+    424,
+    0
+   ],
+   "modification": "cropped to 9:16 (1953x3472 at 424,0 of 2800x3472) and resized to 1080x1920; shown inside app screenshots, scaled",
+   "used_in": [],
+   "attribution_location": "not shown in published images (QA gallery only)",
+   "tags": [
+    "fantasy",
+    "illustration",
+    "lake"
+   ]
+  },
+  {
+   "id": "a20",
+   "title": "Curvaturingster (light variant)",
+   "author": "Jakub Steiner",
+   "licence": "CC BY-SA 3.0 US",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/us/",
+   "source_page": "https://gitlab.gnome.org/GNOME/gnome-backgrounds/-/tree/main/backgrounds",
+   "file_url": "https://gitlab.gnome.org/GNOME/gnome-backgrounds/-/raw/main/backgrounds/curvaturingster-l.jxl",
+   "evidence": "COPYING as for oc-12. No XMP author block found by string scan. The GitLab commit history for backgrounds/curvaturingster-l.jxl (2026-08-05 to 2026-10-27, including 'metadata: Embed author and license in images') is all by Jakub Steiner.",
+   "checked": "2026-12-14",
+   "attribution_required": "\"Curvaturingster\" by Jakub Steiner / GNOME, CC BY-SA 3.0",
+   "provider_match": null,
+   "original_size": [
+    4096,
+    4096
+   ],
+   "crop": [
+    2304,
+    4096,
+    896,
+    0
+   ],
+   "modification": "cropped to 9:16 (2304x4096 at 896,0 of 4096x4096) and resized to 1080x1920; shown inside app screenshots, scaled",
+   "used_in": [],
+   "attribution_location": "not shown in published images (QA gallery only)",
+   "tags": [
+    "abstract",
+    "3d"
+   ]
+  },
+  {
+   "id": "a21",
+   "title": "Environments-16-ziggurat-view (Sintel concept art)",
+   "author": "David Revoy / Blender Foundation",
+   "licence": "CC BY 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by/3.0",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Environments-16-ziggurat-view.png",
+   "file_url": "https://upload.wikimedia.org/wikipedia/commons/1/1b/Environments-16-ziggurat-view.png",
+   "evidence": "\"This file is licensed under the Creative Commons Attribution 3.0 Unported license.\" (Licensing section of the Commons file page; Author field: \"David Revoy / Blender Foundation\")",
+   "checked": "2026-12-14",
+   "attribution_required": "David Revoy / Blender Foundation, CC BY 3.0 (Commons metadata AttributionRequired=true)",
+   "provider_match": null,
+   "original_size": [
+    6000,
+    3000
+   ],
+   "crop": [
+    1688,
+    3000,
+    2156,
+    0
+   ],
+   "modification": "cropped to 9:16 (1688x3000 at 2156,0 of 6000x3000) and resized to 1080x1920; shown inside app screenshots, scaled",
+   "used_in": [],
+   "attribution_location": "not shown in published images (QA gallery only)",
+   "tags": [
+    "fantasy",
+    "city",
+    "landscape"
+   ]
+  },
+  {
+   "id": "a22",
+   "title": "Queen of Fire",
+   "author": "David Revoy",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "source_page": "https://www.peppercarrot.com/en/viewer/artworks__2023-05-18_Queen-of-Fire_by-David-Revoy.html",
+   "file_url": "https://www.peppercarrot.com/0_sources/0ther/artworks/hi-res/2023-05-18_Queen-of-Fire_by-David-Revoy.jpg",
+   "evidence": "\"Queen of Fire\" by David Revoy − CC-BY 4.0 − AI derivation prohibited (\"source and license\" panel on the viewer page)",
+   "checked": "2026-12-14",
+   "attribution_required": "\"Queen of Fire\" by David Revoy, www.peppercarrot.com, CC BY 4.0 (+ licence link, note changes)",
+   "provider_match": null,
+   "original_size": [
+    2600,
+    2400
+   ],
+   "crop": [
+    1350,
+    2400,
+    625,
+    0
+   ],
+   "modification": "cropped to 9:16 (1350x2400 at 625,0 of 2600x2400) and resized to 1080x1920; shown inside app screenshots, scaled",
+   "used_in": [],
+   "attribution_location": "not shown in published images (QA gallery only)",
+   "tags": [
+    "fantasy",
+    "illustration",
+    "fire"
+   ]
+  },
+  {
+   "id": "a23",
+   "title": "Orionids (dark variant)",
+   "author": "Krystian Zajdel",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "source_page": "https://invent.kde.org/plasma/plasma-workspace-wallpapers/-/tree/master/Orionids",
+   "file_url": "https://invent.kde.org/plasma/plasma-workspace-wallpapers/-/raw/master/Orionids/contents/images_dark/5120x2880.jxl",
+   "evidence": "Orionids/metadata.json: \"License\": \"CC-BY-SA-4.0\", Authors Name \"Krystian Zajdel\" (master @ 830306b5)",
+   "checked": "2026-12-14",
+   "attribution_required": "\"Orionids\" by Krystian Zajdel, CC BY-SA 4.0 (KDE Plasma wallpapers)",
+   "provider_match": null,
+   "original_size": [
+    5120,
+    2880
+   ],
+   "crop": [
+    1620,
+    2880,
+    1750,
+    0
+   ],
+   "modification": "cropped to 9:16 (1620x2880 at 1750,0 of 5120x2880) and resized to 1080x1920; shown inside app screenshots, scaled",
+   "used_in": [],
+   "attribution_location": "not shown in published images (QA gallery only)",
+   "tags": [
+    "abstract",
+    "3d"
+   ]
+  },
+  {
+   "id": "a24",
+   "title": "Winter Fairies",
+   "author": "David Revoy",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "source_page": "https://www.peppercarrot.com/en/viewer/artworks__2020-12-21_Winter-Fairies_by-David-Revoy.html",
+   "file_url": "https://www.peppercarrot.com/0_sources/0ther/artworks/hi-res/2020-12-21_Winter-Fairies_by-David-Revoy.jpg",
+   "evidence": "\"Winter Fairies\" by David Revoy − CC-BY 4.0 − AI derivation prohibited (\"source and license\" panel on the viewer page)",
+   "checked": "2026-12-14",
+   "attribution_required": "\"Winter Fairies\" by David Revoy, www.peppercarrot.com, CC BY 4.0 (+ licence link, note changes)",
+   "provider_match": null,
+   "original_size": [
+    3795,
+    2220
+   ],
+   "crop": [
+    1249,
+    2220,
+    1728,
+    0
+   ],
+   "modification": "cropped to 9:16 (1249x2220 at 1728,0 of 3795x2220) and resized to 1080x1920; shown inside app screenshots, scaled",
+   "used_in": [
+    "02-discover"
+   ],
+   "attribution_location": "credit line under the phone on each slide listed in used_in, and design/marketing/store/CREDITS.md",
+   "tags": [
+    "fantasy",
+    "landscape",
+    "winter",
+    "forest"
+   ]
+  },
+  {
+   "id": "a25",
+   "title": "Talk To Me",
+   "author": "Stephane Wootha Richard",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Talk_To_Me.jpg",
+   "file_url": "https://upload.wikimedia.org/wikipedia/commons/f/f8/Talk_To_Me.jpg",
+   "evidence": "Commons file page: {{self|cc-by-sa-4.0}}, Author 'Stephane Wootha Richard', Source 'Own work', uploaded by Artofwootha 2017-10-04. In category 'Items with VRTS permission confirmed' (identity/permission verified by Wikimedia VRTS).",
+   "checked": "2026-12-14",
+   "attribution_required": "\"Talk To Me\" by Stephane Wootha Richard, CC BY-SA 4.0",
+   "provider_match": null,
+   "original_size": [
+    6000,
+    3750
+   ],
+   "crop": [
+    2109,
+    3750,
+    1946,
+    0
+   ],
+   "modification": "cropped to 9:16 (2109x3750 at 1946,0 of 6000x3750) and resized to 1080x1920; shown inside app screenshots, scaled",
+   "used_in": [
+    "05-save",
+    "06-library"
+   ],
+   "attribution_location": "credit line under the phone on each slide listed in used_in, and design/marketing/store/CREDITS.md",
+   "tags": [
+    "scifi",
+    "city",
+    "illustration"
+   ]
+  },
+  {
+   "id": "a26",
+   "title": "The rendezvous",
+   "author": "David Revoy",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "source_page": "https://www.peppercarrot.com/en/viewer/artworks__2018-03-28_The-rendezvous_by-David-Revoy.html",
+   "file_url": "https://www.peppercarrot.com/0_sources/0ther/artworks/hi-res/2018-03-28_The-rendezvous_by-David-Revoy.jpg",
+   "evidence": "\"The rendezvous\" by David Revoy − CC-BY 4.0 − AI derivation prohibited (\"source and license\" panel on the viewer page)",
+   "checked": "2026-12-14",
+   "attribution_required": "\"The rendezvous\" by David Revoy, www.peppercarrot.com, CC BY 4.0 (+ licence link, note changes)",
+   "provider_match": null,
+   "original_size": [
+    5610,
+    3630
+   ],
+   "crop": [
+    2042,
+    3630,
+    1784,
+    0
+   ],
+   "modification": "cropped to 9:16 (2042x3630 at 1784,0 of 5610x3630) and resized to 1080x1920; shown inside app screenshots, scaled",
+   "used_in": [],
+   "attribution_location": "not shown in published images (QA gallery only)",
+   "tags": [
+    "fantasy",
+    "landscape",
+    "mountain"
+   ]
+  },
+  {
+   "id": "a27",
+   "title": "Pills (light variant)",
+   "author": "Jakub Steiner",
+   "licence": "CC BY-SA 3.0 US",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/us/",
+   "source_page": "https://gitlab.gnome.org/GNOME/gnome-backgrounds/-/tree/main/backgrounds",
+   "file_url": "https://gitlab.gnome.org/GNOME/gnome-backgrounds/-/raw/main/backgrounds/pills-l.jxl",
+   "evidence": "COPYING as for oc-12. XMP embedded in pills-l.jxl: cc:license by-sa/3.0, dc:creator 'Jakub Steiner'.",
+   "checked": "2026-12-14",
+   "attribution_required": "\"Pills\" by Jakub Steiner / GNOME, CC BY-SA 3.0",
+   "provider_match": null,
+   "original_size": [
+    4096,
+    4096
+   ],
+   "crop": [
+    2304,
+    4096,
+    896,
+    0
+   ],
+   "modification": "cropped to 9:16 (2304x4096 at 896,0 of 4096x4096) and resized to 1080x1920; shown inside app screenshots, scaled",
+   "used_in": [],
+   "attribution_location": "not shown in published images (QA gallery only)",
+   "tags": [
+    "abstract",
+    "3d"
+   ]
+  },
+  {
+   "id": "a28",
+   "title": "The Blue Crystal",
+   "author": "David Revoy",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "source_page": "https://www.peppercarrot.com/en/viewer/misc__2022-11-30_The-Blue-Crystal_by-David-Revoy.html",
+   "file_url": "https://www.peppercarrot.com/0_sources/0ther/misc/hi-res/2022-11-30_The-Blue-Crystal_by-David-Revoy.jpg",
+   "evidence": "\"The Blue Crystal\" by David Revoy − CC-BY 4.0 − AI derivation prohibited (\"source and license\" panel on the viewer page, misc gallery)",
+   "checked": "2026-12-14",
+   "attribution_required": "\"The Blue Crystal\" by David Revoy, CC BY 4.0 (+ licence link, note changes)",
+   "provider_match": null,
+   "original_size": [
+    3840,
+    2160
+   ],
+   "crop": [
+    1215,
+    2160,
+    775,
+    0
+   ],
+   "modification": "cropped to 9:16 (1215x2160 at 775,0 of 3840x2160) and resized to 1080x1920; shown inside app screenshots, scaled",
+   "used_in": [
+    "02-discover",
+    "06-library"
+   ],
+   "attribution_location": "credit line under the phone on each slide listed in used_in, and design/marketing/store/CREDITS.md",
+   "tags": [
+    "fantasy",
+    "landscape",
+    "forest",
+    "nature"
+   ]
+  },
+  {
+   "id": "a29",
+   "title": "Science Fiction Starship",
+   "author": "Alorin",
+   "licence": "CC BY-SA 3.0 US",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Science_Fiction_Starship.jpg",
+   "file_url": "https://upload.wikimedia.org/wikipedia/commons/d/dc/Science_Fiction_Starship.jpg",
+   "evidence": "Commons file page: {{self|cc-by-sa-3.0}}, Author 'Alorin', Source 'Own work', uploaded by Alorin 2021-10-02; categories include 'Created with Procreate', 'Art by Commons users'. Description: 'A digital painting of a retro science fiction starship'.",
+   "checked": "2026-12-14",
+   "attribution_required": "\"Science Fiction Starship\" by Alorin (Wikimedia Commons), CC BY-SA 3.0",
+   "provider_match": null,
+   "original_size": [
+    3275,
+    4094
+   ],
+   "crop": [
+    2303,
+    4094,
+    486,
+    0
+   ],
+   "modification": "cropped to 9:16 (2303x4094 at 486,0 of 3275x4094) and resized to 1080x1920; shown inside app screenshots, scaled",
+   "used_in": [],
+   "attribution_location": "not shown in published images (QA gallery only)",
+   "tags": [
+    "scifi",
+    "space"
+   ]
+  },
+  {
+   "id": "a30",
+   "title": "An islands you can visit at low tide",
+   "author": "David Revoy",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "source_page": "https://www.peppercarrot.com/en/viewer/misc__2021-02-15_An-islands-you-can-visit-at-low-tide_by-David-Revoy.html",
+   "file_url": "https://www.peppercarrot.com/0_sources/0ther/misc/hi-res/2021-02-15_An-islands-you-can-visit-at-low-tide_by-David-Revoy.jpg",
+   "evidence": "\"An islands you can visit at low tide\" by David Revoy − CC-BY 4.0 − AI derivation prohibited (\"source and license\" panel on the viewer page, misc gallery)",
+   "checked": "2026-12-14",
+   "attribution_required": "\"An islands you can visit at low tide\" by David Revoy, CC BY 4.0 (+ licence link, note changes)",
+   "provider_match": null,
+   "original_size": [
+    4098,
+    1998
+   ],
+   "crop": [
+    1124,
+    1998,
+    1487,
+    0
+   ],
+   "modification": "cropped to 9:16 (1124x1998 at 1487,0 of 4098x1998) and resized to 1080x1920; shown inside app screenshots, scaled",
+   "used_in": [],
+   "attribution_location": "not shown in published images (QA gallery only)",
+   "tags": [
+    "fantasy",
+    "landscape",
+    "castle"
+   ]
+  },
+  {
+   "id": "a31",
+   "title": "Coast (dark variant)",
+   "author": "Krystian Zajdel",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "source_page": "https://invent.kde.org/plasma/plasma-workspace-wallpapers/-/tree/master/Coast",
+   "file_url": "https://invent.kde.org/plasma/plasma-workspace-wallpapers/-/raw/master/Coast/contents/images_dark/5120x2880.jxl",
+   "evidence": "Coast/metadata.json: \"License\": \"CC-BY-SA-4.0\", Authors Name \"Krystian Zajdel\" (master @ 830306b5)",
+   "checked": "2026-12-14",
+   "attribution_required": "\"Coast\" by Krystian Zajdel, CC BY-SA 4.0 (KDE Plasma wallpapers)",
+   "provider_match": null,
+   "original_size": [
+    5120,
+    2880
+   ],
+   "crop": [
+    1620,
+    2880,
+    1750,
+    0
+   ],
+   "modification": "cropped to 9:16 (1620x2880 at 1750,0 of 5120x2880) and resized to 1080x1920; shown inside app screenshots, scaled",
+   "used_in": [],
+   "attribution_location": "not shown in published images (QA gallery only)",
+   "tags": [
+    "abstract",
+    "3d"
+   ]
+  },
+  {
+   "id": "a32",
+   "title": "Tree house",
+   "author": "David Revoy",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "source_page": "https://www.peppercarrot.com/en/viewer/misc__2012-08-24_Tree-house_by-David-Revoy.html",
+   "file_url": "https://www.peppercarrot.com/0_sources/0ther/misc/hi-res/2012-08-24_Tree-house_by-David-Revoy.jpg",
+   "evidence": "\"Tree house\" by David Revoy − CC-BY 4.0 − AI derivation prohibited (\"source and license\" panel on the viewer page, misc gallery)",
+   "checked": "2026-12-14",
+   "attribution_required": "\"Tree house\" by David Revoy, CC BY 4.0 (+ licence link, note changes)",
+   "provider_match": null,
+   "original_size": [
+    3000,
+    1688
+   ],
+   "crop": [
+    950,
+    1688,
+    1025,
+    0
+   ],
+   "modification": "cropped to 9:16 (950x1688 at 1025,0 of 3000x1688) and resized to 1080x1920; shown inside app screenshots, scaled",
+   "used_in": [
+    "02-discover"
+   ],
+   "attribution_location": "credit line under the phone on each slide listed in used_in, and design/marketing/store/CREDITS.md",
+   "tags": [
+    "fantasy",
+    "forest",
+    "illustration"
+   ]
+  },
+  {
+   "id": "a33",
+   "title": "Elephant Dream",
+   "author": "David Revoy",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "source_page": "https://www.peppercarrot.com/en/viewer/misc__2007-04-23_Elephant-Dream_by-David-Revoy.html",
+   "file_url": "https://www.peppercarrot.com/0_sources/0ther/misc/hi-res/2007-04-23_Elephant-Dream_by-David-Revoy.jpg",
+   "evidence": "\"Elephant Dream\" by David Revoy − CC-BY 4.0 − AI derivation prohibited (\"source and license\" panel on the viewer page, misc gallery)",
+   "checked": "2026-12-14",
+   "attribution_required": "\"Elephant Dream\" by David Revoy, CC BY 4.0 (+ licence link, note changes)",
+   "provider_match": null,
+   "original_size": [
+    2367,
+    3320
+   ],
+   "crop": [
+    1868,
+    3320,
+    250,
+    0
+   ],
+   "modification": "cropped to 9:16 (1868x3320 at 250,0 of 2367x3320) and resized to 1080x1920; shown inside app screenshots, scaled",
+   "used_in": [],
+   "attribution_location": "not shown in published images (QA gallery only)",
+   "tags": [
+    "surreal",
+    "illustration"
+   ]
+  },
+  {
+   "id": "a34",
+   "title": "Safe Landing",
+   "author": "Louis Durrant",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "source_page": "https://invent.kde.org/plasma/plasma-workspace-wallpapers/-/tree/master/SafeLanding",
+   "file_url": "https://invent.kde.org/plasma/plasma-workspace-wallpapers/-/raw/master/SafeLanding/contents/images/5120x2880.jxl",
+   "evidence": "SafeLanding/metadata.json: \"License\": \"CC-BY-SA-4.0\", Authors Name \"Louis Durrant\" (master @ 830306b5)",
+   "checked": "2026-12-14",
+   "attribution_required": "\"Safe Landing\" by Louis Durrant, CC BY-SA 4.0 (KDE Plasma wallpapers)",
+   "provider_match": null,
+   "original_size": [
+    5120,
+    2880
+   ],
+   "crop": [
+    1620,
+    2880,
+    2262,
+    0
+   ],
+   "modification": "cropped to 9:16 (1620x2880 at 2262,0 of 5120x2880) and resized to 1080x1920; shown inside app screenshots, scaled",
+   "used_in": [],
+   "attribution_location": "not shown in published images (QA gallery only)",
+   "tags": [
+    "landscape",
+    "illustration",
+    "mountain"
+   ]
+  },
+  {
+   "id": "a35",
+   "title": "Kinytia",
+   "author": "David Revoy",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "source_page": "https://www.peppercarrot.com/en/viewer/misc__2010-10-06_Kinytia_by-David-Revoy.html",
+   "file_url": "https://www.peppercarrot.com/0_sources/0ther/misc/hi-res/2010-10-06_Kinytia_by-David-Revoy.jpg",
+   "evidence": "\"Kinytia\" by David Revoy − CC-BY 4.0 − AI derivation prohibited (\"source and license\" panel on the viewer page, misc gallery)",
+   "checked": "2026-12-14",
+   "attribution_required": "\"Kinytia\" by David Revoy, CC BY 4.0 (+ licence link, note changes)",
+   "provider_match": null,
+   "original_size": [
+    4200,
+    5552
+   ],
+   "crop": [
+    3123,
+    5552,
+    538,
+    0
+   ],
+   "modification": "cropped to 9:16 (3123x5552 at 538,0 of 4200x5552) and resized to 1080x1920; shown inside app screenshots, scaled",
+   "used_in": [
+    "02-discover"
+   ],
+   "attribution_location": "credit line under the phone on each slide listed in used_in, and design/marketing/store/CREDITS.md",
+   "tags": [
+    "fantasy",
+    "forest",
+    "illustration"
+   ]
+  },
+  {
+   "id": "a36",
+   "title": "Green Tea",
+   "author": "David Revoy",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "source_page": "https://www.peppercarrot.com/en/viewer/misc__2014-04-25_Green_Tea_by-David-Revoy.html",
+   "file_url": "https://www.peppercarrot.com/0_sources/0ther/misc/hi-res/2014-04-25_Green_Tea_by-David-Revoy.jpg",
+   "evidence": "\"Green Tea\" by David Revoy − CC-BY 4.0 − AI derivation prohibited (\"source and license\" panel on the viewer page, misc gallery)",
+   "checked": "2026-12-14",
+   "attribution_required": "\"Green Tea\" by David Revoy, CC BY 4.0 (+ licence link, note changes)",
+   "provider_match": null,
+   "original_size": [
+    3532,
+    4800
+   ],
+   "crop": [
+    2700,
+    4800,
+    416,
+    0
+   ],
+   "modification": "cropped to 9:16 (2700x4800 at 416,0 of 3532x4800) and resized to 1080x1920; shown inside app screenshots, scaled",
+   "used_in": [],
+   "attribution_location": "not shown in published images (QA gallery only)",
+   "tags": [
+    "abstract",
+    "illustration"
+   ]
+  },
+  {
+   "id": "a37",
+   "title": "Autumn",
+   "author": "David Revoy",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "source_page": "https://www.peppercarrot.com/en/viewer/misc__2005-12-16_Autumn_by-David-Revoy.html",
+   "file_url": "https://www.peppercarrot.com/0_sources/0ther/misc/hi-res/2005-12-16_Autumn_by-David-Revoy.jpg",
+   "evidence": "\"Autumn\" by David Revoy − CC-BY 4.0 − AI derivation prohibited (\"source and license\" panel on the viewer page, misc gallery)",
+   "checked": "2026-12-14",
+   "attribution_required": "\"Autumn\" by David Revoy, CC BY 4.0 (+ licence link, note changes)",
+   "provider_match": null,
+   "original_size": [
+    2420,
+    3504
+   ],
+   "crop": [
+    1971,
+    3504,
+    224,
+    0
+   ],
+   "modification": "cropped to 9:16 (1971x3504 at 224,0 of 2420x3504) and resized to 1080x1920; shown inside app screenshots, scaled",
+   "used_in": [],
+   "attribution_location": "not shown in published images (QA gallery only)",
+   "tags": [
+    "landscape",
+    "autumn",
+    "forest",
+    "illustration"
+   ]
+  },
+  {
+   "id": "a38",
+   "title": "Spooky Cute House",
+   "author": "David Revoy",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "source_page": "https://www.peppercarrot.com/en/viewer/artworks__2021-05-19_Spooky-Cute-House_by-David-Revoy.html",
+   "file_url": "https://www.peppercarrot.com/0_sources/0ther/artworks/hi-res/2021-05-19_Spooky-Cute-House_by-David-Revoy.jpg",
+   "evidence": "\"Spooky Cute House\" by David Revoy − CC-BY 4.0 − AI derivation prohibited (\"source and license\" panel on the viewer page)",
+   "checked": "2026-12-14",
+   "attribution_required": "\"Spooky Cute House\" by David Revoy, www.peppercarrot.com, CC BY 4.0 (+ licence link, note changes)",
+   "provider_match": null,
+   "original_size": [
+    3510,
+    1740
+   ],
+   "crop": [
+    979,
+    1740,
+    1266,
+    0
+   ],
+   "modification": "cropped to 9:16 (979x1740 at 1266,0 of 3510x1740) and resized to 1080x1920; shown inside app screenshots, scaled",
+   "used_in": [],
+   "attribution_location": "not shown in published images (QA gallery only)",
+   "tags": [
+    "fantasy",
+    "night",
+    "illustration"
+   ]
+  }
+ ]
+}

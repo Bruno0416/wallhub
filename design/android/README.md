@@ -15,7 +15,7 @@ its own rounded mask, radius 30 percent of the icon size, and its own shadow; no
 | `adaptive-icon/` | `ic_launcher_{foreground,background,monochrome}.svg` and `.xml`, `ic_launcher.xml`, `ic_launcher_composite.png`, `ic_launcher_keylines.png` | The launcher icon. **To be copied into `app/android/app/src/main/res/` in v0.1.0** (`.xml` layers to `drawable/`, `ic_launcher.xml` to `mipmap-anydpi/`). Reference resources, not an Android project. |
 | `legacy-icons/` | `README.md` only | Decision: no bitmap launcher icons are needed at minSdk 29. |
 | `distribution/` | `play_store_icon_512.png`, `symbol_transparent_1024.png` | Play listing icon; transparent symbol for documentation. |
-| `splash/` | `splash.md`, `res/`, previews | Android 12+ splash specification and reference resources. |
+| `splash/` | `splash.md`, `res/`, previews | Splash specification (the launch fan), generated splash colours and previews. |
 | `previews/` | masks, launcher light/dark, themed icons, small sizes | Evidence of how the icon behaves. |
 
 ## Layer decisions

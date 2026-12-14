@@ -7,8 +7,8 @@ Threading, ownership and cancellation model of the core. Rules:
 
 | Context | Runs | Notes |
 |---|---|---|
-| Dart UI isolate | Widgets, notifiers, event application | No parsing, hashing, decoding, colour work, no I/O except trivial |
-| FRB worker pool | Entry of async bridge calls | Bridge functions only forward to the core runtime |
+| Kotlin main thread | Composition, ViewModel state updates | No parsing, hashing, decoding, colour work, no I/O except trivial |
+| Kotlin `Dispatchers.IO` | Blocking `nativeCall` / `nativeNextEvent` | The caller waits on a channel; bridge functions only forward to the core runtime |
 | Core tokio runtime (multi-thread, 2-4 workers) | HTTP, session tasks, timers, orchestration | Never blocked: no sync I/O, no heavy CPU, no lock across `.await` |
 | Blocking pool (`spawn_blocking`, max 8 threads) | SQLite calls, file I/O, directory scans, hashing of large files | SQLite uses a dedicated writer plus 3 readers ([data integrity](../data/integrity.md)) |
 | Colour worker (semaphore, 2 permits) | Decode small thumbnail, quantise, classify | CPU bounded so the UI keeps cores free ([color-engine](color-engine.md)) |
@@ -67,4 +67,4 @@ concurrent `LoadMore` calls ([testing strategy](../engineering/testing-strategy.
 
 ## Related
 
-[rust-core](rust-core.md) · [flutter-rust-bridge](flutter-rust-bridge.md) · [performance](performance.md)
+[rust-core](rust-core.md) · [rust-integration](rust-integration.md) · [performance](performance.md)

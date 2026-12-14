@@ -1760,7 +1760,7 @@
         "$value": "Plus Jakarta Sans",
         "$extensions": {
           "wallhub": {
-            "flutterFamily": "PlusJakartaSans",
+            "flutterFamily": "Plus Jakarta Sans",
             "asset": "design/system/typography/fonts/PlusJakartaSans[wght].ttf",
             "italicAsset": "design/system/typography/fonts/PlusJakartaSans-Italic[wght].ttf",
             "licence": "OFL-1.1",
@@ -2852,9 +2852,15 @@
           "$value": "{brand.night}"
         }
       },
-      "iconBackground": {
+      "pivot": {
         "$type": "color",
-        "$value": "{brand.night}"
+        "$description": "Hub of the launch fan, drawn straight on the splash window (no icon background): contrasts with the window in each mode.",
+        "light": {
+          "$value": "{brand.night}"
+        },
+        "dark": {
+          "$value": "{brand.spark}"
+        }
       }
     }
   }

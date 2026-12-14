@@ -1,0 +1,8 @@
+expressive-motion-compose
+Copyright 2026 Bruno0416
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This repository also redistributes the Gradle Wrapper (gradlew and
+gradle/wrapper/gradle-wrapper.jar), unmodified:
+Copyright © 2015 the original authors. Licensed under the Apache License, Version 2.0.

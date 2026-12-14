@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Resolve the WallHub project mode from project.toml and validate its invariants.
+"""Resolve the project mode from project.toml and validate its invariants.
 
 Mode comes ONLY from project.toml; it is never inferred from missing files.
-Outputs (GitHub outputs): mode, valid, flutter, rust, android, release_capable.
+Outputs (GitHub outputs): mode, valid, kotlin, rust, android, release_capable.
 Exit code 1 when an invariant is violated (the outputs are still written so downstream
 jobs can render a report, but the gate fails).
 """
@@ -20,8 +20,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from lib.common import NA, PASS, FAIL, set_output, write_summary, annotate  # noqa: E402
 
 MODES = ("bootstrap", "app")
-DEFAULT_PATHS = {"app": "app", "rust": "rust", "pubspec": "app/pubspec.yaml", "changelog": "CHANGELOG.md"}
-PUBSPEC_VERSION_RE = re.compile(r"^version:\s*\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?\+\d+\s*$", re.M)
+DEFAULT_PATHS = {"app": "android", "rust": "rust", "changelog": "CHANGELOG.md"}
+# The release version lives in project.toml [android] version_name / version_code.
+VERSION_NAME_RE = re.compile(r'^version_name\s*=\s*"\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?"\s*$', re.M)
+VERSION_CODE_RE = re.compile(r'^version_code\s*=\s*"?[1-9]\d*"?\s*$', re.M)
 
 
 @dataclass
@@ -43,7 +45,7 @@ class Resolution:
         return {
             "mode": self.mode,
             "valid": "true" if self.valid else "false",
-            "flutter": a, "rust": a, "android": a,
+            "kotlin": a, "rust": a, "android": a,
             "release_capable": "true" if self.mode == "app" and self.valid else "false",
         }
 
@@ -74,6 +76,21 @@ class BaseUnreadable(Exception):
 
 def effective_paths(cfg: dict) -> dict:
     return {**DEFAULT_PATHS, **{k: str(v) for k, v in cfg.get("paths", {}).items()}}
+
+
+def migrate_flutter_paths(base_paths: dict, head_paths: dict) -> dict:
+    """One-time allowance for the Flutter -> native Android migration (docs/project/session-04-native-migration.md).
+
+    A base that still declares the Flutter layout (`app = "app"` plus `pubspec`) is compared as if it already
+    declared the native one when the head moved to `app = "android"` and dropped `pubspec`. Remove this function
+    once the migration is on `main` (it can never mask any other [paths] change).
+    """
+    if base_paths.get("app") == "app" and "pubspec" in base_paths and head_paths.get("app") == "android" \
+            and "pubspec" not in head_paths:
+        moved = {k: v for k, v in base_paths.items() if k != "pubspec"}
+        moved["app"] = "android"
+        return moved
+    return base_paths
 
 
 def read_base(root: Path, ref: str) -> tuple[str, dict]:
@@ -123,9 +140,9 @@ def resolve(root: Path, base_mode: str | None = None, base_paths: dict | None = 
     r.rows.append(("mode", PASS, mode))
 
     paths = cfg.get("paths", {})
-    app = root / paths.get("app", "app")
+    app = root / paths.get("app", DEFAULT_PATHS["app"])
     rust = root / paths.get("rust", "rust")
-    pubspec = root / paths.get("pubspec", "app/pubspec.yaml")
+    project_text = (root / "project.toml").read_text(encoding="utf-8")
 
     if mode == "bootstrap":
         for d in (app, rust):
@@ -137,7 +154,7 @@ def resolve(root: Path, base_mode: str | None = None, base_paths: dict | None = 
                 r.rows.append((f"{d.name}/ absent", FAIL, "present in bootstrap mode"))
             else:
                 r.rows.append((f"{d.name}/ absent", PASS, "bootstrap invariant"))
-        r.rows += [("flutter checks", NA, "bootstrap"), ("rust checks", NA, "bootstrap"),
+        r.rows += [("kotlin checks", NA, "bootstrap"), ("rust checks", NA, "bootstrap"),
                    ("android package/smoke/release", NA, "bootstrap")]
     else:
         def need(label: str, ok: bool, detail: str) -> None:
@@ -145,17 +162,22 @@ def resolve(root: Path, base_mode: str | None = None, base_paths: dict | None = 
             if not ok:
                 r.problems.append(f"mode is 'app' but required component missing: {detail}")
 
-        need("app/pubspec.yaml", pubspec.is_file(), f"{pubspec.relative_to(root)} not found")
-        if pubspec.is_file():
-            ok = bool(PUBSPEC_VERSION_RE.search(pubspec.read_text(encoding="utf-8")))
-            need("pubspec version X.Y.Z+N", ok, "pubspec.yaml has no valid 'version: X.Y.Z+BUILD'")
+        android_rel = app.relative_to(root)
+        need(f"{android_rel}/ Gradle project", (app / "settings.gradle.kts").is_file() and (app / "gradlew").is_file()
+             and (app / "app/build.gradle.kts").is_file(),
+             f"{android_rel}/settings.gradle.kts, gradlew or app/build.gradle.kts not found")
+        android_tbl = cfg.get("android", {})
+        need("project.toml [android] version_name", bool(VERSION_NAME_RE.search(project_text)) and "version_name" in android_tbl,
+             "project.toml [android] has no valid version_name = \"X.Y.Z\"")
+        need("project.toml [android] version_code", bool(VERSION_CODE_RE.search(project_text)) and "version_code" in android_tbl,
+             "project.toml [android] has no valid positive version_code")
         need("rust/Cargo.toml", (rust / "Cargo.toml").is_file(), "rust/Cargo.toml not found")
         need("rust/Cargo.lock", (rust / "Cargo.lock").is_file(), "rust/Cargo.lock not found (commit it)")
-        tests = app / "test"
-        need("app/test/", tests.is_dir() and any(tests.rglob("*_test.dart")),
-             "app/test/ has no *_test.dart files")
+        tests = app / "app/src/test"
+        need(f"{android_rel}/app/src/test/", tests.is_dir() and any(tests.rglob("*Test.kt")),
+             f"{android_rel}/app/src/test/ has no *Test.kt files")
         need("rust tests", rust.is_dir() and has_rust_tests(rust), "no Rust tests found under rust/")
-        r.rows += [("flutter checks", "REQUIRED", "app mode"), ("rust checks", "REQUIRED", "app mode"),
+        r.rows += [("kotlin checks", "REQUIRED", "app mode"), ("rust checks", "REQUIRED", "app mode"),
                    ("android package/smoke", "REQUIRED", "app mode")]
 
     bases = []
@@ -170,6 +192,7 @@ def resolve(root: Path, base_mode: str | None = None, base_paths: dict | None = 
         else:
             r.rows.append((f"mode regression ({label})", PASS, f"base={bmode} head={mode}"))
         if bpaths is not None:
+            bpaths = migrate_flutter_paths(bpaths, head_paths)
             if bmode == "app" and bpaths != head_paths:
                 changed = sorted(k for k in set(bpaths) | set(head_paths) if bpaths.get(k) != head_paths.get(k))
                 r.problems.append(f"[paths] changed relative to {label} ({', '.join(changed)}) while the project is in "

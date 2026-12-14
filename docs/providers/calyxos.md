@@ -1,45 +1,44 @@
-# CalyxOS wallpapers
+# CalyxOS Wallpapers (retired)
 
-CalyxOS wallpapers is a small curated collection of public-domain and Creative Commons wallpapers maintained as a static Git repository, not a live API. This document records what the repository really provides, why WallHub would index it locally and the per-item licence consequences. Status: **planned for [v0.3.0](../roadmap/v0.3.0.md)**, subject to licence review ([R-08](../roadmap/risks.md)). Not implemented. Research access date: 2026-12-10.
+CalyxOS Wallpapers (provider id `calyxos`, reserved forever) was a curated catalogue of 207
+public-domain and Creative Commons wallpapers shipped in [v0.3.0](../roadmap/v0.3.0.md) as a
+versioned local index. It was **retired in v0.4.0** (decision D-0401 in
+[decisions](../project/decisions.md)): the owner found the catalogue too small to justify a
+provider. This document keeps the minimum history needed to understand saved library items.
 
-## Verified facts
+## What was removed in v0.4.0
 
-- Repository `https://github.com/CalyxOS/wallpapers`: static, no API server; default branch `main`, not archived, last push 2026-11-21. GitHub licence field is null (no LICENSE file); the README states the licence.
-- README: "Public Domain and Creative Commons licensed wallpapers. This is intended for use with the Blossom Wallpaper app, included with CalyxOS". "All images, and this repository, are licensed under CC BY-SA 3.0, unless otherwise noted."
-- A `rake` build (Rakefile) generates a static HTML gallery plus JSON mimicking a subset of the Unsplash API: `GET /photos` and `GET /photos/:id`; "no support for pagination or dynamic queries"; TODO says the JSON does not include image height or width.
-- Published gallery stated as `https://calyxos.gitlab.io/wallpapers/`; `https://calyxos.gitlab.io/wallpapers/photos` returned HTTP 404 on 2026-12-10, so the JSON hosting path is unverified.
-- Structure: root files `.gitignore .gitlab-ci.yml .gitreview README.md Rakefile sources.yml` (62 KB), dirs `calyxos/` (16 original files plus `calyxos/old/` 5), `original-images/`, `public/`, `templates/`. 42 tree entries; 11 jpg and 10 png blobs. `original-images/` and `public/*` are mostly build outputs.
-- `sources.yml` (216 `license` lines): 201 "CC BY-SA 3.0", 7 "CC BY-SA", 2 "CC BY", 1 "Public Domain", 1 "GNU Free Documentation License", 1 "GNU Free Documentation", 1 "Free Art License", 1 "CC BY-SA 4.0", 1 empty. Per-entry fields: `name, info_url, source_url, thumb_url, license, author, location, tags`. Sources are mainly Wikimedia Commons and Ubuntu wallpapers (bazaar.launchpad.net): most images are **not hosted in the repo**; `source_url` points to the original host.
-- Screen-size table in the repo goes up to 1440x3040.
+- Registry entry, drawer entry, provider settings and catalogue card, search options.
+- The bundled index (`rust/crates/engine/catalogs/calyxos.json`, 192 KB), the source adapter of
+  the catalogue builder (`data/catalog/builder/calyxos.rs`) and its tests and fixtures.
+- Any refreshed index stored on the device (`<data>/catalogs/calyxos.json`), deleted at start-up
+  (regenerable data).
 
-## Uncertain
+## What is kept (personal data)
 
-- Exact image count in the catalogue (only `license` lines were counted: 216 lines, entries may differ).
-- Image dimensions and formats beyond jpg/png; the JSON lacks width/height.
-- Whether the generated JSON is publicly hosted and its schema (assumed Unsplash-like, unverified).
-- Bandwidth policies of GitLab Pages, Wikimedia Commons and Ubuntu hosts for app hotlinking.
-- Accuracy of the blanket README licence versus upstream licences (GFDL, Free Art, CC BY-SA 4.0, one empty entry).
+- Favourites, folder items, download records, search history and wallpaper snapshots that name
+  `calyxos`: schema v4 only flags the provider row `retired` (no `DELETE`, foreign keys stay
+  `ON DELETE RESTRICT`); see [migrations](../data/migrations.md).
+- Files the user saved: they live in the shared gallery and are never touched.
+- The origin label "CalyxOS Wallpapers" and the per-item author, credit, licence and changes
+  stored in each snapshot (`attribution_json`).
+- Thumbnails and the viewer for saved items: the former image host
+  (`https://calyxos.gitlab.io/wallpapers/`) stays readable for those items only
+  (`data/providers/retired.rs`). A saved item cannot be downloaded again from WallHub. A file already received and verified before the retirement whose
+  publication failed can still be published by a commit-only retry (no network request,
+  `downloads_were_authorised` in `retired.rs`).
 
-## Authentication, limits, pagination
-No authentication, no documented rate limit. Pagination model `Static`: the whole index is available at once; no total/page controls (FR-PAGINATION-008).
+## Licences of saved items
 
-## WallHub approach
-- Ship or generate a **curated index** (derived from `sources.yml` by a script in `scripts/`, reviewed for licences) and refresh it on user action; no bulk download of images.
-- Fetch images from the original hosts on demand through the Rust cache and download.
-- Search, tag filters and colour search are local to this provider's index (LocalRefinement, labelled), with precomputed palettes (FR-COLOR-017).
-- Dimensions are obtained when an item is first fetched or at index build time.
+Mostly CC BY-SA 3.0 (CalyxOS repository README: "All images, and this repository, are licensed
+under CC BY-SA 3.0, unless otherwise noted"); others CC BY-SA, CC BY, GFDL, Free Art and Public
+Domain per `sources.yml`. Each saved snapshot carries its own licence and deed link.
 
-## Attribution and licensing
-Per item: name, author, licence string and source link are displayed (FR-DETAIL-007) and stored with library and download metadata. CC BY-SA requires attribution and share-alike on adaptations; WallHub does not modify images ("fit my screen" is advisory). Items with an empty or unrecognized licence are flagged "licence unknown", not assumed free.
+## Sources (2026-12-11)
 
-## Capability mapping
-See [capabilities](capabilities.md): everything LocalRefinement or Unsupported; PerItem licence; Native download from the original host.
-
-## Status and reconsideration
-Planned v0.3.0. Reconsider or drop if: licence review shows the index cannot be redistributed, the repository is archived or removed, or image hosts block app access. Open: where the index lives (generated at build vs fetched).
-
-## Sources (2026-12-10)
-https://github.com/CalyxOS/wallpapers - https://raw.githubusercontent.com/CalyxOS/wallpapers/main/README.md - https://raw.githubusercontent.com/CalyxOS/wallpapers/main/sources.yml - GitHub API repository, contents and tree listings - https://calyxos.gitlab.io/wallpapers/photos (404).
+https://github.com/CalyxOS/wallpapers - https://calyxos.gitlab.io/wallpapers/photos/index.json
 
 ## Related
-[Providers overview](overview.md) - [Capabilities](capabilities.md) - [v0.3.0](../roadmap/v0.3.0.md)
+
+[Providers overview](overview.md) - [Licence audit](license-audit.md) -
+[Catalogues](../architecture/catalogs.md)

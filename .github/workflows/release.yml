@@ -9,6 +9,9 @@ name: Release
 # A complete, consistent draft for the SHA is ADOPTED (published as is after re-verification; no rebuild),
 # because APK builds are not bit-for-bit reproducible.
 
+# Triggers are branch pushes only: the tag and the release that `publish` creates with GITHUB_TOKEN (which does not
+# start workflow runs anyway) can never re-trigger this or any other workflow; no workflow listens to tags, `release`
+# or `create` events (asserted by scripts/tests/test_workflow_wiring.py).
 on:
   push:
     branches: [main]

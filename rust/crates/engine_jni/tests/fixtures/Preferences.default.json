@@ -1,0 +1,13 @@
+{
+  "active_provider": null,
+  "amoled": false,
+  "default_orientation": "Portrait",
+  "density": "Comfortable",
+  "download_explained": false,
+  "duplicate_policy": "Skip",
+  "dynamic_color": false,
+  "hidden_tags_enabled": true,
+  "locale": null,
+  "search_history_enabled": true,
+  "theme": "System"
+}

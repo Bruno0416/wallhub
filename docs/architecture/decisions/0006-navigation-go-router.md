@@ -1,9 +1,9 @@
 # 0006. go_router navigation with the active provider held in state
 
-- **Status:** Accepted
+- **Status:** Superseded by [ADR-0026](0026-native-android-frontend.md) (navigation is now Navigation 3; the "active provider held in state, no route per provider" principle still applies). Kept as history.
 - **Date:** 2026-12-10
 - **Deciders:** owner / orchestrator
-- **Related:** [ADR-0003](0003-single-active-provider.md), [ADR-0005](0005-state-management-riverpod.md), [ADR-0015](0015-morph-expressive-distribution.md), [information-architecture](../../design/information-architecture.md), [flutter-application.md](../flutter-application.md)
+- **Related:** [ADR-0003](0003-single-active-provider.md), [ADR-0005](0005-state-management-riverpod.md), [ADR-0015](0015-morph-expressive-distribution.md), [information-architecture](../../design/information-architecture.md), [android-app.md](../android-app.md)
 
 ## Context
 
@@ -12,7 +12,7 @@
 - The wallpaper identity is `(provider_id, external_id)`; ids are not unique across providers.
 - `flutter.md` rule: "The provider drawer changes the active provider; it does not push routes for each provider."
 - Morph's `MorphMaterialApp` has no router constructor (verified in v1.0.0 source); the app uses `MaterialApp.router`
-  with `MorphTheme` in `builder` ([flutter-application.md](../flutter-application.md#theme-and-router-integration-verified-from-morph-expressive-v100-source)).
+  with `MorphTheme` in `builder` ([android-app.md](../android-app.md)).
 - `go_router` 18.2.0 (BSD-3, Dart ^3.12, checked 2026-12-10) is the official package; it supports `StatefulShellRoute`,
   redirects and deep links.
 
@@ -47,7 +47,7 @@ Use `go_router` 18.x. **The provider is not part of the routing structure.**
 6. Redirect guards: bootstrap-failure route; none for auth (a provider needing a key renders an auth-required state
    inside Explore, it is not a route).
 
-Scroll and state preservation are handled by [state-management.md](../state-management.md#restore-on-provider-return)
+Scroll and state preservation are handled by [state-management.md](../state-management.md#per-provider-state-and-restore)
 (per-provider state plus stored scroll offset), not by routing.
 
 ## Alternatives considered

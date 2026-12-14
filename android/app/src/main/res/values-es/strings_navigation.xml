@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Bottom navigation -->
+    <string name="nav_explore">Explorar</string>
+    <string name="nav_library">Biblioteca</string>
+    <string name="nav_explore_reselect_search">Buscar fondos</string>
+    <string name="nav_explore_reselect_home">Volver al inicio de Explorar</string>
+
+    <!-- Drawer -->
+    <string name="nav_drawer_providers">Proveedores</string>
+    <string name="nav_drawer_library">Biblioteca</string>
+    <string name="nav_drawer_application">Aplicación</string>
+    <string name="nav_drawer_provider_active">Activo</string>
+    <string name="nav_drawer_provider_tap_to_explore">Toca para explorar</string>
+    <string name="nav_drawer_provider_active_status">Activo · %1$s</string>
+    <string name="nav_drawer_provider_settings_cd">Ajustes de %1$s</string>
+    <string name="nav_drawer_favourites">Favoritos</string>
+    <string name="nav_drawer_collections">Colecciones</string>
+    <string name="nav_drawer_downloads">Descargas</string>
+    <string name="nav_drawer_settings">Ajustes</string>
+    <string name="nav_drawer_about">Acerca de y licencias</string>
+
+    <!-- Temporary placeholder for destinations that are not built yet (development only) -->
+    <string name="nav_pending_title">Aún no construido</string>
+    <string name="nav_pending_body">Este destino es un marcador de desarrollo: %1$s</string>
+</resources>

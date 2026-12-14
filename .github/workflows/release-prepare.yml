@@ -2,7 +2,7 @@ name: Release prepare
 
 # The only manual release decision. Dispatch it on `main` (GitHub only dispatches workflows that exist on the
 # default branch); the job itself works on `candidate`. Creates branch release/prepare-vX.Y.Z from candidate containing the
-# version bump (app/pubspec.yaml) and the generated CHANGELOG section, and opens a PR into candidate.
+# version bump (project.toml) and the generated CHANGELOG section, and opens a PR into candidate.
 # Refuses in bootstrap mode. Uses the automation GitHub App token (so the PR gets CI checks).
 
 on:
@@ -85,7 +85,7 @@ jobs:
           git config user.name "wallhub-automation[bot]"
           git config user.email "wallhub-automation[bot]@users.noreply.github.com"
           git checkout -b "$branch"
-          git add app/pubspec.yaml CHANGELOG.md
+          git add project.toml CHANGELOG.md
           git commit -m "chore(release): prepare v${INPUT_VERSION}"
           auth="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
           git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic ${auth}" push origin "$branch"

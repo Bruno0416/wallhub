@@ -11,7 +11,7 @@ final and described in [brand.md](brand.md); these principles decide how it is a
    Library items always show their provider of origin.
 3. **Honest controls.** Only controls the active provider can honour are shown. A refinement that only filters loaded
    results says so in its label and section. Disabled-because-key-missing controls explain how to enable them.
-4. **Expressive, not noisy.** Use Material 3 Expressive through Morph for shape, spring motion and colour roles, with
+4. **Expressive, not noisy.** Use Material 3 Expressive for shape, spring motion and colour roles, with
    restraint: no cards around everything, no heavy borders, no glass over scrolling grids, no decorative gradients.
 5. **Every state is designed.** Loading, ready, empty, error, offline, auth-required and rate-limited exist for every
    data screen ([screen-inventory](screen-inventory.md)). Errors keep what the user already has on screen.

@@ -4,6 +4,12 @@
 Usage (repo venv, fontTools needed):
   .tools/venv/bin/python design/tools/marketing_release.py --version v0.2.0 --title "Second provider" \
       --subtitle "Optional line" --highlight "One short highlight" [--out-dir build/design/releases] [--name release]
+  .tools/venv/bin/python design/tools/marketing_release.py --metadata release.json [--out-dir DIR] [--name NAME]
+
+--metadata reads a JSON object {"version", "title", "subtitle"?, "highlight"?} (for example written by a
+release workflow); flags given on the command line override its fields. The version must be vMAJOR.MINOR.PATCH
+(optionally -rc.N), fields must be single-line, and the template placeholders are refused. The accessible
+title is XML-escaped; every visible text is outlined, so no markup from the fields reaches the SVG.
 
 Writes an outlined SVG and a PNG (via rsvg-convert) into --out-dir (default build/design/releases,
 outside the repository tracking). Text is converted to paths, so no font is needed to view the result.
@@ -11,6 +17,9 @@ The committed template (design/marketing/releases/release-template.svg) is this 
 placeholder fields below.
 """
 import argparse
+import json
+import re
+from xml.sax.saxutils import escape
 import shutil
 import subprocess
 import sys
@@ -46,7 +55,7 @@ def render(version, title, subtitle="", highlight=""):
     mk, _, _ = embed("lockup-horizontal-dark.svg", LEFT, 96, height=64)
     body.append(mk)
     # version: lavender, heavy
-    vs = fit(version, 200, 800, MAXW, -0.02)
+    vs = fit(version, 200, 800, MAXW - 40, -0.02)  # stays clear of the outer ring
     el, _ = text_el(version, LEFT - 6, 470, vs, LAVENDER, weight=800, tracking=-0.02)
     body.append(el)
     ts = fit(title, 68, 700, MAXW)
@@ -68,7 +77,27 @@ def render(version, title, subtitle="", highlight=""):
         body.append(f'  <circle cx="{LEFT + 34}" cy="{py + ph // 2}" r="{f(HUB_R * 1.5)}" fill="{MINT}"/>')
         el, _ = text_el(highlight, LEFT + 62, py + ph // 2 + hs * 0.35, hs, SPARK, weight=600)
         body.append(el)
-    return svg_doc(W, H, defs, "\n".join(body), f"WallHub {version}: {title}")
+    label = escape(f"WallHub {version}: {title}", {'"': "&quot;"})
+    return svg_doc(W, H, defs, "\n".join(body), label)
+
+
+VERSION = re.compile(r"^v\d+\.\d+\.\d+(-rc\.\d+)?$")
+LIMITS = dict(title=48, subtitle=60, highlight=40)
+
+
+def validate(fields):
+    """Raises SystemExit with a message when the release fields cannot make a correct banner."""
+    if not VERSION.match(fields.get("version", "")):
+        sys.exit(f"version must look like v1.2.3 or v1.2.3-rc.1, got {fields.get('version')!r}")
+    if not fields.get("title"):
+        sys.exit("title is required")
+    for key, value in fields.items():
+        if not isinstance(value, str) or "\n" in value or "\r" in value:
+            sys.exit(f"{key} must be a single-line string")
+        if value and value == PLACEHOLDERS.get(key):
+            sys.exit(f"{key} is still the template placeholder {value!r}")
+        if key in LIMITS and len(value) > LIMITS[key]:
+            sys.exit(f"{key} is longer than {LIMITS[key]} characters")
 
 
 def build_template():
@@ -79,20 +108,35 @@ def build_template():
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--version", required=True)
-    ap.add_argument("--title", required=True)
-    ap.add_argument("--subtitle", default="")
-    ap.add_argument("--highlight", default="")
+    ap.add_argument("--metadata", help="JSON file with version, title, subtitle, highlight")
+    ap.add_argument("--version")
+    ap.add_argument("--title")
+    ap.add_argument("--subtitle")
+    ap.add_argument("--highlight")
     ap.add_argument("--out-dir", default=str(REPO / "build" / "design" / "releases"))
     ap.add_argument("--name", default="release")
     a = ap.parse_args()
+    fields = {}
+    if a.metadata:
+        data = json.loads(Path(a.metadata).read_text(encoding="utf-8"))
+        if not isinstance(data, dict):
+            sys.exit("--metadata must hold a JSON object")
+        fields = {k: data[k] for k in ("version", "title", "subtitle", "highlight") if k in data}
+    for key in ("version", "title", "subtitle", "highlight"):
+        if getattr(a, key) is not None:
+            fields[key] = getattr(a, key)
+    fields.setdefault("subtitle", "")
+    fields.setdefault("highlight", "")
+    validate(fields)
     out = Path(a.out_dir)
     out.mkdir(parents=True, exist_ok=True)
     svg = out / f"{a.name}.svg"
-    svg.write_text(render(a.version, a.title, a.subtitle, a.highlight))
-    if shutil.which("rsvg-convert"):
-        subprocess.run(["rsvg-convert", "-w", str(W), str(svg), "-o", str(out / f"{a.name}.png")], check=True)
+    svg.write_text(render(fields["version"], fields["title"], fields["subtitle"], fields["highlight"]))
+    if not shutil.which("rsvg-convert"):
+        sys.exit("rsvg-convert is needed for the PNG export")
+    subprocess.run(["rsvg-convert", "-w", str(W), str(svg), "-o", str(out / f"{a.name}.png")], check=True)
     print(svg)
+    print(out / f"{a.name}.png")
 
 
 if __name__ == "__main__":

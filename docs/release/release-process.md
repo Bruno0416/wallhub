@@ -13,8 +13,8 @@ Run **Release prepare** (`gh workflow run release-prepare.yml --ref main -f vers
 `python3 scripts/release/prepare_release.py --version X.Y.Z`. It:
 
 1. refuses unless `project.toml` mode is `app`;
-2. checks `X.Y.Z` > latest `vX.Y.Z` tag and > the pubspec version;
-3. sets `version: X.Y.Z+(BUILD+1)` in `app/pubspec.yaml`;
+2. checks `X.Y.Z` > latest `vX.Y.Z` tag and > the `project.toml` `[android] version_name`;
+3. sets `version_name = "X.Y.Z"` and `version_code = BUILD+1` in `project.toml` `[android]`;
 4. generates the changelog section from Conventional Commits since the previous tag and merges it with
    hand-written `Unreleased` entries; refuses if there is nothing user-facing;
 5. opens PR `release/prepare-vX.Y.Z` into `candidate` (App token, so CI runs).
@@ -23,8 +23,15 @@ Review the section (it becomes the release notes verbatim), merge. Everything be
 
 ## 2. Candidate and promotion
 
-`ci.yml` on the merge commit: checks, **signed** package (environment `release-signing`), smoke,
-`Candidate gate`, then promotion PR and auto-merge ([branching.md](branching.md)).
+Before the preparation PR (and every later push) is marked ready, `scripts/ci/preflight.sh full` must
+report READY on its exact head SHA ([local-validation.md](local-validation.md)); the GitHub-only
+checks (signing with secrets, promotion, publication) are the REMOTE ONLY list there.
+
+Candidate run on the PR (checks, unsigned package, smoke, `Candidate gate`); on the squash push a
+light run reuses that result by tree identity (otherwise the full battery with the **signed**
+package, environment `release-signing`), then promotion PR and auto-merge
+([branching.md](branching.md), [ci-cd.md](ci-cd.md#ciyml-jobs)). The signed release APK is built once,
+in the Main run.
 
 ## 3. Release workflow on `main`
 
@@ -40,7 +47,7 @@ Review the section (it becomes the release notes verbatim), merge. Everything be
 never overwrites or deletes published data:
 
 1. Validate local assets: `SHA256SUMS` and `release-manifest.json` match files; manifest `commit` ==
-   the main SHA, `version` == the pubspec version, canonical name `wallhub-<version>.apk`.
+   the main SHA, `version` == the `project.toml` version, canonical name `wallhub-<version>.apk`.
 2. Validate `CHANGELOG.md` section; its body is the release notes.
 3. Tag: absent -> create at the SHA; present at the SHA -> reuse; present elsewhere -> **fail**.
 4. Release: none -> draft; draft -> reuse (body synchronised); published -> verify every asset by

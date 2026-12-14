@@ -498,7 +498,8 @@
   --wh-component-breakpoint-expanded: 840px;
   --wh-android-splash-background-light: #F8F1FF;
   --wh-android-splash-background-dark: #0E1A2B;
-  --wh-android-splash-icon-background: #0E1A2B;
+  --wh-android-splash-pivot-light: #0E1A2B;
+  --wh-android-splash-pivot-dark: #FFFFFF;
 }
 
 :root,

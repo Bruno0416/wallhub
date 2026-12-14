@@ -9,10 +9,12 @@ This document collects ideas that are not scheduled, not committed and not part 
 
 ## Candidate ideas
 
+Providers are no longer candidates: the owner fixed the set at Wallhaven, Alpha Coders and
+DeviantArt (v0.6.0). Retired providers (CalyxOS, NASA SVS, Wallpapers.com, ArtPexels, NexWall)
+do not return.
+
 | Idea | Value | Constraints / open points |
 |---|---|---|
-| ArtPexels provider | Official API, 60 req/min, pagination with totals, orientation and sort params | Key is emailed and bound to a package id; keys must not be embedded in public bundles; includes AI-generated content (`isAiGenerated`); ToS personal non-commercial; single small operator. See [alternatives](../providers/alternatives.md) |
-| NexWall provider | Phone-portrait focus | No official docs found; only a third-party listing. Excluded until official terms and API exist |
 | armeabi-v7a ABI | Older devices | Revisit with real install data; size and 16 KB alignment implications |
 | Export/import of the local library (user-controlled file) | Device migration without cloud; mitigates the no-backup decision for v0.1.0 ([R-17](risks.md)) | Must stay local; format and privacy to design; no sync service |
 | Tablet/foldable layouts | Larger screens | Needs design work; fit-my-screen for unfolded states |

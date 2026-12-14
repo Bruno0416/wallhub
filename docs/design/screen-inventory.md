@@ -27,7 +27,7 @@ Active provider feed with search bar, chips row, grid, footer ([interactions](in
 
 | State | Presentation |
 |---|---|
-| Loading | `MorphSkeleton` grid, one viewport; app bar and search bar already usable |
+| Loading | Skeleton grid, one viewport; app bar and search bar already usable |
 | Ready | Grid; footer reflects `loadingMore` / `error` / `endReached` |
 | Empty | "No wallpapers for these filters" with Clear filters; for local refinement: "No more matching in loaded results" with "Load more pages" and Clear refinement |
 | Error | Full-screen if no items: retry. With items: footer retry |
@@ -43,7 +43,7 @@ trailing settings action (FR-PROVIDER-005). See
 
 ### Filters sheet
 
-`MorphBottomSheet` with sections generated from capabilities: Sort, Categories, Purity (with auth gate), Resolution,
+Bottom sheet with sections generated from capabilities: Sort, Categories, Purity (with auth gate), Resolution,
 Ratio, Colour, plus "Refine loaded results" section. States: ready; disabled-with-hint for `RequiresAuth`; empty
 section hidden; "Apply" and "Reset". No loading/error of its own.
 
@@ -61,7 +61,7 @@ section hidden; "Apply" and "Reset". No loading/error of its own.
 
 ### Fullscreen viewer
 
-Ready (zoom/pan, transient chrome); loading full resolution (thin `MorphProgressIndicator` over the preview); error
+Ready (zoom/pan, transient chrome); loading full resolution (thin progress indicator over the preview); error
 (keep preview, "Could not load full resolution", retry). No offline state beyond cached file.
 
 ### Library: Favourites
@@ -103,7 +103,7 @@ and "Copy diagnostics" (redacted). Not dismissible.
 |---|---|
 | Add-to-folder sheet | ready, empty (offers create), creating |
 | Snackbars | success with Undo (favourite removed, folder deleted), download started/completed, errors with Retry |
-| Licences page | ready (includes Morph Expressive NOTICE, see [ADR-0015](../architecture/decisions/0015-morph-expressive-distribution.md)) |
+| Licences page | ready (Fluent System Icons MIT licence, Google Sans Flex OFL, Rust crates; see [dependency-strategy](../architecture/dependency-strategy.md)) |
 
 ## Requirements coverage
 

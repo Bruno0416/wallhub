@@ -77,6 +77,10 @@ class TestParsers(unittest.TestCase):
         self.assertEqual((d["package"], d["version_code"], d["version_name"], d["abis"]),
                          ("io.github.bruno0416.wallhub", "7", "0.3.0", ["arm64-v8a", "x86_64"]))
 
+    def test_badging_sdk_levels(self):
+        d = va.parse_badging("package: name='a.b' versionCode='1' versionName='1'\nminSdkVersion:'29'\ntargetSdkVersion:'36'\n")
+        self.assertEqual((d["min_sdk"], d["target_sdk"]), ("29", "36"))
+
 
 def sdk_tool(name):
     cands = sorted(glob.glob(os.path.expanduser(f"~/Android/Sdk/build-tools/*/{name}")), reverse=True)
@@ -121,7 +125,7 @@ def make_apk(td: Path, *, so: bool = True, align: bool = True, dn: str = "CN=Wal
     if so:
         with zipfile.ZipFile(base, "a") as z:
             for abi in abis:
-                zi = zipfile.ZipInfo(f"lib/{abi}/libwallhub.so")
+                zi = zipfile.ZipInfo(f"lib/{abi}/libengine_bridge.so")
                 zi.compress_type = zipfile.ZIP_STORED
                 z.writestr(zi, make_elf(elf_align))
     aligned = td / "aligned.apk"

@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Field -->
+    <string name="search_hint">Buscar en %1$s</string>
+    <string name="search_hint_generic">Buscar fondos de pantalla</string>
+    <string name="search_field_cd">Palabras de búsqueda</string>
+    <string name="search_clear_text_cd">Borrar el texto de búsqueda</string>
+    <string name="search_action">Buscar</string>
+
+    <!-- Recent -->
+    <string name="search_recent_title">Recientes</string>
+    <string name="search_recent_fill_cd">Usar “%1$s” en el campo de búsqueda</string>
+    <string name="search_recent_delete_cd">Quitar “%1$s” de las búsquedas recientes</string>
+
+    <!-- Categories -->
+    <string name="search_categories_title">Categorías</string>
+    <string name="search_category_general">General</string>
+    <string name="search_category_anime">Anime</string>
+    <string name="search_category_people">Personas</string>
+
+    <!-- Colour -->
+    <string name="search_colour_title">Color</string>
+    <string name="search_colour_optional">Opcional: un color solo ya basta para buscar</string>
+    <string name="search_colour_selected">Seleccionado %1$s · toca la paleta para elegir cualquier color</string>
+    <string name="search_colour_selected_matched">Seleccionado %1$s · la búsqueda usa el color más cercano del proveedor, %2$s</string>
+    <string name="search_colour_swatch_cd">Color %1$s</string>
+    <string name="search_colour_palette_cd">Elegir cualquier color</string>
+    <string name="search_colour_custom_cd">Color personalizado %1$s, toca para cambiarlo</string>
+
+    <!-- Sort -->
+    <string name="search_sort_title">Ordenar por</string>
+    <string name="search_sort_cd">Ordenar por: %1$s. Toca para cambiar</string>
+    <string name="search_sort_relevance">Relevancia</string>
+    <string name="search_sort_date_added">Fecha de subida</string>
+    <string name="search_sort_views">Vistas</string>
+    <string name="search_sort_favourites">Favoritos</string>
+    <string name="search_sort_highest_rated">Mejor valorados</string>
+    <string name="search_sort_toplist">Ranking</string>
+    <string name="search_sort_random">Aleatorio</string>
+    <string name="search_sort_downloads">Más descargados</string>
+    <string name="search_sort_oldest">Más antiguos primero</string>
+    <string name="search_toplist_period">Periodo del ranking</string>
+    <string name="search_range_day">Último día</string>
+    <string name="search_range_three_days">3 días</string>
+    <string name="search_range_week">Semana</string>
+    <string name="search_range_month">Mes</string>
+    <string name="search_range_three_months">3 meses</string>
+    <string name="search_range_six_months">6 meses</string>
+    <string name="search_range_year">Año</string>
+
+    <!-- More filters -->
+    <string name="search_more_filters">Más filtros</string>
+    <string name="search_more_filters_count_cd">%1$d filtros aplicados</string>
+    <string name="search_more_filters_expand_cd">Mostrar más filtros</string>
+    <string name="search_more_filters_collapse_cd">Ocultar más filtros</string>
+    <string name="search_reset_filters">Restablecer filtros</string>
+    <string name="search_summary_separator">" · "</string>
+    <string name="search_summary_resolution_at_least">%1$s o más</string>
+    <string name="search_summary_resolution_exactly">exactamente %1$s</string>
+    <string name="search_summary_fit">Ajustado a mi pantalla</string>
+    <string name="search_summary_tags">Etiquetas</string>
+
+    <!-- Orientation / fit -->
+    <string name="search_orientation_title">Orientación</string>
+    <string name="search_orientation_portrait">Vertical</string>
+    <string name="search_orientation_landscape">Horizontal</string>
+    <string name="search_orientation_any">Cualquiera</string>
+    <string name="search_fit_title">Ajustar a mi pantalla</string>
+    <string name="search_fit_body">Solo fondos que llenan este teléfono</string>
+    <string name="search_local_note">Se aplica a los resultados ya cargados, no a todo el catálogo</string>
+
+    <!-- Resolution -->
+    <string name="search_resolution_title">Resolución</string>
+    <string name="search_resolution_any">Cualquier tamaño</string>
+    <string name="search_resolution_at_least">Al menos</string>
+    <string name="search_resolution_exactly">Exacta</string>
+    <string name="search_resolution_width">Ancho</string>
+    <string name="search_resolution_height">Alto</string>
+    <string name="search_resolution_error">Escribe un ancho y un alto de 1 a 20000 píxeles, como 1080 y 1920</string>
+    <string name="search_resolution_presets_cd">Tamaños habituales</string>
+
+    <!-- Ratio -->
+    <string name="search_ratio_title">Relación de aspecto</string>
+    <string name="search_ratio_any">Cualquiera</string>
+
+    <!-- Tags -->
+    <string name="search_tags_title">Etiquetas</string>
+    <string name="search_tags_label">Etiquetas</string>
+    <string name="search_tags_supporting">Separadas por comas · “-etiqueta” excluye</string>
+
+    <!-- Content rating -->
+    <string name="search_content_title">Contenido</string>
+    <string name="search_rating_safe">Seguro</string>
+    <string name="search_rating_sketchy">Dudoso</string>
+    <string name="search_rating_mature">Adulto</string>
+    <string name="search_rating_needs_key">%1$s necesita una clave de API.</string>
+    <string name="search_rating_disabled">%1$s está desactivado en los ajustes del proveedor.</string>
+    <string name="search_rating_set_up">Configurar</string>
+
+    <!-- File type -->
+    <string name="search_file_type_title">Tipo de archivo</string>
+    <string name="search_file_type_any">Cualquiera</string>
+    <string name="search_file_type_png">PNG</string>
+    <string name="search_file_type_jpg">JPG</string>
+
+    <!-- Load error -->
+    <string name="search_load_failed">No se pudieron cargar las opciones de búsqueda</string>
+
+    <!-- Sugerencias de etiquetas -->
+    <string name="search_suggestions_title">Etiquetas sugeridas</string>
+    <string name="search_suggestion_add_cd">Añadir etiqueta %1$s</string>
+
+    <!-- Búsquedas guardadas -->
+    <string name="search_saved_title">Búsquedas guardadas</string>
+    <string name="search_saved_save_action">Guardar esta búsqueda</string>
+    <string name="search_saved_run_cd">Ejecutar la búsqueda guardada %1$s</string>
+    <string name="search_saved_delete_cd">Eliminar la búsqueda guardada %1$s</string>
+    <string name="search_saved_dialog_title">Guardar esta búsqueda</string>
+    <string name="search_saved_name_label">Nombre</string>
+    <string name="search_saved_name_hint">Hasta %1$d caracteres</string>
+    <string name="search_saved_confirm">Guardar</string>
+    <string name="search_saved_error_empty">Escribe un nombre.</string>
+    <string name="search_saved_error_too_long">Usa 80 caracteres o menos.</string>
+    <string name="search_saved_error_duplicate">Ya tienes una búsqueda guardada con este nombre.</string>
+    <string name="search_saved_error_failed">No se pudo guardar esta búsqueda. Inténtalo de nuevo.</string>
+
+    <!-- Catálogo -->
+    <string name="search_catalog_title">Catálogo</string>
+    <string name="search_catalog_mobile">Móvil</string>
+    <string name="search_catalog_desktop">Escritorio</string>
+
+    <!-- Configuración de la clave de API -->
+    <string name="search_key_required_title">Se necesita una clave de API</string>
+    <string name="search_key_required_body">%1$s necesita tu clave de API personal para poder buscar.</string>
+    <string name="search_setup_provider">Configurar %1$s</string>
+    <string name="search_account_required_title">Se necesita una cuenta</string>
+    <string name="search_account_required_body">Conecta tu cuenta de %1$s para poder buscar en ella.</string>
+
+    <!-- v0.7.0: etiqueta exacta desde las sugerencias -->
+    <string name="search_active_tag_label">Etiqueta: %1$s</string>
+    <string name="search_active_tag_unnamed">Etiqueta exacta</string>
+    <string name="search_active_tag_remove_cd">Etiqueta exacta %1$s. Quítala para buscar por palabras</string>
+    <string name="search_active_tag_hint">Se busca esta etiqueta exacta. Escribir palabras la reemplaza.</string>
+    <string name="search_suggestions_paused">Las sugerencias de etiquetas se pausan unos %1$d s (límite de peticiones del proveedor).</string>
+</resources>

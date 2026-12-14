@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <application
+        android:name=".app.bootstrap.App"
+        android:allowBackup="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:enableOnBackInvokedCallback="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.App.Starting">
+        <activity
+            android:name=".app.bootstrap.MainActivity"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|density|uiMode"
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <!--
+            OAuth redirect of provider accounts (ADR-0027): private-use scheme = stable application
+            id (RFC 8252). Disabled, so it can receive nothing, except while an authorization is
+            pending (OAuthRedirectReceiver enables it then); every build of the app shares the
+            scheme, so only the build waiting for a redirect answers. It forwards the URI to the
+            engine and finishes at once. Removed from variants where no sign-in can exist
+            (overlay manifests/oauth-redirect-removed.xml, android/app/build.gradle.kts): with
+            the DeviantArt gate closed no release build declares it.
+        -->
+        <activity
+            android:name=".app.bootstrap.OAuthRedirectActivity"
+            android:enabled="false"
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:noHistory="true"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <!-- Scheme only: without a host Android ignores paths. The exact redirect URI is
+                     checked by the app and the engine. -->
+                <data android:scheme="${deviantartRedirectScheme}" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

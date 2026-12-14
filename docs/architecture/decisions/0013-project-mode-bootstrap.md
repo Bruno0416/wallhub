@@ -1,6 +1,6 @@
 # 0013. Project mode (`bootstrap` / `app`) is declared in `project.toml`
 
-- **Status:** Accepted
+- **Status:** Accepted; amended by [ADR-0026](0026-native-android-frontend.md) (in `app` mode the mandatory directories are `android/` and `rust/` per `project.toml` `[paths]`; the Flutter `app/` and `pubspec.yaml` rows below are history)
 - **Date:** 2026-12-10
 - **Deciders:** owner / orchestrator
 - **Related:** [ADR-0010](0010-branching-and-promotion.md), [ADR-0011](0011-version-source-of-truth.md), [`ci-cd.md`](../../release/ci-cd.md), [`quality-gates.md`](../../engineering/quality-gates.md)

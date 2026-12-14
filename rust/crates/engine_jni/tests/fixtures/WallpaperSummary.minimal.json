@@ -1,0 +1,26 @@
+{
+  "attribution": null,
+  "category": null,
+  "colors": [],
+  "created_at": null,
+  "download_availability": null,
+  "favorites": null,
+  "file_size": null,
+  "height": 1920,
+  "key": {
+    "external_id": "abc123",
+    "provider_id": "wallhaven"
+  },
+  "md5": null,
+  "mime": null,
+  "original_url": "https://o/abc123",
+  "page_url": "https://w/abc123",
+  "preview_url": "https://p/abc123",
+  "rating": "Safe",
+  "source_url": null,
+  "tags": [],
+  "thumb_url": "https://t/abc123",
+  "tones": [],
+  "views": null,
+  "width": 1080
+}

@@ -58,7 +58,7 @@ ramps are the shipped values.
 
 ## Android splash and launcher tokens
 
-Consumed by the Android build (no hardcoded colours in `android/`): `android.splash.background.light` = `{palette.primary.96}` (#F8F1FF, a calm lavender-tinted tone), `android.splash.background.dark` = `{brand.night}` (#0E1A2B), `android.splash.iconBackground` = `{brand.night}` (#0E1A2B, the adaptive icon background tile). Read the resolved values from `colors-data.json` is not needed: resolve the aliases in the JSON.
+Consumed by the Android build (no hardcoded colours in `android/`): `android.splash.background.light` = `{palette.primary.96}` (#F8F1FF, a calm lavender-tinted tone), `android.splash.background.dark` = `{brand.night}` (#0E1A2B), `android.splash.pivot.light` = `{brand.night}` (#0E1A2B) and `android.splash.pivot.dark` = `{brand.spark}` (#FFFFFF): the hub of the launch fan, drawn straight on the splash window with no icon background ([splash](../../android/splash/splash.md)). Resolve the aliases in the JSON.
 
 ## Mapping to Morph Expressive 1.0.0
 

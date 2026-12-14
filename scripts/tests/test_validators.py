@@ -451,6 +451,21 @@ class TestDesignAssets(unittest.TestCase):
         self.assertTrue(any("external" in e for e in self.errs({"design/a.svg": f"<svg {ns}><use href='file:///etc/x'/></svg>"})[0]))
         self.assertTrue(any("script" in e for e in self.errs({"design/a.svg": f"<svg {ns}><script>1</script></svg>"})[0]))
 
+    def test_store_compositions_may_link_only_their_own_screens(self):
+        ns = 'xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"'
+        base = "design/marketing/store/source/"
+        ok = {base + "01-a.svg": f"<svg {ns}><image href='screens/a.png'/></svg>"}
+        self.assertEqual(self.errs(ok, {base + "screens/a.png": png_bytes()})[0], [])
+        missing = self.errs(ok)[0]
+        self.assertTrue(any("<image>" in e for e in missing))
+        for href in ("../x.png", "screens/../../a.png", "https://x.invalid/a.png", "screens/a.jpg"):
+            errs = self.errs({base + "01-a.svg": f"<svg {ns}><image href='{href}'/></svg>"},
+                             {base + "screens/a.png": png_bytes()})[0]
+            self.assertTrue(errs, href)
+        elsewhere = self.errs({"design/marketing/github/b.svg": f"<svg {ns}><image href='screens/a.png'/></svg>"},
+                              {"design/marketing/github/screens/a.png": png_bytes()})[0]
+        self.assertTrue(any("<image>" in e for e in elsewhere))
+
     def test_text_in_symbol_file_only(self):
         txt = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 9 9"><text>W</text></svg>'
         self.assertTrue(any("<text>" in e for e in self.errs({"design/wallhub-symbol.svg": txt})[0]))
@@ -500,6 +515,59 @@ class TestDesignAssets(unittest.TestCase):
     def test_manifest_invalid_json(self):
         errs = self.errs({"design/asset-manifest.json": "{nope"})[0]
         self.assertTrue(any("invalid manifest" in e for e in errs))
+
+
+class TestLaunchFan(unittest.TestCase):
+    NS = 'xmlns:android="http://schemas.android.com/apk/res/android"'
+    FILLS = ["#3DDBB5", "#4F8BF0", "#6F4DD1", "#B8A1FF", "@color/splash_pivot"]
+    TOKENS = ('{"brand": {"mint": {"$value": "#3DDBB5"}, "azure": {"$value": "#4F8BF0"},'
+              ' "violet": {"$value": "#6F4DD1"}, "lavender": {"$value": "#B8A1FF"}}}')
+
+    def paths(self, fills):
+        return "".join(f'<path android:fillColor="{c}" android:pathData="M{i} 0h1v1z"/>' for i, c in enumerate(fills))
+
+    def files(self, still_fills=None, value_to="0", start="40", duration="710", extra_theme=""):
+        still = f'<vector {self.NS}>{self.paths(still_fills or self.FILLS)}</vector>'
+        animated = (f'<animated-vector {self.NS}><vector><group android:name="mint" android:rotation="{start}">'
+                    f'{self.paths(self.FILLS)}</group></vector><target android:name="mint"><objectAnimator'
+                    f' android:propertyName="rotation" android:valueFrom="40" android:valueTo="{value_to}"'
+                    ' android:duration="700" android:startOffset="10"/></target></animated-vector>')
+        res = "android/app/src/main/res"
+        return {f"{res}/drawable/launch_fan.xml": still,
+                f"{res}/drawable-v31/launch_fan.xml": animated,
+                f"{res}/values-v31/launch_fan.xml":
+                    f'<resources><integer name="launch_fan_duration">{duration}</integer></resources>',
+                f"{res}/values/themes.xml": f'<resources><style name="S" parent="Theme.SplashScreen">{extra_theme}'
+                                            '</style></resources>',
+                "design/system/tokens/wallhub.tokens.json": self.TOKENS}
+
+    def errs(self, files):
+        root = tmp()
+        for rel, text in files.items():
+            write(root, rel, text)
+        f = Findings("d")
+        check_design_assets.check(root, f)
+        return f.errors
+
+    def test_absent_is_not_applicable_and_valid_passes(self):
+        self.assertEqual(self.errs({}), [])
+        self.assertEqual(self.errs(self.files()), [])
+
+    def test_still_and_animated_must_match_and_keep_brand_colours(self):
+        errs = self.errs(self.files(still_fills=["#000000", *self.FILLS[1:]]))
+        self.assertTrue(any("differ" in e for e in errs))
+        self.assertTrue(any("brand colours" in e for e in errs))
+
+    def test_animation_rests_on_the_still_pose_from_its_start_value(self):
+        self.assertTrue(any("does not end" in e for e in self.errs(self.files(value_to="3"))))
+        self.assertTrue(any("does not start" in e for e in self.errs(self.files(start="12"))))
+
+    def test_duration_resource_matches_the_animation(self):
+        self.assertTrue(any("launch_fan_duration" in e for e in self.errs(self.files(duration="500"))))
+
+    def test_no_icon_background(self):
+        item = '<item name="windowSplashScreenIconBackgroundColor">#000000</item>'
+        self.assertTrue(any("icon background" in e for e in self.errs(self.files(extra_theme=item))))
 
 
 if __name__ == "__main__":

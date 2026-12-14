@@ -186,13 +186,13 @@ Mechanics: [downloads](../architecture/downloads.md).
 
 ## FR-COLOR
 
-Engine mechanics: [color-engine](../architecture/color-engine.md) (vendored Huegen slice, ADR-0014). Exactness legend: **Exact** = deterministic, fully specified; **Heuristic** = deterministic but dependent on tunable thresholds or extraction algorithm; **Provider** = depends on the provider's own colour data.
+Engine mechanics: [color-engine](../architecture/color-engine.md) (written in WallHub, ADR-0021). Exactness legend: **Exact** = deterministic, fully specified; **Heuristic** = deterministic but dependent on tunable thresholds or extraction algorithm; **Provider** = depends on the provider's own colour data.
 
 | ID | Requirement | Exactness | Pri | Target |
 |---|---|---|---|---|
 | FR-COLOR-001 | Enter a colour as HEX (`#RRGGBB`, `RRGGBB`, with validation). | Exact | M | v0.1.0 |
 | FR-COLOR-002 | Enter a colour as RGB (three 0-255 fields). | Exact | M | v0.1.0 |
-| FR-COLOR-003 | Visual picker: swatch grid plus hue/lightness control (Morph has no colour picker; built in-app). | - | M | v0.1.0 |
+| FR-COLOR-003 | Visual picker: swatch row plus a colour wheel (hue ring, saturation/value square, brightness slider; built in-app). | - | M | v0.1.0 |
 | FR-COLOR-004 | Recent colours (last 12, local). | Exact | M | v0.1.0 |
 | FR-COLOR-005 | Saved palettes (named lists of colours), local. | - | S | v0.3.0 |
 | FR-COLOR-006 | Dominant-colour extraction from cached thumbnails/previews, in Rust, off the UI isolate. | Heuristic | S | v0.2.0 |
@@ -281,7 +281,7 @@ Open points: whether to expose thresholds as user setting (default no); whether 
 
 | ID | Requirement | Pri | Target |
 |---|---|---|---|
-| FR-L10N-001 | UI strings are localized through Flutter gen-l10n with English (template) and Spanish; no hard-coded user-visible strings. | M | v0.1.0 |
+| FR-L10N-001 | UI strings are localized through Android string resources with English (default) and Spanish; no hard-coded user-visible strings. | M | v0.1.0 |
 | FR-L10N-002 | The app detects the system language at start and uses it when supported; otherwise English. | M | v0.1.0 |
 | FR-L10N-003 | Manual selector: System default / English / Espanol; the choice persists and applies immediately without restart. | M | v0.1.0 |
 | FR-L10N-004 | Numbers, dates, byte sizes and plurals follow the selected locale. | M | v0.1.0 |

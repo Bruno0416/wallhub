@@ -43,7 +43,7 @@ depend on the device's system SQLite.
 - Integrity check: `PRAGMA quick_check` runs in the background at most once every 7 days and
   whenever the previous session did not record a clean shutdown (a hint, not a guarantee). A failure
   surfaces `StorageError::Corrupt`.
-- Corruption response: the damaged file is renamed `wallhub.db.corrupt-<timestamp>` (kept for
+- Corruption response: the damaged file is renamed `library.db.corrupt-<timestamp>` (kept for
   support and manual recovery, not deleted), a fresh database is created, the user is told that the
   library could not be restored, and logs are exportable. Export/import of the library is not in
   v0.1.0; this is the main data-loss exposure and is tracked in
@@ -53,7 +53,7 @@ depend on the device's system SQLite.
 
 ## Concurrency rules
 
-- Only `wallhub_core::storage` executes SQL ([module boundaries](../architecture/module-boundaries.md)).
+- Only `engine::data::storage` executes SQL ([module boundaries](../architecture/module-boundaries.md)).
 - Readers never hold a connection across `.await`; connection checkout is a bounded semaphore.
 - Writers do bounded work (batches of at most 500 rows for bulk operations) so interactive writes
   such as "add favorite" stay under the busy timeout.

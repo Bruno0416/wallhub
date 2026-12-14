@@ -2,7 +2,7 @@
 
 1. Describe the change in `docs/data/schema.md` and `docs/data/migrations.md` (new version number,
    reason, data transformation, rollback/compat notes).
-2. Add a new numbered migration in `wallhub_core::storage::migrations` (never edit an applied
+2. Add a new numbered migration in `engine::data::storage::migrations` (never edit an applied
    migration). Forward-only, inside one transaction, sets `PRAGMA user_version`.
 3. Data-preserving: copy-transform-swap for table rebuilds; keep foreign keys valid
    (`PRAGMA foreign_key_check` must be empty after migration).

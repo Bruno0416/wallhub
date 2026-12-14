@@ -31,6 +31,8 @@ Reference: [`docs/release/branching.md`](../../docs/release/branching.md).
 
 - Every change reaches `candidate` through a PR using `.github/PULL_REQUEST_TEMPLATE.md`.
 - PR title follows Conventional Commits (it becomes the merge commit subject used by the changelog).
+- Open the PR as a draft; mark it ready only after a READY full preflight
+  ([`rules/ci-cd.md`](ci-cd.md#local-first-development-and-release-policy)). Never push only to test CI.
 - Required: green `Candidate gate` check on the PR head, template checklist completed, linked
   requirement/issue ids when applicable.
 - Merge method into `candidate`: **squash** for work branches (one Conventional Commit per PR)

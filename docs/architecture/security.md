@@ -29,8 +29,8 @@ Out of scope: rooted devices, hostile OS, targeted attacks against Keystore, DRM
 
 ### Credentials
 
-- Keys are entered by the user, stored only via `flutter_secure_storage` (Android Keystore-backed;
-  Dart side), passed to Rust per session and held in an in-memory `CredentialStore` as
+- Keys are entered by the user, stored only via `KeystoreSecretStore` (AES-256-GCM key in Android Keystore;
+  Kotlin side), passed to Rust per session and held in an in-memory `CredentialStore` as
   `Redacted<String>` (`Debug`/`Display` print `***`). Rust never writes them to SQLite, files, logs
   or caches. SQLite may hold only a boolean "credential configured" (`provider_preferences`).
 - No developer/shared key in the APK or repository; fake keys in tests (`test-api-key-000`).
@@ -41,8 +41,15 @@ Out of scope: rooted devices, hostile OS, targeted attacks against Keystore, DRM
 - Manifest: `android:allowBackup="false"` and data-extraction rules excluding everything, because a
   restored backup would neither restore Keystore keys nor should it copy the library to cloud
   backups (WallHub has no cloud sync by design).
-- OAuth (future DeviantArt): Authorization Code + PKCE S256, public client, no client secret in the APK
-  ([ADR on OAuth when adopted](decisions/0009-credential-storage.md)).
+- OAuth accounts ([ADR-0027](decisions/0027-oauth-account-tokens.md); DeviantArt, implemented
+  behind a closed gate): Authorization Code + PKCE S256 as a public client, no client secret
+  anywhere; authorization in a Custom Tab (never a WebView); private-use redirect scheme equal to
+  the stable application id, received by an activity that is disabled while the gate is closed;
+  exact redirect match and constant-time `state` check in the engine. The engine holds tokens in
+  memory (`Redacted`, redacted `Debug`) and sends them only as an `Authorization` header to the
+  provider's API origin, never to image hosts or in URLs; Kotlin keeps the only persistent copy
+  in `KeystoreSecretStore` (`oauth.<provider>`). Disconnect revokes best effort and always forgets
+  the grant. Tests use fake tokens (`test-access-000`).
 
 ### Logs and diagnostics
 
@@ -57,6 +64,9 @@ Out of scope: rooted devices, hostile OS, targeted attacks against Keystore, DRM
 
 - SQLite and caches live in app-private storage. No secrets, no image BLOBs
   ([schema](../data/schema.md)). Deleting data: "Clear cache", "Reset local data" (confirmation).
+- Hidden tags (v0.7.0, table `hidden_tags`) are personal preferences kept in the same private SQLite
+  database; they are never logged and reach a provider only inside a search that provider filters
+  itself (Wallhaven `-tag` terms). "Clear all" asks for confirmation ([ADR-0029](decisions/0029-hidden-tags.md)).
 - Downloads land in MediaStore/SAF and are, by nature, readable by other apps; the settings screen says so.
 - Temp files in `cache_dir/tmp/downloads` are removed on completion, failure, cancel and at startup.
 - Permissions: `INTERNET` and `ACCESS_NETWORK_STATE` only; no storage permission of any kind
@@ -72,7 +82,7 @@ Out of scope: rooted devices, hostile OS, targeted attacks against Keystore, DRM
   allowed host or the item is dropped with a logged reason.
 - Images: validated by magic bytes and size before use. Colour analysis decodes with the `image`
   crate (memory-safe Rust) under `Limits` (max dimensions 8,192, max allocation 64 MiB) after the
-  body-size cap; Flutter's engine decoders render files, so a malformed image fails to decode and is
+  body-size cap; Coil decodes the cached files, so a malformed image fails to decode and is
   evicted rather than crashing the core.
 - Opening links: provider/source URLs open in the system browser or a Custom Tab only when the
   scheme is `https`/`http`; the app shows the host before opening because provider fields such as
@@ -82,12 +92,12 @@ Out of scope: rooted devices, hostile OS, targeted attacks against Keystore, DRM
 
 ### Supply chain
 
-- `Cargo.lock` and `pubspec.lock` committed; CI uses `--locked`; FRB triplet pinned and checked.
+- `Cargo.lock` and the Gradle version catalog committed; Cargo runs with `--locked`; the `jni` crate is pinned exactly.
 - `cargo deny` (licences, advisories, bans such as `openssl-sys`) and `cargo audit` run before each
-  release and in a scheduled workflow once adopted; `dart pub outdated`/OSV review for Dart deps. Findings are
+  release and in a scheduled workflow once adopted; OSV/dependency-update review for Gradle dependencies. Findings are
   triaged in the PR, not ignored ([dependency strategy](dependency-strategy.md)).
-- Vendored Huegen code is recorded in `THIRD_PARTY.md` with source commit and licence; local
-  review at vendoring time ([ADR-0014](decisions/0014-color-engine-huegen-vendoring.md)).
+- No third-party source code is vendored; the colour engine is written in WallHub
+  ([ADR-0021](decisions/0021-independent-colour-engine.md)).
 - GitHub Actions pinned by commit SHA ([`.agents/rules/ci-cd.md`](../../.agents/rules/ci-cd.md)).
 - Release APK signed only in the `release-signing` environment; verification in the release workflow.
 
@@ -99,13 +109,14 @@ Out of scope: rooted devices, hostile OS, targeted attacks against Keystore, DRM
 | T2 | Key sent to wrong host via redirect or crafted URL | L / H | Host allow-list, no cross-host redirects with credentials | Fixture server redirect test |
 | T3 | TLS interception on hostile Wi-Fi | M / M | HTTPS only, rustls verification with bundled roots | Test that http URL is refused |
 | T4 | Oversized/malformed response exhausts memory | M / M | Streaming size caps, timeouts, decode limits | Fixture tests for oversize and truncated bodies |
-| T5 | Malicious image exploits decoder | L / H | Magic-byte checks, Rust `image` limits, Flutter engine decoders kept current by Flutter pin | Corrupt-image tests; keep Flutter updated |
+| T5 | Malicious image exploits decoder | L / H | Magic-byte checks, Rust `image` limits, Android platform decoders (updated with the OS) and Coil kept current in the version catalog | Corrupt-image tests; keep Coil updated |
 | T6 | SQL injection via search text | L / M | Bound parameters only, no `format!` in SQL | Query tests with hostile strings; lint check |
 | T7 | Library exposed via backup/other apps | L / M | `allowBackup=false`, app-private DB | Manifest test |
 | T8 | Malicious `source` URL phishing | M / L | Show host before open, `https` only | UI test |
 | T9 | Compromised dependency | L / H | Lockfiles, deny/audit, minimal deps, pinned CI actions | CI gates |
 | T10 | Provider terms violation (scraping, key sharing) | M / M | Official APIs only, per-provider compliance checklist, no embedded key | Provider compliance review |
 | T11 | Secret committed by mistake | M / H | Secret scanning in CI; process in rules (stop, rotate) | CI scan job |
+| T13 | OAuth code or token interception (another app claims the redirect, forged callback) | L / H | PKCE S256, 256-bit `state` compared in constant time, exact redirect match, one pending flow with TTL, public client without secret | `deviantart_oauth.rs` (wrong state, wrong redirect, expiry, verifier/challenge), `AccountPlumbingTest` |
 | T12 | NSFW content shown unintentionally | M / M | Off by default; gated by key and descriptor; cleared when key removed | Pagination case 13 test |
 
 ## 4. Review triggers

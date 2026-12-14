@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Field -->
+    <string name="search_hint">Search %1$s</string>
+    <string name="search_hint_generic">Search wallpapers</string>
+    <string name="search_field_cd">Search words</string>
+    <string name="search_clear_text_cd">Clear search text</string>
+    <string name="search_action">Search</string>
+
+    <!-- Recent -->
+    <string name="search_recent_title">Recent</string>
+    <string name="search_recent_fill_cd">Use “%1$s” in the search field</string>
+    <string name="search_recent_delete_cd">Remove “%1$s” from recent searches</string>
+
+    <!-- Categories -->
+    <string name="search_categories_title">Categories</string>
+    <string name="search_category_general">General</string>
+    <string name="search_category_anime">Anime</string>
+    <string name="search_category_people">People</string>
+
+    <!-- Colour -->
+    <string name="search_colour_title">Colour</string>
+    <string name="search_colour_optional">Optional — a colour alone is enough to search</string>
+    <string name="search_colour_selected">Selected %1$s · tap the palette to pick any colour</string>
+    <string name="search_colour_selected_matched">Selected %1$s · search uses the closest provider colour, %2$s</string>
+    <string name="search_colour_swatch_cd">Colour %1$s</string>
+    <string name="search_colour_palette_cd">Pick any colour</string>
+    <string name="search_colour_custom_cd">Custom colour %1$s, tap to change</string>
+
+    <!-- Sort -->
+    <string name="search_sort_title">Sort by</string>
+    <string name="search_sort_cd">Sort by: %1$s. Tap to change</string>
+    <string name="search_sort_relevance">Relevance</string>
+    <string name="search_sort_date_added">Date added</string>
+    <string name="search_sort_views">Views</string>
+    <string name="search_sort_favourites">Favourites</string>
+    <string name="search_sort_highest_rated">Highest rated</string>
+    <string name="search_sort_toplist">Toplist</string>
+    <string name="search_sort_random">Random</string>
+    <string name="search_sort_downloads">Most downloaded</string>
+    <string name="search_sort_oldest">Oldest first</string>
+    <string name="search_toplist_period">Toplist period</string>
+    <string name="search_range_day">Last day</string>
+    <string name="search_range_three_days">3 days</string>
+    <string name="search_range_week">Week</string>
+    <string name="search_range_month">Month</string>
+    <string name="search_range_three_months">3 months</string>
+    <string name="search_range_six_months">6 months</string>
+    <string name="search_range_year">Year</string>
+
+    <!-- More filters -->
+    <string name="search_more_filters">More filters</string>
+    <string name="search_more_filters_count_cd">%1$d filters applied</string>
+    <string name="search_more_filters_expand_cd">Show more filters</string>
+    <string name="search_more_filters_collapse_cd">Hide more filters</string>
+    <string name="search_reset_filters">Reset filters</string>
+    <string name="search_summary_separator">" · "</string>
+    <string name="search_summary_resolution_at_least">%1$s or larger</string>
+    <string name="search_summary_resolution_exactly">exactly %1$s</string>
+    <string name="search_summary_fit">Fits my screen</string>
+    <string name="search_summary_tags">Tags</string>
+
+    <!-- Orientation / fit -->
+    <string name="search_orientation_title">Orientation</string>
+    <string name="search_orientation_portrait">Portrait</string>
+    <string name="search_orientation_landscape">Landscape</string>
+    <string name="search_orientation_any">Any</string>
+    <string name="search_fit_title">Fit my screen</string>
+    <string name="search_fit_body">Only wallpapers that fill this phone</string>
+    <string name="search_local_note">Applied to the results already loaded, not the whole catalogue</string>
+
+    <!-- Resolution -->
+    <string name="search_resolution_title">Resolution</string>
+    <string name="search_resolution_any">Any size</string>
+    <string name="search_resolution_at_least">At least</string>
+    <string name="search_resolution_exactly">Exactly</string>
+    <string name="search_resolution_width">Width</string>
+    <string name="search_resolution_height">Height</string>
+    <string name="search_resolution_error">Enter a width and a height from 1 to 20000 pixels, like 1080 and 1920</string>
+    <string name="search_resolution_presets_cd">Common sizes</string>
+
+    <!-- Ratio -->
+    <string name="search_ratio_title">Aspect ratio</string>
+    <string name="search_ratio_any">Any</string>
+
+    <!-- Tags -->
+    <string name="search_tags_title">Tags</string>
+    <string name="search_tags_label">Tags</string>
+    <string name="search_tags_supporting">Comma-separated · “-tag” excludes</string>
+
+    <!-- Content rating -->
+    <string name="search_content_title">Content</string>
+    <string name="search_rating_safe">Safe</string>
+    <string name="search_rating_sketchy">Sketchy</string>
+    <string name="search_rating_mature">Mature</string>
+    <string name="search_rating_needs_key">%1$s needs an API key.</string>
+    <string name="search_rating_disabled">%1$s is turned off in the provider settings.</string>
+    <string name="search_rating_set_up">Set up</string>
+
+    <!-- File type -->
+    <string name="search_file_type_title">File type</string>
+    <string name="search_file_type_any">Any</string>
+    <string name="search_file_type_png">PNG</string>
+    <string name="search_file_type_jpg">JPG</string>
+
+    <!-- Load error -->
+    <string name="search_load_failed">Couldn’t load the search options</string>
+
+    <!-- Tag suggestions -->
+    <string name="search_suggestions_title">Suggested tags</string>
+    <string name="search_suggestion_add_cd">Add tag %1$s</string>
+
+    <!-- Saved searches -->
+    <string name="search_saved_title">Saved searches</string>
+    <string name="search_saved_save_action">Save this search</string>
+    <string name="search_saved_run_cd">Run saved search %1$s</string>
+    <string name="search_saved_delete_cd">Delete saved search %1$s</string>
+    <string name="search_saved_dialog_title">Save this search</string>
+    <string name="search_saved_name_label">Name</string>
+    <string name="search_saved_name_hint">Up to %1$d characters</string>
+    <string name="search_saved_confirm">Save</string>
+    <string name="search_saved_error_empty">Enter a name.</string>
+    <string name="search_saved_error_too_long">Use 80 characters or fewer.</string>
+    <string name="search_saved_error_duplicate">You already have a saved search with this name.</string>
+    <string name="search_saved_error_failed">Couldn’t save this search. Try again.</string>
+
+    <!-- Catalogue -->
+    <string name="search_catalog_title">Catalogue</string>
+    <string name="search_catalog_mobile">Mobile</string>
+    <string name="search_catalog_desktop">Desktop</string>
+
+    <!-- API key setup -->
+    <string name="search_key_required_title">API key required</string>
+    <string name="search_key_required_body">%1$s needs your personal API key before you can search it.</string>
+    <string name="search_setup_provider">Set up %1$s</string>
+    <string name="search_account_required_title">Account required</string>
+    <string name="search_account_required_body">Connect your %1$s account before you can search it.</string>
+
+    <!-- v0.7.0: exact tag from the suggestions -->
+    <string name="search_active_tag_label">Tag: %1$s</string>
+    <string name="search_active_tag_unnamed">Exact tag</string>
+    <string name="search_active_tag_remove_cd">Exact tag %1$s. Remove it to search by words</string>
+    <string name="search_active_tag_hint">Searching this exact tag. Typing words replaces it.</string>
+    <string name="search_suggestions_paused">Tag suggestions are paused for about %1$d s (the provider\'s request limit).</string>
+</resources>

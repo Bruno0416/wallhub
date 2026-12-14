@@ -21,7 +21,7 @@ This guide tells a contributor which documents to produce and which gates to pas
 
 ## Anti-patterns to reject in review
 
-Mixing results with another provider, adding provider-specific widgets to generic screens, parsing provider JSON in Dart, embedding keys, scraping HTML for missing fields, a "search all" shortcut, bulk download buttons ([ADR-0003](../architecture/decisions/0003-single-active-provider.md)).
+Mixing results with another provider, adding provider-specific widgets to generic screens, parsing provider JSON in Kotlin, embedding keys, scraping HTML for missing fields, a "search all" shortcut, bulk download buttons ([ADR-0003](../architecture/decisions/0003-single-active-provider.md)).
 
 ## Related
 

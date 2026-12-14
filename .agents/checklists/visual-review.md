@@ -14,7 +14,7 @@ For logos/icons:
 - [ ] `design/asset-manifest.json` regenerated; `check_design_assets.py` passes.
 
 For UI:
-- [ ] Uses Morph Expressive components/tokens; no hard-coded styles.
+- [ ] Uses Material 3 Expressive components and design tokens; no hard-coded styles.
 - [ ] Light, dark, 200% text scale screenshots; contrast AA on surfaces.
 - [ ] Touch targets ≥ 48 dp; semantics labels; reduced motion respected.
 - [ ] Content (wallpapers) remains the protagonist; no visual clutter.

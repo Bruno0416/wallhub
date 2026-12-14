@@ -42,7 +42,74 @@ Reference: [`docs/release/ci-cd.md`](../../docs/release/ci-cd.md),
   incomplete release.
 - Signing material is reconstructed in `$RUNNER_TEMP` and removed in an `always()` step.
 
+## Local-first development and release policy
+
+GitHub Actions is the final confirmation of work that is already validated locally, never the place
+to find out whether it works. Per version there are two heavy remote runs: the **Candidate run**
+(the PR into `candidate`) and the **Main run** (the release from `main`). Procedure, commands,
+statuses and report paths: [`docs/release/local-validation.md`](../../docs/release/local-validation.md).
+
+### During development
+
+- Work on local branches. After each relevant change run the targeted tests, fix failures locally and
+  keep every test working (never skip or weaken one).
+- Use the static analysis tools (`cargo clippy`, Gradle `lint`, format checks) and reuse caches
+  (`CARGO_TARGET_DIR=rust/target`, Gradle and pub caches); do not clean builds without a reason.
+- Run `scripts/ci/preflight.sh` (quick mode) daily.
+- Reserve GitHub Actions for finished candidates and releases. A push whose only purpose is to see
+  whether something builds or passes on CI is prohibited whenever a local check for it exists.
+- Open the PR into `candidate` as a **draft** while work continues (a draft runs no checks, only a gate that fails so it cannot merge). Mark it
+  ready for review only after a full preflight is READY on the exact head SHA.
+
+### Before pushing a candidate
+
+All eleven steps, in order; the owner receives the summary before the push:
+
+1. Check the repository state (`git status`, branch, `git log`, `git fetch origin`).
+2. Confirm all intended changes are integrated and committed.
+3. Bring the base up to date: `candidate` merged or rebased into the branch, and keep the PR up to
+   date with `origin/candidate` when marking it ready; otherwise the post-merge push cannot reuse the
+   validated PR result and re-runs the whole battery.
+4. Propose the version (SemVer, [versioning](../../docs/release/versioning.md)).
+5. Update `CHANGELOG.md`.
+6. Run `scripts/ci/preflight.sh full`; the result must be READY.
+7. Fix every failure at its cause and rerun.
+8. Validate the artifacts (APK verification, manifest, checksums) as reported by the preflight.
+9. Run the product smoke on an emulator (never a physical device).
+10. Record the exact validated SHA from `build/preflight/<sha>/report.txt`.
+11. Send the owner a summary (SHA, version, report, REMOTE ONLY list) before the push.
+
+Any change after step 6, including a rebase or an amended commit, requires revalidation. Only checks
+that need GitHub itself may stay unproven locally, and they are named explicitly as REMOTE ONLY:
+rulesets and required status checks, production signing with repository secrets, the GitHub App
+promotion, tag and release publication.
+
+### After the push
+
+- Monitor the run for that exact SHA and wait for every relevant job to finish.
+- Check the overall conclusion (`Candidate gate`) and inspect the artifacts.
+- A failure is investigated to its root cause, reproduced locally, and fixed and validated locally
+  before any new push (see below).
+
+## CI failure recovery
+
+1. Find the first real error (not the last red line).
+2. Classify it: code, environment, external dependency, workflow, or GitHub infrastructure.
+3. Download the logs (`gh run view <id> --log-failed`).
+4. Reproduce it locally.
+5. Fix the cause.
+6. Add a regression test when reasonable.
+7. Run the local checks.
+8. Revalidate the full candidate (`scripts/ci/preflight.sh full`).
+9. Push only a founded fix.
+
+For an infrastructure flake on an already validated SHA, prefer `gh run rerun <id> --failed` on the
+same SHA. Billing, availability and permission failures are infrastructure blockers: report them to
+the owner, do not work around them. No speculative push-and-retry loops.
+
 ## Changes to CI
 
 Any change to workflows or release scripts must: pass `scripts/ci/run_infra_checks.sh` locally,
 add/adjust tests in `scripts/tests/`, and update `docs/release/ci-cd.md` when behaviour changes.
+The preflight must keep covering every check a workflow runs that can run locally; a check may only
+leave the preflight by being listed as REMOTE ONLY with a reason.

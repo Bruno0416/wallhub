@@ -6,9 +6,11 @@ Read this file completely before doing anything in this repository.
 ## 1. What this project is
 
 WallHub is a private Android app to discover, search, organize and download wallpapers from
-several independent providers (Wallhaven first). Flutter + Dart UI built with the
-`morph_expressive` design system; business logic in a local Rust core reached through
-Flutter Rust Bridge (FRB); SQLite is the source of truth for local personal data.
+several independent providers (Wallhaven first). Native Android UI in Kotlin, Jetpack Compose and
+Material 3 Expressive (`android/`); business logic in a local Rust core reached through a JNI
+bridge with JSON envelopes ([ADR-0024](docs/architecture/decisions/0024-kotlin-rust-jni-bridge.md),
+[ADR-0026](docs/architecture/decisions/0026-native-android-frontend.md)); SQLite is the source of
+truth for local personal data.
 There is no WallHub backend, no WallHub account, no cloud sync.
 
 Current stage and next steps: [`docs/project/status.md`](docs/project/status.md) and
@@ -63,21 +65,41 @@ never restate or fork rules.
 ### Architecture invariants
 
 - Business logic, HTTP, provider normalization, pagination, caching, persistence, downloads and
-  colour processing live in **Rust**. Flutter renders, navigates, holds presentation state and
-  handles minimal platform integration.
-- Only the Rust core opens SQLite. No SQLite access from Dart.
-- No per-provider HTTP clients in Flutter. Dart never parses provider JSON.
-- Contracts are defined once, in Rust, and generated for Dart by FRB. Never hand-write a duplicate
-  Dart model of a bridge type.
+  colour processing live in **Rust**. The Kotlin app renders, navigates, holds presentation state and
+  handles minimal platform integration (MediaStore, Keystore, locale, connectivity).
+- Only the Rust core opens SQLite. No SQLite access from Kotlin.
+- No per-provider HTTP clients in Kotlin. Kotlin never parses provider JSON.
+- Contracts are defined once, in Rust, and mirrored in Kotlin `core/model` with golden fixtures
+  that fail on drift. Never hand-write a second Kotlin model of a bridge type.
 - Generic UI components never contain provider-specific code.
 - No API keys, tokens or secrets in source, Git history, logs, SQLite or artifacts. User
   credentials go to Android Keystore-backed secure storage only.
-- No expensive work (decoding, hashing, colour extraction, JSON parsing) on the UI isolate.
+- No expensive work (decoding, hashing, colour extraction, JSON parsing) on the main thread.
+
+- **Product-agnostic naming.** The product name is never a technical identifier: no file,
+  directory, class, function, provider, constant, crate, module, package or generated symbol is
+  prefixed or suffixed with it. The commercial identity lives only in `project.toml`
+  `[product] name` (mirrored by `BuildConfig.PRODUCT_NAME` and `@string/app_name`), brand assets, docs and distribution metadata.
+  Stable technical ids (applicationId, keystore, secure-storage keys) never follow the product name.
+  ([ADR-0023](docs/architecture/decisions/0023-product-agnostic-naming-and-clean-architecture.md))
+- **Clean Architecture, feature-first.** Every Kotlin feature
+  (`android/app/src/main/java/io/github/bruno0416/app/features/<f>/`) separates `domain`
+  (contracts, pure rules), `data` (engine/platform adapters) and `presentation` (screens, widgets,
+  ViewModels). Composables never call the bridge, platform APIs or business rules; no cycles between
+  features; dependencies are wired only in the composition root (`app/bootstrap`).
+  The Rust engine is layered `domain` ← `application` ← `data`/`infrastructure`. Files stay cohesive:
+  a new capability is a new composable/ViewModel/module, not a longer screen or service.
+- **External project independence.** No dependency, submodule, copied code or local path to another
+  project of the owner (Huegen, Prism, Morph sources…) without an explicit ADR.
 
 ### Engineering invariants
 
 - Never disable, skip or weaken a test, lint or CI gate to get green. Fix the cause or report.
 - Never present placeholders, mocks or stubs as finished functionality.
+- **Local-first.** Validate locally before any remote run: `scripts/ci/preflight.sh` daily,
+  `scripts/ci/preflight.sh full` (READY on the exact SHA) before pushing a candidate; no experimental
+  pushes to test CI; PRs stay draft until then; a CI failure is reproduced and fixed locally before
+  any new push. ([policy](.agents/rules/ci-cd.md#local-first-development-and-release-policy))
 - Never swallow errors silently. Errors are typed, logged (redacted) and surfaced.
 - Never claim something works without evidence (command + output, CI run URL, screenshot).
   Use the statuses **PASS / FAIL / BLOCKED / NOT APPLICABLE** honestly.

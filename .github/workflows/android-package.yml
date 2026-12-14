@@ -23,6 +23,10 @@ on:
         description: Release build (cert pin mandatory, long retention)
         type: boolean
         default: false
+      lint:
+        description: Also run Gradle lint after the build (candidate checks; never for releases)
+        type: boolean
+        default: false
       artifact-name:
         type: string
         required: true
@@ -62,8 +66,10 @@ jobs:
         with:
           commit: ${{ inputs.ref }}
           sign: "false"
+          lint: ${{ inputs.lint && 'true' || 'false' }}
           artifact-name: ${{ inputs.artifact-name }}
-          retention-days: "7"
+          # only the smoke job of the same run consumes the verification APK
+          retention-days: "1"
 
   package-signed:
     name: Package (signed)
@@ -95,6 +101,7 @@ jobs:
           key-alias: ${{ secrets.ANDROID_KEY_ALIAS }}
           key-password: ${{ secrets.ANDROID_KEY_PASSWORD }}
           require-pin: ${{ inputs.release && 'true' || 'false' }}
+          lint: ${{ inputs.lint && 'true' || 'false' }}
           cert-pin: ${{ vars.ANDROID_SIGNING_CERT_SHA256 }}
           artifact-name: ${{ inputs.artifact-name }}
           retention-days: ${{ inputs.release && '90' || '30' }}

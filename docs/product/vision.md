@@ -29,8 +29,8 @@ There are no other actors in scope (no uploader, no moderator, no social graph).
 | P10 | Favorites, folders and downloads form one shared local library across providers. | FR-LIBRARY-* |
 | P11 | The origin (provider) of every item is always identifiable. | FR-DETAIL-005, FR-LIBRARY-007 |
 | P12 | Downloads keep the original file when it exists and the provider authorizes it. | FR-DOWNLOAD-001 |
-| P13 | The UI uses the Morph Expressive design system. | [design rules](../../.agents/rules/design-system.md) |
-| P14 | Rust owns business logic; Flutter renders and navigates. | [architecture overview](../architecture/overview.md) |
+| P13 | The UI uses the Material 3 Expressive design system. | [design rules](../../.agents/rules/design-system.md) |
+| P14 | Rust owns business logic; the native Kotlin/Compose app renders and navigates. | [architecture overview](../architecture/overview.md) |
 | P15 | SQLite is the source of truth for local personal data. | [data schema](../data/schema.md) |
 | P16 | Priorities, in order of tie-break: privacy, fluidity, energy, maintainability. | [NFRs](non-functional-requirements.md) |
 | P17 | New providers are added without rewriting features (capability-driven UI). | NFR-MAINTAINABILITY-001 |

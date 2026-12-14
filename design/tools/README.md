@@ -26,6 +26,7 @@ relative to the repository; no tool writes absolute paths into its output.
 | Icon sheet | `design/tools/android_iconsheet.sh` | `system/iconography/icon-sheet.png` |
 | Logo animation | `python3 design/tools/android_logo_anim.py` | `system/motion/logo-animation.*` |
 | Marketing | `design/tools/marketing_render.sh` (runs `marketing_build.py`; library `marketing_lib.py`) | `marketing/**` |
+| Store screenshots | `.tools/venv/bin/python design/tools/marketing_store.py` (real app captures; see `marketing/store/README.md`) | `marketing/store/**`, `build/design/store/` (incl. self-contained `svg/`) |
 | Release graphic | `.tools/venv/bin/python design/tools/marketing_release.py --version vX.Y.Z --title "…"` | `build/design/releases/` |
 | Components and product studies | `design/tools/system_render.sh` (library `system_lib.py`) | `system/components/**`, `system/product-studies/**` |
 | Presentation sheets | `design/tools/previews_build.sh` (templates in `previews/`) | `previews/*.png` |
@@ -40,6 +41,7 @@ reads only the outputs of earlier steps, so running the whole chain is always sa
 
 - The master is read, never written. Tools parse its path data and colours.
 - Final SVGs contain no live `<text>` (outlined with fontTools), no `<image>` and no external
-  references. Intermediate SVGs that use text or filters are rendered to PNG and discarded.
+  references. Only store compositions (`marketing/store/source/*.svg`) link `<image>`, and only
+  to their own captures in `source/screens/`. Intermediate SVGs that use text or filters are rendered to PNG and discarded.
 - Colours come from `system/tokens/wallhub.tokens.json` (or the generated `colors-data.json`).
 - Validate with `python3 scripts/validation/check_design_assets.py`.

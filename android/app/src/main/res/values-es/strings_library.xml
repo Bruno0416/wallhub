@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="library_title">Biblioteca</string>
+    <string name="library_open_menu">Abrir menú</string>
+    <string name="library_tab_favourites">Favoritos</string>
+    <string name="library_tab_collections">Colecciones</string>
+    <string name="library_tab_downloads">Descargas</string>
+
+    <plurals name="library_wallpapers_count">
+        <item quantity="one">%1$d fondo</item>
+        <item quantity="many">%1$d de fondos</item>
+        <item quantity="other">%1$d fondos</item>
+    </plurals>
+    <string name="library_summary">%1$s · %2$s</string>
+    <string name="library_sort_newest">más recientes primero</string>
+    <string name="library_sort_oldest">más antiguos primero</string>
+    <string name="library_sort_change">Cambiar el orden</string>
+
+    <string name="library_empty_title">Aún no tienes favoritos</string>
+    <string name="library_empty_body">Toca el corazón de un fondo para guardarlo aquí.</string>
+    <string name="library_removed_from_favourites">Quitado de favoritos</string>
+    <string name="library_undo">Deshacer</string>
+    <string name="library_action_failed">No se pudieron actualizar tus favoritos. Inténtalo de nuevo.</string>
+</resources>

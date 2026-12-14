@@ -1,15 +1,24 @@
 name: CI
 
-# Required check: "Candidate gate" (job below). Logic lives in scripts/; see docs/release/ci-cd.md.
+# Required check: "Candidate gate" (job below). Logic lives in scripts/; see docs/release/ci-cd.md and
+# docs/release/ci-cost-audit.md.
 #
-# pull_request -> candidate : checks only (no secrets, unsigned verification build)
-# push to candidate         : checks + signed package + emulator smoke + promotion (App token)
+# Local-first: the full battery runs ONCE per change, on the pull request into candidate (the commit that was
+# validated locally with scripts/ci/preflight.sh full). Draft pull requests run nothing (the gate reports it
+# and fails, so a draft cannot merge). Pushing the same PR again cancels the stale run.
+#
+# pull_request -> candidate : full battery on the PR HEAD commit (unsigned verification APK, emulator smoke),
+#                             or, for a documentation-only diff on a green candidate tip, infrastructure checks only
+# push to candidate         : the squash commit. If its tree is identical to the merged PR head whose gate was green
+#                             (provenance.py) nothing is rebuilt: mode + gate + promote only. Otherwise (base moved,
+#                             unknown origin, API doubt) the full battery runs with a signed package, as a safety net.
 
 on:
   push:
     branches: [candidate]
   pull_request:
     branches: [candidate]
+    types: [opened, synchronize, reopened, ready_for_review]
 
 permissions: {}
 
@@ -20,23 +29,38 @@ concurrency:
 jobs:
   mode:
     name: Project mode
+    # Draft pull requests: no job runs except the gate, which fails them.
+    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
       contents: read
+      checks: read
+      pull-requests: read
     outputs:
+      sha: ${{ steps.target.outputs.sha }}
       mode: ${{ steps.resolve.outputs.mode }}
       valid: ${{ steps.resolve.outputs.valid }}
-      flutter: ${{ steps.resolve.outputs.flutter }}
+      kotlin: ${{ steps.resolve.outputs.kotlin }}
       rust: ${{ steps.resolve.outputs.rust }}
       android: ${{ steps.resolve.outputs.android }}
       release_capable: ${{ steps.resolve.outputs.release_capable }}
+      reuse: ${{ steps.reuse.outputs.reuse }}
+      reuse_source: ${{ steps.reuse.outputs.reuse_source }}
+      scope: ${{ steps.scope.outputs.scope }}
+      scope_base: ${{ steps.scope.outputs.scope_base }}
     steps:
-      - name: Checkout (full history for mode-regression comparison)
+      # Pull requests are validated at their HEAD commit, not at GitHub's synthetic merge commit: that is the tree a
+      # squash merge reproduces when the PR is up to date, which is what lets the push to candidate skip the rebuild.
+      - name: Checkout (full history for mode-regression and provenance comparison)
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
           fetch-depth: 0
           persist-credentials: false
+      - name: Resolve the commit under test
+        id: target
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
       - name: Resolve project mode
         id: resolve
         env:
@@ -54,9 +78,27 @@ jobs:
             args+=(--base-ref "$BEFORE_SHA")
           fi
           python3 scripts/ci/resolve_mode.py "${args[@]}"
+      - name: Candidate push provenance (reuse the validated PR head?)
+        id: reuse
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          PUSHED_SHA: ${{ steps.target.outputs.sha }}
+        run: python3 scripts/ci/provenance.py candidate-push --sha "$PUSHED_SHA"
+      - name: Pull request scope (documentation-only on a green candidate tip?)
+        id: scope
+        if: github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          HEAD_SHA: ${{ steps.target.outputs.sha }}
+        run: python3 scripts/ci/provenance.py pr-scope --head "$HEAD_SHA" --base-ref origin/candidate
 
   infra-checks:
     name: Infrastructure checks
+    needs: [mode]
+    if: needs.mode.outputs.reuse != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
@@ -65,6 +107,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: ${{ needs.mode.outputs.sha }}
           persist-credentials: false
       - name: Set up Python
         uses: ./.github/actions/setup-toolchain
@@ -73,67 +116,59 @@ jobs:
       - name: Run infrastructure checks (actionlint, shellcheck, validators, tests)
         run: bash scripts/ci/run_infra_checks.sh
 
-  flutter-checks:
-    name: Flutter checks
+  kotlin-checks:
+    name: Kotlin checks
     needs: [mode]
-    if: needs.mode.outputs.flutter == 'applicable'
+    if: needs.mode.outputs.kotlin == 'applicable' && needs.mode.outputs.reuse != 'true' && needs.mode.outputs.scope != 'docs'
     uses: ./.github/workflows/android-checks.yml
     permissions:
       contents: read
     with:
-      scope: flutter
-      ref: ${{ github.sha }}
+      scope: kotlin
+      ref: ${{ needs.mode.outputs.sha }}
 
   rust-checks:
     name: Rust checks
     needs: [mode]
-    if: needs.mode.outputs.rust == 'applicable'
+    if: needs.mode.outputs.rust == 'applicable' && needs.mode.outputs.reuse != 'true' && needs.mode.outputs.scope != 'docs'
     uses: ./.github/workflows/android-checks.yml
     permissions:
       contents: read
     with:
       scope: rust
-      ref: ${{ github.sha }}
+      ref: ${{ needs.mode.outputs.sha }}
 
-  android-lint:
-    name: Android lint
-    needs: [mode]
-    if: needs.mode.outputs.android == 'applicable'
-    uses: ./.github/workflows/android-checks.yml
-    permissions:
-      contents: read
-    with:
-      scope: android-lint
-      ref: ${{ github.sha }}
-
+  # Android lint runs inside this job (after the build, on the same Gradle state) instead of in a job of its own.
+  # It does not wait for the checks above: failures are rare after the local preflight and the gate needs all of them.
   android-package:
     name: Android package
-    needs: [mode, flutter-checks, rust-checks, android-lint]
-    if: needs.mode.outputs.android == 'applicable'
+    needs: [mode]
+    if: needs.mode.outputs.android == 'applicable' && needs.mode.outputs.reuse != 'true' && needs.mode.outputs.scope != 'docs'
     uses: ./.github/workflows/android-package.yml
     permissions:
       contents: read
     # no `secrets: inherit`: the signed job declares environment `release-signing` itself and reads its own secrets
     with:
-      ref: ${{ github.sha }}
+      ref: ${{ needs.mode.outputs.sha }}
       signing: ${{ github.event_name == 'push' }}
-      artifact-name: wallhub-candidate-${{ github.sha }}
+      lint: true
+      artifact-name: wallhub-candidate-${{ needs.mode.outputs.sha }}
 
   android-smoke:
     name: Android smoke
     needs: [mode, android-package]
-    if: github.event_name == 'push' && needs.mode.outputs.android == 'applicable'
+    if: needs.mode.outputs.android == 'applicable' && needs.mode.outputs.reuse != 'true' && needs.mode.outputs.scope != 'docs'
     uses: ./.github/workflows/android-smoke.yml
     permissions:
       contents: read
     with:
-      ref: ${{ github.sha }}
-      artifact-name: wallhub-candidate-${{ github.sha }}
+      ref: ${{ needs.mode.outputs.sha }}
+      artifact-name: wallhub-candidate-${{ needs.mode.outputs.sha }}
 
   gate:
     name: Candidate gate
     if: always()
-    needs: [mode, infra-checks, flutter-checks, rust-checks, android-lint, android-package, android-smoke]
+    needs: [mode, infra-checks, kotlin-checks, rust-checks, android-package, android-smoke]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -143,10 +178,11 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Evaluate dependencies (only success, or declared not-applicable skips, pass)
+      - name: Evaluate dependencies (only success, or evidenced skips, pass; drafts fail)
         env:
           NEEDS_JSON: ${{ toJSON(needs) }}
           EVENT: ${{ github.event_name }}
+          DRAFT: ${{ github.event.pull_request.draft }}
         run: python3 scripts/ci/evaluate_gate.py --event "$EVENT"
 
   promote:

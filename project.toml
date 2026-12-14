@@ -1,24 +1,53 @@
-# WallHub project stage. The ONLY source of truth for the CI "project mode".
+# Project stage. The ONLY source of truth for the CI "project mode".
 # Mode is never inferred from missing files. See docs/architecture/decisions/0013-project-mode-bootstrap.md
 #
-#   bootstrap : documentation/governance/CI foundation only. No app/ or rust/ directories.
-#   app       : application exists. app/ and rust/ are mandatory and fully checked.
+#   bootstrap : documentation/governance/CI foundation only. No android/ or rust/ directories.
+#   app       : application exists. android/ (Gradle project) and rust/ are mandatory and fully checked.
 #
 # Switching mode is an explicit, reviewed change of this file (bootstrap -> app only).
 
 [project]
 name = "wallhub"
-mode = "bootstrap"
+mode = "app"
+
+[product]
+# Commercial identity, the single source for platform labels (Gradle reads it for the launcher label
+# and the gallery folder; BuildConfig.PRODUCT_NAME mirrors it).
+name = "WallHub"
+# Public source repository linked from About > Project. Empty while the repository is private: set
+# it (https URL) when the owner makes the repository public, and the row appears.
+source_url = "https://github.com/Bruno0416/wallhub"
 
 [android]
-# PLACEHOLDER pending owner confirmation (docs/project/open-questions.md).
+# Decided in v0.1.0 (OQ-001, docs/project/decisions.md); the review build adds ".review".
 # Irreversible after the first published release.
 application_id = "io.github.bruno0416.wallhub"
+# Release version source (android/app reads it; scripts/release/version.py reads and bumps it).
+# version_code must only grow: 2 upgrades the former Flutter review build (code 1) in place, keeping
+# its SQLite library.
+version_name = "0.7.0"
+version_code = "8"
+
+[deviantart]
+# DeviantArt provider gates (docs/providers/deviantart.md, ADR-0027). Public OAuth client with
+# PKCE: there is no client secret, never add one.
+# Public client "WallHub" registered by the owner on DeviantArt (unpublished). The id is public.
+client_id = "86723"
+# Private-use scheme = the stable application id (RFC 8252); whitelisted exactly in the
+# DeviantArt application settings. Shared by the debug, review and release builds.
+redirect_uri = "io.github.bruno0416.wallhub:/oauth/deviantart"
+# Content gate: the provider in the drawer, Explore, Search and downloads. Keep false until
+# DeviantArt confirms in writing that a third-party wallpaper browser may use the API (the API
+# terms currently cover Sta.sh only).
+licence_gate_open = false
+# Account sign-in only (connect, status, disconnect), to verify OAuth privately. Honoured by debug
+# builds only; every release build (production and the owner validation build) ignores it. Offers
+# no content.
+account_testing = true
 
 [paths]
-app = "app"
+app = "android"
 rust = "rust"
-pubspec = "app/pubspec.yaml"
 changelog = "CHANGELOG.md"
 
 [branches]

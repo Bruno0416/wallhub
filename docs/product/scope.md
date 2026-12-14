@@ -13,8 +13,8 @@ This document is the single list of what WallHub does and, more importantly, wha
 | Preferences, light/dark/system theme, English + Spanish, cache management | Yes | v0.1.0 |
 | Providers: Wallhaven | Yes | v0.1.0 |
 | Providers: Alpha Coders | Yes (per-user key) | [v0.2.0](../roadmap/v0.2.0.md) |
-| Providers: CalyxOS, NASA SVS | Yes (static/curated) | [v0.3.0](../roadmap/v0.3.0.md) |
-| Providers: Wallpapers.com | Conditional on terms clarification | [v0.4.0](../roadmap/v0.4.0.md) |
+| Providers: CalyxOS (retired in v0.4.0), NASA SVS (retired in v0.5.0) | Yes (static/curated) | [v0.3.0](../roadmap/v0.3.0.md) |
+| Providers: Wallpapers.com, ArtPexels, NexWall (all retired in v0.5.0, D-0501) | Yes, viewing; downloads only where the [licence audit](../providers/license-audit.md) allows | [v0.4.0](../roadmap/v0.4.0.md) |
 | Providers: DeviantArt | Conditional on permission and licence clarification | [v0.5.0](../roadmap/v0.5.0.md) |
 
 ## Explicit exclusions (permanent unless the owner decides otherwise)
@@ -44,7 +44,7 @@ This document is the single list of what WallHub does and, more importantly, wha
 
 ## Allowed minimal Android integration
 
-Flutter code may use the platform only for: storing downloaded files through Android's storage
+The Kotlin app may use the platform only for: storing downloaded files through Android's storage
 system (the exact mechanism - MediaStore or Storage Access Framework - is decided in
 [downloads](../architecture/downloads.md)), reading and writing credentials in Android Keystore-backed
 secure storage, opening external links in the browser or the provider app (`url_launcher`), reading

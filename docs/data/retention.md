@@ -43,7 +43,7 @@ concerns the device.
 | Clear cache | Thumbnails, previews, `cached_queries`; library untouched |
 | Clear history | `search_history` |
 | Remove download entry | Deletes the row only; the gallery file stays (stated in the UI) |
-| Reset local data | Closes the DB, deletes the database files and caches, clears preferences; credentials in Keystore storage are removed separately by Dart; confirmation required |
+| Reset local data | Closes the DB, deletes the database files and caches, clears preferences; credentials in Keystore storage are removed separately by the Kotlin `SecretStore`; confirmation required |
 
 ## Related
 

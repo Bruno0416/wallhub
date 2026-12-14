@@ -1,6 +1,6 @@
 # 0016. Android targets and toolchain
 
-- **Status:** Accepted
+- **Status:** Accepted; amended by [ADR-0026](0026-native-android-frontend.md) (the toolchain is no longer pinned by the Flutter SDK: `compileSdk` 37, `targetSdk` 36, NDK 28.2.13676358 and AGP are pinned in `android/`; `minSdk` 29 and the ABIs are unchanged).
 - **Date:** 2026-12-10
 - **Deciders:** owner / orchestrator
 - **Related:** [android-integration](../android-integration.md), [dependency strategy](../dependency-strategy.md), ADR-0002, NFR-COMPLIANCE-004

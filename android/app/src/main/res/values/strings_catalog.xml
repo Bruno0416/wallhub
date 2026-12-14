@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Explore: empty state -->
+    <string name="catalog_empty_show_all_orientations">Show all orientations</string>
+
+    <!-- Results -->
+    <plurals name="catalog_results_palette_title">
+        <item quantity="one">Palette of %1$d colour</item>
+        <item quantity="other">Palette of %1$d colours</item>
+    </plurals>
+
+    <!-- Detail: credits and licence -->
+    <string name="catalog_credits_title">Credits and licence</string>
+    <string name="catalog_credit_author">By %1$s</string>
+    <string name="catalog_credit_author_unstated">Author not stated by the source</string>
+    <string name="catalog_credit_line">Credit: %1$s</string>
+    <string name="catalog_credit_licence">Licence: %1$s</string>
+    <string name="catalog_credit_licence_link">View licence</string>
+    <string name="catalog_credit_licence_link_cd">View the licence %1$s</string>
+    <string name="catalog_credit_link">Credit page</string>
+    <string name="catalog_credit_link_cd">%1$s. Opens the credit page</string>
+    <string name="catalog_credit_licence_unknown">Licence unknown</string>
+    <string name="catalog_credit_licence_unknown_body">The source declares no licence for this wallpaper. Check the source page before reusing it.</string>
+    <string name="catalog_credit_modifications">Changes by the catalogue: %1$s</string>
+    <string name="catalog_licence_public_domain">Public domain</string>
+    <string name="catalog_licence_cc_by">Creative Commons Attribution</string>
+    <string name="catalog_licence_cc_by_sa">Creative Commons Attribution-ShareAlike</string>
+    <string name="catalog_licence_gfdl">GNU Free Documentation License</string>
+    <string name="catalog_licence_free_art">Free Art License</string>
+    <string name="catalog_licence_provider_terms">Provider licence: %1$s</string>
+    <string name="catalog_licence_provider_terms_unnamed">Provider licence</string>
+
+    <!-- Detail: tones -->
+    <string name="catalog_tones_title">Tones</string>
+    <string name="catalog_tone_amoled">AMOLED black</string>
+    <string name="catalog_tone_dark">Dark</string>
+    <string name="catalog_tone_light">Light</string>
+    <string name="catalog_tone_vibrant">Vibrant</string>
+    <string name="catalog_tone_pastel">Pastel</string>
+    <string name="catalog_tone_monochrome">Monochrome</string>
+    <string name="catalog_tone_warm">Warm</string>
+    <string name="catalog_tone_cool">Cool</string>
+    <string name="catalog_tone_high_contrast">High contrast</string>
+
+    <!-- Detail: palette -->
+    <string name="catalog_palette_hint_single">Select a colour to find wallpapers with it.</string>
+    <plurals name="catalog_palette_hint_multi">
+        <item quantity="one">Select up to %1$d colour to find wallpapers with it.</item>
+        <item quantity="other">Select up to %1$d colours to find wallpapers with all of them.</item>
+    </plurals>
+    <string name="catalog_palette_find">Find similar colours</string>
+    <string name="catalog_palette_swatch_cd">Colour %1$s</string>
+
+</resources>

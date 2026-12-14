@@ -1,0 +1,2626 @@
+{
+ "generated_by": "scripts/release/licence_inventory.py",
+ "groups": [
+  {
+   "components": [
+    {
+     "author": "Google LLC",
+     "licence": "OFL-1.1",
+     "name": "Google Sans Flex",
+     "notices": [],
+     "role": "App typeface",
+     "texts": [
+      "googlesansflex-ofl-txt-79f7eaf703"
+     ],
+     "url": "https://fonts.google.com/specimen/Google+Sans+Flex",
+     "version": "Variable font"
+    },
+    {
+     "author": "Microsoft Corporation",
+     "licence": "MIT",
+     "name": "Fluent UI System Icons",
+     "notices": [
+      "notice-180c6ad9f2"
+     ],
+     "role": "Icons (geometry bundled through fluent-icons-compose)",
+     "texts": [
+      "fluentuisystemicons-mit-license--69bc45dc42"
+     ],
+     "url": "https://github.com/microsoft/fluentui-system-icons",
+     "version": "e4d15ea"
+    }
+   ],
+   "id": "bundled"
+  },
+  {
+   "components": [
+    {
+     "artifacts": [
+      "activity",
+      "activity-compose",
+      "activity-ktx"
+     ],
+     "licence": "Apache-2.0",
+     "name": "androidx.activity",
+     "notices": [
+      "license-txt-bb28c48e3e"
+     ],
+     "texts": [
+      "apache-2-0-074e6e32c8"
+     ],
+     "url": "https://developer.android.com/jetpack/androidx/releases/activity#1.13.0",
+     "version": "1.13.0"
+    },
+    {
+     "artifacts": [
+      "annotation",
+      "annotation-jvm"
+     ],
+     "licence": "Apache-2.0",
+     "name": "androidx.annotation",
+     "notices": [
+      "license-txt-bb28c48e3e"
+     ],
+     "texts": [
+      "apache-2-0-074e6e32c8"
+     ],
+     "url": "https://developer.android.com/jetpack/androidx/releases/annotation#1.10.0",
+     "version": "1.10.0"
+    },
+    {
+     "artifacts": [
+      "annotation-experimental"
+     ],
+     "licence": "Apache-2.0",
+     "name": "androidx.annotation",
+     "notices": [],
+     "texts": [
+      "apache-2-0-074e6e32c8"
+     ],
+     "url": "https://developer.android.com/jetpack/androidx/releases/annotation#1.4.1",
+     "version": "1.4.1"
+    },
+    {
+     "artifacts": [
+      "appcompat-resources"
+     ],
+     "licence": "Apache-2.0",
+     "name": "androidx.appcompat",
+     "notices": [],
+     "texts": [
+      "apache-2-0-074e6e32c8"
+     ],
+     "url": "https://developer.android.com/jetpack/androidx/releases/appcompat#1.7.1",
+     "version": "1.7.1"
+    },
+    {
+     "artifacts": [
+      "core-common",
+      "core-runtime"
+     ],
+     "licence": "Apache-2.0",
+     "name": "androidx.arch.core",
+     "notices": [],
+     "texts": [
+      "apache-2-0-074e6e32c8"
+     ],
+     "url": "https://developer.android.com/jetpack/androidx/releases/arch-core#2.2.0",
+     "version": "2.2.0"
+    },
+    {
+     "artifacts": [
+      "autofill"
+     ],
+     "licence": "Apache-2.0",
+     "name": "androidx.autofill",
+     "notices": [],
+     "texts": [
+      "apache-2-0-074e6e32c8"
+     ],
+     "url": "https://developer.android.com/jetpack/androidx",
+     "version": "1.0.0"
+    },
+    {
+     "artifacts": [
+      "browser"
+     ],
+     "licence": "Apache-2.0",
+     "name": "androidx.browser",
+     "notices": [
+      "license-txt-bb28c48e3e"
+     ],
+     "texts": [
+      "apache-2-0-074e6e32c8"
+     ],
+     "url": "https://developer.android.com/jetpack/androidx/releases/browser#1.9.0",
+     "version": "1.9.0"
+    },
+    {
+     "artifacts": [
+      "collection",
+      "collection-jvm",
+      "collection-ktx"
+     ],
+     "licence": "Apache-2.0",
+     "name": "androidx.collection",
+     "notices": [
+      "license-txt-bb28c48e3e"
+     ],
+     "texts": [
+      "apache-2-0-074e6e32c8"
+     ],
+     "url": "https://developer.android.com/jetpack/androidx/releases/collection#1.7.0",
+     "version": "1.7.0"
+    },
+    {
+     "artifacts": [
+      "animation",
+      "animation-android",
+      "animation-core",
+      "animation-core-android"
+     ],
+     "licence": "Apache-2.0",
+     "name": "androidx.compose.animation",
+     "notices": [
+      "license-txt-bb28c48e3e"
+     ],
+     "texts": [
+      "apache-2-0-074e6e32c8"
+     ],
+     "url": "https://developer.android.com/jetpack/androidx/releases/compose-animation#1.12.1",
+     "version": "1.12.1"
+    },
+    {
+     "artifacts": [
+      "foundation",
+      "foundation-android",
+      "foundation-layout",
+      "foundation-layout-android"
+     ],
+     "licence": "Apache-2.0",
+     "name": "androidx.compose.foundation",
+     "notices": [
+      "license-txt-bb28c48e3e"
+     ],
+     "texts": [
+      "apache-2-0-074e6e32c8"
+     ],
+     "url": "https://developer.android.com/jetpack/androidx/releases/compose-foundation#1.12.1",
+     "version": "1.12.1"
+    },
+    {
+     "artifacts": [
+      "material-ripple",
+      "material-ripple-android"
+     ],
+     "licence": "Apache-2.0",
+     "name": "androidx.compose.material",
+     "notices": [
+      "license-txt-bb28c48e3e"
+     ],
+     "texts": [
+      "apache-2-0-074e6e32c8"
+     ],
+     "url": "https://developer.android.com/jetpack/androidx/releases/compose-material#1.12.0",
+     "version": "1.12.0"
+    },
+    {
+     "artifacts": [
+      "material3",
+      "material3-android",
+      "material3-ripple",
+      "material3-ripple-android"
+     ],
+     "licence": "Apache-2.0",
+     "name": "androidx.compose.material3",
+     "notices": [
+      "license-txt-bb28c48e3e"
+     ],
+     "texts": [
+      "apache-2-0-074e6e32c8"
+     ],
+     "url": "https://developer.android.com/jetpack/androidx/releases/compose-material3#1.5.0",
+     "version": "1.5.0"
+    },
+    {
+     "artifacts": [
+      "runtime",
+      "runtime-android",
+      "runtime-annotation",
+      "runtime-annotation-android",
+      "runtime-retain",
+      "runtime-retain-android",
+      "runtime-saveable",
+      "runtime-saveable-android"
+     ],
+     "licence": "Apache-2.0",
+     "name": "androidx.compose.runtime",
+     "notices": [
+      "license-txt-bb28c48e3e"
+     ],
+     "texts": [
+      "apache-2-0-074e6e32c8"
+     ],
+     "url": "https://developer.android.com/jetpack/androidx/releases/compose-runtime#1.12.1",
+     "version": "1.12.1"
+    },
+    {
+     "artifacts": [
+      "ui",
+      "ui-android",
+      "ui-geometry",
+      "ui-geometry-android",
+      "ui-graphics",
+      "ui-graphics-android",
+      "ui-text",
+      "ui-text-android",
+      "ui-tooling-preview",
+      "ui-tooling-preview-android",
+      "ui-unit",
+      "ui-unit-android",
+      "ui-util",
+      "ui-util-android"
+     ],
+     "licence": "Apache-2.0",
+     "name": "androidx.compose.ui",
+     "notices": [
+      "license-txt-bb28c48e3e"
+     ],
+     "texts": [
+      "apache-2-0-074e6e32c8"
+     ],
+     "url": "https://developer.android.com/jetpack/androidx/releases/compose-ui#1.12.1",
+     "version": "1.12.1"
+    },
+    {
+     "artifacts": [
+      "concurrent-futures"
+     ],
+     "licence": "Apache-2.0",
+     "name": "androidx.concurrent",
+     "notices": [],
+     "texts": [
+      "apache-2-0-074e6e32c8"
+     ],
+     "url": "https://developer.android.com/topic/libraries/architecture/index.html",
+     "version": "1.1.0"
+    },
+    {
+     "artifacts": [
+      "core-viewtree"
+     ],
+     "licence": "Apache-2.0",
+     "name": "androidx.core",
+     "notices": [
+      "license-txt-bb28c48e3e"
+     ],
+     "texts": [
+      "apache-2-0-074e6e32c8"
+     ],
+     "url": "https://developer.android.com/jetpack/androidx/releases/core#1.0.0",
+     "version": "1.0.0"
+    },
+    {
+     "artifacts": [
+      "core",
+      "core-ktx"
+     ],
+     "licence": "Apache-2.0",
+     "name": "androidx.core",
+     "notices": [
+      "license-txt-bb28c48e3e"
+     ],
+     "texts": [
+      "apache-2-0-074e6e32c8"
+     ],
+     "url": "https://developer.android.com/jetpack/androidx/releases/core#1.19.1",
+     "version": "1.19.1"
+    },
+    {
+     "artifacts": [
+      "core-splashscreen"
+     ],
+     "licence": "Apache-2.0",
+     "name": "androidx.core",
+     "notices": [
+      "license-txt-bb28c48e3e"
+     ],
+     "texts": [
+      "apache-2-0-074e6e32c8"
+     ],
+     "url": "https://developer.android.com/jetpack/androidx/releases/core#1.2.0",
+     "version": "1.2.0"
+    },
+    {
+     "artifacts": [
+      "customview-poolingcontainer"
+     ],
+     "licence": "Apache-2.0",
+     "name": "androidx.customview",
+     "notices": [],
+     "texts": [
+      "apache-2-0-074e6e32c8"
+     ],
+     "url": "https://developer.android.com/jetpack/androidx/releases/customview#1.0.0",
+     "version": "1.0.0"
+    },
+    {
+     "artifacts": [
+      "emoji2"
+     ],
+     "licence": "Apache-2.0",
+     "name": "androidx.emoji2",
+     "notices": [],
+     "texts": [
+      "apache-2-0-074e6e32c8"
+     ],
+     "url": "https://developer.android.com/jetpack/androidx/releases/emoji2#1.4.0",
+     "version": "1.4.0"
+    },
+    {
+     "artifacts": [
+      "exifinterface"
+     ],
+     "licence": "Apache-2.0",
+     "name": "androidx.exifinterface",
+     "notices": [
+      "license-txt-bb28c48e3e"
+     ],
+     "texts": [
+      "apache-2-0-074e6e32c8"
+     ],
+     "url": "https://developer.android.com/jetpack/androidx/releases/exifinterface#1.4.2",
+     "version": "1.4.2"
+    },
+    {
+     "artifacts": [
+      "graphics-path",
+      "graphics-shapes",
+      "graphics-shapes-android"
+     ],
+     "licence": "Apache-2.0",
+     "name": "androidx.graphics",
+     "notices": [
+      "license-txt-bb28c48e3e"
+     ],
+     "texts": [
+      "apache-2-0-074e6e32c8"
+     ],
+     "url": "https://developer.android.com/jetpack/androidx/releases/graphics#1.0.1",
+     "version": "1.0.1"
+    },
+    {
+     "artifacts": [
+      "interpolator"
+     ],
+     "licence": "Apache-2.0",
+     "name": "androidx.interpolator",
+     "notices": [],
+     "texts": [
+      "apache-2-0-074e6e32c8"
+     ],
+     "url": "http://developer.android.com/tools/extras/support-library.html",
+     "version": "1.0.0"
+    },
+    {
+     "artifacts": [
+      "lifecycle-common",
+      "lifecycle-common-java8",
+      "lifecycle-common-jvm",
+      "lifecycle-livedata-core",
+      "lifecycle-process",
+      "lifecycle-runtime",
+      "lifecycle-runtime-android",
+      "lifecycle-runtime-compose",
+      "lifecycle-runtime-compose-android",
+      "lifecycle-runtime-ktx",
+      "lifecycle-runtime-ktx-android",
+      "lifecycle-viewmodel",
+      "lifecycle-viewmodel-android",
+      "lifecycle-viewmodel-compose",
+      "lifecycle-viewmodel-compose-android",
+      "lifecycle-viewmodel-ktx",
+      "lifecycle-viewmodel-navigation3",
+      "lifecycle-viewmodel-navigation3-android",
+      "lifecycle-viewmodel-savedstate",
+      "lifecycle-viewmodel-savedstate-android"
+     ],
+     "licence": "Apache-2.0",
+     "name": "androidx.lifecycle",
+     "notices": [
+      "license-txt-bb28c48e3e"
+     ],
+     "texts": [
+      "apache-2-0-074e6e32c8"
+     ],
+     "url": "https://developer.android.com/jetpack/androidx/releases/lifecycle#2.11.0",
+     "version": "2.11.0"
+    },
+    {
+     "artifacts": [
+      "navigation3-runtime",
+      "navigation3-runtime-android",
+      "navigation3-ui",
+      "navigation3-ui-android"
+     ],
+     "licence": "Apache-2.0",
+     "name": "androidx.navigation3",
+     "notices": [
+      "license-txt-bb28c48e3e"
+     ],
+     "texts": [
+      "apache-2-0-074e6e32c8"
+     ],
+     "url": "https://developer.android.com/jetpack/androidx/releases/navigation3#1.2.2",
+     "version": "1.2.2"
+    },
+    {
+     "artifacts": [
+      "navigationevent",
+      "navigationevent-android",
+      "navigationevent-compose",
+      "navigationevent-compose-android"
+     ],
+     "licence": "Apache-2.0",
+     "name": "androidx.navigationevent",
+     "notices": [
+      "license-txt-bb28c48e3e"
+     ],
+     "texts": [
+      "apache-2-0-074e6e32c8"
+     ],
+     "url": "https://developer.android.com/jetpack/androidx/releases/navigationevent#1.1.1",
+     "version": "1.1.1"
+    },
+    {
+     "artifacts": [
+      "profileinstaller"
+     ],
+     "licence": "Apache-2.0",
+     "name": "androidx.profileinstaller",
+     "notices": [
+      "license-txt-bb28c48e3e"
+     ],
+     "texts": [
+      "apache-2-0-074e6e32c8"
+     ],
+     "url": "https://developer.android.com/jetpack/androidx/releases/profileinstaller#1.4.1",
+     "version": "1.4.1"
+    },
+    {
+     "artifacts": [
+      "savedstate",
+      "savedstate-android",
+      "savedstate-compose",
+      "savedstate-compose-android",
+      "savedstate-ktx"
+     ],
+     "licence": "Apache-2.0",
+     "name": "androidx.savedstate",
+     "notices": [
+      "license-txt-bb28c48e3e"
+     ],
+     "texts": [
+      "apache-2-0-074e6e32c8"
+     ],
+     "url": "https://developer.android.com/jetpack/androidx/releases/savedstate#1.4.0",
+     "version": "1.4.0"
+    },
+    {
+     "artifacts": [
+      "startup-runtime"
+     ],
+     "licence": "Apache-2.0",
+     "name": "androidx.startup",
+     "notices": [],
+     "texts": [
+      "apache-2-0-074e6e32c8"
+     ],
+     "url": "https://developer.android.com/jetpack/androidx/releases/startup#1.1.1",
+     "version": "1.1.1"
+    },
+    {
+     "artifacts": [
+      "tracing",
+      "tracing-android",
+      "tracing-ktx"
+     ],
+     "licence": "Apache-2.0",
+     "name": "androidx.tracing",
+     "notices": [
+      "license-txt-bb28c48e3e"
+     ],
+     "texts": [
+      "apache-2-0-074e6e32c8"
+     ],
+     "url": "https://developer.android.com/jetpack/androidx/releases/tracing#2.0.5",
+     "version": "2.0.5"
+    },
+    {
+     "artifacts": [
+      "vectordrawable",
+      "vectordrawable-animated"
+     ],
+     "licence": "Apache-2.0",
+     "name": "androidx.vectordrawable",
+     "notices": [],
+     "texts": [
+      "apache-2-0-074e6e32c8"
+     ],
+     "url": "https://developer.android.com/jetpack/androidx",
+     "version": "1.1.0"
+    },
+    {
+     "artifacts": [
+      "versionedparcelable"
+     ],
+     "licence": "Apache-2.0",
+     "name": "androidx.versionedparcelable",
+     "notices": [],
+     "texts": [
+      "apache-2-0-074e6e32c8"
+     ],
+     "url": "http://developer.android.com/tools/extras/support-library.html",
+     "version": "1.1.1"
+    },
+    {
+     "artifacts": [
+      "window",
+      "window-core",
+      "window-core-android"
+     ],
+     "licence": "Apache-2.0",
+     "name": "androidx.window",
+     "notices": [
+      "license-txt-bb28c48e3e"
+     ],
+     "texts": [
+      "apache-2-0-074e6e32c8"
+     ],
+     "url": "https://developer.android.com/jetpack/androidx/releases/window#1.5.0",
+     "version": "1.5.0"
+    },
+    {
+     "artifacts": [
+      "accompanist-drawablepainter"
+     ],
+     "licence": "Apache-2.0",
+     "name": "com.google.accompanist",
+     "notices": [],
+     "texts": [
+      "apache-2-0-074e6e32c8"
+     ],
+     "url": "https://github.com/google/accompanist/",
+     "version": "0.37.3"
+    },
+    {
+     "artifacts": [
+      "listenablefuture"
+     ],
+     "licence": "Apache-2.0",
+     "name": "com.google.guava",
+     "notices": [],
+     "texts": [
+      "apache-2-0-074e6e32c8"
+     ],
+     "url": "https://github.com/google/guava",
+     "version": "1.0"
+    },
+    {
+     "artifacts": [
+      "okio",
+      "okio-jvm"
+     ],
+     "licence": "Apache-2.0",
+     "name": "com.squareup.okio",
+     "notices": [],
+     "texts": [
+      "apache-2-0-074e6e32c8"
+     ],
+     "url": "https://github.com/lysine-dev/okio/",
+     "version": "3.18.1"
+    },
+    {
+     "artifacts": [
+      "haze",
+      "haze-android",
+      "haze-blur",
+      "haze-blur-android",
+      "haze-utils",
+      "haze-utils-android"
+     ],
+     "licence": "Apache-2.0",
+     "name": "dev.chrisbanes.haze",
+     "notices": [],
+     "texts": [
+      "apache-2-0-074e6e32c8"
+     ],
+     "url": "https://github.com/chrisbanes/haze/",
+     "version": "2.2.0"
+    },
+    {
+     "artifacts": [
+      "poko-annotations",
+      "poko-annotations-jvm"
+     ],
+     "licence": "Apache-2.0",
+     "name": "dev.drewhamilton.poko",
+     "notices": [],
+     "texts": [
+      "apache-2-0-074e6e32c8"
+     ],
+     "url": "https://github.com/drewhamilton/Poko",
+     "version": "0.18.7"
+    },
+    {
+     "artifacts": [
+      "coil",
+      "coil-android",
+      "coil-compose",
+      "coil-compose-android",
+      "coil-compose-core",
+      "coil-compose-core-android",
+      "coil-core",
+      "coil-core-android"
+     ],
+     "licence": "Apache-2.0",
+     "name": "io.coil-kt.coil3",
+     "notices": [],
+     "texts": [
+      "apache-2-0-074e6e32c8"
+     ],
+     "url": "https://github.com/coil-kt/coil",
+     "version": "3.6.3"
+    },
+    {
+     "artifacts": [
+      "annotations",
+      "annotations-android",
+      "sub-sampling-image",
+      "sub-sampling-image-android",
+      "zoomable",
+      "zoomable-android",
+      "zoomable-image",
+      "zoomable-image-coil3"
+     ],
+     "licence": "Apache-2.0",
+     "name": "me.saket.telephoto",
+     "notices": [],
+     "texts": [
+      "apache-2-0-074e6e32c8"
+     ],
+     "url": "https://github.com/saket/telephoto",
+     "version": "0.19.0"
+    },
+    {
+     "artifacts": [
+      "annotations"
+     ],
+     "licence": "Apache-2.0",
+     "name": "org.jetbrains",
+     "notices": [],
+     "texts": [
+      "apache-2-0-074e6e32c8"
+     ],
+     "url": "https://github.com/JetBrains/java-annotations",
+     "version": "23.0.0"
+    },
+    {
+     "artifacts": [
+      "lifecycle-common",
+      "lifecycle-common-jvm",
+      "lifecycle-runtime",
+      "lifecycle-runtime-android",
+      "lifecycle-runtime-compose",
+      "lifecycle-runtime-compose-android"
+     ],
+     "licence": "Apache-2.0",
+     "name": "org.jetbrains.androidx.lifecycle",
+     "notices": [
+      "license-txt-bb28c48e3e"
+     ],
+     "texts": [
+      "apache-2-0-074e6e32c8"
+     ],
+     "url": "https://github.com/JetBrains/compose-multiplatform",
+     "version": "2.11.0"
+    },
+    {
+     "artifacts": [
+      "savedstate",
+      "savedstate-compose"
+     ],
+     "licence": "Apache-2.0",
+     "name": "org.jetbrains.androidx.savedstate",
+     "notices": [],
+     "texts": [
+      "apache-2-0-074e6e32c8"
+     ],
+     "url": "https://github.com/JetBrains/compose-jb",
+     "version": "1.3.6"
+    },
+    {
+     "artifacts": [
+      "animation",
+      "animation-android",
+      "animation-core",
+      "animation-core-android"
+     ],
+     "licence": "Apache-2.0",
+     "name": "org.jetbrains.compose.animation",
+     "notices": [
+      "license-txt-bb28c48e3e"
+     ],
+     "texts": [
+      "apache-2-0-074e6e32c8"
+     ],
+     "url": "https://github.com/JetBrains/compose-multiplatform",
+     "version": "1.12.2"
+    },
+    {
+     "artifacts": [
+      "foundation",
+      "foundation-android",
+      "foundation-layout",
+      "foundation-layout-android"
+     ],
+     "licence": "Apache-2.0",
+     "name": "org.jetbrains.compose.foundation",
+     "notices": [
+      "license-txt-bb28c48e3e"
+     ],
+     "texts": [
+      "apache-2-0-074e6e32c8"
+     ],
+     "url": "https://github.com/JetBrains/compose-multiplatform",
+     "version": "1.12.2"
+    },
+    {
+     "artifacts": [
+      "runtime",
+      "runtime-android",
+      "runtime-saveable",
+      "runtime-saveable-android"
+     ],
+     "licence": "Apache-2.0",
+     "name": "org.jetbrains.compose.runtime",
+     "notices": [
+      "license-txt-bb28c48e3e"
+     ],
+     "texts": [
+      "apache-2-0-074e6e32c8"
+     ],
+     "url": "https://github.com/JetBrains/compose-multiplatform",
+     "version": "1.12.2"
+    },
+    {
+     "artifacts": [
+      "ui",
+      "ui-android",
+      "ui-geometry",
+      "ui-geometry-android",
+      "ui-graphics",
+      "ui-graphics-android",
+      "ui-text",
+      "ui-text-android",
+      "ui-unit",
+      "ui-unit-android",
+      "ui-util",
+      "ui-util-android"
+     ],
+     "licence": "Apache-2.0",
+     "name": "org.jetbrains.compose.ui",
+     "notices": [
+      "license-txt-bb28c48e3e"
+     ],
+     "texts": [
+      "apache-2-0-074e6e32c8"
+     ],
+     "url": "https://github.com/JetBrains/compose-multiplatform",
+     "version": "1.12.2"
+    },
+    {
+     "artifacts": [
+      "kotlin-android-extensions-runtime",
+      "kotlin-parcelize-runtime"
+     ],
+     "licence": "Apache-2.0",
+     "name": "org.jetbrains.kotlin",
+     "notices": [],
+     "texts": [
+      "apache-2-0-074e6e32c8"
+     ],
+     "url": "https://kotlinlang.org/",
+     "version": "2.1.21"
+    },
+    {
+     "artifacts": [
+      "kotlin-stdlib"
+     ],
+     "licence": "Apache-2.0",
+     "name": "org.jetbrains.kotlin",
+     "notices": [],
+     "texts": [
+      "apache-2-0-074e6e32c8"
+     ],
+     "url": "https://kotlinlang.org/",
+     "version": "2.4.21"
+    },
+    {
+     "artifacts": [
+      "kotlinx-collections-immutable",
+      "kotlinx-collections-immutable-jvm"
+     ],
+     "licence": "Apache-2.0",
+     "name": "org.jetbrains.kotlinx",
+     "notices": [],
+     "texts": [
+      "apache-2-0-074e6e32c8"
+     ],
+     "url": "https://github.com/Kotlin/kotlinx.collections.immutable",
+     "version": "0.4.0"
+    },
+    {
+     "artifacts": [
+      "kotlinx-coroutines-android",
+      "kotlinx-coroutines-bom",
+      "kotlinx-coroutines-core",
+      "kotlinx-coroutines-core-jvm"
+     ],
+     "licence": "Apache-2.0",
+     "name": "org.jetbrains.kotlinx",
+     "notices": [],
+     "texts": [
+      "apache-2-0-074e6e32c8"
+     ],
+     "url": "https://github.com/Kotlin/kotlinx.coroutines",
+     "version": "1.10.2"
+    },
+    {
+     "artifacts": [
+      "kotlinx-serialization-bom",
+      "kotlinx-serialization-core",
+      "kotlinx-serialization-core-jvm",
+      "kotlinx-serialization-json",
+      "kotlinx-serialization-json-jvm"
+     ],
+     "licence": "Apache-2.0",
+     "name": "org.jetbrains.kotlinx",
+     "notices": [],
+     "texts": [
+      "apache-2-0-074e6e32c8"
+     ],
+     "url": "https://github.com/Kotlin/kotlinx.serialization",
+     "version": "1.9.0"
+    },
+    {
+     "artifacts": [
+      "jspecify"
+     ],
+     "licence": "Apache-2.0",
+     "name": "org.jspecify",
+     "notices": [
+      "license-4b9abebc43"
+     ],
+     "texts": [
+      "apache-2-0-074e6e32c8"
+     ],
+     "url": "http://jspecify.org/",
+     "version": "1.0.0"
+    }
+   ],
+   "id": "android"
+  },
+  {
+   "components": [
+    {
+     "licence": "0BSD OR MIT OR Apache-2.0",
+     "name": "adler2",
+     "notices": [],
+     "texts": [
+      "license-0bsd-861399f8c2",
+      "license-apache-56a24963c5",
+      "license-mit-23f18e03dc"
+     ],
+     "url": "https://github.com/oyvindln/adler2",
+     "version": "2.0.1"
+    },
+    {
+     "licence": "MIT OR Apache-2.0",
+     "name": "async-compression",
+     "notices": [],
+     "texts": [
+      "license-apache-143368af97",
+      "license-mit-88d1e3160d"
+     ],
+     "url": "https://github.com/Nullus157/async-compression",
+     "version": "0.4.54"
+    },
+    {
+     "licence": "Apache-2.0 OR MIT",
+     "name": "atomic-waker",
+     "notices": [],
+     "texts": [
+      "license-apache-143368af97",
+      "license-mit-23f18e03dc",
+      "license-third-party-6226d0632e"
+     ],
+     "url": "https://github.com/smol-rs/atomic-waker",
+     "version": "1.1.2"
+    },
+    {
+     "licence": "ISC AND (Apache-2.0 OR ISC)",
+     "name": "aws-lc-rs",
+     "notices": [],
+     "texts": [
+      "license-b50b376e7d"
+     ],
+     "url": "https://github.com/aws/aws-lc-rs",
+     "version": "1.19.0"
+    },
+    {
+     "licence": "ISC AND (Apache-2.0 OR ISC) AND Apache-2.0 AND MIT AND BSD-3-Clause AND (Apache-2.0 OR ISC OR MIT) AND (Apache-2.0 OR ISC OR MIT-0)",
+     "name": "aws-lc-sys",
+     "notices": [],
+     "texts": [
+      "license-728536b416"
+     ],
+     "url": "https://github.com/aws/aws-lc-rs",
+     "version": "0.47.0"
+    },
+    {
+     "licence": "MIT OR Apache-2.0",
+     "name": "base64",
+     "notices": [],
+     "texts": [
+      "license-apache-143368af97",
+      "license-mit-ab499c75a0"
+     ],
+     "url": "https://github.com/marshallpierce/rust-base64",
+     "version": "0.23.1"
+    },
+    {
+     "licence": "MIT OR Apache-2.0",
+     "name": "bitflags",
+     "notices": [],
+     "texts": [
+      "license-apache-143368af97",
+      "license-mit-6485b8ed31"
+     ],
+     "url": "https://github.com/bitflags/bitflags",
+     "version": "2.13.2"
+    },
+    {
+     "licence": "MIT OR Apache-2.0",
+     "name": "block-buffer",
+     "notices": [],
+     "texts": [
+      "license-apache-6aed14a798",
+      "license-mit-98181e7249"
+     ],
+     "url": "https://github.com/RustCrypto/utils",
+     "version": "0.12.2"
+    },
+    {
+     "licence": "Zlib OR Apache-2.0 OR MIT",
+     "name": "bytemuck",
+     "notices": [],
+     "texts": [
+      "license-apache-e3ba223bb1",
+      "license-mit-9df9ba60a1",
+      "license-zlib-84b34dd760"
+     ],
+     "url": "https://github.com/Lokathor/bytemuck",
+     "version": "1.25.2"
+    },
+    {
+     "licence": "Unlicense OR MIT",
+     "name": "byteorder-lite",
+     "notices": [],
+     "texts": [
+      "license-mit-0f96a83840",
+      "unlicense-7e12e5df4b"
+     ],
+     "url": "https://github.com/image-rs/byteorder-lite",
+     "version": "0.1.0"
+    },
+    {
+     "licence": "MIT",
+     "name": "bytes",
+     "notices": [],
+     "texts": [
+      "license-45f522cace"
+     ],
+     "url": "https://github.com/tokio-rs/bytes",
+     "version": "1.12.2"
+    },
+    {
+     "licence": "MIT OR Apache-2.0",
+     "name": "cfg-if",
+     "notices": [],
+     "texts": [
+      "license-apache-143368af97",
+      "license-mit-378f5840b2"
+     ],
+     "url": "https://github.com/rust-lang/cfg-if",
+     "version": "1.0.5"
+    },
+    {
+     "licence": "MIT",
+     "name": "combine",
+     "notices": [],
+     "texts": [
+      "license-09f1f96437"
+     ],
+     "url": "https://github.com/Marwes/combine",
+     "version": "4.6.10"
+    },
+    {
+     "licence": "MIT OR Apache-2.0",
+     "name": "compression-codecs",
+     "notices": [],
+     "texts": [
+      "license-apache-143368af97",
+      "license-mit-88d1e3160d"
+     ],
+     "url": "https://github.com/Nullus157/async-compression",
+     "version": "0.4.49"
+    },
+    {
+     "licence": "MIT OR Apache-2.0",
+     "name": "compression-core",
+     "notices": [],
+     "texts": [
+      "license-apache-143368af97",
+      "license-mit-88d1e3160d"
+     ],
+     "url": "https://github.com/Nullus157/async-compression",
+     "version": "0.4.34"
+    },
+    {
+     "licence": "Apache-2.0 OR MIT",
+     "name": "const-oid",
+     "notices": [],
+     "texts": [
+      "license-apache-6aed14a798",
+      "license-mit-73b9dc2e79"
+     ],
+     "url": "https://github.com/RustCrypto/formats",
+     "version": "0.10.3"
+    },
+    {
+     "licence": "MIT OR Apache-2.0",
+     "name": "cpufeatures",
+     "notices": [],
+     "texts": [
+      "license-apache-6aed14a798",
+      "license-mit-73b9dc2e79"
+     ],
+     "url": "https://github.com/RustCrypto/utils",
+     "version": "0.3.2"
+    },
+    {
+     "licence": "MIT OR Apache-2.0",
+     "name": "crc32fast",
+     "notices": [],
+     "texts": [
+      "license-apache-a8ad31b1c3",
+      "license-mit-61d383b05b"
+     ],
+     "url": "https://github.com/srijs/rust-crc32fast",
+     "version": "1.5.6"
+    },
+    {
+     "licence": "MIT OR Apache-2.0",
+     "name": "crypto-common",
+     "notices": [],
+     "texts": [
+      "license-apache-6aed14a798",
+      "license-mit-d2e7ec5355"
+     ],
+     "url": "https://github.com/RustCrypto/traits",
+     "version": "0.2.2"
+    },
+    {
+     "licence": "MIT OR Apache-2.0",
+     "name": "digest",
+     "notices": [],
+     "texts": [
+      "license-apache-6aed14a798",
+      "license-mit-af59cea35d"
+     ],
+     "url": "https://github.com/RustCrypto/traits",
+     "version": "0.11.3"
+    },
+    {
+     "licence": "MIT OR Apache-2.0",
+     "name": "displaydoc",
+     "notices": [],
+     "texts": [
+      "license-apache-143368af97",
+      "license-mit-23f18e03dc"
+     ],
+     "url": "https://github.com/yaahc/displaydoc",
+     "version": "0.2.7"
+    },
+    {
+     "licence": "Apache-2.0 OR MIT",
+     "name": "equivalent",
+     "notices": [],
+     "texts": [
+      "license-apache-143368af97",
+      "license-mit-7365cc8878"
+     ],
+     "url": "https://github.com/indexmap-rs/equivalent",
+     "version": "1.0.3"
+    },
+    {
+     "licence": "MIT/Apache-2.0",
+     "name": "fallible-iterator",
+     "notices": [],
+     "texts": [
+      "license-apache-a8ad31b1c3",
+      "license-mit-0816e154b1"
+     ],
+     "url": "https://github.com/sfackler/rust-fallible-iterator",
+     "version": "0.3.0"
+    },
+    {
+     "licence": "MIT/Apache-2.0",
+     "name": "fallible-streaming-iterator",
+     "notices": [],
+     "texts": [
+      "license-apache-a8ad31b1c3",
+      "license-mit-8dcec5569a"
+     ],
+     "url": "https://github.com/sfackler/fallible-streaming-iterator",
+     "version": "0.1.9"
+    },
+    {
+     "licence": "MIT OR Apache-2.0",
+     "name": "fdeflate",
+     "notices": [],
+     "texts": [
+      "license-apache-bb28c48e3e",
+      "license-mit-c77a4cf9da"
+     ],
+     "url": "https://github.com/image-rs/fdeflate",
+     "version": "0.3.7"
+    },
+    {
+     "licence": "MIT OR Apache-2.0",
+     "name": "flate2",
+     "notices": [],
+     "texts": [
+      "license-apache-143368af97",
+      "license-mit-025436edff"
+     ],
+     "url": "https://github.com/rust-lang/flate2-rs",
+     "version": "1.1.11"
+    },
+    {
+     "licence": "Apache-2.0 / MIT",
+     "name": "fnv",
+     "notices": [],
+     "texts": [
+      "license-apache-143368af97",
+      "license-mit-65fdb6c76c"
+     ],
+     "url": "https://github.com/servo/rust-fnv",
+     "version": "1.0.7"
+    },
+    {
+     "licence": "Zlib",
+     "name": "foldhash",
+     "notices": [],
+     "texts": [
+      "license-1d4c38d566"
+     ],
+     "url": "https://github.com/orlp/foldhash",
+     "version": "0.2.0"
+    },
+    {
+     "licence": "MIT OR Apache-2.0",
+     "name": "form_urlencoded",
+     "notices": [],
+     "texts": [
+      "license-apache-143368af97",
+      "license-mit-20c7855c36"
+     ],
+     "url": "https://github.com/servo/rust-url",
+     "version": "1.2.3"
+    },
+    {
+     "licence": "MIT OR Apache-2.0",
+     "name": "futures-channel",
+     "notices": [],
+     "texts": [
+      "license-apache-8337133fbd",
+      "license-mit-6652c868f3"
+     ],
+     "url": "https://github.com/rust-lang/futures-rs",
+     "version": "0.3.34"
+    },
+    {
+     "licence": "MIT OR Apache-2.0",
+     "name": "futures-core",
+     "notices": [],
+     "texts": [
+      "license-apache-8337133fbd",
+      "license-mit-6652c868f3"
+     ],
+     "url": "https://github.com/rust-lang/futures-rs",
+     "version": "0.3.34"
+    },
+    {
+     "licence": "MIT OR Apache-2.0",
+     "name": "futures-io",
+     "notices": [],
+     "texts": [
+      "license-apache-8337133fbd",
+      "license-mit-6652c868f3"
+     ],
+     "url": "https://github.com/rust-lang/futures-rs",
+     "version": "0.3.34"
+    },
+    {
+     "licence": "MIT OR Apache-2.0",
+     "name": "futures-macro",
+     "notices": [],
+     "texts": [
+      "license-apache-8337133fbd",
+      "license-mit-6652c868f3"
+     ],
+     "url": "https://github.com/rust-lang/futures-rs",
+     "version": "0.3.34"
+    },
+    {
+     "licence": "MIT OR Apache-2.0",
+     "name": "futures-sink",
+     "notices": [],
+     "texts": [
+      "license-apache-8337133fbd",
+      "license-mit-6652c868f3"
+     ],
+     "url": "https://github.com/rust-lang/futures-rs",
+     "version": "0.3.34"
+    },
+    {
+     "licence": "MIT OR Apache-2.0",
+     "name": "futures-task",
+     "notices": [],
+     "texts": [
+      "license-apache-8337133fbd",
+      "license-mit-6652c868f3"
+     ],
+     "url": "https://github.com/rust-lang/futures-rs",
+     "version": "0.3.34"
+    },
+    {
+     "licence": "MIT OR Apache-2.0",
+     "name": "futures-util",
+     "notices": [],
+     "texts": [
+      "license-apache-8337133fbd",
+      "license-mit-6652c868f3"
+     ],
+     "url": "https://github.com/rust-lang/futures-rs",
+     "version": "0.3.34"
+    },
+    {
+     "licence": "MIT OR Apache-2.0",
+     "name": "getrandom",
+     "notices": [],
+     "texts": [
+      "license-apache-228e997501",
+      "license-mit-42fa16951c"
+     ],
+     "url": "https://github.com/rust-random/getrandom",
+     "version": "0.2.17"
+    },
+    {
+     "licence": "MIT OR Apache-2.0",
+     "name": "getrandom",
+     "notices": [],
+     "texts": [
+      "license-apache-228e997501",
+      "license-mit-523a42c25d"
+     ],
+     "url": "https://github.com/rust-random/getrandom",
+     "version": "0.4.4"
+    },
+    {
+     "licence": "MIT",
+     "name": "h2",
+     "notices": [],
+     "texts": [
+      "license-b21623012e"
+     ],
+     "url": "https://github.com/hyperium/h2",
+     "version": "0.4.21"
+    },
+    {
+     "licence": "MIT OR Apache-2.0",
+     "name": "hashbrown",
+     "notices": [],
+     "texts": [
+      "license-apache-143368af97",
+      "license-mit-ff8f68cb07"
+     ],
+     "url": "https://github.com/rust-lang/hashbrown",
+     "version": "0.17.2"
+    },
+    {
+     "licence": "MIT OR Apache-2.0",
+     "name": "hashlink",
+     "notices": [],
+     "texts": [
+      "license-apache-af975c9737",
+      "license-mit-f1fa5f9e9d"
+     ],
+     "url": "https://github.com/djc/hashlink",
+     "version": "0.12.3"
+    },
+    {
+     "licence": "MIT OR Apache-2.0",
+     "name": "http",
+     "notices": [],
+     "texts": [
+      "license-apache-336977372a",
+      "license-mit-dc91f8200e"
+     ],
+     "url": "https://github.com/hyperium/http",
+     "version": "1.6.0"
+    },
+    {
+     "licence": "MIT",
+     "name": "http-body",
+     "notices": [],
+     "texts": [
+      "license-248378d0a3"
+     ],
+     "url": "https://github.com/hyperium/http-body",
+     "version": "1.1.0"
+    },
+    {
+     "licence": "MIT",
+     "name": "http-body-util",
+     "notices": [],
+     "texts": [
+      "license-248378d0a3"
+     ],
+     "url": "https://github.com/hyperium/http-body",
+     "version": "0.1.5"
+    },
+    {
+     "licence": "MIT OR Apache-2.0",
+     "name": "httparse",
+     "notices": [],
+     "texts": [
+      "license-apache-143368af97",
+      "license-mit-1626f2c950"
+     ],
+     "url": "https://github.com/seanmonstar/httparse",
+     "version": "1.10.1"
+    },
+    {
+     "licence": "MIT OR Apache-2.0",
+     "name": "httpdate",
+     "notices": [],
+     "texts": [
+      "license-apache-4d10fe5f3a",
+      "license-mit-934887691e"
+     ],
+     "url": "https://github.com/pyfisch/httpdate",
+     "version": "1.0.3"
+    },
+    {
+     "licence": "MIT OR Apache-2.0",
+     "name": "hybrid-array",
+     "notices": [],
+     "texts": [
+      "license-apache-6aed14a798",
+      "license-mit-70c9d40f1f"
+     ],
+     "url": "https://github.com/RustCrypto/hybrid-array",
+     "version": "0.4.16"
+    },
+    {
+     "licence": "MIT",
+     "name": "hyper",
+     "notices": [],
+     "texts": [
+      "license-2d01890414"
+     ],
+     "url": "https://github.com/hyperium/hyper",
+     "version": "1.13.1"
+    },
+    {
+     "licence": "Apache-2.0 OR ISC OR MIT",
+     "name": "hyper-rustls",
+     "notices": [],
+     "texts": [
+      "license-apache-143368af97",
+      "license-isc-7cfafc877e",
+      "license-mit-709e3175b4"
+     ],
+     "url": "https://github.com/rustls/hyper-rustls",
+     "version": "0.27.10"
+    },
+    {
+     "licence": "MIT",
+     "name": "hyper-util",
+     "notices": [],
+     "texts": [
+      "license-9e0a97848e"
+     ],
+     "url": "https://github.com/hyperium/hyper-util",
+     "version": "0.1.22"
+    },
+    {
+     "licence": "Unicode-3.0",
+     "name": "icu_collections",
+     "notices": [],
+     "texts": [
+      "license-f367c1b8e1"
+     ],
+     "url": "https://github.com/unicode-org/icu4x",
+     "version": "2.4.0"
+    },
+    {
+     "licence": "Unicode-3.0",
+     "name": "icu_locale_core",
+     "notices": [],
+     "texts": [
+      "license-f367c1b8e1"
+     ],
+     "url": "https://github.com/unicode-org/icu4x",
+     "version": "2.4.0"
+    },
+    {
+     "licence": "Unicode-3.0",
+     "name": "icu_normalizer",
+     "notices": [],
+     "texts": [
+      "license-f367c1b8e1"
+     ],
+     "url": "https://github.com/unicode-org/icu4x",
+     "version": "2.4.0"
+    },
+    {
+     "licence": "Unicode-3.0",
+     "name": "icu_normalizer_data",
+     "notices": [],
+     "texts": [
+      "license-f367c1b8e1"
+     ],
+     "url": "https://github.com/unicode-org/icu4x",
+     "version": "2.4.0"
+    },
+    {
+     "licence": "Unicode-3.0",
+     "name": "icu_properties",
+     "notices": [],
+     "texts": [
+      "license-f367c1b8e1"
+     ],
+     "url": "https://github.com/unicode-org/icu4x",
+     "version": "2.4.0"
+    },
+    {
+     "licence": "Unicode-3.0",
+     "name": "icu_properties_data",
+     "notices": [],
+     "texts": [
+      "license-f367c1b8e1"
+     ],
+     "url": "https://github.com/unicode-org/icu4x",
+     "version": "2.4.0"
+    },
+    {
+     "licence": "Unicode-3.0",
+     "name": "icu_provider",
+     "notices": [],
+     "texts": [
+      "license-f367c1b8e1"
+     ],
+     "url": "https://github.com/unicode-org/icu4x",
+     "version": "2.4.0"
+    },
+    {
+     "licence": "MIT OR Apache-2.0",
+     "name": "idna",
+     "notices": [],
+     "texts": [
+      "license-apache-143368af97",
+      "license-mit-b38f11f609"
+     ],
+     "url": "https://github.com/servo/rust-url/",
+     "version": "1.1.0"
+    },
+    {
+     "licence": "Apache-2.0 OR MIT",
+     "name": "idna_adapter",
+     "notices": [],
+     "texts": [
+      "license-apache-143368af97",
+      "license-mit-8b43ce8acc"
+     ],
+     "url": "https://github.com/hsivonen/idna_adapter",
+     "version": "1.2.2"
+    },
+    {
+     "licence": "MIT OR Apache-2.0",
+     "name": "image",
+     "notices": [],
+     "texts": [
+      "license-apache-bb28c48e3e",
+      "license-mit-c77a4cf9da"
+     ],
+     "url": "https://github.com/image-rs/image",
+     "version": "0.25.10"
+    },
+    {
+     "licence": "MIT OR Apache-2.0",
+     "name": "image-webp",
+     "notices": [],
+     "texts": [
+      "license-apache-bb28c48e3e",
+      "license-mit-c77a4cf9da"
+     ],
+     "url": "https://github.com/image-rs/image-webp",
+     "version": "0.2.5"
+    },
+    {
+     "licence": "Apache-2.0 OR MIT",
+     "name": "indexmap",
+     "notices": [],
+     "texts": [
+      "license-apache-143368af97",
+      "license-mit-ecc269ef87"
+     ],
+     "url": "https://github.com/indexmap-rs/indexmap",
+     "version": "2.14.2"
+    },
+    {
+     "licence": "MIT OR Apache-2.0",
+     "name": "ipnet",
+     "notices": [],
+     "texts": [
+      "license-apache-6366ebae0a",
+      "license-mit-47dc9ff291"
+     ],
+     "url": "https://github.com/krisprice/ipnet",
+     "version": "2.12.3"
+    },
+    {
+     "licence": "MIT OR Apache-2.0",
+     "name": "itoa",
+     "notices": [],
+     "texts": [
+      "license-apache-b30df9a484",
+      "license-mit-23f18e03dc"
+     ],
+     "url": "https://github.com/dtolnay/itoa",
+     "version": "1.0.19"
+    },
+    {
+     "licence": "MIT OR Apache-2.0",
+     "name": "jni",
+     "notices": [],
+     "texts": [
+      "apache-2-0-074e6e32c8"
+     ],
+     "url": "https://github.com/jni-rs/jni-rs",
+     "version": "0.22.4"
+    },
+    {
+     "licence": "MIT OR Apache-2.0",
+     "name": "jni-macros",
+     "notices": [],
+     "texts": [
+      "apache-2-0-074e6e32c8"
+     ],
+     "url": "https://github.com/jni-rs/jni-rs",
+     "version": "0.22.4"
+    },
+    {
+     "licence": "MIT OR Apache-2.0",
+     "name": "jni-sys",
+     "notices": [],
+     "texts": [
+      "license-apache-a8ad31b1c3",
+      "license-mit-1d85bd754b"
+     ],
+     "url": "https://github.com/jni-rs/jni-sys",
+     "version": "0.4.1"
+    },
+    {
+     "licence": "MIT OR Apache-2.0",
+     "name": "jni-sys-macros",
+     "notices": [],
+     "texts": [
+      "apache-2-0-074e6e32c8"
+     ],
+     "url": "https://github.com/jni-rs/jni-sys",
+     "version": "0.4.1"
+    },
+    {
+     "licence": "MIT OR Apache-2.0",
+     "name": "lazy_static",
+     "notices": [],
+     "texts": [
+      "license-apache-143368af97",
+      "license-mit-23f18e03dc"
+     ],
+     "url": "https://github.com/rust-lang-nursery/lazy-static.rs",
+     "version": "1.5.1"
+    },
+    {
+     "licence": "MIT OR Apache-2.0",
+     "name": "libc",
+     "notices": [],
+     "texts": [
+      "license-apache-b30df9a484",
+      "license-mit-123a331b5d"
+     ],
+     "url": "https://github.com/rust-lang/libc",
+     "version": "0.2.191"
+    },
+    {
+     "licence": "MIT",
+     "name": "libsqlite3-sys",
+     "notices": [],
+     "texts": [
+      "license-c10c1f2733"
+     ],
+     "url": "https://github.com/rusqlite/rusqlite",
+     "version": "0.41.0"
+    },
+    {
+     "licence": "Unicode-3.0",
+     "name": "litemap",
+     "notices": [],
+     "texts": [
+      "license-f367c1b8e1"
+     ],
+     "url": "https://github.com/unicode-org/icu4x",
+     "version": "0.8.3"
+    },
+    {
+     "licence": "MIT OR Apache-2.0",
+     "name": "log",
+     "notices": [],
+     "texts": [
+      "license-apache-143368af97",
+      "license-mit-6485b8ed31"
+     ],
+     "url": "https://github.com/rust-lang/log",
+     "version": "0.4.35"
+    },
+    {
+     "licence": "MIT OR Apache-2.0",
+     "name": "md-5",
+     "notices": [],
+     "texts": [
+      "license-apache-6aed14a798",
+      "license-mit-831e0f43ad"
+     ],
+     "url": "https://github.com/RustCrypto/hashes",
+     "version": "0.11.0"
+    },
+    {
+     "licence": "Unlicense OR MIT",
+     "name": "memchr",
+     "notices": [],
+     "texts": [
+      "copying-01c266bced",
+      "license-mit-0f96a83840",
+      "unlicense-7e12e5df4b"
+     ],
+     "url": "https://github.com/BurntSushi/memchr",
+     "version": "2.8.4"
+    },
+    {
+     "licence": "MIT OR Zlib OR Apache-2.0",
+     "name": "miniz_oxide",
+     "notices": [],
+     "texts": [
+      "license-4108245a1f",
+      "license-apache-md-bb28c48e3e",
+      "license-mit-md-799e9ca9d1",
+      "license-zlib-md-0a54e647fe"
+     ],
+     "url": "https://github.com/Frommi/miniz_oxide/tree/master/miniz_oxide",
+     "version": "0.8.9"
+    },
+    {
+     "licence": "MIT OR Zlib OR Apache-2.0",
+     "name": "miniz_oxide",
+     "notices": [],
+     "texts": [
+      "license-4108245a1f",
+      "license-apache-md-bb28c48e3e",
+      "license-mit-md-799e9ca9d1",
+      "license-zlib-md-0a54e647fe"
+     ],
+     "url": "https://github.com/Frommi/miniz_oxide/tree/master/miniz_oxide",
+     "version": "0.9.1"
+    },
+    {
+     "licence": "MIT",
+     "name": "mio",
+     "notices": [],
+     "texts": [
+      "license-07919255c7"
+     ],
+     "url": "https://github.com/tokio-rs/mio",
+     "version": "1.2.5"
+    },
+    {
+     "licence": "BSD-3-Clause OR Apache-2.0",
+     "name": "moxcms",
+     "notices": [],
+     "texts": [
+      "license-apache-md-eefdaaf8f4",
+      "license-md-4b6c5ac5c5"
+     ],
+     "url": "https://github.com/awxkee/moxcms.git",
+     "version": "0.8.2"
+    },
+    {
+     "licence": "MIT OR Apache-2.0",
+     "name": "num-traits",
+     "notices": [],
+     "texts": [
+      "license-apache-143368af97",
+      "license-mit-6485b8ed31"
+     ],
+     "url": "https://github.com/rust-num/num-traits",
+     "version": "0.2.19"
+    },
+    {
+     "licence": "MIT OR Apache-2.0",
+     "name": "once_cell",
+     "notices": [],
+     "texts": [
+      "license-apache-143368af97",
+      "license-mit-23f18e03dc"
+     ],
+     "url": "https://github.com/matklad/once_cell",
+     "version": "1.21.4"
+    },
+    {
+     "licence": "MIT OR Apache-2.0",
+     "name": "percent-encoding",
+     "notices": [],
+     "texts": [
+      "license-apache-143368af97",
+      "license-mit-b38f11f609"
+     ],
+     "url": "https://github.com/servo/rust-url/",
+     "version": "2.3.2"
+    },
+    {
+     "licence": "Apache-2.0 OR MIT",
+     "name": "pin-project-lite",
+     "notices": [],
+     "texts": [
+      "license-apache-bb28c48e3e",
+      "license-mit-23f18e03dc"
+     ],
+     "url": "https://github.com/taiki-e/pin-project-lite",
+     "version": "0.2.19"
+    },
+    {
+     "licence": "MIT OR Apache-2.0",
+     "name": "png",
+     "notices": [],
+     "texts": [
+      "license-apache-143368af97",
+      "license-mit-eaf40297c7"
+     ],
+     "url": "https://github.com/image-rs/image-png",
+     "version": "0.18.1"
+    },
+    {
+     "licence": "Unicode-3.0",
+     "name": "potential_utf",
+     "notices": [],
+     "texts": [
+      "license-f367c1b8e1"
+     ],
+     "url": "https://github.com/unicode-org/icu4x",
+     "version": "0.1.6"
+    },
+    {
+     "licence": "MIT OR Apache-2.0",
+     "name": "proc-macro2",
+     "notices": [],
+     "texts": [
+      "license-apache-b30df9a484",
+      "license-mit-23f18e03dc"
+     ],
+     "url": "https://github.com/dtolnay/proc-macro2",
+     "version": "1.0.107"
+    },
+    {
+     "licence": "BSD-3-Clause OR Apache-2.0",
+     "name": "pxfm",
+     "notices": [],
+     "texts": [
+      "license-apache-md-eefdaaf8f4",
+      "license-md-4b6c5ac5c5"
+     ],
+     "url": "https://github.com/awxkee/pxfm",
+     "version": "0.2.1"
+    },
+    {
+     "licence": "MIT/Apache-2.0",
+     "name": "quick-error",
+     "notices": [],
+     "texts": [
+      "license-apache-a8ad31b1c3",
+      "license-mit-058f01fe18"
+     ],
+     "url": "http://github.com/tailhook/quick-error",
+     "version": "2.0.1"
+    },
+    {
+     "licence": "MIT OR Apache-2.0",
+     "name": "quote",
+     "notices": [],
+     "texts": [
+      "license-apache-b30df9a484",
+      "license-mit-23f18e03dc"
+     ],
+     "url": "https://github.com/dtolnay/quote",
+     "version": "1.0.47"
+    },
+    {
+     "licence": "MIT OR Apache-2.0",
+     "name": "reqwest",
+     "notices": [],
+     "texts": [
+      "license-apache-2ffc690beb",
+      "license-mit-917c0fe022"
+     ],
+     "url": "https://github.com/seanmonstar/reqwest",
+     "version": "0.13.5"
+    },
+    {
+     "licence": "Apache-2.0 AND ISC",
+     "name": "ring",
+     "notices": [],
+     "texts": [
+      "license-b3d734001a",
+      "license-boringssl-0d872bb685",
+      "license-other-bits-f025ccfb7d"
+     ],
+     "url": "https://github.com/briansmith/ring",
+     "version": "0.17.14"
+    },
+    {
+     "licence": "MIT",
+     "name": "rusqlite",
+     "notices": [],
+     "texts": [
+      "license-c10c1f2733"
+     ],
+     "url": "https://github.com/rusqlite/rusqlite",
+     "version": "0.44.0"
+    },
+    {
+     "licence": "Apache-2.0 OR ISC OR MIT",
+     "name": "rustls",
+     "notices": [],
+     "texts": [
+      "license-apache-143368af97",
+      "license-isc-7cfafc877e",
+      "license-mit-709e3175b4"
+     ],
+     "url": "https://github.com/rustls/rustls",
+     "version": "0.23.48"
+    },
+    {
+     "licence": "MIT OR Apache-2.0",
+     "name": "rustls-pki-types",
+     "notices": [],
+     "texts": [
+      "license-apache-c12c816484",
+      "license-mit-9117d922e6"
+     ],
+     "url": "https://github.com/rustls/pki-types",
+     "version": "1.16.0"
+    },
+    {
+     "licence": "MIT OR Apache-2.0",
+     "name": "rustls-platform-verifier",
+     "notices": [],
+     "texts": [
+      "license-apache-50e6751797",
+      "license-mit-1c7cf76689"
+     ],
+     "url": "https://github.com/rustls/rustls-platform-verifier",
+     "version": "0.7.1"
+    },
+    {
+     "licence": "MIT OR Apache-2.0",
+     "name": "rustls-platform-verifier-android",
+     "notices": [],
+     "texts": [
+      "apache-2-0-074e6e32c8"
+     ],
+     "url": "https://github.com/rustls/rustls-platform-verifier",
+     "version": "0.2.0"
+    },
+    {
+     "licence": "ISC",
+     "name": "rustls-webpki",
+     "notices": [],
+     "texts": [
+      "license-5b698ca138"
+     ],
+     "url": "https://github.com/rustls/webpki",
+     "version": "0.103.17"
+    },
+    {
+     "licence": "Apache-2.0 OR BSL-1.0",
+     "name": "ryu",
+     "notices": [],
+     "texts": [
+      "license-apache-b30df9a484",
+      "license-boost-c9bff75738"
+     ],
+     "url": "https://github.com/dtolnay/ryu",
+     "version": "1.0.23"
+    },
+    {
+     "licence": "MIT OR Apache-2.0",
+     "name": "serde",
+     "notices": [],
+     "texts": [
+      "license-apache-b30df9a484",
+      "license-mit-23f18e03dc"
+     ],
+     "url": "https://github.com/serde-rs/serde",
+     "version": "1.0.230"
+    },
+    {
+     "licence": "MIT OR Apache-2.0",
+     "name": "serde_core",
+     "notices": [],
+     "texts": [
+      "license-apache-b30df9a484",
+      "license-mit-23f18e03dc"
+     ],
+     "url": "https://github.com/serde-rs/serde",
+     "version": "1.0.230"
+    },
+    {
+     "licence": "MIT OR Apache-2.0",
+     "name": "serde_derive",
+     "notices": [],
+     "texts": [
+      "license-apache-b30df9a484",
+      "license-mit-23f18e03dc"
+     ],
+     "url": "https://github.com/serde-rs/serde",
+     "version": "1.0.230"
+    },
+    {
+     "licence": "MIT OR Apache-2.0",
+     "name": "serde_json",
+     "notices": [],
+     "texts": [
+      "license-apache-b30df9a484",
+      "license-mit-23f18e03dc"
+     ],
+     "url": "https://github.com/serde-rs/json",
+     "version": "1.0.157"
+    },
+    {
+     "licence": "MIT/Apache-2.0",
+     "name": "serde_urlencoded",
+     "notices": [],
+     "texts": [
+      "license-apache-b30df9a484",
+      "license-mit-b9eb266294"
+     ],
+     "url": "https://github.com/nox/serde_urlencoded",
+     "version": "0.7.1"
+    },
+    {
+     "licence": "MIT OR Apache-2.0",
+     "name": "sha2",
+     "notices": [],
+     "texts": [
+      "license-apache-6aed14a798",
+      "license-mit-831e0f43ad"
+     ],
+     "url": "https://github.com/RustCrypto/hashes",
+     "version": "0.11.3"
+    },
+    {
+     "licence": "MIT",
+     "name": "sharded-slab",
+     "notices": [],
+     "texts": [
+      "license-eafbfa606b"
+     ],
+     "url": "https://github.com/hawkw/sharded-slab",
+     "version": "0.1.7"
+    },
+    {
+     "licence": "MIT",
+     "name": "simd-adler32",
+     "notices": [],
+     "texts": [
+      "license-md-42a3517023"
+     ],
+     "url": "https://github.com/mcountryman/simd-adler32",
+     "version": "0.3.10"
+    },
+    {
+     "licence": "Apache-2.0 OR MIT",
+     "name": "simd_cesu8",
+     "notices": [],
+     "texts": [
+      "license-apache-143368af97",
+      "license-mit-23f18e03dc"
+     ],
+     "url": "https://github.com/seancroach/simd_cesu8",
+     "version": "1.2.1"
+    },
+    {
+     "licence": "MIT OR Apache-2.0",
+     "name": "simdutf8",
+     "notices": [],
+     "texts": [
+      "license-apache-bb28c48e3e",
+      "license-mit-508a77d2e7"
+     ],
+     "url": "https://github.com/rusticstuff/simdutf8",
+     "version": "0.1.5"
+    },
+    {
+     "licence": "MIT",
+     "name": "slab",
+     "notices": [],
+     "texts": [
+      "license-8ce0830173"
+     ],
+     "url": "https://github.com/tokio-rs/slab",
+     "version": "0.4.12"
+    },
+    {
+     "licence": "MIT OR Apache-2.0",
+     "name": "smallvec",
+     "notices": [],
+     "texts": [
+      "license-apache-143368af97",
+      "license-mit-0b28172679"
+     ],
+     "url": "https://github.com/smallvec/smallvec",
+     "version": "1.16.6"
+    },
+    {
+     "licence": "MIT OR Apache-2.0",
+     "name": "socket2",
+     "notices": [],
+     "texts": [
+      "license-apache-143368af97",
+      "license-mit-378f5840b2"
+     ],
+     "url": "https://github.com/rust-lang/socket2",
+     "version": "0.6.5"
+    },
+    {
+     "licence": "MIT OR Apache-2.0",
+     "name": "stable_deref_trait",
+     "notices": [],
+     "texts": [
+      "license-apache-143368af97",
+      "license-mit-3c125f249f"
+     ],
+     "url": "https://github.com/storyyeller/stable_deref_trait",
+     "version": "1.2.1"
+    },
+    {
+     "licence": "BSD-3-Clause",
+     "name": "subtle",
+     "notices": [],
+     "texts": [
+      "license-cc0332a88c"
+     ],
+     "url": "https://github.com/dalek-cryptography/subtle",
+     "version": "2.6.1"
+    },
+    {
+     "licence": "MIT OR Apache-2.0",
+     "name": "syn",
+     "notices": [],
+     "texts": [
+      "license-apache-b30df9a484",
+      "license-mit-23f18e03dc"
+     ],
+     "url": "https://github.com/dtolnay/syn",
+     "version": "2.0.119"
+    },
+    {
+     "licence": "MIT OR Apache-2.0",
+     "name": "syn",
+     "notices": [],
+     "texts": [
+      "license-apache-b30df9a484",
+      "license-mit-23f18e03dc"
+     ],
+     "url": "https://github.com/dtolnay/syn",
+     "version": "3.0.10"
+    },
+    {
+     "licence": "Apache-2.0",
+     "name": "sync_wrapper",
+     "notices": [],
+     "texts": [
+      "license-bb28c48e3e"
+     ],
+     "url": "https://github.com/Actyx/sync_wrapper",
+     "version": "1.0.3"
+    },
+    {
+     "licence": "MIT",
+     "name": "synstructure",
+     "notices": [],
+     "texts": [
+      "license-219920e865"
+     ],
+     "url": "https://github.com/mystor/synstructure",
+     "version": "0.14.0"
+    },
+    {
+     "licence": "MIT OR Apache-2.0",
+     "name": "thiserror",
+     "notices": [],
+     "texts": [
+      "license-apache-b30df9a484",
+      "license-mit-23f18e03dc"
+     ],
+     "url": "https://github.com/dtolnay/thiserror",
+     "version": "2.0.21"
+    },
+    {
+     "licence": "MIT OR Apache-2.0",
+     "name": "thiserror-impl",
+     "notices": [],
+     "texts": [
+      "license-apache-b30df9a484",
+      "license-mit-23f18e03dc"
+     ],
+     "url": "https://github.com/dtolnay/thiserror",
+     "version": "2.0.21"
+    },
+    {
+     "licence": "MIT OR Apache-2.0",
+     "name": "thread_local",
+     "notices": [],
+     "texts": [
+      "license-apache-143368af97",
+      "license-mit-c9a75f18b9"
+     ],
+     "url": "https://github.com/Amanieu/thread_local-rs",
+     "version": "1.1.10"
+    },
+    {
+     "licence": "Unicode-3.0",
+     "name": "tinystr",
+     "notices": [],
+     "texts": [
+      "license-f367c1b8e1"
+     ],
+     "url": "https://github.com/unicode-org/icu4x",
+     "version": "0.8.5"
+    },
+    {
+     "licence": "MIT",
+     "name": "tokio",
+     "notices": [],
+     "texts": [
+      "license-253cd04c67"
+     ],
+     "url": "https://github.com/tokio-rs/tokio",
+     "version": "1.54.1"
+    },
+    {
+     "licence": "MIT",
+     "name": "tokio-macros",
+     "notices": [],
+     "texts": [
+      "license-0b83dc40cb"
+     ],
+     "url": "https://github.com/tokio-rs/tokio",
+     "version": "2.7.2"
+    },
+    {
+     "licence": "MIT OR Apache-2.0",
+     "name": "tokio-rustls",
+     "notices": [],
+     "texts": [
+      "license-apache-aacc68583a",
+      "license-mit-e20fa2b8e0"
+     ],
+     "url": "https://github.com/rustls/tokio-rustls",
+     "version": "0.26.6"
+    },
+    {
+     "licence": "MIT",
+     "name": "tokio-util",
+     "notices": [],
+     "texts": [
+      "license-253cd04c67"
+     ],
+     "url": "https://github.com/tokio-rs/tokio",
+     "version": "0.7.20"
+    },
+    {
+     "licence": "MIT",
+     "name": "tower",
+     "notices": [],
+     "texts": [
+      "license-4249c8e6c5"
+     ],
+     "url": "https://github.com/tower-rs/tower",
+     "version": "0.5.3"
+    },
+    {
+     "licence": "MIT",
+     "name": "tower-http",
+     "notices": [],
+     "texts": [
+      "license-5049cf4649"
+     ],
+     "url": "https://github.com/tower-rs/tower-http",
+     "version": "0.6.11"
+    },
+    {
+     "licence": "MIT",
+     "name": "tower-layer",
+     "notices": [],
+     "texts": [
+      "license-4249c8e6c5"
+     ],
+     "url": "https://github.com/tower-rs/tower",
+     "version": "0.3.3"
+    },
+    {
+     "licence": "MIT",
+     "name": "tower-service",
+     "notices": [],
+     "texts": [
+      "license-4249c8e6c5"
+     ],
+     "url": "https://github.com/tower-rs/tower",
+     "version": "0.3.3"
+    },
+    {
+     "licence": "MIT",
+     "name": "tracing",
+     "notices": [],
+     "texts": [
+      "license-898b1ae982"
+     ],
+     "url": "https://github.com/tokio-rs/tracing",
+     "version": "0.1.44"
+    },
+    {
+     "licence": "MIT",
+     "name": "tracing-attributes",
+     "notices": [],
+     "texts": [
+      "license-898b1ae982"
+     ],
+     "url": "https://github.com/tokio-rs/tracing",
+     "version": "0.1.31"
+    },
+    {
+     "licence": "MIT",
+     "name": "tracing-core",
+     "notices": [],
+     "texts": [
+      "license-898b1ae982"
+     ],
+     "url": "https://github.com/tokio-rs/tracing",
+     "version": "0.1.36"
+    },
+    {
+     "licence": "MIT",
+     "name": "tracing-subscriber",
+     "notices": [],
+     "texts": [
+      "license-898b1ae982"
+     ],
+     "url": "https://github.com/tokio-rs/tracing",
+     "version": "0.3.23"
+    },
+    {
+     "licence": "MIT",
+     "name": "try-lock",
+     "notices": [],
+     "texts": [
+      "license-8b62775bac"
+     ],
+     "url": "https://github.com/seanmonstar/try-lock",
+     "version": "0.2.5"
+    },
+    {
+     "licence": "MIT OR Apache-2.0",
+     "name": "typenum",
+     "notices": [],
+     "texts": [
+      "license-36bb253818",
+      "license-apache-adb48f9ee5",
+      "license-mit-a825bd853a"
+     ],
+     "url": "https://github.com/paholg/typenum",
+     "version": "1.20.1"
+    },
+    {
+     "licence": "(MIT OR Apache-2.0) AND Unicode-3.0",
+     "name": "unicode-ident",
+     "notices": [],
+     "texts": [
+      "license-apache-b30df9a484",
+      "license-mit-23f18e03dc",
+      "license-unicode-f7db810517"
+     ],
+     "url": "https://github.com/dtolnay/unicode-ident",
+     "version": "1.0.27"
+    },
+    {
+     "licence": "ISC",
+     "name": "untrusted",
+     "notices": [],
+     "texts": [
+      "license-txt-7abd9b6960"
+     ],
+     "url": "https://github.com/briansmith/untrusted",
+     "version": "0.9.0"
+    },
+    {
+     "licence": "MIT OR Apache-2.0",
+     "name": "url",
+     "notices": [],
+     "texts": [
+      "license-apache-143368af97",
+      "license-mit-b38f11f609"
+     ],
+     "url": "https://github.com/servo/rust-url",
+     "version": "2.5.9"
+    },
+    {
+     "licence": "Apache-2.0 OR MIT",
+     "name": "utf8_iter",
+     "notices": [],
+     "texts": [
+      "license-apache-50e6751797",
+      "license-mit-3fa4ca83dc"
+     ],
+     "url": "https://github.com/hsivonen/utf8_iter",
+     "version": "1.1.0"
+    },
+    {
+     "licence": "Apache-2.0 OR MIT",
+     "name": "utf_types",
+     "notices": [],
+     "texts": [
+      "license-apache-50e6751797",
+      "license-mit-3fa4ca83dc"
+     ],
+     "url": "https://github.com/hsivonen/utf_types",
+     "version": "1.0.0"
+    },
+    {
+     "licence": "MIT",
+     "name": "want",
+     "notices": [],
+     "texts": [
+      "license-96d741569b"
+     ],
+     "url": "https://github.com/seanmonstar/want",
+     "version": "0.3.2"
+    },
+    {
+     "licence": "CDLA-Permissive-2.0",
+     "name": "webpki-roots",
+     "notices": [],
+     "texts": [
+      "license-e271993808"
+     ],
+     "url": "https://github.com/rustls/webpki-roots",
+     "version": "1.0.12"
+    },
+    {
+     "licence": "Unicode-3.0",
+     "name": "writeable",
+     "notices": [],
+     "texts": [
+      "license-f367c1b8e1"
+     ],
+     "url": "https://github.com/unicode-org/icu4x",
+     "version": "0.6.4"
+    },
+    {
+     "licence": "Unicode-3.0",
+     "name": "yoke",
+     "notices": [],
+     "texts": [
+      "license-f367c1b8e1"
+     ],
+     "url": "https://github.com/unicode-org/icu4x",
+     "version": "0.8.4"
+    },
+    {
+     "licence": "Unicode-3.0",
+     "name": "yoke-derive",
+     "notices": [],
+     "texts": [
+      "license-f367c1b8e1"
+     ],
+     "url": "https://github.com/unicode-org/icu4x",
+     "version": "0.8.4"
+    },
+    {
+     "licence": "Unicode-3.0",
+     "name": "zerofrom",
+     "notices": [],
+     "texts": [
+      "license-f367c1b8e1"
+     ],
+     "url": "https://github.com/unicode-org/icu4x",
+     "version": "0.1.8"
+    },
+    {
+     "licence": "Unicode-3.0",
+     "name": "zerofrom-derive",
+     "notices": [],
+     "texts": [
+      "license-f367c1b8e1"
+     ],
+     "url": "https://github.com/unicode-org/icu4x",
+     "version": "0.1.8"
+    },
+    {
+     "licence": "Apache-2.0 OR MIT",
+     "name": "zeroize",
+     "notices": [],
+     "texts": [
+      "license-apache-50e6751797",
+      "license-mit-8c7516d4b2"
+     ],
+     "url": "https://github.com/RustCrypto/utils",
+     "version": "1.9.2"
+    },
+    {
+     "licence": "Unicode-3.0",
+     "name": "zerotrie",
+     "notices": [],
+     "texts": [
+      "license-f367c1b8e1"
+     ],
+     "url": "https://github.com/unicode-org/icu4x",
+     "version": "0.2.5"
+    },
+    {
+     "licence": "Unicode-3.0",
+     "name": "zerovec",
+     "notices": [],
+     "texts": [
+      "license-f367c1b8e1"
+     ],
+     "url": "https://github.com/unicode-org/icu4x",
+     "version": "0.11.9"
+    },
+    {
+     "licence": "Unicode-3.0",
+     "name": "zerovec-derive",
+     "notices": [],
+     "texts": [
+      "license-f367c1b8e1"
+     ],
+     "url": "https://github.com/unicode-org/icu4x",
+     "version": "0.11.7"
+    },
+    {
+     "licence": "Zlib",
+     "name": "zlib-rs",
+     "notices": [],
+     "texts": [
+      "license-e72111c52b"
+     ],
+     "url": "https://github.com/trifectatechfoundation/zlib-rs",
+     "version": "0.6.9"
+    },
+    {
+     "licence": "MIT",
+     "name": "zmij",
+     "notices": [],
+     "texts": [
+      "license-mit-23f18e03dc"
+     ],
+     "url": "https://github.com/dtolnay/zmij",
+     "version": "1.0.23"
+    },
+    {
+     "licence": "MIT OR Apache-2.0 OR Zlib",
+     "name": "zune-core",
+     "notices": [],
+     "texts": [
+      "license-apache-50e6751797",
+      "license-mit-d30047bca3",
+      "license-zlib-d201d14804"
+     ],
+     "url": "https://github.com/etemesi254/zune-image",
+     "version": "0.5.4"
+    },
+    {
+     "licence": "MIT OR Apache-2.0 OR Zlib",
+     "name": "zune-jpeg",
+     "notices": [],
+     "texts": [
+      "license-apache-50e6751797",
+      "license-mit-d30047bca3",
+      "license-zlib-d201d14804"
+     ],
+     "url": "https://github.com/etemesi254/zune-image/tree/dev/crates/zune-jpeg",
+     "version": "0.5.15"
+    }
+   ],
+   "id": "native"
+  },
+  {
+   "components": [
+    {
+     "author": "Bruno0416",
+     "licence": "GPL-3.0-only",
+     "name": "{app}",
+     "notices": [],
+     "role": "This app, free software under the GNU General Public License v3.0 only",
+     "texts": [
+      "gpl-3-0-only-605e9047a5"
+     ],
+     "url": "https://github.com/Bruno0416/wallhub",
+     "version": "0.7.0"
+    },
+    {
+     "author": "Bruno0416",
+     "licence": "Apache-2.0",
+     "name": "fluent-icons-compose",
+     "notices": [
+      "fluent-icons-compose-notice-184cf16be2"
+     ],
+     "role": "Icon library by Bruno0416 (Fluent geometry under MIT, see Fluent UI System Icons)",
+     "texts": [
+      "apache-2-0-50e6751797"
+     ],
+     "url": "https://github.com/Bruno0416/fluent-icons-compose",
+     "version": "d8c76bc"
+    },
+    {
+     "author": "Bruno0416",
+     "licence": "Apache-2.0",
+     "name": "expressive-motion-compose",
+     "notices": [
+      "expressive-motion-compose-notice-491e7f6134"
+     ],
+     "role": "Motion library by Bruno0416",
+     "texts": [
+      "apache-2-0-50e6751797"
+     ],
+     "url": "https://github.com/Bruno0416/expressive-motion-compose",
+     "version": "556fa46"
+    }
+   ],
+   "id": "own"
+  }
+ ]
+}

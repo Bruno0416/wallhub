@@ -11,14 +11,19 @@ wins and this file is fixed.
 | Working method, naming, dependencies, errors/logging | [general](../../.agents/rules/general.md) |
 | Layers, module boundaries, forbidden patterns | [architecture](../../.agents/rules/architecture.md) |
 | Rust style, errors, concurrency, SQLite, networking, cache, downloads, colour | [rust](../../.agents/rules/rust.md) |
-| Bridge | [flutter-rust-bridge](../../.agents/rules/flutter-rust-bridge.md) |
-| Flutter/Dart, design system | [flutter](../../.agents/rules/flutter.md), [design-system](../../.agents/rules/design-system.md) |
+| Bridge | [jni-bridge](../../.agents/rules/jni-bridge.md) |
+| Kotlin/Compose, design system | [android](../../.agents/rules/android.md), [design-system](../../.agents/rules/design-system.md) |
 | Providers and pagination | [providers](../../.agents/rules/providers.md) |
 | Secrets and permissions | [security](../../.agents/rules/security.md) |
 | Tests | [testing](../../.agents/rules/testing.md) |
 | Git, PRs | [git](../../.agents/rules/git.md) |
 
 ## Additions
+
+- Product-agnostic naming and feature-first Clean Architecture are mandatory
+  ([ADR-0023](../architecture/decisions/0023-product-agnostic-naming-and-clean-architecture.md),
+  [architecture rules](../../.agents/rules/architecture.md)); `scripts/validation/check_architecture.py`
+  enforces them.
 
 **Rust**
 - Formatting and lints are the gate: `cargo fmt --check`, `cargo clippy ... -D warnings` with
@@ -34,13 +39,15 @@ wins and this file is fixed.
 - Test names state behaviour (`drops_response_from_stale_generation`), fixtures are named after the
   scenario.
 
-**Dart/Flutter**
-- `flutter analyze` clean with the lint set from the Flutter rules; `dart format` enforced.
-- Widgets are small and `const` where possible; no business logic or I/O in `build`; no provider
-  names in generic widgets.
-- State: Riverpod notifiers with explicit state classes; Rust-generated types are used as-is.
-- Strings only through gen-l10n (English template, Spanish); no hard-coded user text.
-- Logging through `AppLogger`, never `print`.
+**Kotlin/Compose**
+- Android lint clean (`abortOnError`) and Kotlin compile without new warnings; the official Kotlin
+  code style (`kotlin.code.style=official`).
+- Composables are small and stateless where possible; no business logic or I/O in composition; no
+  provider names in generic composables.
+- State: `ViewModel` + immutable `UiState` in `StateFlow`; bridge types (`core/model`) are used as-is.
+- Strings only through Android string resources (English default, Spanish); no hard-coded user text.
+- Logging through `android.util.Log` with redacted, code-only messages (no paths, URIs or secrets),
+  never `println`.
 
 **Documentation and comments**
 - Code comments explain *why*, not what. Public contracts are documented where they are defined;

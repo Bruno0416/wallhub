@@ -5,6 +5,11 @@ Recovery: [`docs/release/release-recovery.md`](../../docs/release/release-recove
 
 ## Preparation (the only manual decision)
 
+0. Validate locally first: `scripts/ci/preflight.sh full` must be READY on the exact SHA to push,
+   and the owner gets the summary before the push
+   ([local-validation.md](../../docs/release/local-validation.md)). The heavy remote runs are the
+   Candidate run (PR into `candidate`) and the Main run (release); no experimental pushes.
+
 1. Confirm the target version scope is complete per `docs/roadmap/vX.Y.Z.md` exit criteria.
 2. Run the **Release prepare** workflow (`workflow_dispatch`, input `version`) or locally
    `scripts/release/prepare_release.py --version X.Y.Z`. It:
@@ -18,6 +23,9 @@ Recovery: [`docs/release/release-recovery.md`](../../docs/release/release-recove
    (build, sign, verify, tag, draft, upload, re-verify, publish).
 
 ## Recovery
+
+CI failures follow the nine-step procedure in
+[`rules/ci-cd.md`](../rules/ci-cd.md#ci-failure-recovery); release-specific recovery:
 
 - Re-running the release workflow on the same `main` SHA is safe (idempotent): it reuses a
   compatible draft, uploads missing assets, verifies checksums, then publishes.

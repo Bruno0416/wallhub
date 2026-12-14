@@ -38,19 +38,24 @@ class TestSemVer(unittest.TestCase):
         self.assertEqual(v.parse_tag("v1.0.0-rc.1").is_prerelease, True)
 
 
-class TestPubspecAndCode(unittest.TestCase):
+class TestProjectVersionAndCode(unittest.TestCase):
+    TOML = '[project]\nname = "x"\n\n[android]\n# comment\nversion_name = "0.1.0"\nversion_code = "7"\n\n[paths]\napp = "android"\n'
+
     def test_read(self):
-        sv, code = v.parse_pubspec_text("name: x\nversion: 0.1.0+7\n")
+        sv, code = v.parse_project_text(self.TOML)
         self.assertEqual((str(sv), code), ("0.1.0", 7))
 
-    def test_requires_build_number(self):
-        for bad in ("version: 0.1.0\n", "version: 0.1.0+0\n", "version: 0.1.0+x\n", "name: x\n", "version: 1.0+1\n"):
+    def test_requires_name_and_positive_code(self):
+        for bad in ('[android]\nversion_name = "0.1.0"\n', '[android]\nversion_name = "0.1.0"\nversion_code = "0"\n',
+                    '[android]\nversion_name = "0.1.0"\nversion_code = "x"\n', "[project]\n",
+                    '[android]\nversion_name = "1.0"\nversion_code = "1"\n', "not = [toml"):
             with self.assertRaises(ValueError, msg=bad):
-                v.parse_pubspec_text(bad)
+                v.parse_project_text(bad)
 
-    def test_write_roundtrip(self):
-        out = v.write_pubspec_version("a: 1\nversion: 0.1.0+1\nb: 2\n", v.SemVer.parse("0.2.0"), 2)
-        self.assertEqual(out, "a: 1\nversion: 0.2.0+2\nb: 2\n")
+    def test_write_roundtrip_touches_only_android_versions(self):
+        out = v.write_project_version(self.TOML, v.SemVer.parse("0.2.0"), 8)
+        self.assertEqual(out, self.TOML.replace('"0.1.0"', '"0.2.0"').replace('"7"', '"8"'))
+        self.assertEqual(v.parse_project_text(out), (v.SemVer.parse("0.2.0"), 8))
 
     def test_version_code_strictly_increasing(self):
         v.check_version_code(5, [1, 4])
@@ -167,9 +172,8 @@ class TestPrepareRelease(unittest.TestCase):
         td = tempfile.TemporaryDirectory()
         self.addCleanup(td.cleanup)
         root = Path(td.name)
-        (root / "project.toml").write_text(f'[project]\nname="wallhub"\nmode="{mode}"\n[paths]\npubspec="app/pubspec.yaml"\n')
-        (root / "app").mkdir()
-        (root / "app/pubspec.yaml").write_text(f"name: wallhub\nversion: {version}\n")
+        name, _, code = version.partition("+")
+        (root / "project.toml").write_text(f'[project]\nname="wallhub"\nmode="{mode}"\n\n[android]\nversion_name = "{name}"\nversion_code = "{code}"\n')
         (root / "CHANGELOG.md").write_text("# C\n\n## [Unreleased]\n\nNo unreleased changes.\n\n## [0.1.0] - 2026-01-01\n\n### Added\n\n- first\n")
         return root
 
@@ -183,7 +187,7 @@ class TestPrepareRelease(unittest.TestCase):
         root = self.make()
         out = prep.prepare(root, "0.2.0", "2026-12-10", [Commit("feat: new thing")], "v0.1.0")
         self.assertEqual(out, {"version": "0.2.0", "version_code": 2, "tag": "v0.2.0"})
-        self.assertEqual((root / "app/pubspec.yaml").read_text(), "name: wallhub\nversion: 0.2.0+2\n")
+        self.assertIn('version_name = "0.2.0"\nversion_code = "2"', (root / "project.toml").read_text())
         self.assertEqual(cl.validate((root / "CHANGELOG.md").read_text(), "0.2.0"), [])
 
     def test_rejects_non_increasing_version(self):
@@ -198,7 +202,7 @@ class TestPrepareRelease(unittest.TestCase):
         with self.assertRaises(ValueError):
             prep.prepare(root, "0.2.0", "2026-12-10", [Commit("docs: x")], "v0.1.0")
         self.assertEqual((root / "CHANGELOG.md").read_text(), before)
-        self.assertIn("0.1.0+1", (root / "app/pubspec.yaml").read_text())
+        self.assertIn('version_code = "1"', (root / "project.toml").read_text())
 
     def test_git_commits_parser(self):
         td = tempfile.TemporaryDirectory()

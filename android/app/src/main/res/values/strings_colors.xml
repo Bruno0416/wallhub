@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="colors_title">Colour</string>
+    <string name="colors_hint">Drag the ring for hue, the square for shade</string>
+    <string name="colors_brightness">Brightness</string>
+    <string name="colors_your_colour">Your colour</string>
+    <string name="colors_search_uses">Search uses</string>
+    <string name="colors_no_value">—</string>
+    <string name="colors_hex_label">HEX (advanced)</string>
+    <string name="colors_hex_error">Enter 6 hex digits, like #EC679C</string>
+    <string name="colors_reset">Reset</string>
+    <string name="colors_cancel">Cancel</string>
+    <string name="colors_apply">Apply colour</string>
+
+    <!-- Accessibility -->
+    <string name="colors_cd_ring">Hue ring</string>
+    <string name="colors_cd_square">Saturation and brightness square</string>
+    <string name="colors_state_hue">%1$s, hue %2$d degrees</string>
+    <string name="colors_state_square">Saturation %1$d percent, brightness %2$d percent</string>
+    <string name="colors_state_brightness">%1$d percent</string>
+    <string name="colors_action_hue_up">Increase hue</string>
+    <string name="colors_action_hue_down">Decrease hue</string>
+    <string name="colors_action_saturation_up">Increase saturation</string>
+    <string name="colors_action_saturation_down">Decrease saturation</string>
+
+    <!-- Colour families -->
+    <string name="colors_family_red">Red</string>
+    <string name="colors_family_orange">Orange</string>
+    <string name="colors_family_yellow">Yellow</string>
+    <string name="colors_family_green">Green</string>
+    <string name="colors_family_cyan">Cyan</string>
+    <string name="colors_family_blue">Blue</string>
+    <string name="colors_family_purple">Purple</string>
+    <string name="colors_family_pink">Pink</string>
+    <string name="colors_family_white">White</string>
+    <string name="colors_family_grey">Grey</string>
+    <string name="colors_family_black">Black</string>
+</resources>

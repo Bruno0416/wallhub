@@ -1,0 +1,115 @@
+{
+  "auth": "OptionalApiKey",
+  "capabilities": {
+    "catalogs": [],
+    "categories": [
+      "General",
+      "Anime",
+      "People"
+    ],
+    "color_filter": "Native",
+    "color_palette": [
+      6684672,
+      10027008,
+      13369344,
+      13382451,
+      15355016,
+      10040217,
+      6697881,
+      3355545,
+      26316,
+      39372,
+      6737100,
+      7851059,
+      6723840,
+      3368448,
+      6710784,
+      10066176,
+      13421619,
+      16776960,
+      16763955,
+      16750848,
+      16737792,
+      13395507,
+      10053171,
+      6697728,
+      0,
+      10066329,
+      13421772,
+      16777215,
+      4342099
+    ],
+    "default_catalog": null,
+    "default_categories": [
+      "General",
+      "Anime",
+      "People"
+    ],
+    "default_sort": "DateAdded",
+    "default_time_range": "Month",
+    "download": "Authorized",
+    "exact_resolutions": true,
+    "file_types": [
+      "Png",
+      "Jpeg"
+    ],
+    "fit_screen": "LocalRefinement",
+    "max_page": null,
+    "min_resolution": true,
+    "orientation": "Native",
+    "page_size": 24,
+    "pagination": "Page",
+    "palette_search": "LocalRefinement",
+    "random_single_batch": false,
+    "ratings": [
+      {
+        "rating": "Safe",
+        "requires_auth": false
+      },
+      {
+        "rating": "Sketchy",
+        "requires_auth": false
+      },
+      {
+        "rating": "Restricted",
+        "requires_auth": true
+      }
+    ],
+    "ratios": true,
+    "seeded_random": true,
+    "similar": true,
+    "sort_order": true,
+    "sorts": [
+      "DateAdded",
+      "Relevance",
+      "Random",
+      "Views",
+      "Favorites",
+      "Toplist"
+    ],
+    "tag_exclusion": "Native",
+    "tag_filters": true,
+    "tag_id_filter": true,
+    "tag_suggestions": false,
+    "text_search": true,
+    "time_ranges": [
+      "Day",
+      "ThreeDays",
+      "Week",
+      "Month",
+      "ThreeMonths",
+      "SixMonths",
+      "Year"
+    ],
+    "uploader_filter": true
+  },
+  "content_notice": null,
+  "display_name": "Wallhaven",
+  "id": "wallhaven",
+  "key_help_url": "https://wallhaven.cc/settings/account",
+  "quota": {
+    "per_day": null,
+    "per_minute": 45
+  },
+  "website_url": "https://wallhaven.cc"
+}
