@@ -80,8 +80,9 @@ fun HiddenTagsList(
         if (state.tags.isEmpty()) {
             item(key = "empty") {
                 EmptyState(
-                    icon = AppIcons.Tag.regular,
+                    icon = AppIcons.Tag,
                     title = stringResource(R.string.hidden_tags_empty_title),
+                    scrollable = false,
                     body = stringResource(R.string.hidden_tags_empty_body),
                     modifier = Modifier.testTag(HiddenTagsListTags.Empty),
                 )

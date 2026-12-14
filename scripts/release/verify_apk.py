@@ -57,7 +57,7 @@ def parse_signer_output(out: str) -> dict:
         elif m := re.match(SIGNER_PREFIX + r"DN:\s*(.*)$", line):
             if m.group(1).strip() not in d["dns"]:
                 d["dns"].append(m.group(1).strip())
-        elif m := re.match(r"Verified using v(\d)\b.*:\s*(true|false)", line):
+        elif m := re.match(r"Verified using v(\d) scheme.*:\s*(true|false)", line):
             d[f"v{m.group(1)}"] = m.group(2) == "true"
     return d
 

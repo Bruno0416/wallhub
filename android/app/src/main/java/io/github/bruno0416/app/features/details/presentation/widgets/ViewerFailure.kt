@@ -41,12 +41,15 @@ fun ViewerFailureState(
             title = stringResource(R.string.details_image_error),
             onRetry = onRetry,
             modifier = modifier,
+            // Vertical drags belong to the viewer (swipe up for details), not to the card.
+            scrollable = false,
         )
         ViewerFailure.ProviderUnavailable -> EmptyState(
-            icon = AppIcons.Image.regular,
+            icon = AppIcons.Image,
             title = stringResource(R.string.details_image_unavailable_title),
             body = stringResource(R.string.details_image_unavailable_body, providerName, stringResource(R.string.app_name)),
             modifier = modifier,
+            scrollable = false,
         )
     }
 }

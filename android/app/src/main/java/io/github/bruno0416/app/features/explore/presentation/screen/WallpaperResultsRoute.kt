@@ -154,6 +154,7 @@ fun WallpaperResultsRoute(
                     // Filters narrowed the criterion: undo them first; the criterion alone: go back.
                     val filtered = state.query != viewModel.initialQuery
                     ExploreMessage(
+                        icon = AppIcons.Search,
                         title = stringResource(R.string.explore_empty_title),
                         body = stringResource(if (filtered) R.string.explore_empty_body else R.string.explore_results_empty_body),
                         actionLabel = stringResource(if (filtered) R.string.explore_empty_action else R.string.common_back),

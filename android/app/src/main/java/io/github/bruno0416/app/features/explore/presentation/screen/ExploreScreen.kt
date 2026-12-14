@@ -16,6 +16,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import io.github.bruno0416.app.R
+import io.github.bruno0416.app.app.theme.AppIcons
 import io.github.bruno0416.app.app.theme.Dimens
 import io.github.bruno0416.app.core.model.Catalog
 import io.github.bruno0416.app.core.model.DefaultOrientation
@@ -145,6 +146,7 @@ fun ExploreScreen(
                 // catalogue lacks), widen the orientation instead of "resetting" to the same query.
                 val widenOrientation = capabilities != null && emptyNeedsWiderOrientation(state.query, capabilities, state.queryDefaults)
                 ExploreMessage(
+                    icon = AppIcons.Search,
                     title = stringResource(R.string.explore_empty_title),
                     body = stringResource(R.string.explore_empty_body),
                     actionLabel = stringResource(

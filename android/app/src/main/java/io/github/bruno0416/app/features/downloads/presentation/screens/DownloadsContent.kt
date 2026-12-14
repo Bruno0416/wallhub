@@ -17,6 +17,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
@@ -31,6 +32,7 @@ import io.github.bruno0416.app.features.downloads.presentation.widgets.DownloadR
 import io.github.bruno0416.app.features.downloads.presentation.widgets.DownloadRowActions
 import io.github.bruno0416.app.features.downloads.presentation.widgets.DownloadsTags
 import io.github.bruno0416.app.shared.components.EmptyState
+import io.github.bruno0416.app.shared.components.StateArt
 import io.github.bruno0416.app.shared.components.ErrorState
 import io.github.bruno0416.app.shared.components.ErrorUiKind
 import io.github.bruno0416.app.shared.components.SectionHeader
@@ -75,10 +77,11 @@ fun DownloadsContent(
             )
             state.loading -> Unit
             state.isEmpty -> EmptyState(
-                icon = AppIcons.Download.regular,
+                icon = AppIcons.Download,
+                art = StateArt.Downloads,
                 title = stringResource(R.string.downloads_empty_title),
                 body = stringResource(R.string.downloads_empty_body),
-                modifier = Modifier.padding(contentPadding).testTag(DownloadsTags.Empty),
+                modifier = Modifier.align(Alignment.Center).padding(contentPadding).testTag(DownloadsTags.Empty),
                 action = actions.onExplore?.let { explore ->
                     { Button(onClick = explore) { Text(stringResource(R.string.downloads_empty_action)) } }
                 },

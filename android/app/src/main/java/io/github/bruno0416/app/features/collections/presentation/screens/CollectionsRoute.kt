@@ -48,6 +48,7 @@ import io.github.bruno0416.app.features.collections.presentation.widgets.DeleteC
 import io.github.bruno0416.app.shared.errors.toErrorUiKind
 import io.github.bruno0416.app.shared.components.AppLoadingIndicator
 import io.github.bruno0416.app.shared.components.EmptyState
+import io.github.bruno0416.app.shared.components.StateArt
 import io.github.bruno0416.app.shared.components.ErrorState
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import io.github.bruno0416.motion.MotionRole
@@ -132,10 +133,11 @@ fun CollectionsContent(
             state.loading -> AppLoadingIndicator(modifier = Modifier.align(Alignment.Center))
             state.error != null -> ErrorState(kind = state.error.toErrorUiKind(), onRetry = onRetry, modifier = Modifier.align(Alignment.Center))
             state.collections.isEmpty() -> EmptyState(
-                icon = AppIcons.Folder.regular,
+                icon = AppIcons.Folder,
+                art = StateArt.Collections,
                 title = stringResource(R.string.collections_empty_title),
                 body = stringResource(R.string.collections_empty_body),
-                modifier = Modifier.align(Alignment.Center),
+                modifier = Modifier.align(Alignment.Center).padding(contentPadding),
                 action = { Button(onClick = onNew) { Text(stringResource(R.string.collections_new_action)) } },
             )
             else -> CollectionsGrid(state, contentPadding, onOpen, onRename, onDelete, onNew)

@@ -99,6 +99,9 @@ of each group are new in 0.7.0, then 0.6.0 and 0.5.0.
 
 ### Changed
 
+- Empty states (Favourites, Collections, a collection, Downloads, no results, hidden tags, source
+  setup) and error states show their icon on a Material 3 Expressive shape in theme colours, and
+  scroll when large text does not fit. Rebuilt into this same release as version code 9.
 - One expressive menu for every dropdown and overflow menu: rounded panel, items that morph on
   press, opening from its anchor, with keyboard and TalkBack support.
 - Tags in details are rounded pills with a 48 dp touch area; tap searches, long-press offers

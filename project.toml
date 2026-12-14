@@ -26,7 +26,7 @@ application_id = "io.github.bruno0416.wallhub"
 # version_code must only grow: 2 upgrades the former Flutter review build (code 1) in place, keeping
 # its SQLite library.
 version_name = "0.7.0"
-version_code = "8"
+version_code = "9"
 
 [deviantart]
 # DeviantArt provider gates (docs/providers/deviantart.md, ADR-0027). Public OAuth client with
